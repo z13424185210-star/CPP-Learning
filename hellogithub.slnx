@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="hellogithub/hellogithub.vcxproj" />
+  <Project Path="hellogithub/hellogithub.vcxproj" Id="4bd1182c-10bc-41b3-808d-810f0c9f9ab5" />
 </Solution>
