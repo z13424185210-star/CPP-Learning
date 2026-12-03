@@ -4,15 +4,32 @@ if (-not (Test-Path -LiteralPath (Join-Path $projectDirectory 'dist/index.html')
     Write-Host 'Missing dist/index.html. Run npm run build during preparation.' -ForegroundColor Red
     exit 1
 }
-$pythonCommand = Get-Command python -ErrorAction SilentlyContinue
-if ($pythonCommand) {
-    & $pythonCommand.Source (Join-Path $projectDirectory 'scripts/serve.py') --open
-} else {
-    $pythonLauncher = Get-Command py -ErrorAction SilentlyContinue
-    if (-not $pythonLauncher) {
-        Write-Host 'Python 3 is required for the local offline server.' -ForegroundColor Red
+
+function Test-SupportedPython {
+    param(
+        [string] $Executable,
+        [string[]] $LauncherArguments = @()
+    )
+
+    try {
+        $ErrorActionPreference = 'SilentlyContinue'
+        $result = & $Executable @LauncherArguments -c 'import sys; print(int(sys.version_info >= (3, 9)))' 2>$null
+        return ($LASTEXITCODE -eq 0 -and $result -contains '1')
+    } catch {
+        return $false
+    }
+}
+
+$pythonCommand = Get-Command python -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+$launcherArguments = @()
+if (-not $pythonCommand -or -not (Test-SupportedPython -Executable $pythonCommand.Source)) {
+    $pythonCommand = Get-Command py -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    $launcherArguments = @('-3')
+    if (-not $pythonCommand -or -not (Test-SupportedPython -Executable $pythonCommand.Source -LauncherArguments $launcherArguments)) {
+        Write-Host "Python 3.9 or later is required for the local offline server. Neither 'python' nor 'py -3' provided a supported interpreter." -ForegroundColor Red
         exit 1
     }
-    & $pythonLauncher.Source -3 (Join-Path $projectDirectory 'scripts/serve.py') --open
 }
+
+& $pythonCommand.Source @launcherArguments (Join-Path $projectDirectory 'scripts/serve.py') --open
 exit $LASTEXITCODE
