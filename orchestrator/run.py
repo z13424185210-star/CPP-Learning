@@ -211,6 +211,11 @@ class Scheduler:
                     if not any(r.get('log')==recovered['log'] for r in t.get('runs',[])): t.setdefault('runs',[]).append(recovered)
                     t['completed_artifacts_to_validate']=True
                 t['status']='PENDING'; t['interrupted_at']=stamp()
+            if t['status']=='PENDING' and t.get('repair_report') and t['id'].endswith('-fix1'):
+                base=t['id'].rsplit('-fix',1)[0]
+                specification=next((item for item in self.tasks if item['id']==base),{})
+                if specification.get('repair_first_round_allowed'):
+                    t['allowed']=specification['repair_first_round_allowed']
         bp=ROOT/'workflow/budget.json'
         self.budget=json.loads(bp.read_text()) if bp.exists() else {
             'started':self.state['started'], 'sessions':sum(json.loads(p.read_text(encoding='utf-8'))['sessions'] for p in (ROOT/'workflow').glob('state*.json')),
@@ -317,7 +322,7 @@ class Scheduler:
                 result['independentRun']={'worktree':tree.name,'gitVersion':command(['git','rev-parse','HEAD'],tree),
                     'commands':commands,'unchangedInputs':[dict(path=path.relative_to(tree).as_posix(),before=old,after=new)
                         for path,old,new in zip(guarded,before,after)],
-                    'originalResearch':command([sys.executable,'-X','utf8',str(ROOT/'orchestrator/check_originals.py')],tree)}
+                    'originalResearch':command([sys.executable,'-X','utf8','orchestrator/check_originals.py'],tree)}
                 if before!=after: raise RuntimeError('Independent engineering audit changed preserved evidence')
                 atomic(tree/dest,result)
         return dest
@@ -402,11 +407,14 @@ class Scheduler:
             if t.get('engineering_recheck_path'):
                 inputs.append({'path':t['engineering_recheck_path'],'characters':32000})
             if t.get('repair_report'):
+                if t['id'].startswith('final-') and t['id'].endswith('-fix1'):
+                    inputs=[entry for entry in inputs if not entry['path'].startswith('src/') or owns(entry['path'],t['allowed'])]
                 inputs.append({'path':t['repair_report'],'characters':32000})
                 repair_base=t['id'].rsplit('-fix',1)[0]
                 task_spec=next((item for item in self.tasks if item['id']==repair_base),{})
                 included={entry['path'] for entry in inputs}
-                inputs.extend(entry for entry in task_spec.get('repair_source_inputs',[]) if entry['path'] not in included)
+                inputs.extend(entry for entry in task_spec.get('repair_source_inputs',[])
+                              if entry['path'] not in included and owns(entry['path'],t['allowed']))
             for entry in inputs:
                 name,limit=entry['path'],entry.get('characters',24000)
                 location=ROOT/name if entry.get('bootstrap') else tree/name
@@ -500,6 +508,8 @@ class Scheduler:
         repair_id=f"{base_id}-fix{n}"
         review_id=f"{base_id}-review{n}"
         repair=dict(id=repair_id,role='Repair Session',kind='development',deps=[],prompt=t.get('repair_prompt','prompts/repair.txt'),allowed=t.get('repair_allowed',['src']),outputs=t.get('repair_outputs',[]),repair_report=t['report'],build_env=t.get('build_env',False),browser_qa=t.get('browser_qa',False),status='PENDING',attempts=0,sessions=[],review_results=[])
+        if n==1 and t.get('repair_first_round_allowed'):
+            repair['allowed']=t['repair_first_round_allowed']
         if t.get('structured_delivery'):
             repair['structured_delivery']=True
             repair['structured_inputs']=[i for i in t.get('structured_inputs',[]) if not i['path'].startswith(('screenshots/','tmp/'))]

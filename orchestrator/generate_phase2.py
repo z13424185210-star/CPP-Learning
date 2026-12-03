@@ -203,6 +203,9 @@ for name in ('final-academic','final-visual','final-engineering'):
     repair_files=[file for path in task['repair_allowed'] for file in ((root/path).rglob('*') if (root/path).is_dir() else [root/path])
                   if file.is_file() and file.suffix in {'.tsx','.ts','.css','.md','.py','.cmd','.ps1'}]
     task['repair_source_inputs']=[input_file(file.relative_to(root).as_posix(),65000) for file in sorted(set(repair_files))]
+by_id['final-visual']['repair_first_round_allowed']=chapters('Architecture')
+by_id['final-academic']['repair_first_round_allowed']=[*chapters('Architecture','Predictive','Evidence'),'TALK_SCRIPT.md','STORYBOARD.md']
+by_id['final-engineering']['repair_first_round_allowed']=['Start-HPRL.ps1','Start-HPRL.cmd','scripts/serve.py']
 
 primary_dir='tmp/phase2-source-audit/'
 check_sources=[input_file('REFERENCE_INDEX.md',33000),input_file('workflow/source-hashes.json',9000),

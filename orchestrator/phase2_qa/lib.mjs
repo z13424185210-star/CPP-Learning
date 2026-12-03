@@ -4,6 +4,8 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { execFile } from 'node:child_process';
 
 export const root = process.env.HPRL_QA_ROOT
   ? path.resolve(process.env.HPRL_QA_ROOT)
@@ -128,4 +130,32 @@ export async function buildIdentity() {
   const files = (await filesBelow(path.join(root, 'dist'))).sort();
   for (const file of files) { hash.update(path.relative(root, file)); hash.update(await readFile(file)); }
   return { sha256: hash.digest('hex'), fileCount: files.length };
+}
+
+export async function captureBaseline(scope, manifestPath, build) {
+  if (scope !== 'final') return { chapters: null };
+  const chapterOrder = ['Opening','OpenWorld','Beyond','Predictive','Hierarchy','Geometry','Evolution','Architecture','Evidence','Conclusion'];
+  try {
+    const prior = JSON.parse(await readFile(manifestPath,'utf8'));
+    if (prior.scope !== scope || !prior.build) return { chapters: null };
+    const git = promisify(execFile);
+    const { stdout } = await git('git',['rev-parse','HEAD'],{cwd:root,windowsHide:true});
+    const commit = stdout.trim();
+    if (prior.build.sha256 === build.sha256) return { chapters: new Set(), prior, commit };
+    const summary = JSON.parse(await readFile(path.join(root,'reports/final-capture.json'),'utf8'));
+    const from = prior.captureCommit ?? summary.git_version;
+    if (!/^[0-9a-f]{40}$/.test(from)) return { chapters: null, commit };
+    const { stdout: diff } = await git('git',['diff','--name-only','-z',from,commit],{cwd:root,windowsHide:true});
+    const files = diff.split('\0').filter(file => /^(src\/|public\/|assets\/|index\.html$|package|tsconfig|vite\.config)/.test(file));
+    const chapters = new Set();
+    for (const file of files) {
+      const filename = /^src\/chapters\/([^/]+)\.(tsx|css)$/.exec(file)?.[1];
+      const chapter = chapterOrder.indexOf(filename) + 1;
+      if (!chapter) return { chapters: null, commit };
+      chapters.add(chapter);
+    }
+    return { chapters: chapters.size ? chapters : null, prior, commit };
+  } catch {
+    return { chapters: null };
+  }
 }

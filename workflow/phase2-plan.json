@@ -1197,6 +1197,16 @@
           "characters": 65000,
           "bootstrap": false
         }
+      ],
+      "repair_first_round_allowed": [
+        "src/chapters/Architecture.tsx",
+        "src/chapters/Architecture.css",
+        "src/chapters/Predictive.tsx",
+        "src/chapters/Predictive.css",
+        "src/chapters/Evidence.tsx",
+        "src/chapters/Evidence.css",
+        "TALK_SCRIPT.md",
+        "STORYBOARD.md"
       ]
     },
     {
@@ -1405,6 +1415,10 @@
           "characters": 65000,
           "bootstrap": false
         }
+      ],
+      "repair_first_round_allowed": [
+        "src/chapters/Architecture.tsx",
+        "src/chapters/Architecture.css"
       ]
     },
     {
@@ -1655,6 +1669,11 @@
           "characters": 65000,
           "bootstrap": false
         }
+      ],
+      "repair_first_round_allowed": [
+        "Start-HPRL.ps1",
+        "Start-HPRL.cmd",
+        "scripts/serve.py"
       ]
     },
     {

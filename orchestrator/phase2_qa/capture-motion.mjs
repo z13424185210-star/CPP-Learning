@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, access, readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { argument, buildIdentity, ensureBuild, launchBrowser, recordedSequences, root, run, settleMotion, startServer, viewports } from './lib.mjs';
+import { argument, buildIdentity, captureBaseline, ensureBuild, launchBrowser, recordedSequences, root, run, settleMotion, startServer, viewports } from './lib.mjs';
 
 const scope = argument('--scope', 'upgrade');
 assert.ok(['upgrade', 'final'].includes(scope), 'Expected upgrade or final');
 const directory = path.join(root, 'screenshots', scope, 'motion');
 await mkdir(directory, { recursive: true });
 await ensureBuild();
+const build = await buildIdentity();
+const baseline = await captureBaseline(scope,path.join(directory,'manifest.json'),build);
+const oldClips = new Map(baseline.prior?.clips?.map(clip => [`${clip.viewport.width}:${clip.id}`,clip]));
+const oldRecordings = new Map(baseline.prior?.recordings?.map(item => [item.id,item]));
 const server = await startServer();
 let browser;
 const allSequences = [
@@ -40,8 +44,8 @@ const architectureSampling = new Map([
   ['stft-window', [110, 340, 570]],
   ['overview-to-hierarchy', [130, 480, 800]],
   ['target-and-context-paths', [130, 650, 1080]],
-  ['all-class-shared-projection', [160, 1130, 2000]],
-  ['matching-and-rejection', [160, 830, 1430]],
+  ['all-class-shared-projection', [115, 345, 605]],
+  ['matching-and-rejection', [115, 345, 605]],
 ]);
 async function startFrameRecording(page, sequence) {
   const session = await page.context().newCDPSession(page);
@@ -63,6 +67,10 @@ async function startFrameRecording(page, sequence) {
       await writeFile(path.join(recordingDirectory, name), Buffer.from(data, 'base64'));
       return { filename: 'recordings/' + sequence.id + '/' + name, elapsedMs: Math.round((timestamp - ordered[0].timestamp) * 1000) };
     }));
+    for (const name of await readdir(recordingDirectory)) {
+      const index = /^(\d{3,})\.jpg$/.exec(name)?.[1];
+      if (index !== undefined && Number(index) >= frames.length) await unlink(path.join(recordingDirectory,name));
+    }
     return { id: sequence.id, viewport: { width: 1920, height: 1080 }, captureWidth: 960, frames };
   };
 }
@@ -105,6 +113,18 @@ try {
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     for (const sequence of sequences) {
+      const oldClip = oldClips.get(`${viewport.width}:${sequence.id}`);
+      const needsRecording = scope === 'final' && viewport.width === 1920 && recordedSequences.has(sequence.id);
+      const oldRecording = needsRecording ? oldRecordings.get(sequence.id) : null;
+      if (baseline.chapters && !baseline.chapters.has(sequence.chapter) && !baseline.chapters.has(sequence.nextChapter)
+          && oldClip && (!needsRecording || oldRecording)) {
+        const frames = [...oldClip.frames,...(oldRecording?.frames ?? [])];
+        if ((await Promise.all(frames.map(frame => access(path.join(directory,frame.filename)).then(() => true,() => false)))).every(Boolean)) {
+          clips.push({ ...oldClip, sourceBuild: oldClip.sourceBuild ?? baseline.prior.build.sha256 });
+          if (oldRecording) recordings.push({ ...oldRecording, sourceBuild: oldRecording.sourceBuild ?? baseline.prior.build.sha256 });
+          continue;
+        }
+      }
       await page.goto(server.url + '/?chapter=' + sequence.chapter + '&step=' + sequence.step, { waitUntil: 'load' });
       await waitState(page, sequence.chapter, sequence.step);
       await settleMotion(page);
@@ -117,8 +137,7 @@ try {
         frames.push({ filename, label, elapsedMs, ...descriptors });
       }
       await frame('start', null);
-      const stopRecording = scope === 'final' && viewport.width === 1920 && recordedSequences.has(sequence.id)
-        ? await startFrameRecording(page, sequence) : null;
+      const stopRecording = needsRecording ? await startFrameRecording(page, sequence) : null;
       const started = performance.now();
       await page.keyboard.press(sequence.key);
       await waitState(page, sequence.nextChapter, sequence.nextStep);
@@ -136,13 +155,15 @@ try {
     console.log('Motion evidence captured at ' + viewport.width + 'px');
   }
   await writeFile(path.join(directory,'manifest.json'), JSON.stringify({
-    version: 2, scope, browser: browser.version(), build: await buildIdentity(),
+    version: 2, scope, browser: browser.version(), build, captureCommit: baseline.commit,
+    reuse: { clips: clips.filter(item => item.sourceBuild).length, recordings: recordings.filter(item => item.sourceBuild).length },
     input: 'Real keyboard input with normal motion, keyframe timestamps relative to input',
     recordingMethod: 'Chromium Page.startScreencast: each emitted compositor frame, with actual recording timestamps',
     clips, recordings, errors
   }, null, 2));
   await run(process.platform === 'win32' ? 'python' : 'python3',
     [path.join(import.meta.dirname,'motion_sheets.py'), directory]);
+  console.log(`${clips.length} keyframe sequences (${clips.filter(item => item.sourceBuild).length} reused) and ${recordings.length} continuous recordings indexed`);
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();
