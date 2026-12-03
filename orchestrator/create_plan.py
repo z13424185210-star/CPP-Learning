@@ -97,6 +97,7 @@ add('delivery','Final Delivery Integration',['final-academic','final-visual','fi
 # Ensure image inputs exist before attaching them, and make final acceptance a real gate.
 for task in tasks:
     if task['id']=='foundation':
+        task['allowed'] += ['reports/engineering-actual.json','screenshots/prototypes','screenshots/final','screenshots/verification']
         pp=ROOT/task['prompt']
         pp.write_text(pp.read_text(encoding='utf-8').replace('还要step0/2/4关键帧','还要step0/1/2/3/4关键帧')+'\nverify.mjs必须支持 --report <path>，默认reports/engineering-actual.json；工程审查可传 --report tmp/engineering-review.json 避免覆盖非授权报告。所有10章最终截图均含step0/1/2/3/4，尤其chapter-08-1920-step3.png必须存在。\n',encoding='utf-8')
     if task['id'] in ['prototype-capture','final-capture']:

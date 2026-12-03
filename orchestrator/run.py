@@ -293,6 +293,21 @@ class Scheduler:
             t['status']='PENDING' if t['failure_count']<=self.config['retries'] else 'BLOCKED' 
             self.event('task_failed',task=t['id'],status=t['status'],error=str(e))
 
+    def adopt_completed(self, task_id):
+        t=self.state['tasks'][task_id]
+        if t['status']=='ACCEPTED': return
+        if t['status'] not in ['PENDING','BLOCKED']: raise RuntimeError('Cannot adopt an active task')
+        latest=t.get('runs',[])[-1]
+        if latest.get('exit_code')!=0 or not latest.get('session_ids'): raise RuntimeError('No successful real CLI run to adopt')
+        if task_id=='foundation':
+            report=json.loads((Path(t['worktree'])/'reports/engineering-actual.json').read_text(encoding='utf-8-sig'))
+            if report.get('status')!='passed': raise RuntimeError('Foundation actual checks did not pass')
+        self.integrate(t,Path(t['worktree']))
+        if t.get('report') and not t['review_results'][-1]['passed']: self.repair(t)
+        else:
+            t['status']='ACCEPTED'; t['completed_at']=stamp(); t['adopted_existing_artifacts']=True
+        self.event('existing_artifacts_validated',task=task_id,commit=t.get('commit'),new_sessions=0)
+
     def refresh_final_gate(self):
         current=source_hash(ROOT)
         for tid in ['final-capture','final-academic','final-visual','final-engineering']:
@@ -372,7 +387,7 @@ class Scheduler:
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--plan',default='workflow/plan.json'); ap.add_argument('--state',default='workflow/state.json'); ap.add_argument('--max-completions',type=int)
-    ap.add_argument('--pause',action='store_true'); ap.add_argument('--resume',action='store_true'); ap.add_argument('--stop',action='store_true'); ap.add_argument('--recover-resources',action='store_true')
+    ap.add_argument('--pause',action='store_true'); ap.add_argument('--resume',action='store_true'); ap.add_argument('--stop',action='store_true'); ap.add_argument('--recover-resources',action='store_true'); ap.add_argument('--adopt-task')
     a=ap.parse_args()
     if a.pause or a.stop:
         (ROOT/'workflow'/('STOP' if a.stop else 'PAUSE')).write_text(stamp()); return 0
@@ -385,7 +400,11 @@ def main():
         except OSError: lock.unlink()
         else: raise SystemExit('Another scheduler owns the state lock')
     fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY); os.write(fd,str(os.getpid()).encode()); os.close(fd)
-    try: return Scheduler(ROOT/a.plan,ROOT/a.state,a.max_completions,a.recover_resources).run()
+    try:
+        scheduler=Scheduler(ROOT/a.plan,ROOT/a.state,a.max_completions,a.recover_resources)
+        if a.adopt_task:
+            scheduler.adopt_completed(a.adopt_task); return 0
+        return scheduler.run()
     finally: lock.unlink(missing_ok=True)
 
 if __name__=='__main__': sys.exit(main())

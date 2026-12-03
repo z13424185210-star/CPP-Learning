@@ -123,7 +123,11 @@
         "src",
         "scripts",
         "Start-HPRL.ps1",
-        "Start-HPRL.cmd"
+        "Start-HPRL.cmd",
+        "reports/engineering-actual.json",
+        "screenshots/prototypes",
+        "screenshots/final",
+        "screenshots/verification"
       ],
       "outputs": [
         "package.json",
