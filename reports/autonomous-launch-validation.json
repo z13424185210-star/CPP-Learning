@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checked_at": "2026-12-03T04:10:45.005026+00:00",
+  "scheduler_pid": 5068,
+  "launcher_returned": true,
+  "continued_task": "research-review",
+  "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\research-review-a1",
+  "evidence": [
+    "logs/scheduler.stdout.jsonl",
+    "workflow/state.json"
+  ],
+  "scope": "Independent hidden PowerShell launch remained alive after launcher returned and started a new CLI task; full workflow completion not yet claimed."
+}
