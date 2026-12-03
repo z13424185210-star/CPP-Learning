@@ -1,83 +1,274 @@
+import { useId, useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { ChapterProps } from '../types';
 import { Formula } from '../components/Science';
 import './Evolution.css';
 
-// Fixed drawing samples only; these patterns do not rank class conditions.
-const signedPattern = [-2, 1, 0, 2, -1, 1, 0, -1, 2, 1, -2, 0, 1, 2, -1, 0, 1, -2];
-const signedPalette = ['#6c94c5', '#b6cce4', '#f2f3f5', '#e5b9b0', '#c97668'];
-const responsePalette = ['#d6c6e6', '#c2abd9', '#a88bc8', '#8c6aad', '#6f4d92'];
+type Entry = -1 | 0 | 1;
+type GridKind = 'target' | 'prediction' | 'signed' | 'square' | 'response';
 
-function Matrix({ x, y, response = false, offset = 0, cell = 13 }: {
-  x: number; y: number; response?: boolean; offset?: number; cell?: number;
+// A symbolic teaching example: the two rows of candidates share the target b at every cell.
+// Each residual pattern contains two entries with square a² and two with square zero.
+const examples = [
+  { id: 1, subscript: '₁', pattern: [1, -1, 0, 0] },
+  { id: 2, subscript: '₂', pattern: [0, 0, -1, 1] },
+] as const;
+const target = [0, 0, 0, 0] as const;
+const cells: Record<GridKind, { labels: readonly string[]; fills: readonly string[] }> = {
+  target: { labels: ['b', 'b', 'b'], fills: ['#e4edf5', '#e4edf5', '#e4edf5'] },
+  prediction: { labels: ['b−a', 'b', 'b+a'], fills: ['#dce8f4', '#ecf1f5', '#f3e2d9'] },
+  signed: { labels: ['−a', '0', '+a'], fills: ['#c0d7ed', '#f2f5f8', '#ebc6bb'] },
+  square: { labels: ['a²', '0', 'a²'], fills: ['#dbe6ee', '#f2f5f8', '#dbe6ee'] },
+  response: { labels: ['>½', '=½', '<½'], fills: ['#d0b9e5', '#eadff4', '#f6f0fa'] },
+};
+
+function Matrix({ x, y, pattern, kind, size = 57, className }: {
+  x: number; y: number; pattern: readonly Entry[]; kind: GridKind; size?: number; className?: string;
 }) {
+  const { fills, labels } = cells[kind];
   return <g transform={`translate(${x} ${y})`}>
-    {signedPattern.map((_, index) => {
-      const value = signedPattern[(index + offset) % signedPattern.length];
-      return <rect key={index} x={(index % 6) * cell} y={Math.floor(index / 6) * cell} width={cell - 1} height={cell - 1}
-        fill={response ? responsePalette[2 - value] : signedPalette[value + 2]} />;
-    })}
+    <g className={className}>
+      {pattern.map((value, index) => <g key={index} transform={`translate(${(index % 2) * size} ${Math.floor(index / 2) * size})`}>
+        <rect className="ev-cell" width={size - 5} height={size - 5} rx="4" fill={fills[value + 1]} />
+        <text className="ev-cell-label" x={(size - 5) / 2} y={(size - 5) / 2} dominantBaseline="central" textAnchor="middle">{labels[value + 1]}</text>
+      </g>)}
+    </g>
   </g>;
 }
 
-function Routes({ step }: { step: number }) {
-  return <svg className="ev-route-map" viewBox="0 0 1760 365" role="img" aria-label="设计对比原理示意：标量聚合、历史候选指数调制、最终全类别有符号残差。三条路线独立，非性能排名。">
-    <defs><marker id="evolution-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="m1 1 8 4-8 4Z" fill="#7d8d9e" /></marker></defs>
-    <rect className="ev-history-wash" x="455" y="0" width="477" height="365" />
-    <path className="ev-separator" d="M438 0V365M950 0V365" />
-    <g className="ev-scalar-route" data-focus={step === 1}>
-      <path className="ev-focus-rule" d="M0 0H417" />
-      <text className="ev-route-identity" x="0" y="28">DESIGN COMPARISON · 对照</text><text className="ev-route-title" x="0" y="76">标量摘要</text>
-      <Matrix x={20} y={133} cell={21} /><path className="ev-flow" d="M160 162H201" markerEnd="url(#evolution-arrow)" /><path className="ev-funnel" d="M215 116 278 148V178L215 209Z" />
-      <path className="ev-flow" d="M282 162H323" markerEnd="url(#evolution-arrow)" /><text className="ev-math" x="342" y="175">e<tspan dy="7" fontSize="21">k</tspan></text>
-      <g className="ev-sign-legend"><rect x="20" y="222" width="13" height="13" fill="#6c94c5" /><text className="ev-minor" x="39" y="235">−</text><rect x="72" y="222" width="13" height="13" fill="#f2f3f5" stroke="#b9c3cc" /><text className="ev-minor" x="91" y="235">0</text><rect x="124" y="222" width="13" height="13" fill="#c97668" /><text className="ev-minor" x="143" y="235">+</text></g><text className="ev-minor" x="210" y="245">聚合 → 一个数</text>
-      <text className="ev-route-copy" x="2" y="302">便于解释与校准</text><text className="ev-route-copy ev-muted" x="2" y="342">压缩符号、位置与通道结构</text>
-    </g>
-    <g className="ev-history-route" data-focus={step === 2}>
-      <path className="ev-focus-rule" d="M478 0H910" /><text className="ev-historical-label" x="482" y="28">历史方案 · 非最终模型</text><text className="ev-route-title" x="482" y="76">候选向量调制</text>
-      <text className="ev-route-copy" x="482" y="127">平方聚合</text><path className="ev-flow" d="M603 119H642" markerEnd="url(#evolution-arrow)" /><text className="ev-route-copy" x="662" y="127">指数权重</text><path className="ev-flow" d="M781 119H834V159" markerEnd="url(#evolution-arrow)" />
-      <text className="ev-math" x="493" y="196">z<tspan dy="7" fontSize="21">f</tspan></text><text className="ev-math" x="493" y="254">w<tspan dy="7" fontSize="21">k</tspan></text>
-      {Array.from({ length: 8 }, (_, index) => <g key={index}><rect x={550 + index * 25} y="174" width="21" height="21" fill={index % 3 === 0 ? '#b0bdca' : '#d4dde5'} stroke="#97a8b8" /><rect x={550 + index * 25} y="232" width="21" height="21" fill={index % 3 === 0 ? '#c9b69f' : '#e0d4c4'} stroke="#b49c80" /></g>)}
-      <path className="ev-flow" d="M766 185H797V208H819M766 242H797V226H819" /><text className="ev-multiply" x="826" y="230">⊙</text>
-      <text className="ev-route-copy" x="482" y="302">按候选调整特征</text><text className="ev-route-copy ev-muted" x="482" y="342">差异结构先被聚合</text>
-    </g>
-    <g className="ev-final-route" data-focus={step === 3 || step === 4}>
-      <path className="ev-focus-rule" d="M982 0H1760" /><text className="ev-final-label" x="982" y="28">FINAL MODEL · 最终模型</text><text className="ev-route-title" x="982" y="76">全类别有符号残差</text>
-      <text className="ev-minor" x="1010" y="164">Δ</text><text className="ev-minor" x="1136" y="164">q ∈ (0,1)</text><text className="ev-minor" x="1253" y="164">Flatten</text><text className="ev-minor" x="1425" y="164">共享投影</text><text className="ev-minor" x="1630" y="164">候选槽位</text>
-      {[0, 1, 2].map((index) => {
-        const y = 186 + index * 62;
-        const label = index === 2 ? 'K' : String(index + 1);
-        return <g key={label}>
-          <text className="ev-candidate-index" x="983" y={y + 25}>{label}</text><Matrix x={1010} y={y} offset={index * 5} />
-          <path className="ev-flow" d={`M1094 ${y + 19}H1122`} markerEnd="url(#evolution-arrow)" /><Matrix x={1136} y={y} offset={index * 5} response />
-          <path className="ev-flow" d={`M1219 ${y + 19}H1244`} markerEnd="url(#evolution-arrow)" />
-          {signedPattern.map((_, j) => <rect key={j} x={1256 + j * 6} y={y + 13} width="5" height="13" fill={responsePalette[2 - signedPattern[(j + index * 5) % signedPattern.length]]} />)}
-          <path className="ev-flow ev-final-flow" d={`M1373 ${y + 19}H1411M1564 ${y + 19}H1603`} markerEnd="url(#evolution-arrow)" />
-          <text className="ev-output" x="1620" y={y + 28}>q′<tspan dy="7" fontSize="21">{label}</tspan></text><path className="ev-slot" d={`M1690 ${y + 3}h45v32h-45Z`} />
-        </g>;
-      })}
-      <text className="ev-candidate-index" x="983" y="303">⋮</text>
-      <rect className="ev-shared-projector" x="1416" y="180" width="148" height="171" rx="3" /><text className="ev-projector-symbol" x="1490" y="254" textAnchor="middle">G<tspan dy="8" fontSize="24">η</tspan></text><text className="ev-projector-note" x="1490" y="303" textAnchor="middle">同一组参数</text>
-    </g>
+function Flow({ d, arrow, className = '' }: { d: string; arrow: string; className?: string }) {
+  return <path className={`ev-flow ${className}`} d={d} pathLength="1" markerEnd={`url(#${arrow})`} />;
+}
+
+function ArrowDefinition({ id }: { id: string }) {
+  return <defs><marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <path d="M0 0L10 5 0 10Z" fill="#596d80" />
+  </marker></defs>;
+}
+
+function Alignment({ arrow }: { arrow: string }) {
+  return <svg className="ev-work-svg" viewBox="0 0 1760 394" role="img" aria-label="教学示意。同一目标矩阵每格为 b。按位置与通道对齐后，候选一的预测减目标得第一行正负交替，候选二得第二行负正交替。">
+    <ArrowDefinition id={arrow} />
+    <text className="ev-column-label" x="174" y="29">候选潜在预测</text>
+    <text className="ev-column-label" x="638" y="134" textAnchor="middle">共同目标 Z<tspan baselineShift="sub" fontSize="18">T</tspan></text>
+    <text className="ev-column-label" x="1063" y="29">有符号残差</text>
+    <Matrix x={580} y={153} pattern={target} kind="target" size={60} />
+    <path className="ev-branch" d="M702 211H771" />
+    <Flow d="M771 211V150H866V140" arrow={arrow} />
+    <Flow d="M771 211V269H866V280" arrow={arrow} />
+    <text className="ev-secondary" x="866" y="219" textAnchor="middle">预测减目标</text>
+    {examples.map((example, row) => {
+      const y = row === 0 ? 112 : 307;
+      return <g key={example.id}>
+        <text className="ev-column-label" x="43" y={y + 8}>候选 {example.id}</text>
+        <Matrix x={174} y={y - 57} pattern={example.pattern} kind="prediction" size={60} />
+        <Flow d={`M306 ${y}H833`} arrow={arrow} />
+        <circle cx="866" cy={y} r="27" className="ev-calc-node" />
+        <text className="ev-math-label" x="866" y={y + 11} textAnchor="middle">−</text>
+        <Flow d={`M901 ${y}H1042`} arrow={arrow} className="ev-draw" />
+        <Matrix x={1063} y={y - 54} pattern={example.pattern} kind="signed" className="ev-extract" />
+        <text className="ev-math-label" x="1212" y={y + 10}>Δ{example.subscript}</text>
+      </g>;
+    })}
+    <path className="ev-divide" d="M1332 48V348" />
+    <text className="ev-column-label" x="1380" y="112">行 ↓ 目标位置</text>
+    <text className="ev-column-label" x="1380" y="160">列 → 潜在通道</text>
+    <text className="ev-secondary" x="1380" y="251">a &gt; 0</text>
+    <text className="ev-secondary" x="1380" y="297">b 为任意示意基准</text>
   </svg>;
 }
 
+function Scalar({ arrow }: { arrow: string }) {
+  return <svg className="ev-work-svg" viewBox="0 0 1760 394" role="img" aria-label="数学示例。两种符号和位置格局各有两个平方为 a² 的元素，四格取均值均为 a² 除以二。">
+    <ArrowDefinition id={arrow} />
+    <text className="ev-column-label" x="143" y="36">原始差异</text>
+    <text className="ev-column-label" x="490" y="36">逐格平方</text>
+    <text className="ev-column-label" x="919" y="36" textAnchor="middle">四个教学格取均值</text>
+    <text className="ev-column-label" x="1307" y="36" textAnchor="middle">每候选一个标量</text>
+    {examples.map((example, row) => {
+      const y = 119 + row * 164;
+      return <g key={example.id}>
+        <text className="ev-math-label" x="42" y={y + 10}>Δ{example.subscript}</text>
+        <Matrix x={141} y={y - 55} pattern={example.pattern} kind="signed" />
+        <Flow d={`M266 ${y}H455`} arrow={arrow} className="ev-draw" />
+        <Matrix x={486} y={y - 55} pattern={example.pattern} kind="square" className="ev-square" />
+        <path className="ev-funnel" d={`M734 ${y - 48}L982 ${y - 21}V${y + 21}L734 ${y + 48}Z`} />
+        <Flow d={`M611 ${y}H720`} arrow={arrow} />
+        {example.pattern.map((value, position) => {
+          const originX = 512 + position % 2 * 57;
+          const originY = y - 29 + Math.floor(position / 2) * 57;
+          const motion = { '--ev-x': `${originX - 963}px`, '--ev-y': `${originY - y}px`, '--ev-delay': `${182 + position * 24}ms` } as CSSProperties;
+          return <g key={position} transform={`translate(963 ${y})`}>
+            <rect className="ev-mean-packet" x="-13" y="-13" width="26" height="26" rx="3" fill={cells.square.fills[value + 1]} style={motion} />
+          </g>;
+        })}
+        <Flow d={`M990 ${y}H1135`} arrow={arrow} />
+        <g transform={`translate(1160 ${y - 32})`}>
+          <g className="ev-scalar-output">
+            <rect width="290" height="64" rx="5" className="ev-result" />
+            <text className="ev-math-label" x="145" y="43" textAnchor="middle">e{example.subscript} = a²/2</text>
+          </g>
+        </g>
+      </g>;
+    })}
+    <path className="ev-branch" d="M1474 119H1504V283H1474" />
+    <text className="ev-column-label" x="1524" y="208">同一个值</text>
+    <text className="ev-secondary" x="141" y="381">原矩阵的符号和位置格局不同，标量摘要无法区分这对示例。</text>
+  </svg>;
+}
+
+function History({ arrow }: { arrow: string }) {
+  return <svg className="ev-work-svg ev-history-svg" viewBox="0 0 1760 394" role="img" aria-label="历史方案原理示意。平方聚合后生成指数权重，候选相关权重与细特征做乘法调制。">
+    <ArrowDefinition id={arrow} />
+    <text className="ev-column-label" x="90" y="68">候选的 Δ<tspan baselineShift="sub" fontSize="18">k</tspan></text>
+    <Matrix x={97} y={92} pattern={examples[0].pattern} kind="signed" />
+    <Flow d="M226 146H329" arrow={arrow} />
+    <rect className="ev-history-node" x="352" y="110" width="212" height="72" rx="6" />
+    <text className="ev-column-label" x="458" y="155" textAnchor="middle">平方聚合</text>
+    <Flow d="M573 146H635" arrow={arrow} className="ev-draw" />
+    <g transform="translate(649 110)">
+      <g className="ev-history-weight">
+        <rect className="ev-history-node" width="232" height="72" rx="6" />
+        <text className="ev-column-label" x="116" y="45" textAnchor="middle">指数权重 w<tspan baselineShift="sub" fontSize="18">k</tspan></text>
+      </g>
+    </g>
+    <Flow d="M890 146H1085" arrow={arrow} className="ev-history-feed" />
+    <rect className="ev-feature-node" x="650" y="263" width="231" height="64" rx="6" />
+    <text className="ev-column-label" x="765" y="303" textAnchor="middle">细特征 z<tspan baselineShift="sub" fontSize="18">f</tspan></text>
+    <Flow d="M890 295H1124V189" arrow={arrow} className="ev-history-feed" />
+    <circle cx="1124" cy="146" r="35" className="ev-history-node" />
+    <text className="ev-math-label" x="1124" y="157" textAnchor="middle">⊙</text>
+    <Flow d="M1168 146H1254" arrow={arrow} className="ev-history-feed" />
+    <g transform="translate(1270 106)">
+      <g className="ev-history-output">
+        <rect className="ev-history-node" width="399" height="80" rx="6" />
+        <text className="ev-column-label" x="199" y="50" textAnchor="middle">调制后的候选特征</text>
+      </g>
+    </g>
+    <text className="ev-secondary" x="1270" y="237">融合发生在乘法调制处</text>
+  </svg>;
+}
+
+function FinalRoute({ arrow }: { arrow: string }) {
+  return <svg className="ev-final-svg" viewBox="0 0 1760 282" role="img" aria-label="最终路径。每个候选的有符号残差逐元素变换，按固定顺序展平，分别通过同一个共享投影，得到各自的向量。">
+    <ArrowDefinition id={arrow} />
+    <text className="ev-column-label" x="111" y="28">Δ<tspan baselineShift="sub" fontSize="18">k</tspan> 矩阵</text>
+    <text className="ev-column-label" x="340" y="28">q<tspan baselineShift="sub" fontSize="18">k</tspan> 逐格响应</text>
+    <text className="ev-column-label" x="580" y="28">Flatten · 保序展开</text>
+    <text className="ev-column-label" x="1082" y="28" textAnchor="middle">全候选共享投影</text>
+    <text className="ev-column-label" x="1390" y="28">各候选的投影向量</text>
+    <rect className="ev-projector" x="944" y="44" width="279" height="204" rx="9" />
+    {examples.map((example, row) => {
+      const y = 96 + row * 105;
+      return <g key={example.id}>
+        <text className="ev-secondary" x="5" y={y + 8}>候选 {example.id}</text>
+        <Matrix x={111} y={y - 46} pattern={example.pattern} kind="signed" size={48} />
+        <Flow d={`M217 ${y}H325`} arrow={arrow} className="ev-draw" />
+        <Matrix x={340} y={y - 46} pattern={example.pattern} kind="response" size={48} className="ev-response" />
+        <Flow d={`M447 ${y}H555`} arrow={arrow} />
+        {example.pattern.map((value, position) => {
+          const x = 607 + position * 65;
+          const originX = 361.5 + position % 2 * 48;
+          const originY = y - 24.5 + Math.floor(position / 2) * 48;
+          const motion = { '--ev-x': `${originX - x}px`, '--ev-y': `${originY - y}px`, '--ev-delay': `${147 + position * 25}ms` } as CSSProperties;
+          return <g key={position} transform={`translate(${x} ${y})`}>
+            <g className="ev-flatten-cell" style={motion}>
+              <rect className="ev-cell" x="-27" y="-22" width="54" height="44" rx="4" fill={cells.response.fills[value + 1]} />
+              <text className="ev-cell-label" y="1" dominantBaseline="central" textAnchor="middle">{cells.response.labels[value + 1]}</text>
+            </g>
+          </g>;
+        })}
+        <Flow d={`M846 ${y}H934`} arrow={arrow} />
+        <path className="ev-projector-track" d={`M960 ${y}H1207`} />
+        <path className="ev-projector-travel" d={`M960 ${y}H1207`} pathLength="1" />
+        <Flow d={`M1233 ${y}H1380`} arrow={arrow} />
+        <g transform={`translate(1394 ${y - 26})`}>
+          <g className="ev-projected">
+            <rect className="ev-result" width="168" height="52" rx="6" />
+            <text className="ev-math-label" x="84" y="37" textAnchor="middle">q′{example.subscript}</text>
+          </g>
+        </g>
+      </g>;
+    })}
+    <text className="ev-math-label" x="1024" y="158" textAnchor="middle">G<tspan baselineShift="sub" fontSize="23">η</tspan></text>
+    <text className="ev-secondary" x="1124" y="154" textAnchor="middle">同一组参数</text>
+    <text className="ev-secondary" x="1394" y="276">其余候选至 K 同样处理</text>
+  </svg>;
+}
+
+function Joint() {
+  return <div className="ev-joint" aria-label="细判别特征与所有已知候选投影按固定顺序拼接，再经联合映射得到联合特征。">
+    <div className="ev-concatenation">
+      <p>细特征与全部已知候选投影按固定顺序入槽</p>
+      <div className="ev-slots" aria-hidden="true">
+        <span>z<sub>f</sub></span><span>q′<sub>1</sub></span><span>q′<sub>2</sub></span><span>…</span><span>q′<sub>K</sub></span>
+      </div>
+      <Formula tex="h=[z_f;q'_1;\ldots;q'_K]" />
+    </div>
+    <svg className="ev-joint-arrow" viewBox="0 0 80 28" aria-hidden="true"><path d="M1 14H76m-10-10 10 10-10 10" pathLength="1" /></svg>
+    <div className="ev-joint-mapping"><Formula tex="F_\omega" /><span>联合映射</span></div>
+    <svg className="ev-joint-arrow" viewBox="0 0 80 28" aria-hidden="true"><path d="M1 14H76m-10-10 10 10-10 10" pathLength="1" /></svg>
+    <div className="ev-joint-output"><Formula tex="\tilde h=F_\omega(h)" /><span>联合特征送入互反几何</span></div>
+  </div>;
+}
+
 const moments = [
-  ['From prediction to representation', '相同的预测差异，可以形成不同的信息接口。'],
-  ['Compression', '聚合易于解释与校准，也会压缩差异模式。'],
-  ['Historical modulation', '历史思路先聚合，再按候选调整特征。'],
-  ['All-class signed residuals', '保留符号和候选索引，再由共享投影学习取舍。'],
-  ['A tradeoff to evaluate', '信息利用、联合建模与额外成本，需要一起评估。'],
+  '同一目标与各候选预测按位置和通道对齐',
+  '标量摘要可以合并不同的差异结构',
+  '历史方案 · 候选相关调制',
+  '最终模型 · 逐元素变换与共享投影',
+  '最终模型 · 全类别拼接与联合映射',
 ] as const;
 
 export default function Evolution({ step, replayKey }: ChapterProps) {
-  const moment = moments[Math.max(0, Math.min(4, step))];
-  return <section className="chapter chapter-evolution" data-step={step} data-replay={replayKey} aria-label="预测差异的三种设计取舍">
-    <div className="ev-heading"><h1>预测差异，应该怎样使用？</h1><div className="ev-heading-aside"><span>EVOLUTION OF IDEAS</span><p>Compression · Modulation · Joint Learning</p></div></div>
-    <p className="ev-deck">从一个数，到候选调制，再到全类别联合表征。</p>
-    <div className="ev-source" data-focus={step === 0}><div className="ev-source-name"><span>共同起点</span><strong>有符号预测差异</strong></div><Formula className="ev-delta" tex="\Delta_k=\hat Z_T^{(k)}-Z_T" /><svg className="ev-source-tensor" viewBox="0 0 170 74" role="img" aria-label="候选残差矩阵原理示意"><Matrix x={72} y={3} offset={7} /><Matrix x={45} y={16} offset={4} /><Matrix x={18} y={29} /></svg><div className="ev-source-axes"><strong>候选 × 目标位置 × 通道</strong><span>同一目标位置与通道顺序对齐</span></div><span className="ev-schematic">原理示意，非实测输出</span></div>
-    <div className="ev-main" key={replayKey}><Routes step={step} /><Formula className="ev-q-formula" tex="q_k=\sigma(-\Delta_k/T)" /><span className="ev-q-description">逐元素递减 · T &gt; 0</span></div>
-    <div className="ev-joint" data-focus={step === 4}><div className="ev-joint-label"><strong>最终路线</strong><span>ALL CLASSES</span></div><Formula className="ev-project-formula" tex="q'_k=G_\eta(\operatorname{Flatten}(q_k))" /><span className="ev-joint-divider" /><div className="ev-concatenation"><Formula tex="h=[z_f;q'_1;\ldots;q'_K]" /><span>细特征 + 全部候选，固定顺序拼接</span></div><svg className="ev-joint-arrow" viewBox="0 0 65 30" aria-hidden="true"><path d="M0 15h60m-9-8 9 8-9 8" /></svg><Formula className="ev-joint-map" tex="\tilde h=F_\omega(h)" /><div className="ev-geometry-end"><svg viewBox="0 0 50 32" aria-hidden="true"><path d="M0 16h24m-7-6 7 6-7 6" /><path className="ev-reciprocal" d="m40 3 9 22H31Z" /></svg><div><strong>互反几何</strong><span>联合特征进入评分</span></div></div></div>
-    <div className="ev-takeaway" aria-live="polite"><span className="ev-moment-number">0{step + 1}</span><div><span className="ev-moment-name">{moment[0]}</span><p>{moment[1]}</p></div><div className="ev-tradeoff"><span>RESEARCH HYPOTHESIS</span><strong>设计对比 ≠ 性能排序</strong></div></div>
-    <p className="ev-note">矩阵与条带为原理示意，格数不代表模型维度；q 不是类别概率或最终分数；共享投影与联合映射会学习取舍，收益与成本待验证。</p>
+  const index = moments[step] ? step : 0;
+  const [entry] = useState(() => ({ index, replayKey }));
+  const animate = index === 0 || index !== entry.index || replayKey !== entry.replayKey;
+  const uid = `evolution-${useId().replace(/:/g, '')}`;
+  const arrow = `${uid}-arrow`;
+
+  return <section className="chapter chapter-evolution" data-step={index} data-replay={replayKey} data-motion={animate} aria-labelledby={`${uid}-title`}>
+    <header className="ev-heading">
+      <p>EVOLUTION OF IDEAS</p>
+      <h1 id={`${uid}-title`}>预测差异，应该怎样使用？</h1>
+      <div className="ev-deck">从标量压缩、历史调制，到全类别联合表征。</div>
+    </header>
+    <p className="ev-schematic">原理示意 · 非实测 · 格数仅供教学</p>
+
+    <div className="ev-main" key={replayKey}>
+      <div className="ev-working-title">
+        <h2 aria-live="polite">{moments[index]}</h2>
+        <div className="ev-working-formula">
+          {index === 0 && <Formula tex="\Delta_k=\hat Z_T^{(k)}-Z_T" />}
+          {index === 1 && <Formula tex="e_k=\operatorname{mean}_{m,d}(\Delta_{k,m,d}^{\,2})" />}
+          {index === 2 && <Formula tex="u_k=z_f\odot w_k" />}
+          {index >= 3 && <Formula tex="q_k=\sigma(-\Delta_k/T),\quad T>0" />}
+        </div>
+      </div>
+      {index === 0 && <Alignment arrow={arrow} />}
+      {index === 1 && <Scalar arrow={arrow} />}
+      {index === 2 && <History arrow={arrow} />}
+      {index >= 3 && <FinalRoute arrow={arrow} />}
+      {index === 3 && <div className="ev-projection-note">
+        <Formula tex="q'_k=G_\eta(\operatorname{Flatten}(q_k))" />
+        <p>负、零、正残差分别映射到 ½ 的上方、锚点、下方。逐格响应随后作为联合表征的输入信息。</p>
+      </div>}
+      {index === 4 && <Joint />}
+    </div>
+
+    <aside className="ev-comparison" aria-label="三种设计的信息与计算取舍">
+      <div>
+        <h2>标量摘要</h2>
+        {index >= 1 && <p>先按位置与通道聚合。后续接口紧凑，原有符号与位置格局被压缩。</p>}
+      </div>
+      <div>
+        <h2>历史候选调制</h2>
+        {index >= 2 && <p>先聚合，再让候选权重作用于细特征。融合发生在候选乘法调制处。</p>}
+      </div>
+      <div>
+        <h2>最终全类联合</h2>
+        {index >= 3 && <p>格局保留至投影入口，投影共享参数且逐候选计算。全类拼接后联合映射，实际开销与识别表现待测。</p>}
+      </div>
+    </aside>
   </section>;
 }

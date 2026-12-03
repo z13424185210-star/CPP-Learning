@@ -1,34 +1,214 @@
-.chapter-geometry { background: var(--paper); color: var(--ink); }
-.chapter-geometry .geometry-heading { position: absolute; left: 80px; top: 133px; }
-.chapter-geometry .geometry-heading > p { margin: 0 0 16px; font-size: 20px; letter-spacing: 2px; color: var(--gold); font-weight: 600; }
-.chapter-geometry h1 { margin: 0; font-size: 62px; line-height: 1.23; font-weight: 600; letter-spacing: -1.8px; }
-.chapter-geometry .geometry-subtitle { margin-top: 20px; font-size: 29px; line-height: 1.4; color: var(--muted); }
-.chapter-geometry .geometry-subtitle span { margin-left: 22px; color: var(--ink); }
-.chapter-geometry .geometry-field { position: absolute; margin: 0; left: 80px; top: 335px; width: 1260px; height: 550px; }
-.chapter-geometry .geometry-field svg { width: 100%; height: 100%; overflow: visible; }
-.chapter-geometry .geometry-field text { font-family: inherit; font-size: 26px; }
-.chapter-geometry .geometry-field .geometry-legend text { font-size: 20px; fill: var(--muted); }
-.chapter-geometry .geometry-contours { stroke-width: 1.1; opacity: .6; }
-.chapter-geometry .geometry-boundary, .chapter-geometry .geometry-prototypes, .chapter-geometry .geometry-reciprocals, .chapter-geometry .geometry-exterior, .chapter-geometry .geometry-unknowns { transition: opacity 240ms ease, stroke-width 240ms ease; }
-.chapter-geometry .geometry-boundary, .chapter-geometry .geometry-prototypes { opacity: .65; }
-.chapter-geometry .geometry-reciprocals { opacity: .72; }
-.chapter-geometry .geometry-exterior { fill: #9b6b32; opacity: .6; }
-.chapter-geometry .geometry-unknowns, .chapter-geometry .geometry-unknown-labels { opacity: .8; transition: opacity 220ms ease; }
-.chapter-geometry[data-step="0"] .geometry-boundary, .chapter-geometry[data-step="1"] .geometry-prototypes, .chapter-geometry[data-step="2"] .geometry-reciprocals, .chapter-geometry[data-step="2"] .geometry-exterior, .chapter-geometry[data-step="3"] .geometry-unknowns, .chapter-geometry[data-step="3"] .geometry-unknown-labels { opacity: 1; }
-.chapter-geometry[data-step="0"] .geometry-boundary > path:first-child { stroke-width: 4; }
-.chapter-geometry[data-step="3"] .geometry-unknowns circle { stroke-width: 4; }
-.chapter-geometry .geometry-explanation { position: absolute; left: 1410px; top: 337px; width: 440px; }
-.chapter-geometry .geometry-mode { margin: 0 0 24px; color: var(--gold); font-size: 23px; font-weight: 600; }
-.chapter-geometry .geometry-explanation h2 { font-size: 34px; line-height: 1.5; font-weight: 500; white-space: pre-line; margin: 0; letter-spacing: -1px; }
-.chapter-geometry .geometry-detail { font-size: 25px; line-height: 1.7; color: var(--muted); white-space: pre-line; margin: 23px 0 30px; }
-.chapter-geometry .geometry-score { border-top: 1px solid #cbd6df; padding-top: 28px; font-size: 34px; transition: border-color 240ms; }
-.chapter-geometry .geometry-score-input { font-size: 24px; }
-.chapter-geometry .geometry-score-arrow { display: block; margin: 13px 0; font-size: 26px; color: var(--gold); }
-.chapter-geometry .geometry-score-arrow > span { font-size: 21px; margin-left: 10px; color: var(--muted); }
-.chapter-geometry .geometry-score > p { margin-top: 15px; font-size: 22px; color: var(--muted); }
-.chapter-geometry[data-step="4"] .geometry-score { border-color: var(--gold); color: #9c672c; }
-.chapter-geometry .geometry-takeaway { position: absolute; left: 80px; top: 908px; margin: 0; font-size: 29px; line-height: 36px; }
-.chapter-geometry .geometry-takeaway > span { font-family: Inter, sans-serif; font-size: 22px; color: var(--gold); border-right: 1px solid #cbd6df; padding-right: 22px; margin-right: 22px; }
+.chapter-geometry {
+  background: var(--paper);
+  color: var(--ink);
+  --geometry-accent: #864a19;
+}
+.chapter-geometry .geometry-heading {
+  position: absolute;
+  left: 80px;
+  top: 121px;
+}
+.chapter-geometry .geometry-heading > p {
+  margin: 0 0 11px;
+  color: var(--geometry-accent);
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: 1.7px;
+}
+.chapter-geometry .geometry-heading h1 {
+  margin: 0;
+  font-size: 62px;
+  line-height: 1.22;
+  font-weight: 650;
+  letter-spacing: -1.5px;
+}
+.chapter-geometry .geometry-subtitle {
+  margin-top: 16px;
+  color: #4b6070;
+  font-size: 29px;
+  line-height: 1.4;
+}
+.chapter-geometry .geometry-scene {
+  position: absolute;
+  top: 302px;
+  left: 80px;
+  width: 1760px;
+  height: 583px;
+}
+.chapter-geometry .geometry-field {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+.chapter-geometry .geometry-field svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.chapter-geometry .geometry-field text {
+  font-family: inherit;
+  font-size: 27px;
+}
+.chapter-geometry .geometry-field .geometry-legend text {
+  fill: #4b6070;
+  font-size: 25px;
+}
+.chapter-geometry .geometry-world {
+  transform-origin: 0 0;
+  transition: transform 510ms cubic-bezier(.2, .68, .22, 1);
+}
+.chapter-geometry[data-step='4'] .geometry-world {
+  transform: translate(818px, 87px) scale(.79);
+}
+.chapter-geometry .geometry-boundary {
+  stroke: #92a1ad;
+  stroke-width: 1.7;
+}
+.chapter-geometry[data-step='0'] .geometry-boundary {
+  stroke: #4c6070;
+  stroke-width: 3.5;
+}
+.chapter-geometry .geometry-links {
+  stroke-width: 1.8;
+}
+.chapter-geometry .geometry-annotation,
+.chapter-geometry .geometry-outcomes {
+  font-weight: 550;
+}
+.chapter-geometry .geometry-reference,
+.chapter-geometry .geometry-acceptance,
+.chapter-geometry .geometry-identity {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.chapter-geometry .geometry-explanation {
+  position: absolute;
+  left: 1250px;
+  top: 32px;
+  width: 493px;
+  padding-top: 24px;
+  border-top: 2px solid #b99a78;
+}
+.chapter-geometry[data-step='4'] .geometry-explanation {
+  left: 0;
+  width: 737px;
+}
+.chapter-geometry .geometry-mode {
+  color: var(--geometry-accent);
+  font-size: 27px;
+  font-weight: 650;
+  margin: 0 0 24px;
+}
+.chapter-geometry .geometry-explanation h2 {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.chapter-geometry .geometry-detail {
+  margin: 27px 0 0;
+  color: #465b6b;
+  font-size: 29px;
+  line-height: 1.65;
+}
+.chapter-geometry .geometry-interface {
+  margin-top: 24px;
+  width: 655px;
+  padding: 18px 25px;
+  background: #f5eee4;
+  border-left: 4px solid #b4773e;
+}
+.chapter-geometry .geometry-interface > div {
+  display: grid;
+  grid-template-columns: 244px 1fr;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  font-size: 31px;
+}
+.chapter-geometry .geometry-interface > div > span:first-child {
+  color: var(--geometry-accent);
+  font-size: 24px;
+}
+.chapter-geometry .geometry-interface-arrow {
+  display: block;
+  width: 38px;
+  height: 43px;
+  margin-left: 242px;
+  fill: none;
+  stroke: #966330;
+  stroke-width: 2.5;
+}
+.chapter-geometry .geometry-takeaway {
+  position: absolute;
+  top: 905px;
+  left: 80px;
+  right: 80px;
+  margin: 0;
+  padding-top: 15px;
+  border-top: 1px solid #cbd7e0;
+  color: #405161;
+  font-size: 27px;
+  line-height: 1.4;
+}
+
+.chapter-geometry[data-motion='true'][data-step='0'] .geometry-boundary,
+.chapter-geometry[data-motion='true'][data-step='1'] .geometry-links path,
+.chapter-geometry[data-motion='true'][data-step='3'] .geometry-outcomes path,
+.chapter-geometry[data-motion='true'] .geometry-interface-arrow path {
+  stroke-dasharray: 1;
+  animation: hprl-geometry-draw 410ms ease-out backwards;
+}
+.chapter-geometry[data-motion='true'][data-step='1'] .geometry-prototypes .geometry-reference,
+.chapter-geometry[data-motion='true'][data-step='2'] .geometry-reciprocals .geometry-reference {
+  animation: hprl-geometry-place 310ms 100ms cubic-bezier(.18, .72, .22, 1) backwards;
+}
+.chapter-geometry[data-motion='true'] .geometry-exterior {
+  animation: hprl-geometry-sweep 435ms ease-out backwards;
+}
+.chapter-geometry[data-motion='true'] .geometry-acceptance {
+  animation: hprl-geometry-grow 390ms cubic-bezier(.17, .68, .26, 1) backwards;
+}
+.chapter-geometry[data-motion='true'][data-step='3'] .geometry-identity {
+  animation: hprl-geometry-grow 210ms 165ms ease-out backwards;
+}
+.chapter-geometry[data-motion='true'][data-step='3'] .geometry-outcomes path {
+  animation-duration: 215ms;
+  animation-delay: 295ms;
+}
+.chapter-geometry[data-motion='true'][data-step='3'] .geometry-outcomes text {
+  animation: hprl-geometry-caption 140ms 410ms ease-out backwards;
+}
+.chapter-geometry[data-motion='true'][data-step='4'] .geometry-interface-arrow path {
+  animation-delay: 130ms;
+  animation-duration: 270ms;
+}
+
+@keyframes hprl-geometry-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes hprl-geometry-place {
+  from { transform: translateY(-36px) scale(.45); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes hprl-geometry-sweep {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+@keyframes hprl-geometry-grow {
+  from { transform: scale(.12); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes hprl-geometry-caption {
+  from { transform: translateX(-9px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .chapter-geometry .geometry-boundary, .chapter-geometry .geometry-prototypes, .chapter-geometry .geometry-reciprocals, .chapter-geometry .geometry-exterior, .chapter-geometry .geometry-unknowns, .chapter-geometry .geometry-unknown-labels, .chapter-geometry .geometry-score { transition: none; }
+  .chapter-geometry .geometry-scene * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
