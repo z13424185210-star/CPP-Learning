@@ -13,6 +13,8 @@ class Tests(unittest.TestCase):
         self.assertTrue(mod.owns('src/opening.tsx',['src/opening.tsx']))
         self.assertFalse(mod.owns('src/App.tsx',['src/opening.tsx']))
         self.assertFalse(mod.owns('src-other/x',['src']))
+        self.assertTrue(mod.overlaps(['src'],['src/a.tsx']))
+        self.assertFalse(mod.overlaps(['src/a.tsx'],['src/b.tsx']))
     def test_budget_boundary(self):
         s=mod.Scheduler.__new__(mod.Scheduler); s.state={'sessions':60,'elapsed_seconds':1}; s.config={'max_sessions':60,'max_hours':4}
         self.assertFalse(s.budget_ok()); s.state={'sessions':2,'elapsed_seconds':14400}; self.assertFalse(s.budget_ok())
