@@ -1,0 +1,198 @@
+{
+  "task_id": "design-review",
+  "reviewer_role": "independent_scientific_narrative_and_design_spec_reviewer",
+  "git_version": "26ddb371893a87b6b2c9a4502af5655dce600368",
+  "passed": false,
+  "review_scope": "只读审查 STORYBOARD.md、TALK_SCRIPT.md、DESIGN.md 的科学一致性、三动机递进、570秒路线及实现交接；读取 AGENTS.md、原 PDF 和必要研究/任务约束。实际查看指定附图、原 PDF 的整页内存渲染和模块01局部渲染。当前没有网页源码、运行页面或网页截图，本结论只针对设计规范与科学叙事，不代表网页视觉、动画、工程或全项目验收。未通过的依据是以下四项 major 文档缺陷；没有将缺少最终实验结果本身判作阻塞项。",
+  "scores": {
+    "academic": 24,
+    "narrative": 20.5,
+    "design": 21.5,
+    "engineering": 8.5
+  },
+  "score_scope": "academic/narrative/design 上限各25，engineering上限10；均为本阶段文档规范评分。design不是网页视觉分，engineering不是构建、运行或离线稳定性分。不评分未见的网页或动画，不将这85分制子集换算为全项目100分制通过结论，也不改动既有验收标准。",
+  "score_rationale": {
+    "academic": "最终有符号残差、逐元素递减变换、共享投影、全类拼接、F_ω、直接评分和赢家阈值均正确；Target/Context、EMA、同品牌困难条件、损失待定及历史隔离明确。DESIGN第447行对线性头与特征的顺序存在需要消除的局部歧义。",
+    "narrative": "十章均有论点、过渡、逐步内容及可照读中文；Content→Granularity→Geometry递进成立，比较公平、收益保持假设。但三文档时长与多个同名step不一致，不能直接共同指导现场演示。",
+    "design": "大排版、深浅首尾、不同科学构图、精细SVG、确定性纹理、语义缩放、短且可中断的动效、字体与投影规格都具体。默认完整构图与叙事分镜尚未统一，结尾完整英文句没有布局约定；尚无任何网页画面可评。",
+    "engineering": "ChapterProps、公共组件、样式作用域、1920×1080统一缩放、URL直达、重播及本地资源交接清楚；工程可实施性仍受状态契约冲突影响。本阶段未实现代码、字体及运行验证不另算工程缺陷。"
+  },
+  "visual_review": true,
+  "visual_review_scope": "仅原始模型资料图像核查；web_visual_review=false。未查看、未生成、未验收任何网页截图。",
+  "web_visual_review": false,
+  "images_viewed": [
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/workflow/materials/architecture-1.png",
+      "view": "用户附图；用本地 view_image 实际打开整图，2560×1248。",
+      "observation": "左栏I/Q经STFT成为完整谱图，Block masking后为同样本Context输入；完整X另有蓝线进入Target。模块01的ResNet-18、Time/Frequency Transformer经Fusion分品牌/型号；z_f长线跨入模块03。模块02蓝色虚线从Context向上指到Target，Target写EMA/stop-grad，Target输出边写Select masked target positions。模块03依次可见预测减目标、带负号的Sigmoid、Flatten与共享G_η、含z_f及所有q′的拼接和F_ω。最右先argmax再赢家自身≥阈值，Yes到Known，No到Unknown。底部明确Illustrative features、结构示意及score/loss TBD。该图是架构资料，不是网页成品。"
+    },
+    {
+      "path": "references/UAV_RF_OSR_architecture_final_edit.pdf",
+      "view": "直接读取原PDF唯一页，并用PyMuPDF在内存渲染1600×780整页，实际查看；未创建或改写任何渲染文件。",
+      "observation": "整页四模块与指定PNG的技术关系一致。原页模块03明确Δ_k=Ẑ_T^(k)−Z_T、q_k=σ(−Δ_k/T)、q′_k=G_η(Flatten(q_k))、h=[z_f;q′_1;…;q′_K]和h̃=F_ω(h)；互反区域给S(h̃,r_k)而非具体距离公式。模块02保留完整Target前向、选目标位置、c_k/p_T条件与同品牌正/错条件，监督红虚线与EMA蓝虚线分开。文字抽取没有完整数学公式，本次公式核对以实际渲染为依据。"
+    },
+    {
+      "path": "references/UAV_RF_OSR_architecture_final_edit.pdf",
+      "view": "第1页区域(700,100)–(925,365)，2.5倍内存渲染后实际查看，约563×663。",
+      "observation": "局部清楚显示P_c→z_c条带→Linear head→L_c，以及P_f→z_f条带→Linear head→L_f+λ_i L_intra。z_f在进入线性头之前已有独立向右输出线。这直接支持纠正DESIGN第447行的特征/分类头顺序。"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "AGENTS.md",
+      "observation": "已读取原文。只写本worktree指定报告，不改references、被审查文档、workflow/orchestrator、规则、配置或测试；未启动子Codex/子代理、提交、合并、推送、联网或访问认证。开始审查时git status --short为空。"
+    },
+    {
+      "path": "references/UAV_RF_OSR_architecture_final_edit.pdf",
+      "observation": "实际打开并提取1页文本，页面1600×780，随后查看整页与局部渲染。SHA-256=60a3ed9ec5fd1e0c9ad17244a7efba5f36c3fc63544283767663503bfaf19e09；与共享源原PDF字节一致。只读核对，原件未改。"
+    },
+    {
+      "path": "workflow/materials/architecture-1.png",
+      "observation": "本worktree配套图与实际查看的共享源附图SHA-256均为c1f447896ddd8c924f7de074d0fec0240f45b6adfacd01f0d550da3903f6a0d5。共享根只作读取；图像观察见images_viewed，未以既有报告的看图声明代替本次实际看图。"
+    },
+    {
+      "path": "STORYBOARD.md",
+      "observation": "完整读取219行。第11、79–81、87–127行把信息内容、语义粒度、空间组织递进连接；判别/重建/预测比较保留各自目标，不作未经验证的性能排名。第97、110、124、141行禁止正确条件必然最低残差、未知必然远离及历史门控混入最终方案。"
+    },
+    {
+      "path": "TALK_SCRIPT.md",
+      "observation": "完整读取350行。50个step均有直接可读引用正文和操作指引。按实际引用正文统计约1934个汉字、65个英文词组/词（连字符词按一个计）；这只是文字计数，不是语速或真人计时证据。10章各step时间之和分别为30、35、40、65、50、45、50、120、60、45秒，总口播540秒，另预留30秒即570秒。"
+    },
+    {
+      "path": "STORYBOARD.md",
+      "observation": "第15–34行与讲稿时间表一致，累计结束09:30；第151–155行架构各步8/20/30/36/26秒，合计120。正常路线四次Space推进章内、方向键→跨章可执行；这与DESIGN允许step4用Space跨章并不冲突，不将两种跨章按键选项误判为交互缺陷。"
+    },
+    {
+      "path": "DESIGN.md",
+      "observation": "完整读取540行。第159–172行采用545秒讲解+55秒操作=600秒，与当前570秒要求和另两文档冲突；第290–294行架构步时15/20/30/35/20也不同于讲稿8/20/30/36/26。第75–79行公共状态规则符合prompts/creative.txt固定契约。"
+    },
+    {
+      "path": "STORYBOARD.md",
+      "observation": "第49–53行开场初始仅无人机/链路、末步才标题；而DESIGN第186–190行初始已含标题和RF→STFT→表征全路径。第122–124行Geometry依次原型/互反/未知，与DESIGN第261–263行边界/原型/互反错位。第187–189行Evidence协议/主表/三问，也与DESIGN第307–309行Content/Granularity/Geometry错位。"
+    },
+    {
+      "path": "TALK_SCRIPT.md",
+      "observation": "第190–206行按step1原型、step2互反、step3未知的顺序照读，直接暴露Geometry的画面/讲稿错位。第294–310行Evidence照读协议、主结果表、三项消融，无法逐步对应DESIGN。第344–350行要求20秒完整英文收束；该英文全文只在STORYBOARD与讲稿出现，DESIGN全文没有此句。"
+    },
+    {
+      "path": "DESIGN.md",
+      "observation": "第30–79行规定组件/props、CSS隔离、三种公共组件、1920×1080舞台、Space/方向键/F/R、任意step独立渲染与URL直达。第85–102、131–155、496–523行给Inter四字重本地打包、系统中文、本地KaTeX、纹理身份、≤450ms过渡、减弱运动、三分辨率和离线冷加载规范，均具有可实施性；这些仍是规范，不是已执行记录。"
+    },
+    {
+      "path": "DESIGN.md",
+      "observation": "第224–234、372–404、449行正确规定完整X到Target、遮盖X_C到Context、同位置选择、Context→Target EMA及stop-grad、c_k/p_T和训练同品牌错条件。第451–486行正确保留各候选Flatten、共享参数η但各自输出、固定全类拼接、F_ω、有符号单调性、赢家自身阈值及S/L_rec待定；没有为最终模型补造温度、维度或评分/损失公式。"
+    },
+    {
+      "path": "DESIGN.md",
+      "observation": "第447行写三路进入Fusion后“再分P_c/P_f与线性头，输出z_c/z_f”，容易把表征放到线性头之后；与本文件第415行的P_c/P_f→z_c/z_f概述及原PDF实际连线不一致。局部规格应明确表征先于分类头。"
+    },
+    {
+      "path": "STORYBOARD.md",
+      "observation": "第180–201行的Experimental Evidence如实展示待验证协议、主结果空表、指标待冻结、失败例与来源链，不填零、不虚构提升；第207–219行总结作为研究意图，完整英文核心句齐全。"
+    },
+    {
+      "path": "DESIGN.md",
+      "observation": "第298–312行保持实验待填，不造曲线或数值；但第300行使用未定义的“近/远未知分组”，第308行则用同品牌/跨品牌未知，需避免语义标签与实测RF距离混同。第314–326行结尾只约定短句/联合图/Discussion，未安排完整英文核心句的字号、换行和停留。"
+    },
+    {
+      "path": "prompts/creative.txt",
+      "observation": "实际读取固定组件与交互契约；DESIGN的ChapterProps、Science接口、索引/URL和舞台规则有真实源依据，不能因为当前仓库尚无src而将这些后续约定判成无依据接口。"
+    },
+    {
+      "path": "prompts/narrative.txt",
+      "observation": "实际读取任务要求：总时长≤570秒、预留30秒操作、旗舰约120秒、逐step可照读，最后英文核心句完整出现。当前审查采用此较新且更严格时间要求，不沿用历史600秒上限。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "第25–40、63–67、75–116、124–164行与原PDF一致，提供记号、分类头前的z_c/z_f、Target/Context、推理全候选、损失和结构待定边界；本审查以PDF实际图像为最终依据，研究规范只辅助追溯。"
+    },
+    {
+      "path": "reports/research-open-items.md",
+      "observation": "已读D01–D16及证据缺口。S、损失、温度、维度、校准/划分等仍待冻结；不将这些未定内容自行补入展示。缺少真实最终结果已在三份设计文档中如实声明，可以继续开发概念样板。"
+    },
+    {
+      "path": "workflow/USER_REQUEST.txt",
+      "observation": "读取第330–477、870–899行相关要求：原PDF唯一权威、三动机递进、完整英文核心句、本地离线、三分辨率与受控交互。历史600秒总体上限不覆盖本次明确的570秒任务。对三份文档本地Markdown文件链接进行只读检查，未发现断链。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "page": "全场时间；DESIGN.md:159–172、290–294；STORYBOARD.md:15–34、151–155；TALK_SCRIPT.md:7–20、248–284",
+      "defect": "三文档没有统一的570秒路线。DESIGN明确采用545+55=600秒，超过本次上限30秒；多章时间与讲稿不同（如Predictive75对65、Evidence45对60、Conclusion35对45）。Architecture虽同为120秒，内部步时15/20/30/35/20与8/20/30/36/26不同，现场讲述与镜头提示会失配。",
+      "recommendation": "由授权文档所有者统一采用一份逐章/逐step时间表，口播不超过540秒并保留至少30秒操作，总计≤570秒，架构约120秒。同步改写DESIGN总表、架构局部时间与讲稿/分镜；不能仅把600改成570而保留冲突的各章数值。",
+      "recheck": "重新逐项相加全部50个step、十章口播、操作和累计时间，三文档一致且≤570秒；样板及完整实现后带真实按键、停顿与转场计时，另留真人演练证据，文档预算本身不算现场计时通过。"
+    },
+    {
+      "severity": "major",
+      "page": "各章step交接，尤其Opening/Geometry/Evidence/Conclusion；STORYBOARD.md:49–53、121–125、186–190、211–215；TALK_SCRIPT.md:24–52、184–212、288–316、320–350；DESIGN.md:186–190、260–264、306–310、322–326",
+      "defect": "同名step表示不同科学对象。Geometry讲稿step1讲正向原型、step2讲互反点，但设计对应边界、正向原型；Evidence讲稿step1讲校准协议、step2主结果表，设计却高亮Content、Granularity。Conclusion各轨迹也整体错位。Opening分镜step0只有无人机/链路且标题末步才出现，与DESIGN初始完整科学海报、当前默认画面可独立讲解要求冲突。实现者无法同时遵循三份文档。",
+      "recommendation": "建立并同步十章×五步的唯一映射，逐行写清常驻对象、当前强调对象、口播、按键和时长。保留DESIGN提出的完整且可解释默认构图，改为逐步强调关系；在此基础上调整讲稿/分镜顺序或相应设计，确保每次按Space后正在讲的对象已可见且处于焦点。不要仅宣布某文件优先而留下另外两份照读材料冲突。",
+      "recheck": "文档复审逐行比对50个状态，不得出现讲原型而强调互反点等错位。三个样板后续在固定URL直达与逐步推进两条路线实际查看step0..4，画面内容一致；step0立即具有标题、科学主体和主要关系，不能靠等动画才能理解。"
+    },
+    {
+      "severity": "major",
+      "page": "08 Architecture模块01局部；DESIGN.md:447，与DESIGN.md:415及权威PDF模块01对照",
+      "defect": "局部实施文字“Fusion，再分P_c/P_f与线性头，输出z_c/z_f”没有明确分类头前后的特征位置，容易被实现为线性头之后才输出z_f。原图局部明确P_f→z_f，z_f分叉进入线性头和模块03；P_c同样先输出z_c再接线性头。该歧义涉及后续联合表征的真实输入，不能留给视觉实现者猜测。",
+      "recommendation": "将局部文字明确写成Fusion→P_c→z_c→Linear head→L_c，以及Fusion→P_f→z_f→Linear head→L_f+λ_i L_intra；从头前z_f独立引出到h，z_c不直接拼入h。分类头输出如需命名，应与z_c/z_f区分。",
+      "recheck": "授权修订后对照原PDF模块01重新核对文字与总览/局部连线；样板step1及step0均须能看到z_f在进入Linear head之前分叉到模块03，不能把分类logits当细特征。"
+    },
+    {
+      "severity": "major",
+      "page": "10 Conclusion；DESIGN.md:314–326；STORYBOARD.md:215–219；TALK_SCRIPT.md:344–350",
+      "defect": "叙事与讲稿要求step4完整显示并朗读英文核心句20秒，DESIGN全文未包含该句，step4只要求研究主句和“谢谢/Discussion”。没有为长英文句规定落位、换行、字号及与既有图形的取舍，按设计实现可能缺失强制收束内容。",
+      "recommendation": "把完整英文句原样纳入Conclusion稳定画面规格，明确三行或其他可读换行、设计坐标和字号，保留研究设计/待实验证明语境；为20秒照读留出停留，并与统一后的时间表和step4一致。",
+      "recheck": "三文档含完全一致的完整英文句；后续实际查看结尾step4的三分辨率截图，全部词句可见、不被裁切、不靠小字或滚动，读完仍停留；不能以讲稿里有句子代替画面实现。"
+    },
+    {
+      "severity": "minor",
+      "page": "09 Evidence术语；DESIGN.md:300、308；STORYBOARD.md:187、199–201",
+      "defect": "设计结果表写“近/远未知分组”，但本页步骤改用同品牌/跨品牌未知，尚未定义近/远依据。尽管设计其他位置说明标签不等于RF距离，表中单独出现该词仍可能使实现者直接把同品牌=近、跨品牌=远。",
+      "recommendation": "表中优先统一为“同品牌未见型号/跨品牌未见型号（划分待冻结）”；若保留近/远，须就地说明是拟议语义分组、非实测RF距离，并保留定义待定。",
+      "recheck": "设计、分镜和讲稿的分组称谓一致；Evidence画面不把语义分组标成已经测得的距离或拒识难度，也不预写两组性能顺序。"
+    }
+  ],
+  "prototype_recheck_requirements": [
+    {
+      "target": "共同交接前提",
+      "requirement": "先修复以上major，形成一致的50状态与570秒预算。以下仅细化已有用户要求和DESIGN的核对证据，不修改测试、调度规则或既有评分门禁。",
+      "evidence_required": "授权文档修订版本及逐状态交叉核对记录；后续报告区分资料图、网页截图、运行测试和真人计时。"
+    },
+    {
+      "target": "Opening样板",
+      "requirement": "step0即显示深海军蓝大标题、无人机→RF/IQ观测→STFT→潜在表征的完整主关系与示意身份；后续按统一step强调时间窗/谱图对应和研究问题。I/Q只作为RF观测入口，不画原始I/Q JEPA分支。无空舞台等待、装饰粒子或发光边框。",
+      "evidence_required": "真实浏览器中三个目标分辨率的step0..4及必要过渡观察；标题、STFT与Latent representation不裁切，纹理就近标原理示意。"
+    },
+    {
+      "target": "Predictive样板",
+      "requirement": "同一样本完整谱图到Target，Block Masking谱图到Context；块坐标、目标位置与token顺序对应。EMA从Context到Target且标参数更新，Target stop-grad仍前向；F_C/c_k/p_T接Predictor，同品牌错条件只作训练。残差明确预测减目标，人工图混合正/零/负，不预设正确条件最低或未知高残差，不画成恢复谱图。",
+      "evidence_required": "三个分辨率实际查看step0..4及step2/4过渡，图上能独立识别输入、选择位置、EMA方向和减法方向；示意格数不代表维度，已定监督只留符号与待定说明。"
+    },
+    {
+      "target": "Architecture样板",
+      "requirement": "原创SVG总览能从RF走到接受/拒识，局部保留上下文。模块01头前z_f分叉；模块02保留Target及全候选；模块03严格Δ→逐元素σ(−Δ/T)→每候选Flatten→共享η且独立输出→[z_f;q′_1;…;q′_K]→F_ω；模块04用同一h̃与各r_k评分，先argmax再赢家自身阈值，等号接受、失败直接拒识。S/L_rec形式待定，不补具体评分、损失、温度或维度。",
+      "evidence_required": "三个分辨率实际查看step0..4、局部与总览一致及关键过渡；以明确标示的公式性质演示−a/0/+a，不作绝对误差映射。若演示阈值分数，须标原理示意且不声称来自未定S；检查相等接受和赢家未过阈值不回退。"
+    },
+    {
+      "target": "字体、投影与交互",
+      "requirement": "1920×1080整舞台缩放至1920×1080、2560×1440、1366×768，沿用既定安全区和字号下限；Inter选定字重、许可证、KaTeX及字体实际本地打包。任意step URL直达与逐步到达一致，Space/方向键/F/R、重入step0、快速推进取消旧过渡及reduced-motion均保持科学信息，过渡≤450ms。",
+      "evidence_required": "三个样板每种分辨率step0..4实际截图/观察记录，关联git版本、URL、viewport；本地字体加载记录、真实键盘/全屏/重播及往返记录。截图存在或字号符合数字不能单独代表投影可读。"
+    },
+    {
+      "target": "离线与现场时间",
+      "requirement": "样板保持本地服务可用，阻断外部请求后冷加载全部目标URL；最终整场按统一讲稿完成≤570秒，包含操作、转场、英文收束及架构约120秒。",
+      "evidence_required": "实际离线请求/缺失资源记录与后续完整路线计时。当前无实现，不在本报告伪造构建、离线或现场通过结果。"
+    }
+  ],
+  "unverified": [
+    "没有网页截图；未进行网页视觉验收。visual_review:true仅指实际看过指定架构资料图和原PDF渲染。",
+    "当前版本未见package.json、src/types.ts或src/components/Science.tsx；它们是后续固定交付接口。本次未构建、未运行浏览器、未测试React/TypeScript/Vite或控制台。",
+    "DESIGN给出的细密总览、候选多列镜头和长公式是否在既定坐标内保持字号、无重叠、无裁切，需要真实样板截图验证；不凭文字规格宣称已达视觉质量。",
+    "Inter字体及许可证、本地KaTeX字体、离线冷加载和外部请求阻断均未实际验证。",
+    "方向键、Space、F、R、URL直达、重播、返回、快速推进、动画中断和reduced-motion均未实际操作验证；只核对了文档契约。",
+    "讲稿540秒加30秒操作的算术已核对，但未做真人计时；文本计数不能证明570秒现场路线已通过，且DESIGN当前仍为600秒。",
+    "未运行真实模型、训练或RF采集；S、各损失具体形式、温度、维度、阈值校准、最终类别/数据划分及真实性能仍待冻结，不在本任务补造。",
+    "本次未重新审阅所有历史DOCX、TXT或其他参考图片，也未查看主结果空表原图；关于当前展示采用待验证协议/空位的判断来自三份被审查文档及已读研究缺口，未声称那些历史图片已由本审查实际看过。",
+    "三个高保真样板、结尾英文排版、三分辨率投影效果及完整网页独立学术/视觉/工程审查均属后续任务；本报告不给出全项目通过结论。"
+  ]
+}
