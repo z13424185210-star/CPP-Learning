@@ -478,7 +478,21 @@
         "DELIVERY.md",
         "reports/final-acceptance.json"
       ],
-      "timeout": 1200
+      "timeout": 1200,
+      "report": "reports/final-acceptance.json",
+      "minimum_scores": {
+        "academic": 22.5,
+        "narrative": 22.5,
+        "visual": 22.5,
+        "interaction": 13.5,
+        "engineering": 9,
+        "total": 90
+      },
+      "repair_allowed": [
+        "README.md",
+        "DELIVERY.md",
+        "reports/final-acceptance.json"
+      ]
     }
   ]
 }

@@ -73,7 +73,10 @@ class Scheduler:
         self.tasks = json.loads(self.plan_path.read_text(encoding='utf-8'))['tasks']
         self.state = json.loads(self.path.read_text(encoding='utf-8')) if self.path.exists() else {
             'started':stamp(), 'elapsed_seconds':0, 'sessions':0, 'tasks':{}, 'events':[], 'status':'RUNNING'}
-        for t in self.tasks: self.state['tasks'].setdefault(t['id'], dict(t, status='PENDING', attempts=0, sessions=[], review_results=[]))
+        for t in self.tasks:
+            self.state['tasks'].setdefault(t['id'], dict(t, status='PENDING', attempts=0, sessions=[], review_results=[]))
+            if self.state['tasks'][t['id']]['status']=='PENDING':
+                self.state['tasks'][t['id']].update(t)
         for t in self.state['tasks'].values():
             if t['status'] in ['RUNNING','READY']:
                 if t.get('pid'): stop_owned_pid(t['pid'],t.get('worktree',''))
@@ -251,7 +254,15 @@ class Scheduler:
                             self.event('task_started',task=t['id'],attempt=t['attempts'],worktree=str(tree))
                     if not self.active:
                         statuses=[t['status'] for t in self.state['tasks'].values()]
-                        if all(s=='ACCEPTED' for s in statuses): self.state['status']='COMPLETE'; break
+                        if all(s=='ACCEPTED' for s in statuses):
+                            if self.plan_path.name=='plan.json' and 'delivery' in self.state['tasks']:
+                                # Candidate workspace holds unreviewed integration; accepted/master move only after all gates pass.
+                                final=json.loads((ROOT/'reports/final-acceptance.json').read_text(encoding='utf-8-sig'))
+                                if not final['passed']: self.state['status']='BLOCKED'; break
+                                command(['git','branch','-f','accepted','HEAD'])
+                                command(['git','branch','-f','master','HEAD'])
+                                self.state['accepted_commit']=command(['git','rev-parse','HEAD'])
+                            self.state['status']='COMPLETE'; break
                         if stopping: self.state['status']='STOPPED'; break
                         if paused: self.state['status']='PAUSED'; break
                         if not self.budget_ok(): self.state['status']='BUDGET_LIMIT'; break

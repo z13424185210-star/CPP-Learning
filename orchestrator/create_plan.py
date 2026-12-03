@@ -93,5 +93,16 @@ add('delivery','Final Delivery Integration',['final-academic','final-visual','fi
 
 (ROOT/'prompts/repair-visual.txt').write_text('''新建独立修复会话。逐条读取指定报告，只修有证据的问题，优先学术/运行/旗舰/严重布局。不得改调度规则/验收测试/报告历史。src可写范围由任务限定。需要npm ci（缺node_modules时）、typecheck/build；对视觉修复必须运行node scripts/capture.mjs --scope prototypes，重新生成同名截图供全新复审，不能沿用旧截图。若脚本问题导致生成失败，准确留证据，不能假装截图更新。全部只写本worktree。\n''',encoding='utf-8')
 (ROOT/'prompts/repair-final.txt').write_text('''新建独立最终修复会话。读取指定真实审查JSON，修复全部有证据的blocker/major及合理minor。不得改调度规则、脚本验收标准和历史审查报告。保留研究TBD，不能编造。执行npm ci（缺依赖）、typecheck/build，再node scripts/verify.mjs与node scripts/capture.mjs --scope final，必须更新同名真实截图与reports/engineering-actual.json，供新会话复审。只改任务允许路径，不能写共享根。\n''',encoding='utf-8')
+# Ensure image inputs exist before attaching them, and make final acceptance a real gate.
+for task in tasks:
+    if task['id']=='foundation':
+        pp=ROOT/task['prompt']
+        pp.write_text(pp.read_text(encoding='utf-8').replace('还要step0/2/4关键帧','还要step0/1/2/3/4关键帧').replace('每章3分辨率','每章3分辨率'),encoding='utf-8')
+    if task['id'] in ['prototype-capture','final-capture']:
+        pp=ROOT/task['prompt']; pp.write_text(pp.read_text(encoding='utf-8').replace('step0/2/4','step0/1/2/3/4'),encoding='utf-8')
+    if task['id']=='delivery':
+        task['report']='reports/final-acceptance.json'
+        task['minimum_scores']={'academic':22.5,'narrative':22.5,'visual':22.5,'interaction':13.5,'engineering':9,'total':90}
+        task['repair_allowed']=['README.md','DELIVERY.md','reports/final-acceptance.json']
 (ROOT/'workflow/plan.json').write_text(json.dumps({'tasks':tasks},ensure_ascii=False,indent=2),encoding='utf-8')
 print(f'Created {len(tasks)} bounded project tasks')
