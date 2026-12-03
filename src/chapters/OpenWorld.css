@@ -1,13 +1,78 @@
-.chapter-openworld { background: var(--paper); color: var(--ink); --stub-line: #ced9e2; --stub-accent: var(--blue); --stub-muted: var(--muted); }
-.chapter-openworld .foundation-stub { position: absolute; inset: 125px 80px 136px; }
-.chapter-openworld .stub-kicker { margin: 16px 0 26px; font-size: 21px; font-weight: 500; letter-spacing: 2px; color: var(--stub-muted); }
-.chapter-openworld h1 { margin: 0; font-size: 62px; line-height: 1.23; font-weight: 600; letter-spacing: -1px; }
-.chapter-openworld .stub-subtitle { margin: 24px 0 0; font-size: 32px; line-height: 1.35; color: var(--stub-muted); }
-.chapter-openworld .stub-sequence { position: absolute; top: 330px; left: 0; right: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
-.chapter-openworld .stub-sequence-item { border-top: 2px solid var(--stub-line); padding-top: 28px; font-size: 27px; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; transition: border-color 180ms ease; }
-.chapter-openworld .stub-sequence-item[data-active="true"] { border-top: 4px solid var(--stub-accent); padding-top: 26px; }
-.chapter-openworld .stub-sequence-number { display: block; font-size: 46px; line-height: 1; margin-bottom: 26px; color: var(--stub-muted); font-weight: 500; }
-.chapter-openworld .stub-sequence-item[data-active="true"] .stub-sequence-number { color: var(--stub-accent); }
-.chapter-openworld .stub-focus { position: absolute; left: 0; top: 620px; margin: 0; display: flex; align-items: center; gap: 32px; font-size: 36px; line-height: 1.4; }
-.chapter-openworld .stub-focus > span { font-size: 25px; color: var(--stub-muted); }
-.chapter-openworld .stub-note { position: absolute; top: 786px; margin: 0; font-size: 20px; line-height: 26px; color: var(--stub-muted); }
+.chapter-openworld { background: var(--paper); color: var(--ink); }
+.chapter-openworld .ow-heading { position: absolute; left: 80px; top: 141px; }
+.chapter-openworld .ow-heading h1 { margin: 0; font-size: 62px; line-height: 1.24; font-weight: 600; letter-spacing: -1px; }
+.chapter-openworld .ow-heading p { margin: 18px 0 0; font-size: 30px; line-height: 42px; color: var(--muted); }
+.chapter-openworld .ow-mode { position: absolute; right: 80px; top: 239px; display: flex; align-items: center; gap: 0; }
+.chapter-openworld .ow-mode > span { margin-right: 22px; font-size: 20px; color: var(--muted); }
+.chapter-openworld .ow-mode button { height: 50px; min-width: 137px; padding: 0 20px; border: 1.5px solid #b5c3ce; background: transparent; font-size: 23px; font-weight: 500; transition: color 180ms, background 180ms, border-color 180ms; }
+.chapter-openworld .ow-mode button + button { border-left: 0; }
+.chapter-openworld .ow-mode button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chapter-openworld .ow-mode button:hover { border-color: var(--ink); }
+.chapter-openworld .ow-space { position: absolute; left: 80px; top: 319px; width: 1140px; height: 550px; overflow: visible; }
+.chapter-openworld .ow-space text { font-family: inherit; fill: var(--ink); font-size: 25px; }
+.chapter-openworld .ow-space .ow-plot-meta { font-size: 22px; font-weight: 500; }
+.chapter-openworld .ow-space .ow-legend text { font-size: 21px; fill: var(--muted); }
+.chapter-openworld .ow-space .ow-plot-hint { font-size: 20px; fill: var(--muted); }
+.chapter-openworld .ow-space .ow-class-name { font-size: 28px; font-weight: 600; }
+.chapter-openworld .ow-cluster-a .ow-class-name { fill: #315fae; }
+.chapter-openworld .ow-cluster-b .ow-class-name { fill: #127678; }
+.chapter-openworld .ow-class-boundary { fill: none; stroke: #8c9eac; stroke-width: 2; stroke-dasharray: 7 8; transition: stroke 200ms, stroke-width 200ms; }
+.chapter-openworld .ow-class-boundary.is-emphasized { stroke: #536a80; stroke-width: 3; }
+.chapter-openworld .ow-space .ow-boundary-label { font-size: 21px; fill: var(--muted); }
+.chapter-openworld .ow-unknowns { opacity: .76; transition: opacity 180ms; }
+.chapter-openworld .ow-unknowns.is-emphasized { opacity: 1; }
+.chapter-openworld .ow-space .ow-unknown-label { fill: #ad4538; font-size: 23px; }
+.chapter-openworld .ow-selection-arrow { color: var(--unknown); }
+.chapter-openworld .ow-selection-arrow.is-emphasized > path { stroke-opacity: 1; stroke-width: 3.6; }
+.chapter-openworld .ow-selection-arrow > path { fill: none; stroke: currentColor; stroke-opacity: .6; stroke-width: 2.7; transition: stroke-opacity 180ms; }
+.chapter-openworld .ow-space .ow-winner { fill: #ad4538; fill-opacity: .7; font-size: 30px; font-weight: 600; }
+.chapter-openworld .ow-space .ow-selection-arrow.is-emphasized .ow-winner { fill-opacity: 1; }
+.chapter-openworld .ow-sample { cursor: pointer; outline: none; }
+.chapter-openworld .ow-sample-halo { fill: var(--paper); fill-opacity: 0; stroke: var(--unknown); stroke-width: 1.6; stroke-opacity: 0; transition: stroke-opacity 180ms, fill-opacity 180ms; }
+.chapter-openworld .ow-sample-edge .ow-sample-halo { stroke: var(--teal); }
+.chapter-openworld .ow-sample.is-selected .ow-sample-halo { stroke-opacity: .9; fill-opacity: .55; }
+.chapter-openworld[data-step='0'] .ow-sample.is-selected .ow-sample-halo { stroke-opacity: .45; }
+.chapter-openworld[data-step='1'] .ow-sample-overlap .ow-sample-halo, .chapter-openworld[data-step='1'] .ow-sample-far .ow-sample-halo { stroke-opacity: .95; stroke-width: 2.5; }
+.chapter-openworld[data-step='2'] .ow-sample-overlap .ow-sample-halo { stroke-width: 3; }
+.chapter-openworld .ow-sample:hover .ow-sample-halo, .chapter-openworld .ow-sample:focus-visible .ow-sample-halo { stroke-opacity: 1; stroke-width: 3; fill-opacity: .65; }
+.chapter-openworld .ow-unknown-mark { fill: var(--paper); stroke: var(--unknown); stroke-width: 3.3; }
+.chapter-openworld .ow-known-mark { fill: var(--teal); stroke: var(--paper); stroke-width: 2; }
+.chapter-openworld .ow-callout-line { fill: none; stroke: #bb5d50; stroke-width: 1.6; }
+.chapter-openworld .ow-known-callout { fill: none; stroke: var(--teal); stroke-width: 1.6; }
+.chapter-openworld .ow-space .ow-sample-label { font-size: 23px; fill: #8d453d; }
+.chapter-openworld .ow-sample-edge .ow-sample-label { fill: #146d71; }
+.chapter-openworld .ow-space .ow-sample-readout text { font-size: 24px; }
+.chapter-openworld .ow-space .ow-sample-readout .ow-readout-unknown { fill: #ad4538; font-weight: 600; }
+.chapter-openworld .ow-space .ow-sample-readout .ow-readout-known { fill: #146d71; font-weight: 600; }
+.chapter-openworld .ow-space .ow-sample-readout .ow-readout-detail { font-size: 21px; fill: var(--muted); }
+.chapter-openworld .ow-questions { position: absolute; top: 338px; left: 1300px; width: 540px; }
+.chapter-openworld .ow-question { position: relative; padding-left: 25px; color: #4d6272; transition: color 180ms; }
+.chapter-openworld .ow-question::before { position: absolute; content: ''; left: 0; top: 3px; bottom: 5px; width: 3px; background: #d7e0e6; transition: background 180ms; }
+.chapter-openworld .ow-question.is-active { color: var(--ink); }
+.chapter-openworld .ow-question.is-active::before { background: var(--blue); }
+.chapter-openworld .ow-question-open.is-active::before { background: var(--unknown); }
+.chapter-openworld .ow-question-kicker { font-size: 19px; font-weight: 500; letter-spacing: 1.6px; color: var(--muted); }
+.chapter-openworld .ow-question h2 { margin: 13px 0 10px; font-size: 36px; line-height: 46px; font-weight: 600; letter-spacing: -1px; }
+.chapter-openworld .ow-question p { margin: 0; font-size: 27px; line-height: 39px; }
+.chapter-openworld .ow-choice { display: flex; align-items: center; gap: 24px; margin-top: 12px; height: 42px; font-size: 26px; }
+.chapter-openworld .ow-choice > strong { font-size: 40px; font-weight: 600; color: var(--blue); }
+.chapter-openworld .ow-inline-arrow { display: block; width: 125px; height: 2px; background: currentColor; position: relative; }
+.chapter-openworld .ow-inline-arrow::after { content: ''; position: absolute; right: 0; top: -4px; width: 10px; height: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+.chapter-openworld .ow-selection-warning { display: block; margin-top: 7px; font-size: 24px; line-height: 30px; color: #a94b40; }
+.chapter-openworld .ow-question-open { margin-top: 25px; padding-top: 21px; border-top: 1.5px solid #d6e0e7; }
+.chapter-openworld .ow-question-open::before { top: 24px; }
+.chapter-openworld .ow-question-open h2 { margin-top: 11px; }
+.chapter-openworld .ow-question-open p { line-height: 36px; }
+.chapter-openworld .ow-decision { display: block; width: 510px; height: 98px; margin-top: 8px; overflow: visible; }
+.chapter-openworld .ow-decision text { font-size: 26px; font-family: inherit; font-weight: 500; }
+.chapter-openworld .ow-decision .ow-accept { fill: #315fae; }
+.chapter-openworld .ow-decision .ow-reject { fill: #ad4538; }
+.chapter-openworld .ow-decision-caveat { display: block; font-size: 24px; line-height: 30px; color: var(--muted); }
+.chapter-openworld .ow-focus { position: absolute; left: 80px; top: 871px; margin: 0; font-size: 32px; line-height: 44px; font-weight: 500; animation: ow-focus-emphasis 220ms ease-out; }
+.chapter-openworld .ow-focus-question { font-size: 36px; font-weight: 600; }
+.chapter-openworld .ow-footnote { position: absolute; left: 80px; top: 918px; margin: 0; font-size: 20px; line-height: 26px; color: var(--muted); }
+@keyframes ow-focus-emphasis { from { transform: translateY(3px); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .chapter-openworld .ow-focus { animation: none; }
+  .chapter-openworld .ow-space *, .chapter-openworld .ow-mode *, .chapter-openworld .ow-question, .chapter-openworld .ow-question::before { transition: none; }
+}

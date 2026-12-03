@@ -1,0 +1,21 @@
+{
+  "status": "UNREVIEWED_CANDIDATE",
+  "source_attempt": "context-pages-a1",
+  "source_session": "01a23b38-1598-7cd1-b347-4d19acf03641",
+  "source_paths": [
+    "src/chapters/OpenWorld.tsx",
+    "src/chapters/OpenWorld.css",
+    "src/chapters/Beyond.tsx",
+    "src/chapters/Beyond.css"
+  ],
+  "reason": "Preserve complete original CLI-authored implementation at the existing finite runtime boundary. Context-pages did not pass its playback screenshot consistency checks before timeout. No task acceptance or quality threshold is changed.",
+  "remaining": [
+    "context-pages acceptance/repair",
+    "integration",
+    "final-capture",
+    "final-academic",
+    "final-visual",
+    "final-engineering",
+    "delivery"
+  ]
+}

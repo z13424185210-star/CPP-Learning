@@ -1,13 +1,57 @@
-.chapter-beyond { background: var(--paper); color: var(--ink); --stub-line: #ced9e2; --stub-accent: var(--blue); --stub-muted: var(--muted); }
-.chapter-beyond .foundation-stub { position: absolute; inset: 125px 80px 136px; }
-.chapter-beyond .stub-kicker { margin: 16px 0 26px; font-size: 21px; font-weight: 500; letter-spacing: 2px; color: var(--stub-muted); }
-.chapter-beyond h1 { margin: 0; font-size: 62px; line-height: 1.23; font-weight: 600; letter-spacing: -1px; }
-.chapter-beyond .stub-subtitle { margin: 24px 0 0; font-size: 32px; line-height: 1.35; color: var(--stub-muted); }
-.chapter-beyond .stub-sequence { position: absolute; top: 330px; left: 0; right: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
-.chapter-beyond .stub-sequence-item { border-top: 2px solid var(--stub-line); padding-top: 28px; font-size: 27px; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; transition: border-color 180ms ease; }
-.chapter-beyond .stub-sequence-item[data-active="true"] { border-top: 4px solid var(--stub-accent); padding-top: 26px; }
-.chapter-beyond .stub-sequence-number { display: block; font-size: 46px; line-height: 1; margin-bottom: 26px; color: var(--stub-muted); font-weight: 500; }
-.chapter-beyond .stub-sequence-item[data-active="true"] .stub-sequence-number { color: var(--stub-accent); }
-.chapter-beyond .stub-focus { position: absolute; left: 0; top: 620px; margin: 0; display: flex; align-items: center; gap: 32px; font-size: 36px; line-height: 1.4; }
-.chapter-beyond .stub-focus > span { font-size: 25px; color: var(--stub-muted); }
-.chapter-beyond .stub-note { position: absolute; top: 786px; margin: 0; font-size: 20px; line-height: 26px; color: var(--stub-muted); }
+.chapter-beyond { background: var(--paper); color: var(--ink); }
+.chapter-beyond .by-heading { position: absolute; left: 80px; top: 141px; }
+.chapter-beyond .by-heading h1 { margin: 0; font-size: 62px; line-height: 1.24; font-weight: 600; letter-spacing: -1px; }
+.chapter-beyond .by-heading p { margin: 18px 0 0; font-size: 30px; line-height: 42px; color: var(--muted); }
+.chapter-beyond .by-focus { position: absolute; left: 565px; top: 237px; right: 80px; margin: 0; font-size: 27px; line-height: 42px; font-weight: 500; animation: by-focus-emphasis 220ms ease-out; }
+.chapter-beyond .by-map { position: absolute; left: 80px; top: 316px; width: 1760px; height: 580px; overflow: visible; }
+.chapter-beyond .by-map text { font-family: inherit; fill: var(--ink); }
+.chapter-beyond .by-map .by-eyebrow { font-size: 21px; fill: var(--muted); letter-spacing: 1px; }
+.chapter-beyond .by-feature-title { font-size: 33px; font-weight: 500; letter-spacing: -.7px; }
+.chapter-beyond .by-foundation-space text { font-size: 22px; font-weight: 500; }
+.chapter-beyond .by-discriminability { font-size: 31px; font-weight: 600; letter-spacing: -.5px; }
+.chapter-beyond .by-foundation-line { fill: none; stroke: #a4b3bf; stroke-width: 2; transition: stroke 180ms; }
+.chapter-beyond .by-foundation-node { fill: #718697; transition: fill 180ms; }
+.chapter-beyond .by-foundation-label { font-size: 23px; }
+.chapter-beyond .by-foundation.is-active .by-foundation-line { stroke: var(--blue); }
+.chapter-beyond .by-foundation.is-active .by-foundation-node { fill: var(--blue); }
+.chapter-beyond .by-foundation.is-active .by-feature-title { fill: #315fae; }
+.chapter-beyond .by-transition { color: #7a8d9b; }
+.chapter-beyond .by-transition-base { stroke: currentColor; stroke-width: 2; fill: none; }
+.chapter-beyond .by-transition-trace { stroke: var(--blue); stroke-width: 3; fill: none; stroke-dasharray: 116; stroke-dashoffset: 116; transition: stroke-dashoffset 240ms ease; }
+.chapter-beyond .by-transition.is-active .by-transition-trace { stroke-dashoffset: 0; animation: by-trace 240ms ease-out; }
+.chapter-beyond .by-representation { font-size: 43px; font-weight: 500; letter-spacing: -1.8px; }
+.chapter-beyond .by-shaping { font-size: 60px; font-weight: 600; letter-spacing: -1.8px; }
+.chapter-beyond .by-pivot-rule { fill: none; stroke: #adbdc9; stroke-width: 2; transition: stroke 180ms, stroke-width 180ms; }
+.chapter-beyond .by-transition.is-active .by-pivot-rule { stroke: var(--blue); stroke-width: 4; }
+.chapter-beyond .by-transition.is-active .by-shaping { fill: #315fae; }
+.chapter-beyond .by-pivot-question { font-size: 26px; }
+.chapter-beyond .by-axis { --by-axis-color: #53729a; color: var(--by-axis-color); }
+.chapter-beyond .by-axis-granularity { --by-axis-color: #227e80; }
+.chapter-beyond .by-axis-geometry { --by-axis-color: #9c713a; }
+.chapter-beyond .by-axis-line { fill: none; stroke: var(--by-axis-color); stroke-opacity: .55; stroke-width: 2; transition: stroke-opacity 180ms, stroke-width 180ms; }
+.chapter-beyond .by-axis.is-active .by-axis-line { stroke-opacity: 1; stroke-width: 3.7; }
+.chapter-beyond .by-axis.is-active .by-axis-line { animation: by-axis-emphasis 240ms ease-out; }
+.chapter-beyond .by-axis-title { font-size: 38px; font-weight: 600; letter-spacing: -.6px; transition: fill 180ms; }
+.chapter-beyond .by-axis.is-active .by-axis-title { fill: var(--by-axis-color); }
+.chapter-beyond .by-axis-question { font-size: 26px; font-weight: 500; letter-spacing: -.3px; }
+.chapter-beyond .by-axis-chinese { font-size: 26px; }
+.chapter-beyond .by-map .by-glyph-label { font-size: 20px; fill: #465d6e; }
+.chapter-beyond .by-map .by-novel { fill: #ad4538; }
+.chapter-beyond .by-glyph-arrow { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.chapter-beyond .by-content-drawing, .chapter-beyond .by-hierarchy-drawing, .chapter-beyond .by-geometry-drawing { opacity: .87; transition: opacity 180ms; }
+.chapter-beyond .by-axis.is-active .by-content-drawing, .chapter-beyond .by-axis.is-active .by-hierarchy-drawing, .chapter-beyond .by-axis.is-active .by-geometry-drawing { opacity: 1; }
+.chapter-beyond .by-return-line { fill: none; stroke: #93a4b1; stroke-width: 1.6; }
+.chapter-beyond .by-convergence { color: #7a8d9b; }
+.chapter-beyond .by-convergence-line { fill: none; stroke: currentColor; stroke-width: 1.8; transition: stroke 180ms, stroke-width 180ms; }
+.chapter-beyond .by-convergence text { font-size: 31px; font-weight: 500; letter-spacing: -.8px; }
+.chapter-beyond .by-convergence.is-active { color: var(--ink); }
+.chapter-beyond .by-convergence.is-active .by-convergence-line { stroke-width: 2.7; }
+.chapter-beyond .by-convergence.is-active text { font-weight: 600; }
+.chapter-beyond .by-footnote { position: absolute; left: 80px; top: 918px; margin: 0; font-size: 20px; line-height: 26px; color: var(--muted); }
+@keyframes by-focus-emphasis { from { transform: translateY(3px); } to { transform: translateY(0); } }
+@keyframes by-trace { from { stroke-dashoffset: 116; } to { stroke-dashoffset: 0; } }
+@keyframes by-axis-emphasis { from { stroke-opacity: .55; } to { stroke-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .chapter-beyond .by-focus { animation: none; }
+  .chapter-beyond .by-map * { transition: none; animation: none; }
+}
