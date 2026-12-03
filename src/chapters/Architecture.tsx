@@ -1,310 +1,746 @@
 import { useId, useLayoutEffect, useRef } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
-import type { ChapterProps } from '../types';
+import type { ReactNode } from 'react';
 import { Formula } from '../components/Science';
+import type { ChapterProps } from '../types';
 import './Architecture.css';
 
-// Deterministic drawing samples only: no cell counts, geometry or heights are model data.
-const C = { ink: '#152735', muted: '#607282', teal: '#168b8e', blue: '#3e73ce', purple: '#8b69c3', gold: '#b47b36', red: '#d65a49' };
-const steps = ['全局', '层级判别学习', '类别条件潜在预测', '全类别有符号残差', '评分与拒识'];
-const explanations = [
-  '同一 RF 的两条表征路径，在全类别残差处汇合，再进入互反评分与拒识。',
-  '三域融合后分出品牌与型号监督；分类头前的细特征 z_f 进入联合表征。',
-  '完整视图定义目标，遮盖视图提供上下文；在相同目标位置上做类别条件预测。',
-  '保留有符号差异，逐候选展平并共享投影，再按固定类别顺序联合学习。',
-  '同一联合特征逐类评分；先选赢家，再用赢家自身的阈值决定接受或拒识。',
+const colors = {
+  ink: '#182d3b', muted: '#526879', teal: '#08787b', blue: '#2c5f9e',
+  purple: '#69469c', gold: '#90551f', red: '#aa4058', green: '#326b4a',
+};
+type Tone = keyof typeof colors;
+type Point = readonly [number, number];
+type Shot = { x: number; y: number; zoom: number };
+
+const width = 1760;
+const height = 640;
+const shots: Shot[] = [
+  { x: 880, y: 320, zoom: 1 },
+  { x: 474, y: 162, zoom: 1.76 },
+  { x: 480, y: 420, zoom: 1.47 },
+  { x: 1115, y: 346, zoom: 1.25 },
+  { x: 1260, y: 349, zoom: 1.29 },
 ];
-const masks = [{ x: 8, y: 4, w: 6, h: 9 }, { x: 25, y: 2, w: 7, h: 7 }, { x: 34, y: 13, w: 8, h: 9 }];
-const signalPalette = ['#152a45', '#213a5c', '#2a4e70', '#346c88', '#259399', '#62b9a6', '#b9cf8c', '#eadba2'];
-function T({ x, y, children, size = 24, fill = C.ink, anchor, weight }: { x: number; y: number; children: ReactNode; size?: number; fill?: string; anchor?: 'middle' | 'end'; weight?: number }) {
-  return <text x={x} y={y} fontSize={size} fill={fill} textAnchor={anchor} fontWeight={weight}>{children}</text>;
+const steps = ['双流总览', '层级判别', '类别条件预测', '全类别有符号残差', '互反评分与拒识'];
+const speakingSeconds = [8, 20, 30, 36, 26];
+const motionEnds = [740, 1040, 1340, 2490, 1890];
+const explanations = [
+  '同一完整谱图产生细判别特征与类别条件预测证据，两路汇入同一个联合表征。',
+  '空间、时间和频率三路先融合。型号线性头前的细特征分流到全类拼接。',
+  '完整视图定义遮盖位置的潜在目标，遮盖视图与类别、位置条件共同生成同位预测。',
+  '逐候选保留有符号差异。每组差异逐元素变换、展平、共享投影，再按序并入联合特征。',
+  '联合特征与各类互反点逐类评分。先取得分最高的类别，再读取该类自身的阈值。',
+];
+const notes = [
+  '推理保留完整 Target 前向与全部已知候选。真实标签、损失和参数 EMA 属于训练路径。',
+  'ResNet-18 使用卷积与残差块。时频分支各有 Self-Attention 与 FFN。品牌粗特征用于辅助监督。',
+  '蓝色 EMA 从 Context 指向 stop-grad Target。红色训练分支含正确条件与同品牌困难错配。',
+  '公式性质  q(−a) ＞ q(0) ＝ ½ ＞ q(a)，其中 a＞0、T＞0。图中按行展示 Flatten 的保序重排。',
+  '示意中 s₂ 最高且低于自身阈值，落到 Unknown。等于赢家阈值时接受。S 与 L_rec 的具体形式待定。',
+];
+
+const frames = [
+  { x: 8, y: 16, w: 192, h: 606, tone: 'muted' },
+  { x: 236, y: 16, w: 692, h: 273, tone: 'teal' },
+  { x: 236, y: 329, w: 692, h: 287, tone: 'blue' },
+  { x: 974, y: 84, w: 403, h: 521, tone: 'purple' },
+  { x: 1418, y: 84, w: 333, h: 521, tone: 'gold' },
+] as const;
+
+// The three slots show the first, second and last positions of the known-class order.
+// Signs and picture sizes are drawing samples. They encode no model values or dimensions.
+const candidates = [
+  { label: '1', predictionY: 452, x: 1028, slot: 1089, signs: [-1, 0, 1, 1, -1, 0] },
+  { label: '2', predictionY: 485, x: 1141, slot: 1166, signs: [0, 1, -1, 0, -1, 1] },
+  { label: 'K', predictionY: 528, x: 1301, slot: 1311, signs: [1, -1, 0, -1, 1, 0] },
+] as const;
+type Candidate = typeof candidates[number];
+
+const lines = {
+  hierarchy: [102, 167, 232].map(y => `M180 260H214V${y}H249`),
+  target: 'M180 260H224V397H249',
+  masking: 'M157 298V351',
+  maskedView: 'M105 392V425',
+  context: 'M180 464H249',
+  select: 'M442 397H482',
+  targetTokens: 'M639 397H660',
+  contextFeature: 'M442 481H558',
+  classCondition: 'M460 555V545H600V535',
+  positionCondition: 'M550 576H697V535',
+  fineFeature: 'M815 207V65H961V488H996',
+  targetToResidual: 'M756 397H937V150H985',
+  predictionsToResidual: 'M915 485H950V174H985',
+  joint: 'M1308 568H1400V274H1432',
+  concept: 'M1400 274V197H1460',
+  references: 'M1680 235V251',
+  winner: 'M1561 383V390H1584V398',
+  winnerScore: 'M1584 438V454',
+  threshold: 'M1697 483H1684',
+  accept: 'M1529 498V530H1508V548',
+  reject: 'M1639 498V530H1658V548',
+};
+
+const sharedX = 1170;
+const deltaY = 207;
+const sigmoidY = 286;
+const flatY = 342;
+const projectedY = 439;
+const projectionAt = (i: number) => 1400 + i * 205;
+const concatenateAt = (i: number) => 1660 + i * 205;
+const predictionAt = (i: number) => 735 + i * 125;
+const deltaAt = (i: number) => 805 + i * 120;
+const predictionRoute = (y: number) => `M748 481H769V${y}H812`;
+const residualRoute = (y: number) => `M885 ${y}H915V485H950V174H985`;
+const projectIn = (x: number) => `M${x} 350V361H${sharedX}V373`;
+const projectOut = (x: number) => `M${sharedX} 411V420H${x}V430`;
+const joinSlot = (c: Candidate) => `M${c.x} 449V459H${c.slot}V475`;
+
+function cue(step: number, at: number, duration = 0) {
+  return { 'data-arch-cue': step, 'data-arch-at': at, 'data-arch-duration': duration };
 }
-function M({ x, y, w, h = 54, tex, size = 31, color = C.ink }: { x: number; y: number; w: number; h?: number; tex: string; size?: number; color?: string }) {
-  return <foreignObject x={x} y={y} width={w} height={h}><div className="arch-math" style={{ fontSize: size, color }}><Formula tex={tex} /></div></foreignObject>;
+
+function Text({ x, y, children, size = 26, tone = 'ink', center = false, end = false, bold = false }: {
+  x: number; y: number; children: ReactNode; size?: number; tone?: Tone; center?: boolean; end?: boolean; bold?: boolean;
+}) {
+  return <text x={x} y={y} fontSize={size} fill={colors[tone]} textAnchor={center ? 'middle' : end ? 'end' : undefined} fontWeight={bold ? 650 : undefined}>{children}</text>;
 }
-function Box({ x, y, w, h, color = C.blue, children }: { x: number; y: number; w: number; h: number; color?: string; children?: ReactNode }) {
-  return <g><rect x={x} y={y} width={w} height={h} fill={color} fillOpacity=".055" stroke={color} strokeOpacity=".65" strokeWidth="1.5" />{children}</g>;
+
+function Eq({ x, y, w, h = 42, tex, size = 27, tone = 'ink' }: {
+  x: number; y: number; w: number; h?: number; tex: string; size?: number; tone?: Tone;
+}) {
+  return <foreignObject x={x} y={y} width={w} height={h}>
+    <div className='arch-math' style={{ fontSize: size, color: colors[tone] }}><Formula tex={tex} /></div>
+  </foreignObject>;
 }
-function Wire({ d, color = C.ink, kind = 'flow', id }: { d: string; color?: string; kind?: 'flow' | 'train' | 'ema'; id: string }) {
-  const actual = kind === 'train' ? C.red : kind === 'ema' ? C.blue : color;
-  return <path d={d} fill="none" stroke={actual} strokeWidth={kind === 'flow' ? 2.5 : 2.2} strokeDasharray={kind === 'flow' ? undefined : kind === 'ema' ? '8 6' : '5 6'} markerEnd={`url(#${id}-${kind === 'flow' ? color.replace('#', '') : kind})`} />;
-}
-function Tokens({ x, y, w = 140, n = 6, color = C.blue, h = 28, selected = false }: { x: number; y: number; w?: number; n?: number; color?: string; h?: number; selected?: boolean }) {
-  const cell = w / n;
-  return <g>{Array.from({ length: n }, (_, i) => <g key={i}><path d={`M${x + i * cell + 4} ${y - 3}h${cell - 8}l4 4v${h - 3}l-4 4h-${cell - 8}z`} fill={color} fillOpacity=".09" stroke={color} strokeOpacity=".45" /><rect x={x + i * cell} y={y + 3} width={cell - 5} height={h} fill={color} fillOpacity={.1 + (i % 4) * .055} stroke={color} strokeWidth={selected && i % 2 === 0 ? 2.5 : 1.2} /><path d={`M${x + i * cell + 4} ${y + 10}h${cell - 13}`} stroke={color} strokeOpacity=".4" /></g>)}</g>;
-}
-function Tensor({ x, y, color = C.teal, w = 62, h = 58 }: { x: number; y: number; color?: string; w?: number; h?: number }) {
-  return <g>{[2, 1, 0].map(i => <g key={i}><path d={`M${x + i * 8} ${y - i * 7}h${w}l10 -8h-${w}z`} fill={color} fillOpacity=".12" stroke={color} strokeWidth="1.2" /><rect x={x + i * 8} y={y - i * 7} width={w} height={h} fill="#f7f9fb" stroke={color} strokeWidth="1.3" /><rect x={x + i * 8} y={y - i * 7} width={w} height={h} fill={color} fillOpacity=".13" />{[1, 2, 3].map(j => <path key={j} d={`M${x + i * 8} ${y - i * 7 + h * j / 4}h${w}`} stroke={color} strokeOpacity=".25" />)}</g>)}</g>;
-}
-function Spectrum({ x, y, w, h, masked = false, id }: { x: number; y: number; w: number; h: number; masked?: boolean; id: string }) {
-  return <g aria-label={masked ? '同一样本的 Block Masking 谱图，原理示意' : '完整 STFT 谱图，原理示意'}>
-    <rect x={x} y={y} width={w} height={h} fill="#152a45" />
-    {Array.from({ length: 48 * 26 }, (_, i) => {
-      const a = i % 48, b = Math.floor(i / 48);
-      const noise = Math.abs(Math.sin(a * 73.13 + b * 17.17) * 437.11) % 1;
-      const band = (a < 19 || a > 30 ? Math.exp(-((b - 7 - Math.sin(a / 6)) ** 2) / 2.4) : 0) + (a > 13 && a < 39 ? Math.exp(-((b - 18) ** 2) / 1.6) : 0) + (a > 4 && a < 9 ? Math.exp(-((b - 14) ** 2) / 1.3) * .55 : 0);
-      const p = Math.min(7, Math.floor((.055 + noise * .22 + band * .76) * 7));
-      return <rect key={i} x={x + a * w / 48} y={y + b * h / 26} width={w / 48 + .12} height={h / 26 + .12} fill={signalPalette[p]} />;
-    })}
-    {masked && masks.map((r, i) => <rect key={i} x={x + r.x * w / 48} y={y + r.y * h / 26} width={r.w * w / 48} height={r.h * h / 26} fill={`url(#${id}-mask)`} stroke="#f7f9fb" strokeWidth="1.5" />)}
-    <path d={`M${x - 5} ${y}v${h + 5}h${w + 5}`} fill="none" stroke={C.muted} strokeWidth="1.2" />
+
+function Box({ x, y, w, h, tone = 'muted', children }: {
+  x: number; y: number; w: number; h: number; tone?: Tone; children?: ReactNode;
+}) {
+  return <g><rect x={x} y={y} width={w} height={h} rx='7' fill='#fafcfd' />
+    <rect x={x} y={y} width={w} height={h} rx='7' fill={colors[tone]} fillOpacity='.065' stroke={colors[tone]} strokeOpacity='.48' strokeWidth='1.5' />
+    {children}
   </g>;
 }
-// Signed samples and their actual sigmoid transforms share the same index order.
-function signedSample(index: number, candidate: number) {
-  return Math.sin((index + 3) * (candidate + 2) * 1.73) * .9;
+
+function Wire({ id, d, tone = 'ink', kind = 'flow', arrow = true }: {
+  id: string; d: string; tone?: Tone; kind?: 'flow' | 'training' | 'ema'; arrow?: boolean;
+}) {
+  const ink = kind === 'training' ? 'red' : kind === 'ema' ? 'blue' : tone;
+  const dash = kind === 'training' ? '4 5' : kind === 'ema' ? '9 5' : undefined;
+  return <path d={d} fill='none' stroke={colors[ink]} strokeWidth={kind === 'flow' ? 2.25 : 1.8} strokeDasharray={dash}
+    strokeLinejoin='round' markerEnd={arrow ? `url(#${id}-${ink})` : undefined} />;
 }
-function transformedFill(value: number) {
-  const t = 1 / (1 + Math.exp(value));
-  return `rgb(${Math.round(244 - t * 130)},${Math.round(241 - t * 145)},${Math.round(250 - t * 65)})`;
-}
-function Matrix({ x, y, w = 126, h = 52, candidate = 0, q = false }: { x: number; y: number; w?: number; h?: number; candidate?: number; q?: boolean }) {
-  return <g>{Array.from({ length: 40 }, (_, i) => {
-    const v = signedSample(i, candidate);
-    const fill = q ? transformedFill(v) : v < -.16 ? '#427dc1' : v > .16 ? '#ce7d84' : '#e6e7ed';
-    return <rect key={i} x={x + i % 10 * w / 10} y={y + Math.floor(i / 10) * h / 4} width={w / 10 - 1.5} height={h / 4 - 1.5} fill={fill} fillOpacity={q ? 1 : .35 + Math.abs(v) * .65} />;
-  })}</g>;
-}
-function Flattened({ x, y, candidate }: { x: number; y: number; candidate: number }) {
-  // Flatten is a rearrangement, not pooling: retain every displayed cell, in order.
-  return <g>{Array.from({ length: 40 }, (_, i) => <rect key={i} x={x + i * 3.65} y={y} width={3.2} height={29} fill={transformedFill(signedSample(i, candidate))} />)}</g>;
-}
-function ModuleTitle({ x, y, number, title, color }: { x: number; y: number; number: string; title: string; color: string }) {
-  return <g><path d={`M${x} ${y + 12}h40`} stroke={color} strokeWidth="4" /><T x={x} y={y} fill={color} size={25} weight={600}>{number}</T><T x={x + 53} y={y} size={25} weight={600}>{title}</T></g>;
-}
-function Overview({ id }: { id: string }) {
+
+function Heading({ x, y, index, children }: { x: number; y: number; index: number; children: ReactNode }) {
+  const tone = frames[index].tone;
   return <g>
-    <T x={0} y={23} size={22} fill={C.muted}>RF OBSERVATIONS</T>
-    <path d="M7 66q9-25 18 0t18 0t18 0t18 0t18 0t18 0t18 0" fill="none" stroke={C.blue} strokeWidth="2" />
-    <T x={0} y={105} size={22}>RF → STFT</T>
-    <Spectrum x={6} y={135} w={150} h={84} id={id} /><T x={78} y={250} size={23} anchor="middle">完整 X</T>
-    <Wire d="M80 259V286" id={id} color={C.muted} />
-    <Box x={5} y={293} w={152} h={38} color={C.muted}><T x={81} y={319} anchor="middle" size={20}>Block Masking</T></Box>
-    <Wire d="M80 332V356" id={id} color={C.muted} /><Spectrum x={6} y={365} w={150} h={84} masked id={id} />
-    <T x={78} y={480} size={23} anchor="middle">遮盖 X_C</T><T x={0} y={520} size={19} fill={C.muted}>时间 → / 频率 ↑</T>
-    <ModuleTitle x={210} y={28} number="01" title="层级判别 · Open-RFNet" color={C.teal} />
-    {[{ name: '空间 ResNet-18', y: 55 }, { name: '时间 Transformer', y: 119 }, { name: '频率 Transformer', y: 183 }].map(({ name, y }, i) => <g key={name}>
-      <Box x={228} y={y} w={211} h={45} color={C.teal} />
-      {i === 0 ? <Tensor x={238} y={y + 16} w={18} h={19} /> : <Tokens x={237} y={y + 10} w={36} n={3} h={17} color={C.teal} />}
-      <T x={283} y={y + 29} size={19}>{name}</T><Wire d={`M439 ${y + 23}H470`} id={id} color={C.teal} />
-    </g>)}
-    <Wire d="M158 177H195V78H228M195 78V206H228M195 142H228" id={id} color={C.teal} />
-    <Box x={474} y={55} w={43} h={174} color={C.teal}><T x={495} y={143} size={21} anchor="middle">融</T><T x={495} y={171} size={21} anchor="middle">合</T></Box>
-    <Wire d="M517 141H530V78H550M530 141V188H550" id={id} color={C.teal} />
-    <Box x={552} y={60} w={52} h={36} color={C.teal}><M x={552} y={58} w={52} h={40} size={23} tex="P_c" /></Box>
-    <Box x={552} y={170} w={52} h={36} color={C.purple}><M x={552} y={168} w={52} h={40} size={23} tex="P_f" /></Box>
-    <Wire d="M605 78H624" id={id} color={C.teal} /><Wire d="M605 188H624" id={id} color={C.purple} />
-    <Tokens x={627} y={65} w={60} n={3} h={22} color={C.teal} /><M x={625} y={30} w={60} h={36} size={24} tex="z_c" />
-    <Tokens x={627} y={175} w={60} n={3} h={22} color={C.purple} /><M x={625} y={139} w={60} h={36} size={24} tex="z_f" />
-    <Wire d="M688 78H706" id={id} color={C.teal} /><Wire d="M688 188H706" id={id} color={C.purple} />
-    <Box x={708} y={58} w={66} h={40} color={C.teal}><T x={741} y={84} size={19} anchor="middle">线性头</T></Box>
-    <Box x={708} y={168} w={66} h={40} color={C.purple}><T x={741} y={194} size={19} anchor="middle">线性头</T></Box>
-    <Wire d="M741 99V115" id={id} kind="train" /><M x={685} y={113} w={112} h={34} tex="\mathcal L_c" size={25} color={C.red} />
-    <Wire d="M741 209V226" id={id} kind="train" /><M x={615} y={226} w={181} h={40} tex="\mathcal L_f+\lambda_i\mathcal L_{\rm intra}" size={24} color={C.red} />
-    <circle cx={695} cy={188} r={4} fill={C.purple} /><Wire d="M695 188V40H1298V406H1258" id={id} color={C.purple} />
-    <ModuleTitle x={210} y={301} number="02" title="类别条件潜在预测" color={C.blue} />
-    <Wire d="M158 177H177V349H220" id={id} color={C.blue} /><Wire d="M158 407H183V458H220" id={id} color={C.blue} />
-    <Box x={222} y={327} w={175} h={54}><T x={309} y={350} anchor="middle" size={21}>Target Encoder</T><T x={309} y={373} anchor="middle" size={19} fill={C.muted}>完整 X · stop-grad</T></Box>
-    <Box x={222} y={431} w={175} h={54}><T x={309} y={455} anchor="middle" size={20}>Context Encoder</T><T x={309} y={477} anchor="middle" size={19} fill={C.muted}>Masked sparse CNN</T></Box>
-    <Wire d="M280 430V384" id={id} kind="ema" /><T x={293} y={415} size={19} fill={C.blue}>EMA</T>
-    <Wire d="M398 349H634" id={id} color={C.blue} /><T x={420} y={336} size={19} fill={C.muted}>仅选遮盖目标位置</T>
-    <Tokens x={638} y={337} w={120} n={5} h={22} /><M x={666} y={300} w={65} h={34} tex="Z_T" size={24} />
-    <Wire d="M398 458H466" id={id} color={C.blue} /><M x={403} y={419} w={62} h={36} tex="F_C" size={23} />
-    <Box x={470} y={425} w={151} h={62}><T x={546} y={450} anchor="middle" size={20}>RF Predictor</T><M x={481} y={452} w={130} h={32} size={23} tex="P(F_C,c_k,p_T)" /></Box>
-    <Wire d="M621 458H637" id={id} color={C.blue} /><Tokens x={640} y={446} w={118} n={5} h={22} /><M x={659} y={476} w={94} h={45} tex="\hat Z_T^{(k)}" size={26} />
-    <T x={222} y={527} size={20} fill={C.muted}>同品牌训练条件</T><Wire d="M406 520H544V490" id={id} color={C.teal} /><M x={432} y={492} w={145} h={32} tex="c_k+p_T" size={22} color={C.teal} />
-    <Wire d="M697 369V389M697 444V423" id={id} kind="train" /><M x={558} y={385} w={221} h={36} size={23} tex="\mathcal L_{\rm pred}+\lambda_m\mathcal L_{\rm mis}" color={C.red} />
-    <Wire d="M760 349H795V75H829" id={id} color={C.blue} /><Wire d="M760 458H810V108H829" id={id} color={C.blue} />
-    <ModuleTitle x={835} y={28} number="03" title="全类残差与联合表征" color={C.purple} />
-    <M x={839} y={47} w={421} h={51} size={31} tex="\Delta_k=\hat Z_T^{(k)}-Z_T" />
-    {[0, 1, 2].map((v, i) => <Matrix key={v} x={859 + i * 133} y={109} w={112} h={37} candidate={v} />)}
-    <rect x={881} y={154} width={12} height={12} fill="#427dc1" /><T x={900} y={167} size={19}>−</T><rect x={928} y={154} width={12} height={12} fill="#e6e7ed" /><T x={947} y={167} size={19}>0</T><rect x={975} y={154} width={12} height={12} fill="#ce7d84" /><T x={994} y={167} size={19}>+</T><T x={1080} y={167} size={19} fill={C.muted}>k = 1,…,K</T><Wire d="M1046 174V188" id={id} color={C.purple} />
-    <M x={844} y={189} w={415} h={49} tex="q_k=\sigma(-\Delta_k/T)" size={31} /><T x={1047} y={260} size={20} anchor="middle" fill={C.muted}>逐元素单调递减 · T &gt; 0</T>
-    <Wire d="M1046 269V284" id={id} color={C.purple} /><M x={836} y={287} w={427} h={50} tex="q'_k=G_\eta(\operatorname{Flatten}(q_k))" size={28} />
-    <T x={1047} y={358} size={20} anchor="middle" fill={C.purple}>每候选展平 → 同一个投影器</T><Wire d="M1046 365V379" id={id} color={C.purple} />
-    <M x={838} y={383} w={428} h={50} tex="h=[z_f;q'_1;\ldots;q'_K]" size={30} /><Tokens x={884} y={439} w={325} n={10} h={22} color={C.purple} />
-    <Wire d="M1046 468V478" id={id} color={C.purple} /><M x={910} y={478} w={271} h={52} tex="\tilde h=F_\omega(h)" size={33} />
-    <ModuleTitle x={1332} y={28} number="04" title="互反几何与拒识" color={C.gold} />
-    <ConceptSpace x={1350} y={55} w={377} h={117} compact /><T x={1538} y={193} size={20} anchor="middle" fill={C.muted}>互反点 r_k · 概念投影</T>
-    <Wire d="M1184 504H1314V229H1350" id={id} color={C.purple} /><Wire d="M1538 197V211" id={id} color={C.gold} />
-    <M x={1345} y={212} w={390} h={52} tex="s_k=S(\tilde h,r_k)" size={33} />
-    <Wire d="M1675 262V279" id={id} kind="train" /><M x={1607} y={279} w={130} h={35} tex="\mathcal L_{\rm rec}" size={23} color={C.red} />
-    <T x={1343} y={295} size={20} fill={C.muted}>S、L_rec 形式待定</T><ScoreBars x={1360} y={304} w={350} h={24} />
-    <M x={1340} y={359} w={400} h={51} tex="k^*=\arg\max_k s_k" size={30} /><Wire d="M1540 410V422" id={id} color={C.gold} />
-    <path d="M1540 424l175 37-175 37-175-37z" fill="#b47b36" fillOpacity=".04" stroke={C.gold} strokeWidth="1.5" />
-    <M x={1410} y={432} w={260} h={50} tex="s_{k^*}\ge\tau_{k^*}\,?" size={30} />
-    <Wire d="M1365 461H1340V517H1380" id={id} color={C.teal} /><Wire d="M1715 461H1740V517H1694" id={id} color={C.red} />
-    <T x={1382} y={524} size={23} fill={C.teal}>Known k*</T><T x={1566} y={524} size={24} fill={C.red}>Unknown</T><T x={1350} y={498} size={19} fill={C.teal}>是</T><T x={1715} y={498} size={19} fill={C.red}>否</T>
+    <Text x={x} y={y} size={23} tone={tone} bold>{`0${index}`}</Text>
+    <Text x={x + 45} y={y} size={29} bold>{children}</Text>
   </g>;
 }
+
+const palette = ['#132b48', '#204368', '#336181', '#217d8a', '#48a399', '#9fbc89', '#e4d3a0'];
+const spectrumCells = Array.from({ length: 40 * 20 }, (_, i) => {
+  const x = i % 40;
+  const y = Math.floor(i / 40);
+  const noise = Math.abs(Math.sin(x * 73.13 + y * 17.17) * 437.11) % 1;
+  const upper = Math.exp(-((y - 5 - Math.sin(x / 6)) ** 2) / 2) * (x < 15 || x > 25 ? .72 : .19);
+  const lower = Math.exp(-((y - 14) ** 2) / 1.5) * (x > 11 && x < 33 ? .72 : .08);
+  return { x, y, fill: palette[Math.min(6, Math.floor((.08 + noise * .22 + upper + lower) * 7))] };
+});
+
+function Spectrum({ y, masked, id }: { y: number; masked?: boolean; id: string }) {
+  return <g transform={`translate(30 ${y})`} aria-label={masked ? '同一样本的遮盖谱图，原理示意' : '完整 STFT 谱图，原理示意'}>
+    <use href={`#${id}-spectrum`} />
+    {masked && <g fill={`url(#${id}-mask)`} stroke='#f7fafc' strokeWidth='1.3'>
+      <rect x='21' y='13' width='24' height='28' /><rect x='80' y='7' width='24' height='22' /><rect x='111' y='44' width='27' height='24' />
+    </g>}
+    <rect width='150' height='76' fill='none' stroke='#38586e' strokeWidth='1.1' />
+  </g>;
+}
+
+function Strip({ x, y, w = 70, h = 15, tone = 'blue', variant = 0 }: {
+  x: number; y: number; w?: number; h?: number; tone?: Tone; variant?: number;
+}) {
+  const cell = w / 3;
+  return <g>{[0, 1, 2].map(i => <g key={i} transform={`translate(${x + i * cell} ${y - h / 2})`}>
+    <path d={`M0 0l3-3h${cell - 5}l-3 3z`} fill={colors[tone]} fillOpacity='.19' stroke={colors[tone]} strokeWidth='.8' />
+    <rect width={cell - 5} height={h} rx='2' fill={colors[tone]} fillOpacity={.10 + ((i + variant) % 3) * .11} stroke={colors[tone]} strokeWidth='1.15' />
+    <path d={`M4 4h${cell - 13}`} stroke={colors[tone]} strokeOpacity='.63' />
+  </g>)}</g>;
+}
+
+function Tensor({ x, y }: { x: number; y: number }) {
+  return <g transform={`translate(${x} ${y})`} stroke={colors.teal} strokeWidth='1.15'>
+    {[2, 1, 0].map(i => <g key={i} transform={`translate(${i * 4} ${-i * 4})`}>
+      <path d='M0 0l5-4h27l-5 4z' fill='#c6e4e3' /><path d='M27 0l5-4v23l-5 4z' fill='#afd2d3' />
+      <rect width='27' height='23' rx='1' fill='#dfefed' /><path d='M3 7h21M3 12h21M3 17h21' opacity='.53' />
+    </g>)}
+  </g>;
+}
+
+function Input({ id }: { id: string }) {
+  return <g>
+    <Text x={30} y={54} size={29} bold>RF 观测</Text>
+    <g fill='none' stroke={colors.ink} strokeWidth='1.8'>
+      <path d='M89 86h20l8 7-8 7H89l-8-7zM84 89L62 77m50 12 22-12m-50 20-22 12m50-12 22 12' />
+      {[[62, 77], [134, 77], [62, 109], [134, 109]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r='9' />)}
+    </g>
+    <path d='M29 130q6-13 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0' fill='none' stroke={colors.blue} strokeWidth='1.9' />
+    <Text x={105} y={165} size={26} center>I/Q → STFT</Text>
+    <Wire id={id} d='M105 173V215' tone='muted' />
+    <Text x={30} y={209} size={18} tone='muted'>原理示意</Text>
+    <Spectrum id={id} y={222} />
+    <Text x={35} y={327} size={26} bold>完整 X</Text>
+    <Wire id={id} d={lines.masking} tone='muted' />
+    <Box x={30} y={351} w={150} h={41}><Text x={105} y={379} size={24} center>块遮盖</Text></Box>
+    <Wire id={id} d={lines.maskedView} tone='muted' />
+    <Spectrum id={id} y={426} masked />
+    <Text x={32} y={533} size={26} bold>遮盖 X<tspan baselineShift='sub' fontSize='17'>C</tspan></Text>
+    <Text x={32} y={568} size={22} tone='muted'>同一 RF 样本</Text>
+  </g>;
+}
+
+const lanes = [
+  { name: 'ResNet-18', detail: 'Conv + BN + ReLU · Residual block', y: 102 },
+  { name: 'Time Transformer', detail: '时间 token · Self-Attention · FFN', y: 167 },
+  { name: 'Frequency Transformer', detail: '频率 token · Self-Attention · FFN', y: 232 },
+];
+
 function Hierarchical({ id }: { id: string }) {
-  const lanes = [{ y: 48, name: 'ResNet-18', subtitle: 'Spatial texture / 空间纹理', a: 'Conv + BN + ReLU', b: 'Residual block' }, { y: 213, name: 'Time Transformer', subtitle: 'Temporal tokens / 时间', a: 'Self-Attention', b: 'FFN (MLP)' }, { y: 378, name: 'Frequency Transformer', subtitle: 'Spectral tokens / 频率', a: 'Self-Attention', b: 'FFN (MLP)' }];
+  const heads = [
+    { y: 114, sub: 'c', name: '品牌', tone: 'teal' },
+    { y: 207, sub: 'f', name: '型号', tone: 'purple' },
+  ] as const;
   return <g>
-    <T x={0} y={25} size={23} fill={C.teal} weight={600}>01 / OPEN-RFNET</T>
-    <T x={0} y={88} size={25}>完整 STFT · X</T><Spectrum x={6} y={110} w={209} h={136} id={id} /><T x={0} y={283} size={21} fill={C.muted}>时间 → / 频率 ↑</T>
-    <Wire d="M216 176H263V107H300M263 107V437H300M263 272H300" id={id} color={C.teal} />
-    {lanes.map((lane, i) => <g key={lane.name}>
-      <Box x={305} y={lane.y} w={643} h={122} color={C.teal} />
-      {i === 0 ? <Tensor x={333} y={lane.y + 43} w={54} h={53} /> : <Tokens x={323} y={lane.y + 49} w={88} h={34} n={4} color={C.teal} />}
-      {i === 2 ? <g><T x={442} y={lane.y + 36} size={28} weight={600}>Frequency</T><T x={442} y={lane.y + 70} size={28} weight={600}>Transformer</T><T x={442} y={lane.y + 106} size={24} fill={C.muted}>频率 token</T></g> : <g><T x={442} y={lane.y + 43} size={29} weight={600}>{lane.name}</T><T x={442} y={lane.y + 84} size={25} fill={C.muted}>{i === 0 ? '空间纹理' : '时间 token'}</T></g>}
-      <path d={`M709 ${lane.y + 16}v91`} stroke={C.teal} strokeOpacity=".25" /><T x={730} y={lane.y + 45} size={21}>{lane.a}</T><T x={730} y={lane.y + 84} size={22}>{lane.b}</T>
-      <Wire d={`M949 ${lane.y + 61}H1002`} id={id} color={C.teal} />
+    <Heading x={252} y={54} index={1}>层级判别</Heading>
+    <Text x={910} y={53} size={24} tone='teal' end>Open-RFNet</Text>
+    {lanes.map(({ name, detail, y }, i) => <g key={name}>
+      <Wire id={id} d={`M549 ${y}H578`} tone='teal' />
+      <Box x={249} y={y - 26} w={300} h={52} tone='teal'>
+        {i === 0 ? <Tensor x={261} y={y - 9} /> : <Strip x={257} y={y} w={51} h={15} tone='teal' variant={i} />}
+        <g className='arch-lane-name'><Text x={314} y={y + 8} size={22} bold>{name}</Text></g>
+        <g className='arch-detail' data-detail='1'><Text x={314} y={y + 17} size={13.5} tone='muted'>{detail}</Text></g>
+      </Box>
     </g>)}
-    <Box x={1006} y={48} w={68} h={452} color={C.teal}><T x={1040} y={259} size={28} anchor="middle">融</T><T x={1040} y={299} size={28} anchor="middle">合</T></Box>
-    <Wire d="M1076 274H1102V120H1132M1102 274V361H1132" id={id} color={C.teal} />
-    <Box x={1135} y={90} w={78} h={63} color={C.teal}><M x={1135} y={95} w={78} tex="P_c" size={32} /></Box><Box x={1135} y={330} w={78} h={63} color={C.purple}><M x={1135} y={335} w={78} tex="P_f" size={32} /></Box>
-    <T x={1174} y={74} size={21} anchor="middle" fill={C.muted}>MLP</T><T x={1174} y={315} size={21} anchor="middle" fill={C.muted}>MLP</T>
-    <Wire d="M1215 121H1245" id={id} color={C.teal} /><Wire d="M1215 362H1245" id={id} color={C.purple} />
-    <Tokens x={1249} y={105} w={103} h={29} n={4} color={C.teal} /><Tokens x={1249} y={345} w={103} h={29} n={4} color={C.purple} />
-    <M x={1264} y={52} w={70} tex="z_c" size={35} /><M x={1264} y={291} w={70} tex="z_f" size={35} />
-    <Wire d="M1354 121H1384" id={id} color={C.teal} /><Wire d="M1354 362H1384" id={id} color={C.purple} />
-    <Box x={1388} y={91} w={136} h={62} color={C.teal}><T x={1456} y={130} size={24} anchor="middle">Linear head</T></Box><Box x={1388} y={331} w={136} h={62} color={C.purple}><T x={1456} y={370} size={24} anchor="middle">Linear head</T></Box>
-    <Wire d="M1526 121H1570" id={id} kind="train" /><Wire d="M1526 362H1550" id={id} kind="train" />
-    <M x={1577} y={93} w={140} tex="\mathcal L_c" size={36} color={C.red} /><M x={1555} y={331} w={203} h={66} tex="\mathcal L_f+\lambda_i\mathcal L_{\rm intra}" size={28} color={C.red} />
-    <T x={1646} y={172} size={25} anchor="middle">品牌粗监督</T><T x={1652} y={421} size={25} anchor="middle">型号细监督</T>
-    <circle cx={1368} cy={362} r={4.5} fill={C.purple} /><Wire d="M1368 362V479H1717" id={id} color={C.purple} /><T x={1440} y={465} size={25} fill={C.purple}>→ 03 全类拼接 h</T>
-    <T x={2} y={407} size={27}>层级提供监督粒度</T><T x={0} y={448} size={25} fill={C.muted}>品牌 z_c：辅助监督</T><T x={0} y={489} size={25} fill={C.purple}>型号 z_f：联合表征输入</T><T x={1040} y={529} size={21} anchor="middle" fill={C.muted}>骨干融合特征</T>
+    <Box x={578} y={76} w={71} h={182} tone='teal'>
+      <Text x={613} y={158} size={24} center bold>融合</Text>
+      <Text x={613} y={183} size={18} tone='teal' center>Fusion</Text>
+    </Box>
+    {heads.map(({ y, sub, name, tone }) => <g key={sub}>
+      <Wire id={id} d={`M649 167H663V${y}H677`} tone={tone} />
+      <Box x={677} y={y - 19} w={51} h={38} tone={tone}><Eq x={677} y={y - 21} w={51} tex={`P_${sub}`} size={26} tone={tone} /></Box>
+      <Wire id={id} d={`M728 ${y}H746`} tone={tone} />
+      <Eq x={744} y={y - 48} w={59} tex={`z_${sub}`} size={25} tone={tone} />
+      <Strip x={747} y={y} w={60} h={16} tone={tone} />
+      <Wire id={id} d={`M805 ${y}H831`} tone={tone} />
+      <Box x={831} y={y - 19} w={80} h={38} tone={tone}><Text x={871} y={y + 7} size={20} center>线性头</Text></Box>
+      <Text x={871} y={y - 25} size={19} tone={tone} center>{name}</Text>
+      <Wire id={id} d={`M871 ${y + 19}V${y + 31}`} kind='training' />
+    </g>)}
+    <circle cx='815' cy='207' r='3.6' fill={colors.purple} />
+    <Eq x={830} y={143} w={82} h={31} tex={String.raw`\mathcal L_c`} size={23} tone='red' />
+    <Eq x={754} y={237} w={164} h={33} tex={String.raw`\mathcal L_f+\lambda_i\mathcal L_{\mathrm{intra}}`} size={22} tone='red' />
+    <g className='arch-detail' data-detail='1'>
+      <Text x={702} y={86} size={14} tone='teal' center>MLP</Text><Text x={702} y={178} size={14} tone='purple' center>MLP</Text>
+      <Text x={663} y={276} size={17} tone='purple'>头前细特征通向 03 的拼接槽</Text>
+    </g>
   </g>;
 }
+
 function Predictive({ id }: { id: string }) {
   return <g>
-    <T x={0} y={25} size={23} fill={C.blue} weight={600}>02 / CLASS-CONDITIONAL PREDICTION</T>
-    <T x={0} y={74} size={25}>完整 X</T><Spectrum x={6} y={92} w={215} h={124} id={id} />
-    <T x={0} y={322} size={25}>遮盖 X_C</T><Spectrum x={6} y={340} w={215} h={124} id={id} masked />
-    <Wire d="M102 219V283" id={id} color={C.muted} /><T x={123} y={265} size={22} fill={C.muted}>Block Masking</T>
-    <Wire d="M224 145H310" id={id} color={C.blue} /><Wire d="M224 390H310" id={id} color={C.blue} />
-    <Box x={314} y={97} w={261} h={99}><Tensor x={330} y={125} w={25} h={26} color={C.blue} /><T x={382} y={137} size={24}>Target Encoder</T><T x={329} y={177} size={22} fill={C.muted}>完整 X · stop-grad</T></Box>
-    <Box x={314} y={342} w={261} h={99}><Tensor x={330} y={370} w={25} h={26} color={C.blue} /><T x={382} y={382} size={22}>Context Encoder</T><T x={329} y={422} size={22} fill={C.muted}>Masked sparse CNN</T></Box>
-    <Wire d="M440 340V199" id={id} kind="ema" /><T x={462} y={266} size={26} fill={C.blue}>EMA</T><T x={462} y={298} size={20} fill={C.muted}>参数更新</T>
-    <Wire d="M577 145H621" id={id} color={C.blue} /><Tokens x={626} y={130} w={171} n={12} h={29} selected />
-    <Wire d="M801 145H845" id={id} color={C.blue} /><Box x={849} y={97} w={236} h={99} color={C.blue}><T x={967} y={136} size={27} anchor="middle">Select p_T</T><T x={967} y={175} size={25} anchor="middle">仅遮盖目标位置</T></Box>
-    <Wire d="M1087 145H1158" id={id} color={C.blue} /><Tokens x={1164} y={129} w={238} n={6} h={30} />
-    <M x={1230} y={65} w={100} tex="Z_T" size={38} /><T x={1165} y={202} size={24} fill={C.muted}>同一组位置 · 同一顺序</T>
-    <Wire d="M577 390H613" id={id} color={C.blue} /><Tokens x={618} y={374} w={156} n={6} h={30} /><M x={657} y={316} w={78} tex="F_C" size={34} />
-    <Wire d="M778 390H791V352H838" id={id} color={C.blue} />
-    <Box x={819} y={291} w={386} h={217} color={C.blue}>
-      <T x={1012} y={326} size={29} anchor="middle" weight={600}>RF Predictor</T>
-      <Box x={840} y={343} w={343} h={40} color={C.teal}><T x={1012} y={372} size={25} anchor="middle">Conditional fusion</T></Box>
-      <Box x={847} y={394} w={329} h={40}><T x={1012} y={423} size={25} anchor="middle">DW Conv + BN + ReLU</T></Box>
-      <Box x={840} y={447} w={343} h={40} color={C.gold}><T x={1012} y={476} size={25} anchor="middle">MLP projection</T></Box>
-      <Wire d="M1012 384V392" id={id} color={C.blue} /><Wire d="M1012 435V445" id={id} color={C.blue} />
+    <Heading x={252} y={362} index={2}>类别条件潜在预测</Heading>
+    <Text x={909} y={361} size={22} tone='blue' end>全部已知候选</Text>
+    <Wire id={id} d={lines.select} tone='blue' /><Wire id={id} d={lines.targetTokens} tone='blue' />
+    <Wire id={id} d={lines.contextFeature} tone='blue' />
+    <Wire id={id} d='M344 454V424' kind='ema' />
+    <Text x={360} y={445} size={18} tone='blue'>EMA</Text>
+    <g className='arch-detail' data-detail='2'><Text x={412} y={445} size={17} tone='blue'>参数更新</Text></g>
+    <Box x={249} y={374} w={193} h={50} tone='blue'>
+      <Text x={345} y={397} size={24} center bold>Target Encoder</Text>
+      <Text x={345} y={416} size={17} tone='muted' center>完整 X · stop-grad</Text>
     </Box>
-    <Wire d="M1185 467H1230V390H1295" id={id} color={C.blue} /><Tokens x={1301} y={374} w={240} n={6} h={30} /><M x={1362} y={311} w={120} tex="\hat Z_T^{(k)}" size={38} />
-    <Wire d="M1403 145H1604V230H1700" id={id} color={C.blue} /><Wire d="M1544 390H1623V286H1700" id={id} color={C.blue} />
-    <T x={1650} y={195} size={25} anchor="middle" fill={C.purple}>→ 03</T><T x={1650} y={327} size={22} anchor="middle">有符号残差</T>
-    <Wire d="M1170 166H1135V255H1162" id={id} kind="train" /><Wire d="M1524 373V258H1518" id={id} kind="train" />
-    <M x={1167} y={231} w={352} h={54} tex="\mathcal L_{\rm pred}+\lambda_m\mathcal L_{\rm mis}" size={31} color={C.red} />
-    <Box x={615} y={451} w={161} h={55} color={C.teal}><M x={615} y={451} w={161} h={55} tex="c_k\ ;\ p_T" size={30} color={C.teal} /></Box><Wire d="M778 478H806V374H838" id={id} color={C.teal} />
-    <T x={315} y={495} size={22} fill={C.teal}>Class + mask-position</T><T x={315} y={529} size={22}>训练：正确 c_y / 同品牌困难错配 c_k</T>
-    <T x={1278} y={452} size={26} fill={C.blue}>推理：k = 1,…,K</T><T x={1278} y={493} size={24}>保留 Target 与全部候选前向</T>
+    <Box x={249} y={454} w={193} h={57} tone='blue'>
+      <Text x={345} y={484} size={22} center bold>Context Encoder</Text>
+      <g className='arch-detail' data-detail='2'><Text x={345} y={503} size={15} tone='muted' center>Masked sparse CNN</Text></g>
+    </Box>
+    <Box x={482} y={374} w={157} h={48} tone='blue'>
+      <Text x={560} y={402} size={24} center>选遮盖位置</Text>
+    </Box>
+    <Strip x={660} y={397} w={99} h={18} />
+    <Eq x={669} y={362} w={79} h={26} tex='Z_T' size={24} tone='blue' />
+    <Eq x={470} y={451} w={67} h={30} tex='F_C' size={23} tone='blue' />
+    <Wire id={id} d={lines.classCondition} tone='teal' /><Wire id={id} d={lines.positionCondition} tone='teal' />
+    <Box x={431} y={555} w={58} h={36} tone='teal'><Eq x={431} y={551} w={58} tex='c_k' size={24} tone='teal' /></Box>
+    <Box x={492} y={555} w={58} h={36} tone='teal'><Eq x={492} y={551} w={58} tex='p_T' size={24} tone='teal' /></Box>
+    <g className='arch-detail' data-detail='2'>
+      <Text x={414} y={548} size={16} tone='teal'>类别与位置嵌入</Text>
+      <Text x={253} y={556} size={20} bold>训练条件</Text>
+      <Text x={253} y={583} size={17} tone='red'>正确 / 同品牌困难错配</Text>
+      <Wire id={id} d='M407 574H431' kind='training' />
+    </g>
+    <Box x={558} y={449} w={190} h={86} tone='blue'>
+      <Text x={653} y={477} size={25} center bold>RF Predictor</Text>
+      <g className='arch-summary'><Text x={653} y={509} size={20} tone='blue' center>条件融合</Text></g>
+      <g className='arch-detail' data-detail='2'>
+        <path d='M578 486H728M578 503H728M578 520H728' stroke={colors.blue} opacity='.20' />
+        <Text x={653} y={499} size={13} tone='teal' center>Conditional fusion</Text>
+        <Text x={653} y={516} size={13} tone='blue' center>DW Conv + BN + ReLU</Text>
+        <Text x={653} y={532} size={13} tone='blue' center>MLP projection</Text>
+      </g>
+    </Box>
+    <Eq x={810} y={400} w={81} h={39} tex={String.raw`\hat Z_T^{(k)}`} size={26} tone='blue' />
+    <g className='arch-detail' data-detail='2'><Text x={657} y={427} size={18} tone='blue'>同位对齐 · 同序</Text></g>
+    <Wire id={id} d='M885 452H915V528H885M885 485H915' tone='blue' arrow={false} />
+    {candidates.map(({ label, predictionY }, i) => <g key={label}>
+      <Wire id={id} d={predictionRoute(predictionY)} tone='blue' />
+      <g {...cue(2, predictionAt(i) + 185)}>
+        <Text x={800} y={predictionY + 6} size={18} tone='blue' end>{label}</Text>
+        <Strip x={812} y={predictionY} w={75} h={16} variant={i} />
+      </g>
+    </g>)}
+    <Text x={849} y={513} size={23} tone='blue' center>⋮</Text>
+    <g className='arch-detail' data-detail='2'>
+      <Wire id={id} d='M755 406V548H778V558' kind='training' />
+      <Wire id={id} d='M850 536V558' kind='training' />
+      <Box x={733} y={558} w={179} h={39} tone='red'>
+        <Eq x={733} y={556} w={179} tex={String.raw`\mathcal L_{\mathrm{pred}}+\lambda_m\mathcal L_{\mathrm{mis}}`} size={22} tone='red' />
+      </Box>
+    </g>
   </g>;
 }
+
+const signed = ['#8bb4df', '#eef0f3', '#e2a1ae'];
+const sigmoid = ['#7954ad', '#b9a6d8', '#e7dff2'];
+const signLabels = ['−', '0', '+'];
+
+function matrixCell(x: number, y: number, index: number): Point {
+  return [x + (index % 3 - 1) * 22, y + (Math.floor(index / 3) - .5) * 18];
+}
+
+function stripCell(x: number, index: number): Point {
+  return [x + (index - 2.5) * 14, flatY];
+}
+
+function Tile({ sign, kind }: { sign: number; kind: 'signed' | 'sigmoid' | 'flat' }) {
+  const flat = kind === 'flat';
+  const w = flat ? 12 : 20;
+  const h = flat ? 14 : 16;
+  return <g>
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} rx='2' fill={(kind === 'signed' ? signed : sigmoid)[sign + 1]} stroke={colors.purple} strokeOpacity='.36' strokeWidth='1' />
+    {kind === 'signed' && <Text x={0} y={4} size={12} center bold>{signLabels[sign + 1]}</Text>}
+  </g>;
+}
+
 function Residuals({ id }: { id: string }) {
-  const ys = [150, 285, 420];
   return <g>
-    <M x={0} y={0} w={425} h={60} tex="\Delta_k=\hat Z_T^{(k)}-Z_T" size={34} /><M x={427} y={0} w={239} h={60} tex="q_k=\sigma(-\Delta_k/T)" size={29} />
-    <T x={744} y={40} size={27} anchor="middle">Flatten</T><M x={879} y={0} w={437} h={60} tex="q'_k=G_\eta(\operatorname{Flatten}(q_k))" size={29} color={C.purple} /><M x={1341} y={0} w={405} h={62} tex="h=[z_f;q'_1;\ldots;q'_K]" size={31} />
-    <T x={0} y={90} size={23} fill={C.muted}>同一 Z_T · 相同目标位置</T><T x={524} y={90} size={23} anchor="middle" fill={C.purple}>逐元素 · (0,1)</T><T x={745} y={90} size={23} anchor="middle" fill={C.muted}>每候选完整展平</T><T x={1027} y={90} size={25} anchor="middle" fill={C.purple}>共享参数 η</T>
-    <Box x={926} y={111} w={202} h={377} color={C.purple} />
-    {ys.map((y, i) => <g key={y}>
-      <M x={0} y={y - 8} w={202} h={66} tex={`\\hat Z_T^{(${i === 2 ? 'K' : i + 1})}-Z_T`} size={30} /><Wire d={`M205 ${y + 32}H230`} id={id} color={C.purple} /><Matrix x={236} y={y} w={143} h={64} candidate={i} /><Wire d={`M382 ${y + 32}H444`} id={id} color={C.purple} />
-      <Matrix x={451} y={y} w={143} h={64} candidate={i} q /><Wire d={`M598 ${y + 32}H669`} id={id} color={C.purple} /><Flattened x={676} y={y + 18} candidate={i} />
-      <Wire d={`M825 ${y + 32}H943`} id={id} color={C.purple} /><path d={`M946 ${y + 32}h162`} stroke={C.purple} strokeWidth="2" />
-      {[0, 1, 2, 3, 4].map(j => <path key={j} d={`M${961 + j * 29} ${y + 9}v46`} stroke={C.purple} strokeWidth={j === 2 ? 3 : 1.5} strokeOpacity={.25 + j * .09} />)}
-      <Wire d={`M1110 ${y + 32}H1183`} id={id} color={C.purple} /><Tokens x={1190} y={y + 17} w={88} h={27} n={4} color={C.purple} /><M x={1192} y={y - 34} w={85} h={40} tex={`q'_{${i === 2 ? 'K' : i + 1}}`} size={28} color={C.purple} />
-      <Wire d={`M1280 ${y + 32}H${1310 + i * 17}V${206 + i * 57}H1420`} id={id} color={C.purple} />
+    <Heading x={987} y={120} index={3}>全类别残差</Heading>
+    <Text x={1360} y={118} size={19} tone='purple' end>矩阵示意</Text>
+    <Box x={985} y={132} w={376} h={48} tone='purple'>
+      <Eq x={986} y={132} w={371} h={46} tex={String.raw`\Delta_k=\hat Z_T^{(k)}-Z_T`} size={32} />
+    </Box>
+    {candidates.map((c, i) => <g key={c.label}>
+      <Wire id={id} d={`M${c.x} 180V189`} tone='purple' />
+      <Wire id={id} d={`M${c.x} 225V232M${c.x} 266V268`} tone='purple' arrow={false} />
+      <Wire id={id} d={`M${c.x} 304V333`} tone='purple' />
+      <Eq x={c.x + 32} y={186} w={49} h={40} tex={`\\Delta_${c.label}`} size={21} tone='purple' />
+      <Eq x={c.x + 32} y={265} w={49} h={40} tex={`q_${c.label}`} size={21} tone='purple' />
+      {c.signs.map((sign, j) => {
+        const [dx, dy] = matrixCell(c.x, deltaY, j);
+        const [qx, qy] = matrixCell(c.x, sigmoidY, j);
+        const [fx, fy] = stripCell(c.x, j);
+        const start = deltaAt(i);
+        return <g key={j}>
+          <g {...cue(3, start + j * 8)} transform={`translate(${dx} ${dy})`}><Tile sign={sign} kind='signed' /></g>
+          <g {...cue(3, start + 245 + j * 15)} transform={`translate(${qx} ${qy})`}><Tile sign={sign} kind='sigmoid' /></g>
+          <g {...cue(3, start + 470 + j * 12)} transform={`translate(${fx} ${fy})`}><Tile sign={sign} kind='flat' /></g>
+        </g>;
+      })}
+      <Wire id={id} d={projectIn(c.x)} tone='purple' />
+      <Wire id={id} d={projectOut(c.x)} tone='purple' />
+      <g {...cue(3, projectionAt(i) + 190)}><Strip x={c.x - 29} y={projectedY} w={60} h={15} tone='purple' variant={i} /></g>
+      <Eq x={c.x + 30} y={421} w={43} h={32} tex={`q'_${c.label}`} size={20} tone='purple' />
+      <Wire id={id} d={joinSlot(c)} tone='purple' />
     </g>)}
-    <T x={306} y={264} size={28} anchor="middle" fill={C.muted}>⋮</T><T x={306} y={399} size={28} anchor="middle" fill={C.muted}>⋮</T>
-    <Wire d="M1410 82H1557V115" id={id} color={C.purple} /><M x={1303} y={55} w={113} h={48} tex="z_f" size={33} color={C.purple} />
-    {[{ y: 119, tex: 'z_f', color: C.teal }, { y: 177, tex: "q'_1", color: C.purple }, { y: 234, tex: "q'_2", color: C.purple }, { y: 291, tex: "\\ldots\\ ;\\ q'_K", color: C.purple }].map(slot => <Box key={slot.y} x={1424} y={slot.y} w={268} h={48} color={slot.color}><M x={1430} y={slot.y - 2} w={110} h={48} tex={slot.tex} size={27} /><Tokens x={1550} y={slot.y + 10} w={117} n={4} h={23} color={slot.color} /></Box>)}
-    <T x={1557} y={368} size={22} anchor="middle" fill={C.muted}>固定顺序 · 全部已知类别</T><Wire d="M1557 375V395" id={id} color={C.purple} />
-    <Box x={1424} y={401} w={268} h={63} color={C.purple}><M x={1424} y={405} w={268} h={55} tex="\tilde h=F_\omega(h)" size={36} /></Box>
-    <Wire d="M1557 466V494H1721" id={id} color={C.purple} /><T x={1650} y={529} size={24} anchor="middle" fill={C.gold}>→ 04 互反评分</T>
-    <rect x={236} y={499} width={12} height={12} fill="#427dc1" /><T x={254} y={513} size={21}>−</T><rect x={280} y={499} width={12} height={12} fill="#e6e7ed" /><T x={298} y={513} size={21}>0</T><rect x={324} y={499} width={12} height={12} fill="#ce7d84" /><T x={342} y={513} size={21}>+</T><M x={416} y={492} w={600} h={42} tex="q(-a)>\tfrac12>q(a),\quad a>0,\ T>0" size={28} /><T x={1040} y={522} size={21} fill={C.muted}>公式性质</T>
+    <Box x={985} y={232} w={376} h={34} tone='purple'>
+      <Eq x={987} y={229} w={369} tex={String.raw`q_k=\sigma(-\Delta_k/T)`} size={28} />
+    </Box>
+    <Text x={1221} y={217} size={23} tone='purple' center>…</Text>
+    <Text x={1221} y={295} size={23} tone='purple' center>…</Text>
+    <Text x={1221} y={330} size={19} tone='purple' center>Flatten</Text>
+    <Text x={1221} y={350} size={23} tone='purple' center>…</Text>
+    <Text x={1018} y={401} size={23} tone='purple' center>共享</Text>
+    <Box x={1094} y={373} w={152} h={38} tone='purple'>
+      <path d='M1104 380v23m5-23v23m122-23v23m5-23v23' stroke={colors.purple} strokeOpacity='.4' />
+      <Eq x={1095} y={371} w={150} tex={String.raw`G_\eta`} size={32} tone='purple' />
+    </Box>
+    <g className='arch-detail' data-detail='3'>
+      <Text x={1358} y={399} size={17} tone='purple' end>同一组参数 η</Text>
+    </g>
+    <Box x={985} y={472} w={375} h={60} tone='purple'>
+      {[
+        { x: 1020, tex: 'z_f', at: 1625 },
+        { x: 1089, tex: "q'_1", at: concatenateAt(0) + 150 },
+        { x: 1166, tex: "q'_2", at: concatenateAt(1) + 150 },
+        { x: 1237, tex: String.raw`\ldots`, at: 2050 },
+        { x: 1311, tex: "q'_K", at: concatenateAt(2) + 150 },
+      ].map(({ x, tex, at }) => <g key={tex}>
+        <rect x={x - 24} y='476' width='48' height='24' rx='4' fill='#fcfbfe' stroke='#ad99c9' />
+        <g {...cue(3, at)}><Eq x={x - 23} y={473} w={46} h={30} tex={tex} size={19} tone='purple' /></g>
+      </g>)}
+      <Eq x={987} y={501} w={368} h={31} tex={String.raw`h=[z_f;q'_1;\ldots;q'_K]`} size={26} />
+    </Box>
+    <Wire id={id} d='M1170 532V549' tone='purple' />
+    <Box x={1032} y={549} w={276} h={39} tone='purple'>
+      <g {...cue(3, 2340)}><Eq x={1032} y={547} w={276} tex={String.raw`\tilde h=F_\omega(h)`} size={31} /></g>
+    </Box>
   </g>;
 }
-function ConceptSpace({ x, y, w, h, compact = false }: { x: number; y: number; w: number; h: number; compact?: boolean }) {
-  const clusters = [[.19, .34, C.teal], [.75, .3, C.blue], [.45, .75, C.muted]] as const;
+
+function ConceptSpace() {
   return <g>
-    <path d={`M${x} ${y + h}H${x + w}M${x} ${y + h}V${y}`} stroke="#b9c6ce" fill="none" strokeWidth="1.3" />
-    {!compact && <g>{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${x + (i + 1) * w / 10} ${y}v${h}`} stroke="#d9e1e5" strokeWidth=".75" />)}{Array.from({ length: 5 }, (_, i) => <path key={i} d={`M${x} ${y + (i + 1) * h / 6}h${w}`} stroke="#d9e1e5" strokeWidth=".75" />)}</g>}
-    {clusters.map(([a, b, color], c) => <g key={color}>
-      {[1, 1.45, 1.9].map(s => <ellipse key={s} cx={x + a * w} cy={y + b * h} rx={w * .055 * s} ry={h * .1 * s} fill="none" stroke={color} strokeOpacity=".15" strokeWidth="1" transform={`rotate(${c * 23 - 15} ${x + a * w} ${y + b * h})`} />)}
-      {Array.from({ length: compact ? 5 : 13 }, (_, i) => <circle key={i} cx={x + (a + Math.cos(i * 2.4 + c) * (.025 + i % 3 * .016)) * w} cy={y + (b + Math.sin(i * 2.4) * (.035 + i % 4 * .022)) * h} r={compact ? 3.6 : 5.3} fill={color} fillOpacity={.5 + i % 3 * .2} />)}
+    <rect x='1432' y='132' width='304' height='80' rx='5' fill='#f5eee5' />
+    <Text x={1441} y={153} size={18} tone='gold'>概念投影 · 原理示意</Text>
+    {[[1471, 174, 'teal'], [1706, 173, 'blue']] .map(([x, y, tone]) => <g key={tone} fill={colors[tone as Tone]}>
+      {[[0, 0], [11, -8], [15, 8], [26, 1]].map(([dx, dy], i) => <circle key={i} cx={Number(x) + dx} cy={Number(y) + dy} r='3.4' />)}
     </g>)}
-    {[[.4, .22], [.79, .68], [.24, .78]].map(([a, b], i) => <g key={a}><path d={`M${x + a * w} ${y + b * h - (compact ? 8 : 13)}l${compact ? 8 : 13} ${compact ? 15 : 25}h-${compact ? 16 : 26}z`} fill={C.gold} />{!compact && <T x={x + a * w + 21} y={y + b * h + 10} size={25} fill={C.gold}>{i === 2 ? 'r_K' : `r_${i + 1}`}</T>}</g>)}
-    {!compact && <g>{[[.2, .34], [.84, .84]].map(([a, b]) => <g key={a}><circle cx={x + a * w} cy={y + b * h} r={11} fill="none" stroke={C.red} strokeWidth="2" /><path d={`M${x + a * w - 4} ${y + b * h - 4}l8 8m0-8-8 8`} stroke={C.red} strokeWidth="2" /></g>)}<T x={x + .13 * w} y={y + .17 * h} size={23} fill={C.red}>未知可与已知重叠</T></g>}
+    <g fill={colors.gold}>
+      <path d='M1538 169l6 11h-12zM1611 183l6 11h-12zM1665 159l6 11h-12z' />
+    </g>
+    <g stroke={colors.red} fill='none' strokeWidth='1.5'><circle cx='1492' cy='178' r='6.1' /><circle cx='1652' cy='195' r='6.1' /></g>
+    <g {...cue(4, 860)}>
+      <path d='M1460 191l6 6-6 6-6-6z' fill={colors.purple} />
+      <Eq x={1475} y={182} w={35} h={30} tex={String.raw`\tilde h`} tone='purple' size={23} />
+    </g>
+    <g className='arch-detail' data-detail='4'><Text x={1727} y={203} size={16} tone='muted' end>三角：互反点 · 空心：未知</Text></g>
   </g>;
 }
-function ScoreBars({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  return <g>{[.52, .88, .47, .66].map((v, i) => <g key={i}><rect x={x + i * w / 4 + 8} y={y + h * (1 - v)} width={w / 4 - 30} height={h * v} fill={i === 1 ? C.gold : '#b7c6d2'} /><T x={x + i * w / 4 + w / 8 - 7} y={y + h + 25} size={19} anchor="middle" fill={C.muted}>{['s₁', 's₂', '…', 's_K'][i]}</T></g>)}</g>;
-}
+
+const scores = [
+  { label: '1', x: 1480, height: 19 },
+  { label: '2', x: 1561, height: 38 },
+  { label: 'K', x: 1691, height: 27 },
+];
+
 function Geometry({ id }: { id: string }) {
   return <g>
-    <T x={0} y={25} size={23} fill={C.gold} weight={600}>04 / RECIPROCAL GEOMETRY</T><T x={0} y={107} size={25} fill={C.purple}>来自全类联合表征</T>
-    <M x={0} y={133} w={267} h={65} tex="[z_f;q'_1;\ldots;q'_K]" size={29} /><Wire d="M131 202V236" id={id} color={C.purple} />
-    <Box x={50} y={244} w={163} h={68} color={C.purple}><M x={50} y={250} w={163} tex="F_\omega" size={37} /></Box><Wire d="M131 314V352" id={id} color={C.purple} /><M x={85} y={354} w={93} h={63} tex="\tilde h" size={43} />
-    <Wire d="M182 385H274V278H647" id={id} color={C.purple} /><T x={307} y={56} size={26}>类别外建模 · 概念投影</T><ConceptSpace x={310} y={83} w={671} h={374} />
-    <path d="M675 278l10-10 10 10-10 10z" fill={C.purple} stroke={C.ink} strokeWidth="1.3" /><M x={700} y={249} w={80} h={55} tex="\tilde h" size={37} />
-    <Wire d="M698 278H1012V112H1111" id={id} color={C.purple} /><T x={323} y={503} size={24} fill={C.muted}>三角：互反点　圆点：示意特征　⊗：未知</T>
-    <T x={1120} y={28} size={23} fill={C.gold}>同一 h̃</T><Tokens x={1428} y={6} w={168} n={6} h={24} color={C.gold} /><M x={1603} y={0} w={90} h={47} tex="r_k" size={29} color={C.gold} /><Wire d="M1510 37V66" id={id} color={C.gold} />
-    <Box x={1117} y={69} w={610} h={85} color={C.gold}><M x={1117} y={82} w={610} h={61} tex="s_k=S(\tilde h,r_k)" size={42} /></Box>
-    <Wire d="M1685 155V175" id={id} kind="train" /><M x={1631} y={176} w={106} h={36} tex="\mathcal L_{\rm rec}" size={28} color={C.red} /><T x={1120} y={195} size={25} fill={C.muted}>S 与 L_rec 的具体形式待定</T>
-    <ScoreBars x={1145} y={218} w={560} h={51} /><M x={1120} y={300} w={610} h={61} tex="k^*=\arg\max_k s_k" size={38} /><Wire d="M1420 361V378" id={id} color={C.gold} />
-    <path d="M1420 379l224 47-224 47-224-47z" fill={C.gold} fillOpacity=".035" stroke={C.gold} strokeWidth="1.8" /><M x={1240} y={397} w={360} h={55} tex="s_{k^*}\ge\tau_{k^*}\,?" size={37} />
-    <Wire d="M1195 426H1137V510H1180" id={id} color={C.teal} /><Wire d="M1645 426H1734V510H1696" id={id} color={C.red} /><T x={1146} y={483} size={23} fill={C.teal}>≥ · 接受</T><T x={1617} y={483} size={23} fill={C.red}>&lt; · 拒识</T><T x={1188} y={520} size={27} fill={C.teal}>Known · 型号 k*</T><T x={1496} y={520} size={27} fill={C.red}>Unknown</T>
+    <Heading x={1433} y={120} index={4}>互反几何与拒识</Heading>
+    <ConceptSpace />
+    <Eq x={1648} y={209} w={64} h={34} tex='r_k' size={25} tone='gold' />
+    <Wire id={id} d={lines.references} tone='gold' />
+    <Eq x={1530} y={209} w={91} h={31} tex={String.raw`\mathcal L_{\mathrm{rec}}`} size={21} tone='red' />
+    <Wire id={id} d='M1575 252V239' kind='training' />
+    <Box x={1432} y={252} w={304} h={45} tone='gold'>
+      <Eq x={1432} y={252} w={304} h={45} tex={String.raw`s_k=S(\tilde h,r_k)`} size={31} />
+    </Box>
+    <Wire id={id} d='M1584 297V313' tone='gold' />
+    <Text x={1439} y={320} size={18} tone='gold'>评分示意</Text>
+    <path d='M1444 362H1725' stroke='#a6b5c0' />
+    {scores.map(({ label, x, height: barHeight }, i) => <g key={label}>
+      <g transform={`translate(${x} 362)`}><g {...cue(4, 880 + i * 65, 145)} data-arch-effect='grow'>
+        <rect x='-19' y={-barHeight} width='38' height={barHeight} rx='2.5' fill={i === 1 ? colors.gold : '#9aabb8'} />
+      </g></g>
+      <Eq x={x - 28} y={359} w={56} h={30} tex={`s_${label}`} size={20} tone={i === 1 ? 'gold' : 'muted'} />
+    </g>)}
+    <Text x={1626} y={357} size={23} tone='muted' center>…</Text>
+    <path d='M1480 383V390H1691V383M1561 383V390' fill='none' stroke={colors.gold} strokeWidth='1.3' />
+    <Wire id={id} d='M1584 390V398' tone='gold' />
+    <Box x={1460} y={398} w={248} h={40} tone='gold'>
+      <g {...cue(4, 1315)}><Eq x={1460} y={396} w={248} tex={String.raw`k^*=\arg\max_k s_k`} size={29} /></g>
+    </Box>
+    <Wire id={id} d={lines.winnerScore} tone='gold' />
+    <path d='M1584 454l100 29-100 31-100-31z' fill='#faf1e6' stroke={colors.gold} strokeWidth='1.5' />
+    <Eq x={1492} y={462} w={184} h={39} tex={String.raw`s_{k^*}\ge\tau_{k^*}\,?`} size={25} />
+    <g {...cue(4, 1340)}>
+      <Box x={1697} y={467} w={44} h={32} tone='gold'>
+        <Eq x={1697} y={464} w={44} h={36} tex={String.raw`\tau_{k^*}`} size={20} tone='gold' />
+      </Box>
+      <Wire id={id} d={lines.threshold} tone='gold' />
+    </g>
+    <Wire id={id} d={lines.accept} tone='green' /><Wire id={id} d={lines.reject} tone='red' />
+    <Text x={1462} y={533} size={21} tone='green'>≥</Text>
+    <Text x={1670} y={533} size={21} tone='red'>&lt;</Text>
+    <Box x={1434} y={548} w={147} h={41} tone='green'><Text x={1508} y={575} size={23} tone='green' center bold>接受型号 k*</Text></Box>
+    <Box x={1586} y={548} w={149} h={41} tone='red'><Text x={1660} y={575} size={22} tone='red' center bold>Unknown 拒识</Text></Box>
+    <g className='arch-detail' data-detail='4' {...cue(4, 1770)}>
+      <path d='M1591 588H1730' stroke={colors.red} strokeWidth='4' strokeLinecap='round' />
+    </g>
   </g>;
 }
-function MiniMap({ step }: { step: number }) {
-  return <svg className="arch-minimap" viewBox="0 0 300 102" aria-label={`全局定位：${steps[step]}`}>
-    <g fill="none" stroke="#bac7d0" strokeWidth="1.5"><path d="M10 51h25m91-27h24m-24 53h24m66-26h25" /><rect x="35" y="8" width="91" height="35" /><rect x="35" y="60" width="91" height="35" /><rect x="150" y="8" width="66" height="87" /><rect x="241" y="8" width="56" height="87" /></g>
-    {[[35, 8, 91, 35, C.teal], [35, 60, 91, 35, C.blue], [150, 8, 66, 87, C.purple], [241, 8, 56, 87, C.gold]].map(([x, y, w, h, color], i) => <g key={i}><rect x={x} y={y} width={w} height={h} fill={String(color)} fillOpacity={step === i + 1 ? .16 : .035} stroke={step === i + 1 ? String(color) : 'none'} strokeWidth="2.5" /><T x={Number(x) + Number(w) / 2} y={Number(y) + Number(h) / 2 + 7} size={19} anchor="middle" fill={step === i + 1 ? String(color) : C.muted}>{String(i + 1).padStart(2, '0')}</T></g>)}
+
+function Flight({ step, at, duration, path, tone, cell }: {
+  step: number; at: number; duration: number; path: string; tone: Tone;
+  cell?: { sign: number; move: 'sigmoid' | 'flatten' };
+}) {
+  return <g {...cue(step, at, duration)} data-arch-effect='flight' data-arch-cell={cell?.move} visibility='hidden' aria-hidden='true'>
+    <path d={path} fill='none' stroke='none' />
+    <g>
+      {cell ? <>
+        {cell.move === 'sigmoid' && <g className='arch-delta-face'><Tile sign={cell.sign} kind='signed' /></g>}
+        <g className={cell.move === 'sigmoid' ? 'arch-sigmoid-face' : undefined}><Tile sign={cell.sign} kind='sigmoid' /></g>
+      </> : <path d='M0-5l7 5-7 5h-7v-10z' fill={colors[tone]} stroke='#fff' strokeWidth='1.2' />}
+    </g>
+  </g>;
+}
+
+function Trajectories() {
+  return <g className='arch-trajectories'>
+    <Flight step={0} at={250} duration={340} path={lines.hierarchy[1]} tone='teal' />
+    <Flight step={0} at={250} duration={340} path={lines.target} tone='blue' />
+    {lanes.map(({ y, name }, i) => <g key={name}>
+      <Flight step={1} at={255 + i * 42} duration={200} path={lines.hierarchy[i]} tone='teal' />
+      <Flight step={1} at={455 + i * 42} duration={165} path={`M254 ${y}H578`} tone='teal' />
+    </g>)}
+    <Flight step={1} at={707} duration={220} path='M649 167H663V114H805' tone='teal' />
+    <Flight step={1} at={707} duration={220} path='M649 167H663V207H815' tone='purple' />
+    <Flight step={1} at={927} duration={108} path='M815 207V65H935' tone='purple' />
+    <Flight step={2} at={300} duration={230} path={lines.target} tone='blue' />
+    <Flight step={2} at={306} duration={195} path={`${lines.masking}V392V425`} tone='blue' />
+    <Flight step={2} at={501} duration={125} path={lines.context} tone='blue' />
+    <Flight step={2} at={530} duration={200} path='M442 397H756' tone='blue' />
+    <Flight step={2} at={620} duration={115} path={lines.contextFeature} tone='blue' />
+    <Flight step={2} at={590} duration={145} path={lines.classCondition} tone='teal' />
+    <Flight step={2} at={590} duration={145} path={lines.positionCondition} tone='teal' />
+    <Flight step={3} at={350} duration={270} path={lines.targetToResidual} tone='blue' />
+    {candidates.map((c, i) => <g key={c.label}>
+      <Flight step={2} at={predictionAt(i)} duration={185} path={predictionRoute(c.predictionY)} tone='blue' />
+      <Flight step={3} at={520 + i * 120} duration={285} path={residualRoute(c.predictionY)} tone='blue' />
+      {c.signs.map((sign, j) => {
+        const [dx, dy] = matrixCell(c.x, deltaY, j);
+        const [qx, qy] = matrixCell(c.x, sigmoidY, j);
+        const [fx, fy] = stripCell(c.x, j);
+        return <g key={j}>
+          <Flight step={3} at={deltaAt(i) + 85 + j * 15} duration={160} path={`M${dx} ${dy}L${qx} ${qy}`} tone='purple' cell={{ sign, move: 'sigmoid' }} />
+          <Flight step={3} at={deltaAt(i) + 310 + j * 12} duration={160} path={`M${qx} ${qy}C${qx} ${qy + 26} ${fx} ${fy - 19} ${fx} ${fy}`} tone='purple' cell={{ sign, move: 'flatten' }} />
+        </g>;
+      })}
+      <Flight step={3} at={projectionAt(i)} duration={190} path={`${projectIn(c.x)}V411${projectOut(c.x).replace(`M${sharedX} 411`, '')}`} tone='purple' />
+      <Flight step={3} at={concatenateAt(i)} duration={150} path={joinSlot(c)} tone='purple' />
+    </g>)}
+    <Flight step={3} at={1460} duration={165} path='M961 362V488H996' tone='purple' />
+    <Flight step={3} at={2220} duration={120} path='M1170 532V549' tone='purple' />
+    <Flight step={3} at={2340} duration={140} path='M1308 568H1400V532' tone='purple' />
+    <Flight step={4} at={320} duration={420} path={lines.joint} tone='purple' />
+    <Flight step={4} at={720} duration={140} path={lines.concept} tone='purple' />
+    <Flight step={4} at={747} duration={130} path={lines.references} tone='gold' />
+    <Flight step={4} at={1175} duration={140} path={lines.winner} tone='gold' />
+    <Flight step={4} at={1350} duration={180} path={lines.winnerScore} tone='gold' />
+    <Flight step={4} at={1390} duration={140} path={lines.threshold} tone='gold' />
+    <Flight step={4} at={1530} duration={240} path={lines.reject} tone='red' />
+  </g>;
+}
+
+function World({ id, focus }: { id: string; focus: number }) {
+  return <>
+    {frames.map(({ x, y, w, h, tone }, i) => <g key={tone}>
+      <rect x={x} y={y} width={w} height={h} rx='12' fill={colors[tone]} fillOpacity={focus === i ? '.055' : '.030'} stroke={colors[tone]} strokeOpacity={focus === i ? '.57' : '.26'} strokeWidth='1.65' />
+      <path d={`M${x + 15} ${y}h${w - 30}`} stroke={colors[tone]} strokeOpacity={focus === i || !focus ? '.72' : '.26'} strokeWidth='3' />
+    </g>)}
+    <Wire id={id} d={lines.target} tone='blue' /><Wire id={id} d={lines.context} tone='blue' />
+    {lines.hierarchy.map(d => <Wire key={d} id={id} d={d} tone='teal' />)}
+    <circle cx='214' cy='260' r='3.7' fill={colors.teal} />
+    <Wire id={id} d={lines.fineFeature} tone='purple' />
+    <path d='M956 150h10m-10 24h10' stroke='#f7f9fb' strokeWidth='8' />
+    <Wire id={id} d={lines.targetToResidual} tone='blue' />
+    <Wire id={id} d={lines.predictionsToResidual} tone='blue' />
+    <Wire id={id} d={lines.joint} tone='purple' />
+    <g className='arch-region' data-muted={focus > 2}><Input id={id} /></g>
+    <g className='arch-region' data-muted={focus !== 0 && focus !== 1}><Hierarchical id={id} /></g>
+    <g className='arch-region' data-muted={focus !== 0 && focus !== 2}><Predictive id={id} /></g>
+    <g className='arch-region' data-muted={focus !== 0 && focus !== 3}><Residuals id={id} /></g>
+    <g className='arch-region' data-muted={focus !== 0 && focus !== 4}><Geometry id={id} /></g>
+    <g className='arch-detail' data-detail='4'>
+      <Wire id={id} d={lines.concept} tone='purple' />
+      <circle cx='1400' cy='274' r='3.7' fill={colors.purple} />
+    </g>
+    <Trajectories />
+  </>;
+}
+
+function bounds(shot: Shot) {
+  const w = width / shot.zoom;
+  const h = height / shot.zoom;
+  return { x: shot.x - w / 2, y: shot.y - h / 2, w, h };
+}
+
+function viewBox(shot: Shot) {
+  const { x, y, w, h } = bounds(shot);
+  return `${x} ${y} ${w} ${h}`;
+}
+
+function MiniMap({ focus, viewportRef, initial }: {
+  focus: number; viewportRef: { current: SVGRectElement | null }; initial: Shot;
+}) {
+  const area = bounds(initial);
+  return <svg className='arch-minimap' viewBox={`0 0 ${width} ${height}`} role='img' aria-label={`全图取景范围，当前焦点为${steps[focus]}`}>
+    <path d='M190 250h44m-44 204h44m689-258h48m-48 246h48m401-110h44' fill='none' stroke='#8194a4' strokeWidth='9' />
+    {frames.map(({ x, y, w, h, tone }, i) => <g key={tone}>
+      <rect x={x} y={y} width={w} height={h} rx='24' fill={colors[tone]} fillOpacity={focus === i ? '.27' : '.11'} stroke={colors[tone]} strokeOpacity='.62' strokeWidth='9' />
+      <Text x={x + w / 2} y={y + h / 2 + 32} size={95} tone={tone} center bold>{i ? `0${i}` : 'X'}</Text>
+    </g>)}
+    <rect ref={viewportRef} x={area.x} y={area.y} width={area.w} height={area.h} rx='20' fill='none' stroke={colors.ink} strokeWidth='13' />
   </svg>;
 }
+
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+// Each track starts from a complete SVG. The elapsed time only changes the way it is revealed.
+function prepareTracks(svg: SVGSVGElement, focus: number) {
+  const elements = svg.querySelectorAll<SVGGElement>(`[data-arch-cue='${focus}']`);
+  const tracks = Array.from(elements, element => {
+    const start = Number(element.dataset.archAt);
+    const duration = Number(element.dataset.archDuration);
+    const effect = element.dataset.archEffect;
+    if (effect === 'flight') {
+      const path = element.firstElementChild as SVGPathElement;
+      const packet = element.lastElementChild as SVGGElement;
+      const length = path.getTotalLength();
+      return (elapsed: number) => {
+        const moving = elapsed >= start && elapsed < start + duration;
+        element.setAttribute('visibility', moving ? 'visible' : 'hidden');
+        if (!moving) return;
+        const t = clamp((elapsed - start) / duration);
+        const { x, y } = path.getPointAtLength(length * t);
+        const flatten = element.dataset.archCell === 'flatten';
+        const scale = flatten ? ` scale(${1 - .4 * t} ${1 - .125 * t})` : '';
+        packet.setAttribute('transform', `translate(${x} ${y})${scale}`);
+        element.toggleAttribute('data-arch-converted', t >= .55);
+      };
+    }
+    if (effect === 'grow') {
+      return (elapsed: number) => {
+        const t = clamp((elapsed - start) / duration);
+        element.setAttribute('transform', `scale(1 ${t})`);
+      };
+    }
+    return (elapsed: number) => {
+      if (elapsed < start) element.setAttribute('visibility', 'hidden');
+      else element.removeAttribute('visibility');
+    };
+  });
+  return (elapsed: number) => tracks.forEach(render => render(elapsed));
+}
+
 export default function Architecture({ step, replayKey }: ChapterProps) {
-  const focus = Math.max(0, Math.min(4, Math.trunc(step)));
+  const focus = Number.isFinite(step) ? Math.max(0, Math.min(4, Math.trunc(step))) : 0;
   const id = `architecture-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const camera = useRef<SVGSVGElement>(null);
-  const cameraX = useRef(focus * 1900);
-  // Semantic zoom: each atlas region expands the same scientific relationships.
-  // Animate only the local SVG camera, without rerendering sampled cells per frame.
-  // Direct URL entry starts at its destination; rapid steps interrupt the old move.
+  const section = useRef<HTMLElement>(null);
+  const map = useRef<SVGSVGElement>(null);
+  const locator = useRef<SVGRectElement>(null);
+  const initial = useRef(shots[focus]);
+  const rendered = useRef(initial.current);
+  const previous = useRef({ focus, replayKey });
+  const skip = useRef<(() => void) | null>(null);
+
   useLayoutEffect(() => {
-    const svg = camera.current;
-    if (!svg) return;
-    const from = cameraX.current, to = focus * 1900;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) {
-      cameraX.current = to;
-      svg.setAttribute('viewBox', `${to} 0 1760 540`);
+    const root = section.current;
+    const svg = map.current;
+    if (!root || !svg) return;
+    const from = rendered.current;
+    const destination = shots[focus];
+    const changed = previous.current.focus !== focus || previous.current.replayKey !== replayKey;
+    previous.current = { focus, replayKey };
+
+    function place(shot: Shot) {
+      rendered.current = shot;
+      svg?.setAttribute('viewBox', viewBox(shot));
+      const frame = locator.current;
+      if (frame) {
+        const next = bounds(shot);
+        frame.setAttribute('x', String(next.x));
+        frame.setAttribute('y', String(next.y));
+        frame.setAttribute('width', String(next.w));
+        frame.setAttribute('height', String(next.h));
+      }
+    }
+
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!changed || preference.matches) {
+      place(destination);
       return;
     }
-    svg.setAttribute('viewBox', `${from} 0 1760 540`);
-    const start = performance.now();
+
+    const draw = prepareTracks(svg, focus);
+    const began = performance.now();
     let frame = 0;
-    const move = (now: number) => {
-      const t = Math.min(1, (now - start) / 400);
-      cameraX.current = from + (to - from) * (1 - (1 - t) ** 3);
-      svg.setAttribute('viewBox', `${cameraX.current} 0 1760 540`);
-      if (t < 1) frame = requestAnimationFrame(move);
-    };
-    frame = requestAnimationFrame(move);
-    return () => cancelAnimationFrame(frame);
+    let live = true;
+
+    function release() {
+      if (!live) return;
+      live = false;
+      cancelAnimationFrame(frame);
+      preference.removeEventListener('change', onPreferenceChange);
+      draw(Infinity);
+      root?.setAttribute('data-motion', 'settled');
+      skip.current = null;
+    }
+    function finish() {
+      place(destination);
+      release();
+    }
+    function onPreferenceChange() {
+      if (preference.matches) finish();
+    }
+    function advance(now: number) {
+      const elapsed = now - began;
+      if (elapsed >= motionEnds[focus]) {
+        finish();
+        return;
+      }
+      const t = clamp(elapsed / 645);
+      const eased = t * t * (3 - 2 * t);
+      place(t === 1 ? destination : {
+        x: from.x + (destination.x - from.x) * eased,
+        y: from.y + (destination.y - from.y) * eased,
+        zoom: from.zoom * (destination.zoom / from.zoom) ** eased,
+      });
+      draw(elapsed);
+      frame = requestAnimationFrame(advance);
+    }
+    root.setAttribute('data-motion', 'moving');
+    skip.current = finish;
+    preference.addEventListener('change', onPreferenceChange);
+    draw(0);
+    frame = requestAnimationFrame(advance);
+    return release;
   }, [focus, replayKey]);
-  const panels = [<Overview id={id} />, <Hierarchical id={id} />, <Predictive id={id} />, <Residuals id={id} />, <Geometry id={id} />];
-  return <section className="chapter chapter-architecture" aria-label="四个模块，一条完整证据链" data-focus={focus} data-replay={replayKey}>
-    <div className="arch-heading"><h1>四个模块，一条完整证据链</h1><p>Hierarchical Predictive Reciprocal Learning</p></div><MiniMap step={focus} />
-    <p className="arch-explanation" aria-live="polite">{explanations[focus]}</p>
-    <div className="arch-route" aria-label="方法路径与当前焦点">{['RF / STFT', '01 层级判别', '02 条件预测', '03 全类残差 → Fω', '04 互反决策'].map((label, i) => <span key={label} data-active={focus === 0 || focus === i} style={{ '--route-color': [C.muted, C.teal, C.blue, C.purple, C.gold][i] } as CSSProperties}>{label}{i < 4 && <b>→</b>}</span>)}</div>
-    <svg ref={camera} className="arch-scientific-map" viewBox={`${focus * 1900} 0 1760 540`} role="img" aria-labelledby={`${id}-title ${id}-desc`}>
-      <title id={`${id}-title`}>{steps[focus]}，最终架构原理示意</title>
-      <desc id={`${id}-desc`}>完整 STFT 分别进入 Open-RFNet 与 Target；Block Masking 谱图进入 Context。Context 以 EMA 更新 stop-grad Target。仅选遮盖目标位置。全部已知候选预测减目标，经逐元素 Sigmoid、逐候选 Flatten、同一个共享 Gη，和分类头前 z_f 全类拼接，再经 Fω。联合特征与互反点逐类评分，先 argmax，再以赢家类别阈值判断，大于等于接受，否则拒识。评分、损失具体形式待定，图形不是实测结果。</desc>
+
+  return <section ref={section} className='chapter chapter-architecture' aria-label='HPRL 模型架构探索' data-focus={focus} data-motion='settled' data-replay={replayKey}>
+    <div className='arch-heading'>
+      <h1>HPRL 模型架构<span>{steps[focus]}</span></h1>
+      <p aria-live='polite'>{explanations[focus]}</p>
+    </div>
+    <MiniMap focus={focus} viewportRef={locator} initial={initial.current} />
+    <button className='arch-skip' type='button' onClick={() => skip.current?.()} onKeyDown={event => {
+      if (event.key === ' ') event.stopPropagation();
+    }}>跳过本步动效</button>
+    <svg ref={map} className='arch-map' viewBox={viewBox(initial.current)} role='img' aria-labelledby={`${id}-title ${id}-desc`}>
+      <title id={`${id}-title`}>{steps[focus]}，HPRL 最终架构原理示意</title>
+      <desc id={`${id}-desc`}>完整 STFT 进入 Open-RFNet 和 Target，块遮盖视图进入 Context。训练时 Context 通过 EMA 更新 stop-grad Target。Target 筛选遮盖位置。RF Predictor 接收上下文、候选类别及位置嵌入，遍历全部已知候选。各预测减相同目标，对有符号残差逐元素做递减 Sigmoid，各自展平后使用同一个 Gη 投影，与分类头前的细特征按序拼接并送入 Fω。联合特征与互反点逐类评分，先选最高分，再与同一类别的阈值比较，达到阈值接受，否则拒识。图形为原理示意。</desc>
       <defs>
-        {[...Object.values(C), 'train', 'ema'].map(color => <marker key={color} id={`${id}-${color.replace('#', '')}`} viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 4 0 8z" fill={color === 'train' ? C.red : color === 'ema' ? C.blue : color} /></marker>)}
-        <pattern id={`${id}-mask`} width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d8e0e5" /><path d="M-2 2l4-4M0 8l8-8M6 10l4-4" stroke="#9dabb8" strokeWidth="1.2" /></pattern>
+        {Object.entries(colors).map(([key, fill]) => <marker key={key} id={`${id}-${key}`} viewBox='0 0 10 8' refX='9' refY='4' markerWidth='6.3' markerHeight='6' orient='auto'>
+          <path d='M0 0 10 4 0 8z' fill={fill} />
+        </marker>)}
+        <g id={`${id}-spectrum`} shapeRendering='crispEdges'>
+          {spectrumCells.map(({ x, y, fill }, i) => <rect key={i} x={x * 3.75} y={y * 3.8} width='3.75' height='3.8' fill={fill} />)}
+        </g>
+        <pattern id={`${id}-mask`} width='8' height='8' patternUnits='userSpaceOnUse'>
+          <rect width='8' height='8' fill='#d9e2eb' /><path d='M-2 2l4-4M0 8l8-8M6 10l4-4' stroke='#9cb1c1' strokeWidth='1.15' />
+        </pattern>
       </defs>
-      <g className="arch-camera">{panels.map((panel, i) => <g key={i} transform={`translate(${i * 1900} 0)`} aria-hidden={focus !== i}>{panel}</g>)}</g>
+      <World id={id} focus={focus} />
     </svg>
-    <div className="arch-legend"><span><i className="arch-line" />特征 / 推理流</span><span><i className="arch-line arch-training" />训练监督</span><span><i className="arch-line arch-ema" />Context → Target 参数 EMA</span><strong>{focus === 0 ? '架构原理示意' : `${String(focus).padStart(2, '0')} / ${steps[focus]}`}</strong></div>
-    <p className="arch-footnote">原理示意，非实测输出；格数不代表模型维度。{focus === 3 ? 'q 是有符号逐元素单调递减变换，不是类别概率；不预设残差排序。' : focus === 4 ? '推理保留 Target 与全部候选；无标签输入、EMA 更新或损失反传。' : '层与投影细节、评分 S 及损失具体形式待定；设计收益仍是研究假设。'}</p>
+    <div className='arch-legend'>
+      <span><i className='arch-line' />特征与推理</span>
+      <span><i className='arch-line arch-training' />训练监督</span>
+      <span><i className='arch-line arch-ema' />Context → Target 参数 EMA</span>
+      <strong>原理示意 · 非实测 · 格数仅供示意</strong>
+    </div>
+    <div className='arch-note'>
+      <span>{notes[focus]}</span>
+      {focus === 3 && <Formula tex={String.raw`q'_k=G_\eta(\operatorname{Flatten}(q_k))`} />}
+      <span className='arch-budget'>讲解 {speakingSeconds[focus]} 秒</span>
+    </div>
   </section>;
 }

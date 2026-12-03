@@ -1,24 +1,205 @@
-.chapter-architecture { background: var(--paper); color: var(--ink); }
-.chapter-architecture .arch-heading { position: absolute; left: 80px; top: 130px; }
-.chapter-architecture .arch-heading h1 { margin: 0; font-size: 54px; line-height: 1.3; font-weight: 600; letter-spacing: -1px; }
-.chapter-architecture .arch-heading p { margin: 11px 0 0; color: var(--muted); font-size: 25px; font-weight: 400; letter-spacing: .2px; }
-.chapter-architecture .arch-minimap { position: absolute; top: 135px; right: 80px; width: 300px; height: 102px; }
-.chapter-architecture .arch-explanation { position: absolute; left: 80px; right: 80px; top: 248px; margin: 0; font-size: 28px; line-height: 40px; letter-spacing: .1px; }
-.chapter-architecture .arch-route { position: absolute; left: 80px; top: 303px; width: 1760px; height: 40px; display: grid; grid-template-columns: 210px 380px 395px 445px 330px; border-bottom: 1px solid #d8e1e7; }
-.chapter-architecture .arch-route span { display: flex; align-items: flex-start; gap: 20px; color: var(--muted); font-size: 22px; line-height: 30px; transition: color 180ms ease; }
-.chapter-architecture .arch-route span[data-active='true'] { color: var(--route-color); }
-.chapter-architecture .arch-route b { font-size: 23px; color: #a8b7c2; font-weight: 400; margin-left: auto; margin-right: 28px; }
-.chapter-architecture .arch-scientific-map { position: absolute; left: 80px; top: 340px; width: 1760px; height: 540px; overflow: hidden; }
-.chapter-architecture .arch-scientific-map text, .chapter-architecture .arch-minimap text { font-family: 'Inter', 'Microsoft YaHei', 'PingFang SC', sans-serif; }
-.chapter-architecture .arch-math { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; line-height: 1.3; white-space: nowrap; }
-.chapter-architecture .arch-math .katex { font-size: 1em; }
-.chapter-architecture .arch-legend { position: absolute; left: 80px; right: 80px; top: 887px; display: flex; align-items: center; gap: 34px; height: 27px; color: var(--muted); font-size: 20px; }
-.chapter-architecture .arch-legend span { display: inline-flex; align-items: center; gap: 13px; }
-.chapter-architecture .arch-line { position: relative; width: 48px; height: 0; border-top: 2px solid var(--ink); }
-.chapter-architecture .arch-line::after { position: absolute; content: ''; right: -1px; top: -5px; border-left: 8px solid var(--ink); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
-.chapter-architecture .arch-training { border-top: 2px dashed var(--unknown); }
-.chapter-architecture .arch-training::after { border-left-color: var(--unknown); }
-.chapter-architecture .arch-ema { border-top: 2px dashed var(--blue); }
-.chapter-architecture .arch-ema::after { border-left-color: var(--blue); }
-.chapter-architecture .arch-legend strong { margin-left: auto; font-size: 21px; font-weight: 500; color: var(--ink); }
-.chapter-architecture .arch-footnote { position: absolute; top: 920px; left: 80px; margin: 0; color: var(--muted); font-size: 18px; line-height: 24px; }
+.chapter-architecture {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.chapter-architecture .arch-heading {
+  position: absolute;
+  inset: 112px 405px auto 80px;
+}
+
+.chapter-architecture .arch-heading h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 27px;
+  margin: 0;
+  font-size: 53px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.9px;
+}
+
+.chapter-architecture .arch-heading h1 span {
+  padding-left: 26px;
+  border-left: 1px solid #acbbc6;
+  color: #486176;
+  font-size: 29px;
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.chapter-architecture .arch-heading p {
+  margin: 13px 0 0;
+  font-size: 27px;
+  line-height: 1.35;
+  color: #3f5667;
+}
+
+.chapter-architecture .arch-minimap {
+  position: absolute;
+  top: 108px;
+  right: 80px;
+  width: 270px;
+  height: 98px;
+  overflow: hidden;
+}
+
+.chapter-architecture .arch-skip {
+  position: absolute;
+  top: 207px;
+  right: 80px;
+  z-index: 2;
+  visibility: hidden;
+  padding: 3px 12px;
+  border: 1px solid #abbcc9;
+  border-radius: 5px;
+  background: var(--paper);
+  color: #324f64;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.chapter-architecture[data-motion='moving'] .arch-skip {
+  visibility: visible;
+}
+
+.chapter-architecture .arch-map {
+  position: absolute;
+  left: 80px;
+  top: 232px;
+  width: 1760px;
+  height: 640px;
+  overflow: hidden;
+}
+
+.chapter-architecture .arch-math {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.chapter-architecture .arch-math .katex,
+.chapter-architecture .arch-note .katex {
+  font-size: 1em;
+}
+
+.chapter-architecture .arch-region {
+  transition: opacity 180ms ease;
+}
+
+.chapter-architecture .arch-region[data-muted='true'] {
+  opacity: .33;
+}
+
+.chapter-architecture .arch-detail {
+  display: none;
+}
+
+.chapter-architecture[data-focus='1'] .arch-detail[data-detail='1'],
+.chapter-architecture[data-focus='2'] .arch-detail[data-detail='2'],
+.chapter-architecture[data-focus='3'] .arch-detail[data-detail='3'],
+.chapter-architecture[data-focus='4'] .arch-detail[data-detail='4'] {
+  display: inline;
+}
+
+.chapter-architecture[data-focus='1'] .arch-lane-name {
+  transform: translateY(-9px);
+}
+
+.chapter-architecture[data-focus='2'] .arch-summary {
+  display: none;
+}
+
+.chapter-architecture .arch-trajectories {
+  pointer-events: none;
+}
+
+.chapter-architecture .arch-sigmoid-face,
+.chapter-architecture [data-arch-converted] .arch-delta-face {
+  display: none;
+}
+
+.chapter-architecture [data-arch-converted] .arch-sigmoid-face {
+  display: inline;
+}
+
+.chapter-architecture .arch-legend,
+.chapter-architecture .arch-note {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  color: #486071;
+}
+
+.chapter-architecture .arch-legend {
+  top: 879px;
+  height: 35px;
+  font-size: 22px;
+}
+
+.chapter-architecture .arch-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.chapter-architecture .arch-legend strong {
+  margin-left: auto;
+  color: #354c5e;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.chapter-architecture .arch-line {
+  --arch-line: #182d3b;
+  position: relative;
+  width: 43px;
+  height: 2px;
+  background: var(--arch-line);
+}
+
+.chapter-architecture .arch-line::after {
+  position: absolute;
+  top: -4px;
+  right: -1px;
+  border-block: 5px solid transparent;
+  border-left: 8px solid var(--arch-line);
+  content: '';
+}
+
+.chapter-architecture .arch-line.arch-training {
+  --arch-line: #aa4058;
+  background: repeating-linear-gradient(to right, var(--arch-line) 0 4px, transparent 4px 9px);
+}
+
+.chapter-architecture .arch-line.arch-ema {
+  --arch-line: #2c5f9e;
+  background: repeating-linear-gradient(to right, var(--arch-line) 0 9px, transparent 9px 14px);
+}
+
+.chapter-architecture .arch-note {
+  top: 920px;
+  min-height: 37px;
+  padding-top: 9px;
+  border-top: 1px solid #d6dfe6;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.chapter-architecture .arch-budget {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-architecture .arch-region { transition: none; }
+  .chapter-architecture[data-motion='moving'] .arch-skip { visibility: hidden; }
+}
