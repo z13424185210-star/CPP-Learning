@@ -1,13 +1,76 @@
-.chapter-evolution { background: var(--paper); color: var(--ink); --stub-line: #ced9e2; --stub-accent: var(--blue); --stub-muted: var(--muted); }
-.chapter-evolution .foundation-stub { position: absolute; inset: 125px 80px 136px; }
-.chapter-evolution .stub-kicker { margin: 16px 0 26px; font-size: 21px; font-weight: 500; letter-spacing: 2px; color: var(--stub-muted); }
-.chapter-evolution h1 { margin: 0; font-size: 62px; line-height: 1.23; font-weight: 600; letter-spacing: -1px; }
-.chapter-evolution .stub-subtitle { margin: 24px 0 0; font-size: 32px; line-height: 1.35; color: var(--stub-muted); }
-.chapter-evolution .stub-sequence { position: absolute; top: 330px; left: 0; right: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
-.chapter-evolution .stub-sequence-item { border-top: 2px solid var(--stub-line); padding-top: 28px; font-size: 27px; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; transition: border-color 180ms ease; }
-.chapter-evolution .stub-sequence-item[data-active="true"] { border-top: 4px solid var(--stub-accent); padding-top: 26px; }
-.chapter-evolution .stub-sequence-number { display: block; font-size: 46px; line-height: 1; margin-bottom: 26px; color: var(--stub-muted); font-weight: 500; }
-.chapter-evolution .stub-sequence-item[data-active="true"] .stub-sequence-number { color: var(--stub-accent); }
-.chapter-evolution .stub-focus { position: absolute; left: 0; top: 620px; margin: 0; display: flex; align-items: center; gap: 32px; font-size: 36px; line-height: 1.4; }
-.chapter-evolution .stub-focus > span { font-size: 25px; color: var(--stub-muted); }
-.chapter-evolution .stub-note { position: absolute; top: 786px; margin: 0; font-size: 20px; line-height: 26px; color: var(--stub-muted); }
+.chapter-evolution { background: var(--paper); color: var(--ink); }
+.chapter-evolution .ev-heading { position: absolute; left: 80px; right: 80px; top: 134px; display: flex; align-items: center; justify-content: space-between; }
+.chapter-evolution .ev-heading h1 { margin: 0; font-size: 62px; font-weight: 600; line-height: 1.25; letter-spacing: -1px; }
+.chapter-evolution .ev-heading-aside { text-align: right; }
+.chapter-evolution .ev-heading-aside > span { font-size: 19px; font-weight: 600; letter-spacing: 2px; color: var(--purple); }
+.chapter-evolution .ev-heading-aside p { font-size: 25px; font-weight: 500; margin: 9px 0 0; }
+.chapter-evolution .ev-deck { position: absolute; left: 80px; top: 233px; margin: 0; font-size: 30px; line-height: 42px; color: var(--muted); }
+.chapter-evolution .ev-source { position: absolute; left: 80px; right: 80px; top: 295px; height: 83px; display: flex; align-items: center; border-top: 1px solid #d1dce5; border-bottom: 1px solid #d1dce5; gap: 37px; transition: border-color 200ms; }
+.chapter-evolution .ev-source[data-focus='true'] { border-color: #a697b6; }
+.chapter-evolution .ev-source-name { width: 223px; flex-shrink: 0; }
+.chapter-evolution .ev-source-name > span { display: block; font-size: 19px; line-height: 24px; color: var(--muted); }
+.chapter-evolution .ev-source-name strong { display: block; font-size: 27px; font-weight: 500; line-height: 36px; }
+.chapter-evolution .ev-delta { font-size: 32px; min-width: 365px; }
+.chapter-evolution .ev-source-tensor { width: 170px; height: 74px; flex-shrink: 0; }
+.chapter-evolution .ev-source-axes strong { display: block; font-size: 27px; font-weight: 500; }
+.chapter-evolution .ev-source-axes > span { display: block; margin-top: 8px; font-size: 21px; color: var(--muted); }
+.chapter-evolution .ev-schematic { margin-left: auto; font-size: 20px; color: var(--muted); white-space: nowrap; }
+.chapter-evolution .ev-main { position: absolute; left: 80px; top: 405px; width: 1760px; height: 365px; }
+.chapter-evolution .ev-route-map { display: block; width: 1760px; height: 365px; overflow: visible; }
+.chapter-evolution .ev-route-map text { fill: var(--ink); }
+.chapter-evolution .ev-history-wash { fill: #eef0f1; }
+.chapter-evolution .ev-separator { fill: none; stroke: #ced9e0; stroke-width: 1; }
+.chapter-evolution .ev-focus-rule { fill: none; stroke: transparent; stroke-width: 3; transition: stroke 220ms; }
+.chapter-evolution .ev-scalar-route[data-focus='true'] .ev-focus-rule { stroke: #637f98; }
+.chapter-evolution .ev-history-route[data-focus='true'] .ev-focus-rule { stroke: #a78355; }
+.chapter-evolution .ev-final-route[data-focus='true'] .ev-focus-rule { stroke: var(--purple); }
+.chapter-evolution .ev-route-identity { font-size: 19px; fill: #556d7f; font-weight: 500; letter-spacing: .7px; }
+.chapter-evolution .ev-route-map .ev-historical-label { font-size: 25px; fill: #7c664d; font-weight: 500; }
+.chapter-evolution .ev-route-map .ev-final-label { font-size: 19px; fill: #77569f; font-weight: 600; letter-spacing: 1.2px; }
+.chapter-evolution .ev-route-title { font-size: 34px; font-weight: 600; }
+.chapter-evolution .ev-flow { fill: none; stroke: #7d8d9e; stroke-width: 1.8; }
+.chapter-evolution .ev-final-route[data-focus='true'] .ev-flow { stroke: #9875b5; }
+.chapter-evolution .ev-funnel { fill: #e2eaf0; stroke: #839aaf; stroke-width: 1.8; transition: fill 220ms; }
+.chapter-evolution .ev-scalar-route[data-focus='true'] .ev-funnel { fill: #cedde9; }
+.chapter-evolution .ev-math { font-size: 36px; font-family: KaTeX_Math, 'Times New Roman', serif; font-style: italic; }
+.chapter-evolution .ev-route-map .ev-minor { font-size: 21px; fill: var(--muted); }
+.chapter-evolution .ev-route-copy { font-size: 25px; }
+.chapter-evolution .ev-route-map .ev-muted { fill: var(--muted); }
+.chapter-evolution .ev-multiply { font-size: 48px; fill: #8b7459; }
+.chapter-evolution .ev-candidate-index { font-size: 20px; fill: #6c5b80; font-family: KaTeX_Main, 'Times New Roman', serif; }
+.chapter-evolution .ev-slot { fill: #e8def1; stroke: #9a7bb6; stroke-width: 1.5; }
+.chapter-evolution .ev-route-map .ev-output { font-size: 32px; fill: #71528f; font-family: KaTeX_Math, 'Times New Roman', serif; font-style: italic; }
+.chapter-evolution .ev-shared-projector { fill: #eee7f5; stroke: #ac91c3; stroke-width: 2; transition: stroke 220ms, fill 220ms; }
+.chapter-evolution .ev-final-route[data-focus='true'] .ev-shared-projector { stroke: var(--purple); fill: #e7dcef; stroke-width: 3; }
+.chapter-evolution .ev-route-map .ev-projector-symbol { font-size: 42px; fill: #6c4d8c; font-family: KaTeX_Math, 'Times New Roman', serif; font-style: italic; }
+.chapter-evolution .ev-route-map .ev-projector-note { font-size: 20px; fill: #70578b; }
+.chapter-evolution .ev-q-formula { position: absolute; top: 93px; left: 982px; font-size: 29px; color: #654a83; }
+.chapter-evolution .ev-q-description { position: absolute; top: 104px; right: 0; font-size: 21px; color: var(--muted); }
+.chapter-evolution .ev-joint { position: absolute; left: 80px; right: 80px; top: 794px; height: 69px; border-top: 1px solid #c9bcd8; border-bottom: 1px solid #c9bcd8; display: grid; grid-template-columns: 137px 360px 1px 440px 65px 240px 1fr; align-items: center; gap: 25px; background: #f1edf6; padding: 0 16px; transition: background 220ms, border-color 220ms; }
+.chapter-evolution .ev-joint[data-focus='true'] { background: #eae2f2; border-color: var(--purple); }
+.chapter-evolution .ev-joint-label { width: 137px; flex-shrink: 0; }
+.chapter-evolution .ev-joint-label strong { font-size: 25px; font-weight: 500; display: block; }
+.chapter-evolution .ev-joint-label > span { color: #785993; font-size: 18px; letter-spacing: .5px; display: block; margin-top: 4px; }
+.chapter-evolution .ev-project-formula { font-size: 29px; white-space: nowrap; }
+.chapter-evolution .ev-joint-divider { height: 44px; width: 1px; background: #cdbfd9; margin: 0 6px; flex-shrink: 0; }
+.chapter-evolution .ev-concatenation { text-align: center; }
+.chapter-evolution .ev-concatenation > span:first-child { display: block; font-size: 31px; line-height: 36px; }
+.chapter-evolution .ev-concatenation > span:last-child { display: block; font-size: 19px; line-height: 24px; color: #6b6078; }
+.chapter-evolution .ev-joint-arrow { width: 65px; height: 30px; fill: none; stroke: #8b69a6; stroke-width: 2; flex-shrink: 0; }
+.chapter-evolution .ev-joint-map { font-size: 32px; white-space: nowrap; }
+.chapter-evolution .ev-geometry-end { display: flex; align-items: center; gap: 15px; }
+.chapter-evolution .ev-geometry-end > svg { width: 50px; height: 32px; flex-shrink: 0; fill: none; stroke: #a17947; stroke-width: 1.5; }
+.chapter-evolution .ev-geometry-end .ev-reciprocal { fill: #b47b36; stroke: none; }
+.chapter-evolution .ev-geometry-end strong { font-size: 25px; display: block; font-weight: 500; white-space: nowrap; }
+.chapter-evolution .ev-geometry-end span { font-size: 19px; display: block; color: var(--muted); margin-top: 5px; white-space: nowrap; }
+.chapter-evolution .ev-takeaway { position: absolute; left: 80px; right: 80px; top: 871px; height: 49px; display: flex; gap: 23px; align-items: center; }
+.chapter-evolution .ev-moment-number { color: #b2a3c3; font-size: 43px; letter-spacing: -2px; width: 56px; }
+.chapter-evolution .ev-moment-name { font-size: 19px; color: #78579a; font-weight: 500; }
+.chapter-evolution .ev-takeaway p { margin: 2px 0 0; font-size: 27px; line-height: 32px; }
+.chapter-evolution .ev-tradeoff { margin-left: auto; padding-left: 25px; border-left: 2px solid #c9bad7; }
+.chapter-evolution .ev-tradeoff > span { font-size: 18px; display: block; color: var(--muted); letter-spacing: .6px; }
+.chapter-evolution .ev-tradeoff strong { display: block; margin-top: 4px; font-size: 25px; font-weight: 500; }
+.chapter-evolution .ev-note { position: absolute; left: 80px; right: 80px; top: 923px; margin: 0; font-size: 18px; line-height: 20px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .chapter-evolution .ev-main *, .chapter-evolution .ev-source, .chapter-evolution .ev-joint { transition: none; }
+}
