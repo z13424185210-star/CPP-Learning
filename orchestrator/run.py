@@ -28,6 +28,29 @@ def within(path, base=ROOT):
 def owns(path, allowed):
     return any(path == p.rstrip('/') or path.startswith(p.rstrip('/')+'/') for p in allowed)
 
+def overlaps(left, right):
+    return any(owns(a,[b]) or owns(b,[a]) for a in left for b in right)
+
+def stop_owned_pid(pid, tree):
+    # Never kill an arbitrary reused PID: verify it is our CLI with the exact worktree.
+    if os.name=='nt':
+        ps=f"$p=Get-CimInstance Win32_Process -Filter 'ProcessId = {int(pid)}'; if($p){{$p | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress}}"
+        r=subprocess.run(['powershell','-NoProfile','-Command',ps],capture_output=True,text=True,encoding='utf-8',errors='replace')
+        if r.stdout.strip():
+            data=json.loads(r.stdout)
+            if 'codex' in (data.get('CommandLine') or '').lower() and str(tree).lower() in (data.get('CommandLine') or '').lower():
+                subprocess.run(['taskkill','/PID',str(pid),'/T','/F'],capture_output=True)
+
+def collect_log(log):
+    ids=[]; usage=[]
+    if Path(log).exists():
+        for line in Path(log).read_text(encoding='utf-8',errors='replace').splitlines():
+            with contextlib.suppress(ValueError):
+                e=json.loads(line)
+                if e.get('type')=='thread.started': ids.append(e.get('thread_id'))
+                if e.get('usage'): usage.append(e['usage'])
+    return ids,usage
+
 def validate_report(report, tree):
     required = ['task_id','reviewer_role','git_version','passed','scores','evidence','issues','unverified']
     if any(k not in report for k in required): raise ValueError('Review schema missing fields')
@@ -39,6 +62,7 @@ def validate_report(report, tree):
         if not p.exists(): raise ValueError(f'Missing evidence {p}')
     for issue in report['issues']:
         if issue.get('severity') not in ['blocker','major','minor']: raise ValueError('Invalid severity')
+        if any(not issue.get(k) for k in ['page','defect','recommendation','recheck']): raise ValueError('Incomplete issue evidence')
     if report['passed'] and any(i['severity'] in ['blocker','major'] for i in report['issues']): raise ValueError('Passed review with major defects')
     if report.get('visual_review') and not report.get('images_viewed'): raise ValueError('No image observation')
 
@@ -51,7 +75,19 @@ class Scheduler:
             'started':stamp(), 'elapsed_seconds':0, 'sessions':0, 'tasks':{}, 'events':[], 'status':'RUNNING'}
         for t in self.tasks: self.state['tasks'].setdefault(t['id'], dict(t, status='PENDING', attempts=0, sessions=[], review_results=[]))
         for t in self.state['tasks'].values():
-            if t['status'] in ['RUNNING','READY']: t['status']='PENDING'; t['interrupted_at']=stamp()
+            if t['status'] in ['RUNNING','READY']:
+                if t.get('pid'): stop_owned_pid(t['pid'],t.get('worktree',''))
+                oldlog=ROOT/'logs'/f"{t['id']}-a{t['attempts']}.jsonl"
+                ids,usage=collect_log(oldlog); t['sessions']+=list(set(ids)-set(t['sessions']))
+                t.setdefault('recovered_usage',[]).extend(usage)
+                t['status']='PENDING'; t['interrupted_at']=stamp()
+        bp=ROOT/'workflow/budget.json'
+        self.budget=json.loads(bp.read_text()) if bp.exists() else {
+            'started':self.state['started'], 'sessions':sum(json.loads(p.read_text(encoding='utf-8'))['sessions'] for p in (ROOT/'workflow').glob('state*.json')),
+            'limit':self.config['max_sessions']}
+        self.budget_path=bp
+        self.deadline=dt.datetime.fromisoformat(self.budget['started']).timestamp()+self.config['max_hours']*3600
+        atomic(bp,self.budget)
         self.max_completions=max_completions; self.completed=0
         self.started=time.monotonic(); self.previous_elapsed=self.state['elapsed_seconds']
         self.active={}; self.stop=threading.Event(); self.run_pids={}
@@ -59,6 +95,7 @@ class Scheduler:
 
     def save(self):
         self.state['elapsed_seconds']=self.previous_elapsed+time.monotonic()-self.started
+        for tid,pid in self.run_pids.items(): self.state['tasks'][tid]['pid']=pid
         atomic(self.path,self.state)
 
     def event(self, kind, **data):
@@ -66,6 +103,8 @@ class Scheduler:
         print(json.dumps(dict(kind=kind,**data),ensure_ascii=False),flush=True)
 
     def budget_ok(self):
+        if hasattr(self,'budget'):
+            return self.budget['sessions'] < self.config['max_sessions'] and time.time()<self.deadline
         return self.state['sessions'] < self.config['max_sessions'] and self.state['elapsed_seconds'] < self.config['max_hours']*3600
 
     def prepare(self,t):
@@ -85,6 +124,7 @@ class Scheduler:
             prompt += f"Write strict JSON review to {report}. Fields: task_id, reviewer_role, git_version (actual git rev-parse HEAD), passed boolean, scores, evidence array of {{path, observation}}, issues array of {{severity: blocker|major|minor, page, defect, recommendation, recheck}}, unverified array. Reference real existing evidence. A visual review additionally needs visual_review:true and images_viewed array with detailed observations of actual attached images. Do not claim unseen images.\n"
         if t.get('repair_report'):
             prompt += f"Repair ONLY evidence-backed defects in {t['repair_report']}; then run relevant checks.\n"
+        prompt += 'NEVER WRITE TO AUTHORITATIVE_PROJECT; only your worktree. Shared root contains source evidence only. Your own worktree is the sole write destination.\n'
         logdir=ROOT/'logs'; logdir.mkdir(exist_ok=True)
         (logdir/f"{t['id']}-a{idx}.prompt.txt").write_text(prompt,encoding='utf-8')
         return tree,prompt
@@ -92,11 +132,12 @@ class Scheduler:
     def worker(self,t,tree,prompt):
         log=ROOT/'logs'/f"{t['id']}-a{t['attempts']}.jsonl"
         err=log.with_suffix('.stderr.txt')
-        args=[shutil.which(self.config['codex']) or self.config['codex'],'-a','never','exec','-s','danger-full-access','--json','--color','never','-C',str(tree)]
+        args=[shutil.which(self.config['codex']) or self.config['codex'],'--no-daemon','-a','never','exec','-s','danger-full-access','--json','--color','never','-C',str(tree)]
         if self.config.get('model'): args+=['-m',self.config['model']]
         for img in t.get('images',[]): args+=['-i',str((ROOT/img).resolve())]
         args+=['-o',str(log.with_suffix('.last.txt')),'-']
         env=os.environ.copy(); env.pop('OPENAI_API_KEY',None); env.pop('AZURE_OPENAI_API_KEY',None)
+        env.pop('CODEX_API_KEY',None)
         env['PYTHONIOENCODING']='utf-8'; env['HPRL_MANAGED_SESSION']='1'
         flags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
         with log.open('w',encoding='utf-8') as out,err.open('w',encoding='utf-8') as er:
@@ -106,24 +147,19 @@ class Scheduler:
             deadline=time.monotonic()+t.get('timeout',self.config['default_timeout'])
             timed_out=False
             while p.poll() is None:
-                if self.stop.is_set() or time.monotonic()>deadline or (ROOT/'workflow/STOP').exists():
+                if self.stop.is_set() or time.monotonic()>deadline or time.time()>self.deadline or (ROOT/'workflow/STOP').exists():
                     timed_out=True
                     if os.name=='nt': subprocess.run(['taskkill','/PID',str(p.pid),'/T','/F'],capture_output=True,creationflags=flags)
                     else: p.terminate()
                     break
                 time.sleep(.5)
             rc=p.wait(); self.run_pids.pop(t['id'],None)
-        ids=[]; usage=[]
-        for line in log.read_text(encoding='utf-8',errors='replace').splitlines():
-            with contextlib.suppress(ValueError):
-                e=json.loads(line)
-                if e.get('type')=='thread.started': ids.append(e.get('thread_id'))
-                if e.get('usage'): usage.append(e['usage'])
+        ids,usage=collect_log(log)
         return dict(exit_code=rc,timeout=timed_out,session_ids=ids,usage=usage,log=str(log.relative_to(ROOT)),stderr=str(err.relative_to(ROOT)))
 
     def integrate(self,t,tree):
         # Report-only reviewers are also constrained by the changed-file ownership gate.
-        changed=command(['git','ls-files','--modified','--others','--exclude-standard'],tree).splitlines()
+        changed=command(['git','diff','--name-only','HEAD'],tree).splitlines()+command(['git','ls-files','--others','--exclude-standard'],tree).splitlines()
         deleted=command(['git','ls-files','--deleted'],tree).splitlines()
         changed=list(dict.fromkeys(changed+deleted))
         for p in changed:
@@ -133,6 +169,11 @@ class Scheduler:
         if t.get('report'):
             report=json.loads((tree/t['report']).read_text(encoding='utf-8-sig'))
             validate_report(report,tree)
+            if report['task_id']!=t['id']: raise ValueError('Review task ID mismatch')
+            if report['git_version']!=command(['git','rev-parse','HEAD'],tree): raise ValueError('Review Git evidence mismatch')
+            if report['passed'] and t.get('minimum_scores'):
+                for key,minimum in t['minimum_scores'].items():
+                    if report['scores'].get(key,0)<minimum: raise ValueError(f'Below quality threshold: {key}')
             t['review_results'].append(report)
         if changed:
             command(['git','add','--']+changed,tree)
@@ -194,13 +235,17 @@ class Scheduler:
                             if len(self.active)>=self.config['max_parallel'] or not self.budget_ok(): break
                             if t['status']!='PENDING': continue
                             if not all(self.state['tasks'][d]['status']=='ACCEPTED' for d in t.get('deps',[])): continue
-                            if any(set(t['allowed']) & set(self.state['tasks'][a]['allowed']) for a in self.active): continue
+                            if any(overlaps(t['allowed'],self.state['tasks'][a]['allowed']) for a in self.active): continue
                             t['status']='READY'; t['attempts']+=1; t.setdefault('runs',[])
                             if t.get('inject_fail_once') and t['attempts']==1:
                                 # Deterministic preflight failure; no fake Codex execution or fake session.
                                 t['status']='PENDING'; t['error']='Injected preflight exit 9'; self.event('preflight_failed',task=t['id'],exit_code=9); continue
-                            tree,prompt=self.prepare(t)
+                            try: tree,prompt=self.prepare(t)
+                            except Exception as e:
+                                t['status']='PENDING' if t['attempts']<=self.config['retries'] else 'BLOCKED'
+                                t['error']=str(e); self.event('prepare_failed',task=t['id'],error=str(e)); continue
                             t['status']='RUNNING'; t['started_at']=stamp(); self.state['sessions']+=1
+                            self.budget['sessions']+=1; atomic(self.budget_path,self.budget)
                             self.save(); self.active[t['id']]=pool.submit(self.worker,t,tree,prompt)
                             self.event('task_started',task=t['id'],attempt=t['attempts'],worktree=str(tree))
                     if not self.active:

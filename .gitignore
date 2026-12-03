@@ -6,5 +6,6 @@ workflow/state*.json
 workflow/*.lock
 workflow/PAUSE
 workflow/STOP
+workflow/budget.json
 __pycache__/
 tmp/
