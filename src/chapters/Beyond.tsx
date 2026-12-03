@@ -1,167 +1,185 @@
 import type { ChapterProps } from '../types';
 import './Beyond.css';
 
-// Each miniature is an artificial explanatory drawing, never an experiment.
-const spectrumPalette = ['#e3eaf0', '#c8d9e7', '#9bb9d3', '#668eaf', '#3e6d99', '#2c536f'];
-const spectrumCells = Array.from({ length: 28 * 14 }, (_, index) => {
-  const x = index % 28;
-  const y = Math.floor(index / 28);
-  const band = (x < 11 && Math.abs(y - 4) < 2) || (x > 14 && Math.abs(y - 9) < 2);
-  const value = band ? 3 + ((x + y) % 3) : Math.floor((Math.sin(x * 17 + y * 31) + 1) * 1.5);
-  return { x: x * 5.5, y: y * 6, color: spectrumPalette[value] };
-});
+const methods = {
+  mls: {
+    name: 'MLS', source: 'Vaze 等 · arXiv 2110.06207', idea: '分类得分',
+    claim: '取最大未归一化 logit 作为已知度，为拒识提供分类得分基线。',
+  },
+  openmax: {
+    name: 'OpenMax', source: 'Bendale 与 Boult · arXiv 1511.06233', idea: '激活分布',
+    claim: '对已知类激活向量到类参照的距离尾部做极值建模，通过重新分配得分估计未知概率。',
+  },
+  arpl: {
+    name: 'ARPL', source: 'Chen 等 · arXiv 2103.00953', idea: '类别外参照',
+    claim: '用互反点表征相对某一已知类的类别外空间，并通过对抗学习施加约束。',
+  },
+  rf: {
+    name: 'Open-RFNet', source: 'Gao 等 · arXiv 2508.12689', idea: 'RF 多域线索',
+    claim: '融合 ResNet 的纹理和 Transformer 的时频位置信息。原论文另用多域监督对比学习与 IG-OpenMax 完成开集识别。',
+  },
+  jepa: {
+    name: 'I-JEPA', source: 'Assran 等 · arXiv 2301.08243', idea: '潜在结构预测',
+    claim: '在图像域从可见上下文预测目标块的潜在表征，提供塑造表征的另一种学习目标。',
+  },
+} as const;
+
+type MethodId = keyof typeof methods;
+
+const stages: readonly (readonly MethodId[])[] = [['mls'], ['openmax'], ['arpl'], ['rf', 'jepa']];
+const methodOrder = ['mls', 'openmax', 'arpl', 'rf', 'jepa'] as const;
 const focus = [
-  '已有工作构成基础，继续追问表征的开集适用性。',
-  '学习目标，如何塑造表征？',
-  'Content：潜在结构预测能否提供额外信息？',
-  'Granularity：品牌熟悉，型号仍可能未知。',
-  'Geometry：怎样组织信息，支持接受与拒识？',
+  '已知类别的分类得分，已经能提供拒识线索。',
+  '除了看得分，还能用已知类激活分布中的尾部信息。',
+  '从相对某一类的类别外空间，也可以建立参照。',
+  '先从 RF 输入提取多域线索，再追问学习目标能为表征补充什么。',
+  '这些方法的切入点，怎样引出表征内容、语义粒度和空间组织三个问题？',
 ] as const;
 
-function FoundationSpace() {
-  return <g className="by-foundation-space" transform="translate(23 150)">
-    <path d="M0 185H325M0 185V0" fill="none" stroke="#b4c1cd" strokeWidth="1.5" />
-    <ellipse cx="97" cy="85" rx="78" ry="56" transform="rotate(-20 97 85)" fill="#e7eef9" />
-    <ellipse cx="244" cy="118" rx="73" ry="52" transform="rotate(18 244 118)" fill="#e3f0ef" />
-    {[1, 0.7].map(scale => <g key={scale} fill="none" strokeWidth="1.3">
-      <ellipse cx="97" cy="85" rx={78 * scale} ry={56 * scale} transform="rotate(-20 97 85)" stroke="#aac1e6" />
-      <ellipse cx="244" cy="118" rx={73 * scale} ry={52 * scale} transform="rotate(18 244 118)" stroke="#a5cece" />
-    </g>)}
-    {Array.from({ length: 32 }, (_, index) => {
-      const angle = index * 2.4;
-      const radius = Math.sqrt((index + 1) / 34);
-      return <g key={index}>
-        <circle cx={97 + Math.cos(angle) * 62 * radius} cy={85 + Math.sin(angle) * 39 * radius} r="3.8" fill="var(--blue)" />
-        <circle cx={244 + Math.cos(angle + 1) * 59 * radius} cy={118 + Math.sin(angle + 1) * 35 * radius} r="3.8" fill="var(--teal)" />
-      </g>;
-    })}
-    <path d="M173 2Q155 69 176 111T169 183" fill="none" stroke="#8398a9" strokeDasharray="6 6" strokeWidth="2" />
-    <text x="45" y="18">A</text><text x="284" y="65">B</text>
-  </g>;
+function Trace({ d }: { d: string }) {
+  return <path d={d} pathLength="1" className="by-trace" />;
 }
 
-function ContentDrawing() {
-  return <g transform="translate(1445 40)" className="by-content-drawing">
-    <g>{spectrumCells.map((cell, index) => <rect key={index} x={cell.x} y={cell.y} width="5.1" height="5.7" fill={cell.color} />)}</g>
-    <rect width="154" height="84" fill="none" stroke="#8ca4b8" strokeWidth="1.3" />
-    <rect x="39" y="13" width="44" height="42" fill="#edf1f5" stroke="#718697" strokeWidth="1.3" />
-    <rect x="39" y="13" width="44" height="42" fill="url(#by-mask-hatch)" />
-    <path d="M170 41H200" className="by-glyph-arrow" markerEnd="url(#by-arrow)" />
-    {[0, 1, 2].map(index => <g key={index} transform={`translate(214 ${7 + index * 27})`}>
-      <rect width="42" height="19" fill={['#d9e6f9', '#b4cbed', '#8cabda'][index]} stroke="#3e73ce" strokeWidth="1.2" />
-      <path d="M10 3V16M21 3V16M32 3V16" stroke="#3e73ce" strokeOpacity=".25" />
-    </g>)}
-    <text x="2" y="119" className="by-glyph-label">遮盖谱图</text>
-    <text x="195" y="119" className="by-glyph-label">潜在结构</text>
-  </g>;
+function MethodGlyph({ method }: { method: MethodId }) {
+  switch (method) {
+    case 'mls':
+      return <>
+        <path d="M29 20V169H322" className="by-guide" />
+        {[58, 103, 70].map((height, index) => <rect key={index} x={61 + index * 90} y={169 - height} width="48" height={height}
+          className={`by-logit${index === 1 ? ' by-logit-peak' : ''}`} />)}
+        <Trace d="M199 66H405l-11-7m11 7-11 7" />
+        <circle cx="416" cy="66" r="5" className="by-point" />
+        <text x="438" y="73">最大 logit</text>
+        <text x="438" y="108" className="by-svg-note">已知度</text>
+        <text x="171" y="203" textAnchor="middle" className="by-svg-note">各已知类的未归一化 logit</text>
+      </>;
+    case 'openmax':
+      return <>
+        <path d="M26 118H365l-10-6m10 6-10 6" className="by-guide" />
+        <rect x="244" y="81" width="101" height="57" rx="6" className="by-tail" />
+        {[46, 69, 84, 112, 126, 153, 180, 210, 256, 287, 334].map((x, index) =>
+          <circle key={x} cx={x} cy="105" r="5.5" className={index >= 8 ? 'by-tail-point' : 'by-point'} />)}
+        <text x="294" y="67" textAnchor="middle">距离尾部</text>
+        <text x="30" y="158" className="by-svg-note">到类激活参照的距离</text>
+        <Trace d="M345 105H410l-11-7m11 7-11 7" />
+        <path d="M418 76V134M418 76H436M418 134H436" className="by-guide" />
+        <text x="447" y="85">重分配得分</text>
+        <text x="447" y="139">未知概率</text>
+        <text x="276" y="196" textAnchor="middle" className="by-svg-note">对尾部进行极值建模</text>
+      </>;
+    case 'arpl':
+      return <>
+        <rect x="22" y="24" width="556" height="150" rx="12" className="by-reciprocal-space" />
+        <ellipse cx="172" cy="99" rx="108" ry="59" className="by-class-island" />
+        {[[124, 98], [146, 77], [158, 112], [192, 76], [197, 112], [220, 92]].map(([x, y]) =>
+          <circle key={x} cx={x} cy={y} r="6" className="by-point" />)}
+        <text x="172" y="147" textAnchor="middle" className="by-svg-note">已知类 k</text>
+        <g className="by-reciprocal-point">
+          <path d="M342 72l13 24h-26Z" />
+          <text x="367" y="92">互反点 rₖ</text>
+        </g>
+        <text x="314" y="139" className="by-svg-note">相对类 k 的类别外参照</text>
+        <text x="300" y="204" textAnchor="middle" className="by-svg-note">对抗学习约束</text>
+      </>;
+    case 'rf':
+      return <>
+        <g className="by-rf-mark">
+          <rect x="27" y="25" width="25" height="25" /><rect x="33" y="19" width="25" height="25" /><rect x="39" y="13" width="25" height="25" />
+          <path d="M26 85q9-20 19 0t19 0" /><path d="M29 156v-13m12 13v-25m12 25v-19m12 19v-30" />
+        </g>
+        <text x="86" y="37">空间纹理</text><text x="86" y="92">时间线索</text><text x="86" y="153">频率线索</text>
+        <Trace d="M190 29H226Q263 29 287 84M190 84H287M190 145H226Q263 145 287 84M287 84H369l-11-7m11 7-11 7" />
+        {[388, 429, 470, 511].map((x, index) => <rect key={x} x={x} y="70" width="34" height="28" rx="4" className={index === 1 ? 'by-token by-token-strong' : 'by-token'} />)}
+        <text x="466" y="141" textAnchor="middle">多域表征</text>
+      </>;
+    case 'jepa':
+      return <>
+        <rect x="28" y="25" width="174" height="122" rx="8" className="by-image-context" />
+        <path d="M32 127l46-46 33 31 32-36 55 44v22H32Z" className="by-image-contour" />
+        <circle cx="80" cy="53" r="11" className="by-image-sun" />
+        <rect x="126" y="48" width="65" height="54" className="by-image-mask" />
+        <Trace d="M202 78H365l-11-7m11 7-11 7" />
+        <text x="281" y="64" textAnchor="middle" className="by-svg-note">预测</text>
+        <g className="by-latent-enter">
+          {[385, 426, 467, 508].map((x, index) => <rect key={x} x={x} y="64" width="34" height="28" rx="4" className={index % 2 ? 'by-token by-token-strong' : 'by-token'} />)}
+        </g>
+        <text x="115" y="181" textAnchor="middle" className="by-svg-note">可见图像上下文</text>
+        <text x="463" y="132" textAnchor="middle">目标块潜在表征</text>
+      </>;
+  }
 }
 
-function HierarchyDrawing() {
-  return <g transform="translate(1455 224)" className="by-hierarchy-drawing">
-    <path d="M122 26V50M30 77V50H218V77M122 50V77" fill="none" stroke="var(--teal)" strokeWidth="2" />
-    <text x="122" y="14" textAnchor="middle" className="by-glyph-label">Brand A</text>
-    <circle cx="30" cy="84" r="5" fill="var(--teal)" /><circle cx="122" cy="84" r="5" fill="var(--teal)" />
-    <path d="M218 75L227 84L218 93L209 84Z" fill="var(--paper)" stroke="var(--unknown)" strokeWidth="2.5" />
-    <text x="30" y="121" textAnchor="middle" className="by-glyph-label">A1</text>
-    <text x="122" y="121" textAnchor="middle" className="by-glyph-label">A2</text>
-    <text x="218" y="121" textAnchor="middle" className="by-glyph-label by-novel">A3?</text>
-  </g>;
+function MethodStudy({ method }: { method: MethodId }) {
+  const entry = methods[method];
+  return <article className="by-study" data-method={method}>
+    <header><h2>{entry.name}</h2><p>{entry.source}</p></header>
+    <svg className="by-figure" viewBox="0 0 600 212" role="img" aria-label={`${entry.name}：${entry.claim} 图为原理示意。`}>
+      <MethodGlyph method={method} />
+    </svg>
+    <p className="by-claim">{entry.claim}</p>
+  </article>;
 }
 
-function GeometryDrawing() {
-  return <g transform="translate(1450 405)" className="by-geometry-drawing">
-    <path d="M3 90Q26 7 90 20T164 39Q235 10 264 83L262 103H3Z" fill="url(#by-outside-hatch)" />
-    <ellipse cx="63" cy="65" rx="46" ry="30" fill="#e7eef9" stroke="#a8bee1" strokeWidth="1.4" />
-    <ellipse cx="216" cy="73" rx="41" ry="27" fill="#e5f1ef" stroke="#a4cdcc" strokeWidth="1.4" />
-    {Array.from({ length: 15 }, (_, index) => <g key={index}>
-      <circle cx={63 + Math.sin(index * 2.4) * (12 + index * 1.7)} cy={65 + Math.cos(index * 2.4) * (7 + index)} r="3.4" fill="var(--blue)" />
-      <circle cx={216 + Math.sin(index * 2.4 + 1) * (9 + index * 1.5)} cy={73 + Math.cos(index * 2.4 + 1) * (6 + index * .8)} r="3.4" fill="var(--teal)" />
-    </g>)}
-    <path d="M137 29L148 49H126Z" fill="var(--gold)" />
-    <text x="153" y="43" className="by-glyph-label">rₖ</text>
-    <path d="M77 56L86 65L77 74L68 65Z" fill="var(--paper)" stroke="var(--unknown)" strokeWidth="2.5" />
-    <text x="134" y="128" textAnchor="middle" className="by-glyph-label">类别外关系</text>
-  </g>;
+const anchors: readonly { label: string; idea: string; source: string }[] = [
+  { label: methods.rf.name, idea: methods.rf.idea, source: 'rf' },
+  { label: methods.jepa.name, idea: methods.jepa.idea, source: 'jepa' },
+  { label: '本研究', idea: '品牌与型号的标签层级', source: 'hierarchy' },
+  { label: methods.mls.name, idea: methods.mls.idea, source: 'mls' },
+  { label: methods.openmax.name, idea: methods.openmax.idea, source: 'openmax' },
+  { label: methods.arpl.name, idea: methods.arpl.idea, source: 'arpl' },
+];
+
+const questions = [
+  { id: 'content', name: 'Content', question: '还应表征什么？', note: '预测潜在结构能否补充多域判别信息？' },
+  { id: 'granularity', name: 'Granularity', question: '在哪个粒度定义新颖？', note: '见过品牌，仍可能没见过该型号。' },
+  { id: 'geometry', name: 'Geometry', question: '怎样组织表征空间？', note: '怎样把判别证据与类别外参照用于拒识？' },
+] as const;
+
+function QuestionMap() {
+  return <div className="by-map" aria-label="方法切入点与 HPRL 研究问题的联系">
+    <svg className="by-map-lines" viewBox="0 0 1760 532" aria-hidden="true">
+      <g className="by-content-link"><Trace d="M421 58H465Q505 58 528 94Q544 119 579 119H600M421 135H491Q514 135 528 119H579" /></g>
+      <g className="by-granularity-link"><Trace d="M421 212H473Q532 212 548 253Q557 272 584 272H600" /></g>
+      <g className="by-geometry-link"><Trace d="M421 289H462Q511 289 530 375Q542 425 580 425H600M421 366H488Q520 366 543 409M421 443H512Q543 443 559 420" /></g>
+      <g className="by-merge"><Trace d="M1172 119H1195Q1250 119 1250 194V235Q1250 272 1279 272H1323l-12-8m12 8-12 8M1172 272H1279M1172 425H1195Q1250 425 1250 354V309Q1250 272 1279 272" /></g>
+    </svg>
+    <ul className="by-anchors">
+      {anchors.map(anchor => <li key={anchor.source} data-method={anchor.source}><strong>{anchor.label}</strong><span>{anchor.idea}</span></li>)}
+    </ul>
+    <div className="by-questions">
+      {questions.map(question => <article key={question.id} data-question={question.id}>
+        <p>{question.name}</p><h2>{question.question}</h2><span>{question.note}</span>
+      </article>)}
+    </div>
+    <div className="by-synthesis">
+      <h2>面向开集识别的<br />表征塑造</h2>
+      <p>Open-Set-Oriented<br />Representation Shaping</p>
+      <span>研究假设 · 待实验检验</span>
+    </div>
+  </div>;
 }
 
 export default function Beyond({ step, replayKey }: ChapterProps) {
+  const active = stages[step] ?? stages[0];
+  const discovered = methodOrder.slice(0, step < 3 ? step + 1 : methodOrder.length);
   return (
-    <section className="chapter chapter-beyond" data-step={step} data-replay-key={replayKey} aria-label="从判别能力，走向表征塑造">
-      <div className="by-heading">
+    <section className="chapter chapter-beyond" data-step={step} data-replay-key={replayKey} aria-label="从判别能力走向表征塑造">
+      <header className="by-heading">
         <h1>从判别能力，走向表征塑造</h1>
-        <p>Beyond Discriminability</p>
-      </div>
-      <p className="by-focus" aria-live="polite" key={`${step}-${replayKey}`}>{focus[step]}</p>
-
-      <svg className="by-map" viewBox="0 0 1760 580" role="img" aria-labelledby="by-map-title by-map-desc">
-        <title id="by-map-title">从特征提取到面向开集的表征塑造</title>
-        <desc id="by-map-desc">已有研究在特征提取、判别监督与未知拒识上提供基础。研究焦点连续转向表征塑造，从内容、语义粒度与空间几何三个维度递进发问，并汇入面向开集的表征塑造。图形均为原理示意，可能收益待实验检验。</desc>
-        <defs>
-          <marker id="by-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M1 1L9 5L1 9" fill="none" stroke="currentColor" strokeWidth="1.6" />
-          </marker>
-          <pattern id="by-mask-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
-            <path d="M-2 7L7-2M5 9L9 5" stroke="#9eafbd" strokeWidth="1" />
-          </pattern>
-          <pattern id="by-outside-hatch" width="10" height="10" patternUnits="userSpaceOnUse">
-            <path d="M0 10L10 0" stroke="#b47b36" strokeOpacity=".19" strokeWidth="1" />
-          </pattern>
-        </defs>
-
-        <g className={`by-foundation${step === 0 ? ' is-active' : ''}`}>
-          <text x="23" y="67" className="by-eyebrow">已有研究基础</text>
-          <text x="23" y="117" className="by-feature-title">Feature Extraction</text>
-          <FoundationSpace />
-          <text x="23" y="378" className="by-discriminability">Discriminability</text>
-          <path d="M35 430H378" className="by-foundation-line" />
-          {[35, 202, 378].map(x => <circle key={x} cx={x} cy="430" r="5" className="by-foundation-node" />)}
-          <text x="23" y="470" className="by-foundation-label">特征提取</text>
-          <text x="160" y="470" className="by-foundation-label">判别监督</text>
-          <text x="310" y="470" className="by-foundation-label">未知拒识</text>
-        </g>
-
-        <g className={`by-transition${step === 1 ? ' is-active' : ''}`}>
-          <path d="M375 249H491" className="by-transition-base" markerEnd="url(#by-arrow)" />
-          <path key={replayKey} d="M375 249H491" className="by-transition-trace" />
-          <text x="520" y="145" className="by-eyebrow">研究重心</text>
-          <text x="520" y="217" className="by-representation">Representation</text>
-          <text x="517" y="278" className="by-shaping">Shaping</text>
-          <path d="M520 301H879" className="by-pivot-rule" />
-          <text x="520" y="344" className="by-pivot-question">学习目标如何塑造表征？</text>
-        </g>
-
-        <g className={`by-axis by-axis-content${step === 2 ? ' is-active' : ''}`}>
-          <path d="M901 249C957 249 947 90 1021 90" className="by-axis-line" markerEnd="url(#by-arrow)" />
-          <text x="1052" y="78" className="by-axis-title">Content</text>
-          <text x="1052" y="119" className="by-axis-question">What to represent?</text>
-          <text x="1052" y="158" className="by-axis-chinese">还应学习什么信息？</text>
-          <ContentDrawing />
-          <path d="M1715 90H1735" className="by-return-line" />
-        </g>
-        <g className={`by-axis by-axis-granularity${step === 3 ? ' is-active' : ''}`}>
-          <path d="M901 249C951 249 963 270 1021 270" className="by-axis-line" markerEnd="url(#by-arrow)" />
-          <text x="1052" y="258" className="by-axis-title">Granularity</text>
-          <text x="1052" y="299" className="by-axis-question">At what granularity?</text>
-          <text x="1052" y="338" className="by-axis-chinese">在哪个粒度上定义新颖？</text>
-          <HierarchyDrawing />
-          <path d="M1715 270H1735" className="by-return-line" />
-        </g>
-        <g className={`by-axis by-axis-geometry${step === 4 ? ' is-active' : ''}`}>
-          <path d="M901 249C957 249 947 450 1021 450" className="by-axis-line" markerEnd="url(#by-arrow)" />
-          <text x="1052" y="438" className="by-axis-title">Geometry</text>
-          <text x="1052" y="479" className="by-axis-question">How to organize?</text>
-          <text x="1052" y="518" className="by-axis-chinese">如何支持接受与拒识？</text>
-          <GeometryDrawing />
-          <path d="M1715 450H1735" className="by-return-line" />
-        </g>
-
-        <g className={`by-convergence${step === 4 ? ' is-active' : ''}`}>
-          <path d="M1735 90V552H1252" className="by-convergence-line" markerEnd="url(#by-arrow)" />
-          <text x="520" y="563">Open-Set-Oriented Representation Shaping</text>
-        </g>
-      </svg>
-
-      <p className="by-footnote">概念框架与人工图形为原理示意，非实测输出；格数不代表模型维度，三条问题及潜在收益均待检验。</p>
+        <p>{focus[step] ?? focus[0]}</p>
+      </header>
+      {step === 4 ? <QuestionMap key={replayKey} /> : <div className="by-research">
+        <aside className="by-index" aria-label="已出现的方法切入点">
+          <h2>方法切入点</h2>
+          <ul>{discovered.map(method => <li key={`${replayKey}-${method}`} className={active.includes(method) ? 'by-index-current' : undefined}>
+            <strong>{methods[method].name}</strong><span>{methods[method].idea}</span>
+          </li>)}</ul>
+        </aside>
+        <div className="by-studies">
+          {active.map(method => <MethodStudy key={`${replayKey}-${method}`} method={method} />)}
+        </div>
+      </div>}
+      <p className="by-footnote">{step === 4 ? '连线表示研究思想的联系。品牌与型号是语义标签，RF 特征距离待实测。' : '全部图形为原理示意 · 非实测。'}{step === 3 && ' 表征格数仅供示意。'}</p>
     </section>
   );
 }
