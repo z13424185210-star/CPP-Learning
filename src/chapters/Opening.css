@@ -1,14 +1,87 @@
-.chapter-opening { background: var(--paper); color: var(--ink); --stub-line: #ced9e2; --stub-accent: var(--blue); --stub-muted: var(--muted); }
-.chapter-opening .foundation-stub { position: absolute; inset: 125px 80px 136px; }
-.chapter-opening .stub-kicker { margin: 16px 0 26px; font-size: 21px; font-weight: 500; letter-spacing: 2px; color: var(--stub-muted); }
-.chapter-opening h1 { margin: 0; font-size: 62px; line-height: 1.23; font-weight: 600; letter-spacing: -1px; }
-.chapter-opening .stub-subtitle { margin: 24px 0 0; font-size: 32px; line-height: 1.35; color: var(--stub-muted); }
-.chapter-opening .stub-sequence { position: absolute; top: 330px; left: 0; right: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
-.chapter-opening .stub-sequence-item { border-top: 2px solid var(--stub-line); padding-top: 28px; font-size: 27px; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; transition: border-color 180ms ease; }
-.chapter-opening .stub-sequence-item[data-active="true"] { border-top: 4px solid var(--stub-accent); padding-top: 26px; }
-.chapter-opening .stub-sequence-number { display: block; font-size: 46px; line-height: 1; margin-bottom: 26px; color: var(--stub-muted); font-weight: 500; }
-.chapter-opening .stub-sequence-item[data-active="true"] .stub-sequence-number { color: var(--stub-accent); }
-.chapter-opening .stub-focus { position: absolute; left: 0; top: 620px; margin: 0; display: flex; align-items: center; gap: 32px; font-size: 36px; line-height: 1.4; }
-.chapter-opening .stub-focus > span { font-size: 25px; color: var(--stub-muted); }
-.chapter-opening .stub-note { position: absolute; top: 786px; margin: 0; font-size: 20px; line-height: 26px; color: var(--stub-muted); }
-.chapter-opening { background: #081c2b; color: #f4f7fb; --stub-line: #365061; --stub-accent: #82b0f1; --stub-muted: #b8c8d6; }
+.chapter-opening { background: #081c2b; color: #f4f7fb; isolation: isolate; }
+.chapter-opening .opening-heading { position: absolute; top: 126px; left: 80px; }
+.chapter-opening .opening-eyebrow { margin: 0 0 17px 4px; font-size: 19px; line-height: 28px; letter-spacing: 1.6px; font-weight: 500; color: #b8c8d6; }
+.chapter-opening .opening-eyebrow span { padding: 0 14px; color: #7795ac; }
+.chapter-opening h1 { margin: 0; font-size: 82px; line-height: 90px; letter-spacing: -3.4px; font-weight: 600; }
+.chapter-opening h1 > span { display: block; }
+.chapter-opening .opening-title-period { color: #82b0f1; }
+.chapter-opening .opening-subtitle { margin: 19px 0 0 4px; font-size: 36px; line-height: 48px; font-weight: 500; letter-spacing: 1px; }
+.chapter-opening .opening-premise { margin: 9px 0 0 4px; font-size: 28px; line-height: 38px; color: #b8c8d6; }
+.chapter-opening .opening-question { position: absolute; left: 1420px; top: 208px; width: 400px; }
+.chapter-opening .opening-question-line { width: 66px; height: 3px; background: #7594aa; transition: width 220ms ease, background 220ms ease; }
+.chapter-opening .opening-question p { margin: 23px 0 17px; font-size: 32px; line-height: 48px; font-weight: 500; color: #dce6ef; }
+.chapter-opening .opening-question > span { font-size: 20px; line-height: 28px; color: #a8becf; }
+.chapter-opening .opening-science { position: absolute; inset: 480px 80px auto; height: 464px; margin: 0; }
+.chapter-opening .opening-chain { display: block; width: 1760px; height: 330px; overflow: visible; font-family: inherit; }
+.chapter-opening .opening-object { opacity: .86; transition: opacity 200ms ease; }
+.chapter-opening .opening-object-label { fill: #dce7ef; font-size: 25px; font-weight: 500; }
+.chapter-opening .opening-focus-rule { stroke: #35566f; stroke-width: 2; transition: stroke 200ms ease, stroke-width 200ms ease; }
+.chapter-opening .opening-drone { stroke-linejoin: round; stroke-linecap: round; }
+.chapter-opening .opening-wave-grid { opacity: .48; }
+.chapter-opening .opening-i-label, .chapter-opening .opening-q-label { font-size: 25px; font-weight: 500; }
+.chapter-opening .opening-i-label { fill: #8cb9f7; }
+.chapter-opening .opening-q-label { fill: #6bc7c1; }
+.chapter-opening .opening-wave-i, .chapter-opening .opening-wave-q { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chapter-opening .opening-wave-i { stroke: #8cb9f7; }
+.chapter-opening .opening-wave-q { stroke: #6bc7c1; }
+.chapter-opening .opening-analysis-window rect { fill: #bdd1e7; fill-opacity: .09; stroke: #8faec8; stroke-width: 1.5; }
+.chapter-opening .opening-analysis-window path { stroke: #8faec8; fill: none; stroke-width: 1.5; }
+.chapter-opening .opening-spectrum-window rect { fill: #bdd1e7; fill-opacity: .025; stroke: #8faec8; stroke-width: 1.5; }
+.chapter-opening .opening-spectrum-window path { fill: none; stroke: #8faec8; stroke-width: 1.5; }
+.chapter-opening .opening-analysis-window rect, .chapter-opening .opening-spectrum-window rect { transition: stroke 200ms ease, fill-opacity 200ms ease; }
+.chapter-opening .opening-spectrum-axes path { fill: none; stroke: #a0b6c7; stroke-width: 1.4; }
+.chapter-opening .opening-spectrum-axes text { fill: #b8c8d6; font-size: 21px; }
+.chapter-opening .opening-flow-line { fill: none; stroke: #7d9bb2; stroke-width: 2.5; transition: stroke 200ms ease; }
+.chapter-opening .opening-edge-label { fill: #b8c8d6; font-size: 23px; font-weight: 500; }
+.chapter-opening .opening-time-correspondence { opacity: .68; transition: opacity 200ms ease; }
+.chapter-opening .opening-time-correspondence path { fill: none; stroke: #82a2bd; stroke-width: 1.4; stroke-dasharray: 4 5; }
+.chapter-opening .opening-time-correspondence text { fill: #a8bfd3; font-size: 19px; }
+.chapter-opening .opening-encoding-trace { fill: none; stroke: #9fc6fb; stroke-width: 3; stroke-dasharray: 87; stroke-dashoffset: 0; opacity: 0; }
+.chapter-opening .opening-projection-note { fill: #a5bdcf; font-size: 19px; }
+.chapter-opening .opening-dual-task { position: absolute; top: 291px; left: 1340px; display: flex; align-items: center; gap: 13px; font-size: 25px; line-height: 36px; color: #cedce7; transition: color 200ms ease; }
+.chapter-opening .opening-dual-task i { font-style: normal; color: #7896ad; }
+.chapter-opening figcaption { position: absolute; top: 437px; left: 4px; font-size: 20px; line-height: 26px; color: #a7bece; }
+.chapter-opening .opening-inquiry { position: absolute; top: 829px; left: 84px; right: 92px; display: flex; align-items: center; gap: 35px; color: #b9cedf; transition: color 200ms ease; }
+.chapter-opening .opening-inquiry > div { display: flex; align-items: baseline; gap: 18px; white-space: nowrap; }
+.chapter-opening .opening-inquiry strong { font-size: 29px; line-height: 39px; font-weight: 500; }
+.chapter-opening .opening-inquiry span { font-size: 25px; line-height: 36px; color: #a7bece; }
+.chapter-opening .opening-inquiry svg { width: 138px; height: 16px; flex: 1 1 138px; max-width: 170px; }
+.chapter-opening .opening-inquiry path { fill: none; stroke: #5b7b95; stroke-width: 1.8; transition: stroke 200ms ease; }
+.chapter-opening .opening-explanation { position: absolute; top: 877px; left: 84px; margin: 0; font-size: 25px; line-height: 36px; color: #e2eaf2; }
+.chapter-opening .opening-explanation > span { display: inline-block; min-width: 136px; margin-right: 28px; color: #8db3d2; font-size: 21px; }
+.chapter-opening[data-focus='0'] .opening-source,
+.chapter-opening[data-focus='1'] .opening-observation,
+.chapter-opening[data-focus='2'] .opening-observation,
+.chapter-opening[data-focus='2'] .opening-time-frequency,
+.chapter-opening[data-focus='3'] .opening-time-frequency,
+.chapter-opening[data-focus='3'] .opening-representation,
+.chapter-opening[data-focus='4'] .opening-object { opacity: 1; }
+.chapter-opening[data-focus='0'] .opening-source .opening-focus-rule,
+.chapter-opening[data-focus='1'] .opening-observation .opening-focus-rule,
+.chapter-opening[data-focus='2'] .opening-time-frequency .opening-focus-rule,
+.chapter-opening[data-focus='3'] .opening-representation .opening-focus-rule,
+.chapter-opening[data-focus='4'] .opening-focus-rule { stroke: #82b0f1; stroke-width: 3; }
+.chapter-opening[data-focus='1'] .opening-wavefronts { animation: opening-rf-observation 220ms ease-out both; transform-origin: 280px 146px; }
+.chapter-opening[data-focus='2'] .opening-time-correspondence { opacity: 1; }
+.chapter-opening[data-focus='2'] .opening-time-correspondence path { stroke: #f2d492; stroke-width: 2; }
+.chapter-opening[data-focus='2'] .opening-time-correspondence text { fill: #ead8ac; }
+.chapter-opening[data-focus='2'] .opening-analysis-window rect,
+.chapter-opening[data-focus='2'] .opening-spectrum-window rect { stroke: #f2d492; stroke-width: 2; fill: #f2d492; fill-opacity: .1; }
+.chapter-opening[data-focus='2'] .opening-analysis-window path,
+.chapter-opening[data-focus='2'] .opening-spectrum-window path { stroke: #f2d492; stroke-width: 2; }
+.chapter-opening[data-focus='2'] .opening-stft-edge .opening-flow-line { stroke: #f2d492; }
+.chapter-opening[data-focus='3'] .opening-encoding-edge .opening-flow-line { stroke: #9fc6fb; }
+.chapter-opening[data-focus='3'] .opening-encoding-trace { animation: opening-encode 320ms ease-out both; }
+.chapter-opening[data-focus='3'] .opening-dual-task { color: #f4f7fb; }
+.chapter-opening[data-focus='3'] .opening-question-line,
+.chapter-opening[data-focus='4'] .opening-question-line { width: 106px; background: #82b0f1; }
+.chapter-opening[data-focus='4'] .opening-inquiry { color: #f4f7fb; }
+.chapter-opening[data-focus='4'] .opening-inquiry strong { color: #a7c9f9; }
+.chapter-opening[data-focus='4'] .opening-inquiry span { color: #e2eaf2; }
+.chapter-opening[data-focus='4'] .opening-inquiry path { stroke: #93b6d5; }
+.chapter-opening[data-focus='4'] .opening-explanation { color: #f4f7fb; font-weight: 500; }
+@keyframes opening-rf-observation { from { transform: scaleX(.93); } to { transform: scaleX(1); } }
+@keyframes opening-encode { from { stroke-dashoffset: 87; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .chapter-opening *, .chapter-opening *::before, .chapter-opening *::after { animation: none !important; transition: none !important; }
+}
