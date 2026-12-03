@@ -1,0 +1,1654 @@
+{
+  "taskId": "prototype-capture",
+  "status": "passed",
+  "evidenceType": "真实浏览器截图及实际命令输出；网页科研图形为原理示意，截图不证明科研性能或独立内容验收。",
+  "repository": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\prototype-capture-a2",
+  "startedAt": "2026-12-03T09:07:01.037Z",
+  "reportedAt": "2026-12-03T09:10:45.374Z",
+  "allowedModifications": [
+    "screenshots/prototypes/",
+    "reports/prototype-capture.json"
+  ],
+  "dependencies": {
+    "initialNodeModulesPresent": false,
+    "action": "npm ci",
+    "temporaryOutputs": "正常安装、构建产生的已忽略 node_modules/、dist/ 及编译缓存按 AGENTS.md 允许；未作为正式证据交付。"
+  },
+  "git": {
+    "version": "git version 2.54.0.windows.1",
+    "commit": "6472f8bbb8aaa417f68d5649085f291231dce282",
+    "branch": "hprl/prototype-capture-a2",
+    "initialStatus": "",
+    "commitAfterCapture": "6472f8bbb8aaa417f68d5649085f291231dce282",
+    "statusBeforeReportWrite": " M screenshots/prototypes/chapter-01-1366-step0.png\n M screenshots/prototypes/chapter-01-1366-step1.png\n M screenshots/prototypes/chapter-01-1366-step2.png\n M screenshots/prototypes/chapter-01-1366-step3.png\n M screenshots/prototypes/chapter-01-1366-step4.png\n M screenshots/prototypes/chapter-01-1920-step0.png\n M screenshots/prototypes/chapter-01-1920-step1.png\n M screenshots/prototypes/chapter-01-1920-step2.png\n M screenshots/prototypes/chapter-01-1920-step3.png\n M screenshots/prototypes/chapter-01-1920-step4.png\n M screenshots/prototypes/chapter-01-2560-step0.png\n M screenshots/prototypes/chapter-01-2560-step1.png\n M screenshots/prototypes/chapter-01-2560-step2.png\n M screenshots/prototypes/chapter-01-2560-step3.png\n M screenshots/prototypes/chapter-01-2560-step4.png\n M screenshots/prototypes/chapter-04-1366-step0.png\n M screenshots/prototypes/chapter-04-1366-step1.png\n M screenshots/prototypes/chapter-04-1366-step2.png\n M screenshots/prototypes/chapter-04-1366-step3.png\n M screenshots/prototypes/chapter-04-1366-step4.png\n M screenshots/prototypes/chapter-04-1920-step0.png\n M screenshots/prototypes/chapter-04-1920-step1.png\n M screenshots/prototypes/chapter-04-1920-step2.png\n M screenshots/prototypes/chapter-04-1920-step3.png\n M screenshots/prototypes/chapter-04-1920-step4.png\n M screenshots/prototypes/chapter-04-2560-step0.png\n M screenshots/prototypes/chapter-04-2560-step1.png\n M screenshots/prototypes/chapter-04-2560-step2.png\n M screenshots/prototypes/chapter-04-2560-step3.png\n M screenshots/prototypes/chapter-04-2560-step4.png\n M screenshots/prototypes/chapter-08-1366-step0.png\n M screenshots/prototypes/chapter-08-1366-step1.png\n M screenshots/prototypes/chapter-08-1366-step2.png\n M screenshots/prototypes/chapter-08-1366-step3.png\n M screenshots/prototypes/chapter-08-1366-step4.png\n M screenshots/prototypes/chapter-08-1920-step0.png\n M screenshots/prototypes/chapter-08-1920-step1.png\n M screenshots/prototypes/chapter-08-1920-step2.png\n M screenshots/prototypes/chapter-08-1920-step3.png\n M screenshots/prototypes/chapter-08-1920-step4.png\n M screenshots/prototypes/chapter-08-2560-step0.png\n M screenshots/prototypes/chapter-08-2560-step1.png\n M screenshots/prototypes/chapter-08-2560-step2.png\n M screenshots/prototypes/chapter-08-2560-step3.png\n M screenshots/prototypes/chapter-08-2560-step4.png\n M screenshots/prototypes/manifest.json\n?? screenshots/prototypes/contact-1366.png\n?? screenshots/prototypes/contact-1920.png\n?? screenshots/prototypes/contact-2560.png\n",
+    "noCommitOrPushPerformed": true,
+    "finalStatus": " M screenshots/prototypes/chapter-01-1366-step0.png\n M screenshots/prototypes/chapter-01-1366-step1.png\n M screenshots/prototypes/chapter-01-1366-step2.png\n M screenshots/prototypes/chapter-01-1366-step3.png\n M screenshots/prototypes/chapter-01-1366-step4.png\n M screenshots/prototypes/chapter-01-1920-step0.png\n M screenshots/prototypes/chapter-01-1920-step1.png\n M screenshots/prototypes/chapter-01-1920-step2.png\n M screenshots/prototypes/chapter-01-1920-step3.png\n M screenshots/prototypes/chapter-01-1920-step4.png\n M screenshots/prototypes/chapter-01-2560-step0.png\n M screenshots/prototypes/chapter-01-2560-step1.png\n M screenshots/prototypes/chapter-01-2560-step2.png\n M screenshots/prototypes/chapter-01-2560-step3.png\n M screenshots/prototypes/chapter-01-2560-step4.png\n M screenshots/prototypes/chapter-04-1366-step0.png\n M screenshots/prototypes/chapter-04-1366-step1.png\n M screenshots/prototypes/chapter-04-1366-step2.png\n M screenshots/prototypes/chapter-04-1366-step3.png\n M screenshots/prototypes/chapter-04-1366-step4.png\n M screenshots/prototypes/chapter-04-1920-step0.png\n M screenshots/prototypes/chapter-04-1920-step1.png\n M screenshots/prototypes/chapter-04-1920-step2.png\n M screenshots/prototypes/chapter-04-1920-step3.png\n M screenshots/prototypes/chapter-04-1920-step4.png\n M screenshots/prototypes/chapter-04-2560-step0.png\n M screenshots/prototypes/chapter-04-2560-step1.png\n M screenshots/prototypes/chapter-04-2560-step2.png\n M screenshots/prototypes/chapter-04-2560-step3.png\n M screenshots/prototypes/chapter-04-2560-step4.png\n M screenshots/prototypes/chapter-08-1366-step0.png\n M screenshots/prototypes/chapter-08-1366-step1.png\n M screenshots/prototypes/chapter-08-1366-step2.png\n M screenshots/prototypes/chapter-08-1366-step3.png\n M screenshots/prototypes/chapter-08-1366-step4.png\n M screenshots/prototypes/chapter-08-1920-step0.png\n M screenshots/prototypes/chapter-08-1920-step1.png\n M screenshots/prototypes/chapter-08-1920-step2.png\n M screenshots/prototypes/chapter-08-1920-step3.png\n M screenshots/prototypes/chapter-08-1920-step4.png\n M screenshots/prototypes/chapter-08-2560-step0.png\n M screenshots/prototypes/chapter-08-2560-step1.png\n M screenshots/prototypes/chapter-08-2560-step2.png\n M screenshots/prototypes/chapter-08-2560-step3.png\n M screenshots/prototypes/chapter-08-2560-step4.png\n M screenshots/prototypes/manifest.json\n?? reports/prototype-capture.json\n?? screenshots/prototypes/contact-1366.png\n?? screenshots/prototypes/contact-1920.png\n?? screenshots/prototypes/contact-2560.png\n"
+  },
+  "runtime": {
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "python": "3.14.5",
+    "pillow": "12.3.0",
+    "browser": {
+      "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "version": "158.0.8127.90"
+    }
+  },
+  "commands": [
+    {
+      "command": "npm ci",
+      "cwd": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\prototype-capture-a2",
+      "exitCode": 0,
+      "output": "\nadded 32 packages, and audited 33 packages in 2s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n"
+    },
+    {
+      "command": "npm run typecheck",
+      "cwd": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\prototype-capture-a2",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T09:07:39.513Z",
+      "output": "\n> hprl-lab-presentation@0.1.0 typecheck\n> tsc -b\n\n"
+    },
+    {
+      "command": "npm run build",
+      "cwd": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\prototype-capture-a2",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T09:07:52.295Z",
+      "output": "\n> hprl-lab-presentation@0.1.0 build\n> npm run typecheck && vite build\n\n\n> hprl-lab-presentation@0.1.0 typecheck\n> tsc -b\n\nvite v8.4.1 building client environment for production...\ntransforming...\n✓ 44 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                         0.63 kB │ gzip:   0.42 kB\ndist/assets/KaTeX_Size3-Regular-gV2CO0n9.woff2          3.62 kB\ndist/assets/KaTeX_Size3-Regular-CTq5MqoE.woff           4.42 kB\ndist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2          4.92 kB\ndist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2          5.20 kB\ndist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2          5.46 kB\ndist/assets/KaTeX_Size4-Regular-BF-4gkZK.woff           5.98 kB\ndist/assets/KaTeX_Size2-Regular-oD1tc_U0.woff           6.18 kB\ndist/assets/KaTeX_Size1-Regular-C195tn64.woff           6.49 kB\ndist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2    6.90 kB\ndist/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2       6.91 kB\ndist/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf            7.58 kB\ndist/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff     7.65 kB\ndist/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff        7.71 kB\ndist/assets/KaTeX_Script-Regular-D3wIWfF6.woff2         9.64 kB\ndist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2     10.34 kB\ndist/assets/KaTeX_Size4-Regular-DWFBv043.ttf           10.36 kB\ndist/assets/KaTeX_Script-Regular-D5yQViql.woff         10.58 kB\ndist/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2       11.31 kB\ndist/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2          11.34 kB\ndist/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf           11.50 kB\ndist/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2      12.02 kB\ndist/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2        12.21 kB\ndist/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf           12.22 kB\ndist/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff      12.31 kB\ndist/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf     12.34 kB\ndist/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf        12.36 kB\ndist/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff        13.20 kB\ndist/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff           13.29 kB\ndist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2    13.56 kB\ndist/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff       14.11 kB\ndist/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff         14.40 kB\ndist/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff     16.02 kB\ndist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2       16.40 kB\ndist/assets/KaTeX_Math-Italic-t53AETM-.woff2           16.44 kB\ndist/assets/KaTeX_Script-Regular-C5JkGWo-.ttf          16.64 kB\ndist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2       16.78 kB\ndist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2           16.98 kB\ndist/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff        18.66 kB\ndist/assets/KaTeX_Math-Italic-DA0__PXp.woff            18.74 kB\ndist/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff        19.41 kB\ndist/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf       19.43 kB\ndist/assets/KaTeX_Fraktur-Regular-CB_wures.ttf         19.57 kB\ndist/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf            19.58 kB\ndist/assets/KaTeX_Main-Italic-BMLOBm91.woff            19.67 kB\ndist/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf        22.36 kB\ndist/assets/inter-latin-400-normal-C38fXH4l.woff2      23.66 kB\ndist/assets/inter-latin-500-normal-Cerq10X2.woff2      24.27 kB\ndist/assets/inter-latin-700-normal-Yt3aPRUw.woff2      24.35 kB\ndist/assets/inter-latin-600-normal-LgqL8muc.woff2      24.45 kB\ndist/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf          24.50 kB\ndist/assets/KaTeX_Main-Bold-Cx986IdX.woff2             25.32 kB\ndist/assets/KaTeX_Main-Regular-B22Nviop.woff2          26.27 kB\ndist/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf      27.55 kB\ndist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2           28.07 kB\ndist/assets/KaTeX_Main-Bold-Jm3AIy58.woff              29.91 kB\ndist/assets/inter-latin-400-normal-CyCys3Eg.woff       30.69 kB\ndist/assets/KaTeX_Main-Regular-Dr94JaBh.woff           30.77 kB\ndist/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf         31.19 kB\ndist/assets/inter-latin-600-normal-CiBQ2DWP.woff       31.26 kB\ndist/assets/inter-latin-500-normal-BL9OpVg8.woff       31.28 kB\ndist/assets/KaTeX_Math-Italic-flOr_0UB.ttf             31.30 kB\ndist/assets/inter-latin-700-normal-BLAVimhd.woff       31.32 kB\ndist/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf         32.96 kB\ndist/assets/KaTeX_AMS-Regular-DMm9YOAa.woff            33.51 kB\ndist/assets/KaTeX_Main-Italic-3WenGoN9.ttf             33.58 kB\ndist/assets/KaTeX_Main-Bold-waoOVXN0.ttf               51.33 kB\ndist/assets/KaTeX_Main-Regular-ypZvNtVU.ttf            53.58 kB\ndist/assets/KaTeX_AMS-Regular-DRggAlZN.ttf             63.63 kB\ndist/assets/index-ByFWnAqT.css                         57.59 kB │ gzip:   9.25 kB\ndist/assets/index-Bcq99JFw.js                         551.14 kB │ gzip: 169.94 kB\n\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n✓ built in 274ms\n"
+    },
+    {
+      "command": "node scripts/capture.mjs --scope prototypes",
+      "cwd": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\prototype-capture-a2",
+      "exitCode": 0,
+      "startedAt": "2026-12-03T09:07:57.887Z",
+      "completionObservedAt": "2026-12-03T09:09:04.644Z",
+      "output": "vite v8.4.1 building client environment for production...\ntransforming...\n✓ 44 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                         0.63 kB │ gzip:   0.42 kB\ndist/assets/KaTeX_Size3-Regular-gV2CO0n9.woff2          3.62 kB\ndist/assets/KaTeX_Size3-Regular-CTq5MqoE.woff           4.42 kB\ndist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2          4.92 kB\ndist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2          5.20 kB\ndist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2          5.46 kB\ndist/assets/KaTeX_Size4-Regular-BF-4gkZK.woff           5.98 kB\ndist/assets/KaTeX_Size2-Regular-oD1tc_U0.woff           6.18 kB\ndist/assets/KaTeX_Size1-Regular-C195tn64.woff           6.49 kB\ndist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2    6.90 kB\ndist/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2       6.91 kB\ndist/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf            7.58 kB\ndist/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff     7.65 kB\ndist/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff        7.71 kB\ndist/assets/KaTeX_Script-Regular-D3wIWfF6.woff2         9.64 kB\ndist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2     10.34 kB\ndist/assets/KaTeX_Size4-Regular-DWFBv043.ttf           10.36 kB\ndist/assets/KaTeX_Script-Regular-D5yQViql.woff         10.58 kB\ndist/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2       11.31 kB\ndist/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2          11.34 kB\ndist/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf           11.50 kB\ndist/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2      12.02 kB\ndist/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2        12.21 kB\ndist/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf           12.22 kB\ndist/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff      12.31 kB\ndist/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf     12.34 kB\ndist/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf        12.36 kB\ndist/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff        13.20 kB\ndist/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff           13.29 kB\ndist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2    13.56 kB\ndist/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff       14.11 kB\ndist/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff         14.40 kB\ndist/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff     16.02 kB\ndist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2       16.40 kB\ndist/assets/KaTeX_Math-Italic-t53AETM-.woff2           16.44 kB\ndist/assets/KaTeX_Script-Regular-C5JkGWo-.ttf          16.64 kB\ndist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2       16.78 kB\ndist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2           16.98 kB\ndist/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff        18.66 kB\ndist/assets/KaTeX_Math-Italic-DA0__PXp.woff            18.74 kB\ndist/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff        19.41 kB\ndist/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf       19.43 kB\ndist/assets/KaTeX_Fraktur-Regular-CB_wures.ttf         19.57 kB\ndist/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf            19.58 kB\ndist/assets/KaTeX_Main-Italic-BMLOBm91.woff            19.67 kB\ndist/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf        22.36 kB\ndist/assets/inter-latin-400-normal-C38fXH4l.woff2      23.66 kB\ndist/assets/inter-latin-500-normal-Cerq10X2.woff2      24.27 kB\ndist/assets/inter-latin-700-normal-Yt3aPRUw.woff2      24.35 kB\ndist/assets/inter-latin-600-normal-LgqL8muc.woff2      24.45 kB\ndist/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf          24.50 kB\ndist/assets/KaTeX_Main-Bold-Cx986IdX.woff2             25.32 kB\ndist/assets/KaTeX_Main-Regular-B22Nviop.woff2          26.27 kB\ndist/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf      27.55 kB\ndist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2           28.07 kB\ndist/assets/KaTeX_Main-Bold-Jm3AIy58.woff              29.91 kB\ndist/assets/inter-latin-400-normal-CyCys3Eg.woff       30.69 kB\ndist/assets/KaTeX_Main-Regular-Dr94JaBh.woff           30.77 kB\ndist/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf         31.19 kB\ndist/assets/inter-latin-600-normal-CiBQ2DWP.woff       31.26 kB\ndist/assets/inter-latin-500-normal-BL9OpVg8.woff       31.28 kB\ndist/assets/KaTeX_Math-Italic-flOr_0UB.ttf             31.30 kB\ndist/assets/inter-latin-700-normal-BLAVimhd.woff       31.32 kB\ndist/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf         32.96 kB\ndist/assets/KaTeX_AMS-Regular-DMm9YOAa.woff            33.51 kB\ndist/assets/KaTeX_Main-Italic-3WenGoN9.ttf             33.58 kB\ndist/assets/KaTeX_Main-Bold-waoOVXN0.ttf               51.33 kB\ndist/assets/KaTeX_Main-Regular-ypZvNtVU.ttf            53.58 kB\ndist/assets/KaTeX_AMS-Regular-DRggAlZN.ttf             63.63 kB\ndist/assets/index-ByFWnAqT.css                         57.59 kB │ gzip:   9.25 kB\ndist/assets/index-Bcq99JFw.js                         551.14 kB │ gzip: 169.94 kB\n\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n✓ built in 269ms\nCaptured prototypes: 1366 × 768\nCaptured prototypes: 1920 × 1080\nCaptured prototypes: 2560 × 1440\nContact sheet 1366: 15 real captures\r\nContact sheet 1920: 15 real captures\r\nContact sheet 2560: 15 real captures\r\n45 screenshots and 3 contact sheets written to screenshots/prototypes\n"
+    }
+  ],
+  "capture": {
+    "command": "node scripts/capture.mjs --scope prototypes",
+    "scriptUnmodified": true,
+    "exitCode": 0,
+    "chapters": [
+      1,
+      4,
+      8
+    ],
+    "steps": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "viewports": [
+      {
+        "width": 1366,
+        "height": 768
+      },
+      {
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "width": 2560,
+        "height": 1440
+      }
+    ],
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce",
+    "screenshotCount": 45,
+    "contactSheetCount": 3,
+    "manifest": "screenshots/prototypes/manifest.json",
+    "manifestCreatedAt": "2026-12-03T09:08:36.445Z",
+    "build": {
+      "sha256": "8faeedcac05ee5d827ab80d86e70605f785458064fb72d8fb7369d8bd8f2dd03",
+      "fileCount": 73
+    },
+    "coverageComplete": true,
+    "allPngDimensionsCorrect": true,
+    "consoleMonitoringLimitation": "原始 capture.mjs 监听 pageerror、requestfailed、HTTP >=400 和非本地请求，但未监听 console 事件。命令以 0 退出；console.error/warning 由下方独立只读遍历补充记录。",
+    "legacyArtifactsNotProducedByThisRun": [
+      "screenshots/prototypes/contact-sheet-1366.jpg",
+      "screenshots/prototypes/contact-sheet-1920.jpg",
+      "screenshots/prototypes/contact-sheet-2560.jpg"
+    ]
+  },
+  "screenshots": [
+    {
+      "chapter": 1,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step0.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 190522,
+      "sha256": "3a5bf4811ff2a0b8c0e57bd0ff6fbb4ac922dcd2d7290d0f9cd1aedcfb4fb619",
+      "modifiedAt": "2026-12-03T09:08:00.546110+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step1.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 195461,
+      "sha256": "7d4819064a69147953f9482d92654dbfb07cb8bbbf19944a74b394e9686d6d68",
+      "modifiedAt": "2026-12-03T09:08:01.228867+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step2.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 194968,
+      "sha256": "88864e6ef5a52650b9d515d3b050372b06b36dc3469b98e5913364c58b3daf51",
+      "modifiedAt": "2026-12-03T09:08:01.915978+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step3.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 196136,
+      "sha256": "41e050985551471b30f1c88f18ea12cd7b94b496524cc5bd20127eded78e051a",
+      "modifiedAt": "2026-12-03T09:08:02.600719+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step4.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 186932,
+      "sha256": "9cfb81c26afccf151a0cb5ff8dfa00cf9e74faf27f1032708ddcf66ea296c5b9",
+      "modifiedAt": "2026-12-03T09:08:03.293911+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step0.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 180435,
+      "sha256": "8a4f741fe4f8c1eabf46741a2f86775885104a095eed473dcf5ce7e72a6d1991",
+      "modifiedAt": "2026-12-03T09:08:04.057276+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step1.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 180774,
+      "sha256": "368fdc4452a322087ce8c76521f539d8ed767a8240f83a018deca033741eda75",
+      "modifiedAt": "2026-12-03T09:08:04.802952+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step2.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 183878,
+      "sha256": "456652f3cd823230678cf5b6ff27a2acb445fd94548608ced8319d529e6646cb",
+      "modifiedAt": "2026-12-03T09:08:05.541230+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step3.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 181853,
+      "sha256": "60af15ea0292a9bb377ccce0962631ce58380d97c970e2980d1fb88b4ecc08b1",
+      "modifiedAt": "2026-12-03T09:08:06.321296+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step4.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 181613,
+      "sha256": "b96213198d611f5db16069ec560827a8703d867bf2d6f00bdb9d4d9153b3ee44",
+      "modifiedAt": "2026-12-03T09:08:07.064967+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step0.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 207205,
+      "sha256": "c4a9b7123de4664978e1f717f41f366eb5b57b25356091151de4b760c54d78e1",
+      "modifiedAt": "2026-12-03T09:08:07.982982+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step1.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 130880,
+      "sha256": "1b3aee043090f3c0a821ae0bbe88601efbd09335acc371ba07950744ab6deb68",
+      "modifiedAt": "2026-12-03T09:08:08.845848+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step2.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 160296,
+      "sha256": "28270739d40e9e2a6ea88df516ba8bda58da01912f0aa922ba87faa20f17c183",
+      "modifiedAt": "2026-12-03T09:08:09.628847+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step3.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 122612,
+      "sha256": "6f0f42adcfa9b74f16a0aa4f9708eec2774b5350fb862380590b11da50dc3a8b",
+      "modifiedAt": "2026-12-03T09:08:10.448334+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step4.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 132186,
+      "sha256": "3d1a1fa7726791eac0367d4ce70573bdda0f0bdf8984acc56432a7df7a3f2d81",
+      "modifiedAt": "2026-12-03T09:08:11.273837+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step0.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 282135,
+      "sha256": "7cd55d1295de1d35e225766d2ff199504e245c1ee213fd740fbd8318659541bb",
+      "modifiedAt": "2026-12-03T09:08:12.016834+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step1.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 282577,
+      "sha256": "ab14edb4697ce629b99a144cfdaff0f2c21c708e3a72b0c28c7242dae0c2102a",
+      "modifiedAt": "2026-12-03T09:08:12.728563+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step2.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 280753,
+      "sha256": "49c36ecc4d4b4554d0970726ad0adf9ad3a3f5d470a8f8bad9b15073c28e7dee",
+      "modifiedAt": "2026-12-03T09:08:13.437315+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step3.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 281436,
+      "sha256": "db8b8d3a7914c8fa547c12963fe491d890d507963f72d9299ad72beb4658d9d4",
+      "modifiedAt": "2026-12-03T09:08:14.132932+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step4.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 275319,
+      "sha256": "2680c6d8fed1b18573b3df333d01dc19717f908f18468e36d2f13ef347c93797",
+      "modifiedAt": "2026-12-03T09:08:14.833404+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step0.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 252822,
+      "sha256": "a9a85b64949e1961c0ba13c3a250a9417aafd7624507944e31bf27002de78521",
+      "modifiedAt": "2026-12-03T09:08:15.580605+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step1.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 254939,
+      "sha256": "c85e08ad451ecedeac46adaf44e8631d58b88f11c31d306fa299433c64b77248",
+      "modifiedAt": "2026-12-03T09:08:16.326835+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step2.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 256423,
+      "sha256": "a6540632310477d0860ecb0cf3739b83a8f5a4a66342a91da2b5a01c7e833357",
+      "modifiedAt": "2026-12-03T09:08:17.056759+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step3.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 256072,
+      "sha256": "a724061ed65d95580855b27645edaa283e69760abda7330dc290a0a5da9255a8",
+      "modifiedAt": "2026-12-03T09:08:17.775518+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step4.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 255729,
+      "sha256": "801fb8f1766806c31210bf27d3bb4472f528340fb3fd99859da2a1628ca7dca7",
+      "modifiedAt": "2026-12-03T09:08:18.493844+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step0.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 294306,
+      "sha256": "9b682f86bf901fa99161297faf8e9ba319561058b38fdea9441702a96f11b551",
+      "modifiedAt": "2026-12-03T09:08:19.397491+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step1.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 209338,
+      "sha256": "e5d77a13ac17ab21fead118ab525e82d5cc1516c6644f295fb3f6692bcc0ee4f",
+      "modifiedAt": "2026-12-03T09:08:20.239742+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step2.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 236073,
+      "sha256": "ef4a6384015d9ecb0d6c9f4fc36f5e11d89017aa6c45bf4eda8963cb0f354344",
+      "modifiedAt": "2026-12-03T09:08:21.061594+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step3.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 192210,
+      "sha256": "4d07410eb7866bf5e49facc56fba3fabcd65cb0ae2a3577f24d149193e6c1c81",
+      "modifiedAt": "2026-12-03T09:08:21.899867+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step4.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 225047,
+      "sha256": "3522b08863e6bbfd8bc175cb6a52853e5f1f88c839c386b8569f27f1ed627611",
+      "modifiedAt": "2026-12-03T09:08:22.729105+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step0.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 417076,
+      "sha256": "2e505be08cf4e80e1954ee0726192cc82ada8d54018b31cc25acac4346ee148b",
+      "modifiedAt": "2026-12-03T09:08:23.495456+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step1.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 434639,
+      "sha256": "083e8a069d1f96a58f4094cb563066a063e80da7b653a1c734d04512f4041d0c",
+      "modifiedAt": "2026-12-03T09:08:24.238798+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step2.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 431306,
+      "sha256": "7e1622fb2fe6d7f90c3cd14acf6355e9d2a520f65c8d8ae462bd399d001a521d",
+      "modifiedAt": "2026-12-03T09:08:24.987616+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step3.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 434714,
+      "sha256": "17c95b7e826ea45c27c174a6a7d1abc512569037bb3fce1275dabe8a1340021c",
+      "modifiedAt": "2026-12-03T09:08:25.714110+00:00"
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step4.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 408090,
+      "sha256": "a576f7f99c36a180b93774a08770aaf428917086644cec1aee5551301dcf9979",
+      "modifiedAt": "2026-12-03T09:08:26.435003+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step0.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 400727,
+      "sha256": "64a1cfd6b5b014c27c33b6638d3bd37dac5dec272466ea6d81d50e731ebedb8d",
+      "modifiedAt": "2026-12-03T09:08:27.218322+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step1.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 403409,
+      "sha256": "20687f5d1def058bcbed9bae4fda7a957c0488beb4f9ecae61a3387048d1ce31",
+      "modifiedAt": "2026-12-03T09:08:28.004458+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step2.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 406191,
+      "sha256": "e9bd917ec1f8bf97485f1cc81d96061d745a5566cd487539e1c768a71dbacb71",
+      "modifiedAt": "2026-12-03T09:08:28.777771+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step3.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 405556,
+      "sha256": "2d9a7e008c91535fd349b7998421a1c31d5e1be72596404345c975fa34368db7",
+      "modifiedAt": "2026-12-03T09:08:29.565809+00:00"
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step4.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 404999,
+      "sha256": "4f4912279e4d24eaadae2005cb6701f57716b4c911e60b4b9b0b6c673a21d9d6",
+      "modifiedAt": "2026-12-03T09:08:30.344020+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step0.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 450560,
+      "sha256": "2c6d37b35f32774c9dc8fd30eac36caa6bfd3f6c0140bfe62323f33dbdf8f64e",
+      "modifiedAt": "2026-12-03T09:08:31.263377+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step1.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 309464,
+      "sha256": "80f620d4c6b980d7ab853cfb3c22fca5b64bb7a9986a7a8f3e2570039fe3674b",
+      "modifiedAt": "2026-12-03T09:08:32.144053+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step2.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 348479,
+      "sha256": "290b7a44d93a442f863b6d15a74bda559bb31b689c2b2a71001389d5f022e282",
+      "modifiedAt": "2026-12-03T09:08:33.009348+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step3.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 288890,
+      "sha256": "febbd0170d2c2ebe91d8a562a71ca5c10582fb7566d7c9dfdd0c715673e55a30",
+      "modifiedAt": "2026-12-03T09:08:33.842228+00:00"
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step4.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 336049,
+      "sha256": "7219a4b0db747fb99eb0d37b32dbd0a0be2029dbe7f30b349824a358e483544e",
+      "modifiedAt": "2026-12-03T09:08:34.717233+00:00"
+    }
+  ],
+  "contactSheets": [
+    {
+      "path": "screenshots/prototypes/contact-1366.png",
+      "width": 2016,
+      "height": 856,
+      "bytes": 480319,
+      "sha256": "b92ccf654b0811bf71f85214abe97dc9ab855e83c7fbea886012be106ed85735",
+      "modifiedAt": "2026-12-03T09:08:35.171252+00:00"
+    },
+    {
+      "path": "screenshots/prototypes/contact-1920.png",
+      "width": 2016,
+      "height": 856,
+      "bytes": 475339,
+      "sha256": "09d6ea641222c46aa53e1121e412ac7bb947d4357766a79183f1a363cf1dcac1",
+      "modifiedAt": "2026-12-03T09:08:35.649339+00:00"
+    },
+    {
+      "path": "screenshots/prototypes/contact-2560.png",
+      "width": 2016,
+      "height": 856,
+      "bytes": 476441,
+      "sha256": "abff047e24030b995ba42440cecb324bbe225976a2a4ce0c3f77d7f01332bc6e",
+      "modifiedAt": "2026-12-03T09:08:36.427428+00:00"
+    }
+  ],
+  "browserConsoleAudit": {
+    "command": "@'\nimport { startServer, launchBrowser, settle, viewports, buildIdentity } from './scripts/lib.mjs';\nconst startedAt = new Date().toISOString();\nconst server = await startServer();\nlet browser;\nconst result = { startedAt, purpose: 'Read-only console audit of the same 45 prototype URLs after build; capture script unchanged.', states: [], consoleErrors: [], consoleWarnings: [], pageErrors: [], failedRequests: [], httpErrors: [], remoteRequests: [], diagnosticFailure: null };\ntry {\n  const launched = await launchBrowser(); browser = launched.browser;\n  result.browser = { executable: launched.executable, version: browser.version() };\n  result.build = await buildIdentity();\n  const context = await browser.newContext({ deviceScaleFactor: 1, reducedMotion: 'reduce' });\n  let current = null;\n  await context.route('**/*', async route => {\n    const url = new URL(route.request().url());\n    if (['127.0.0.1','localhost','[::1]'].includes(url.hostname)) await route.continue();\n    else { result.remoteRequests.push({state:current,url:String(url)}); await route.abort(); }\n  });\n  const page = await context.newPage();\n  page.on('console', message => {\n    const entry={state:current,text:message.text(),location:message.location()};\n    if(message.type()==='error') result.consoleErrors.push(entry);\n    if(message.type()==='warning') result.consoleWarnings.push(entry);\n  });\n  page.on('pageerror', error => result.pageErrors.push({state:current,message:error.message}));\n  page.on('requestfailed', request => result.failedRequests.push({state:current,url:request.url(),error:request.failure()?.errorText}));\n  page.on('response', response => {if(response.status()>=400)result.httpErrors.push({state:current,url:response.url(),status:response.status()});});\n  for (const viewport of viewports) {\n    await page.setViewportSize(viewport);\n    for (const chapter of [1,4,8]) for(let step=0;step<5;step++){\n      current={chapter,step,viewport};\n      const response=await page.goto(server.url+'/?chapter='+chapter+'&step='+step,{waitUntil:'networkidle'});\n      await settle(page);\n      const stage=await page.locator('[data-testid=\"stage\"]').boundingBox();\n      result.states.push({...current,status:response.status(),stage});\n    }\n  }\n} catch(error) { result.diagnosticFailure={message:error.message,stack:error.stack}; process.exitCode=1; }\nfinally { await browser?.close(); await server.stop(); result.finishedAt=new Date().toISOString(); console.log(JSON.stringify(result)); }\n'@ | node --input-type=module -",
+    "exitCode": 0,
+    "summary": {
+      "statesVisited": 45,
+      "allNavigationStatus200": true,
+      "sameBuildAsCapture": true,
+      "consoleErrorCount": 0,
+      "consoleWarningCount": 0,
+      "pageErrorCount": 0,
+      "failedRequestCount": 0,
+      "httpErrorCount": 0,
+      "remoteRequestCount": 0
+    },
+    "startedAt": "2026-12-03T09:08:43.096Z",
+    "purpose": "Read-only console audit of the same 45 prototype URLs after build; capture script unchanged.",
+    "states": [
+      {
+        "chapter": 1,
+        "step": 0,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 1,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 2,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 3,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 4,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 0,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 1,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 2,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 3,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 4,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 0,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 1,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 2,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 3,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 4,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "status": 200,
+        "stage": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "width": 1365.3334350585938,
+          "height": 768
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 0,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 1,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 2,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 3,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 4,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 0,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 1,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 2,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 3,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 4,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 0,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 1,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 2,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 3,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 4,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 0,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 1,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 2,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 3,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 1,
+        "step": 4,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 0,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 1,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 2,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 3,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 4,
+        "step": 4,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 0,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 1,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 2,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 3,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      },
+      {
+        "chapter": 8,
+        "step": 4,
+        "viewport": {
+          "width": 2560,
+          "height": 1440
+        },
+        "status": 200,
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 2560,
+          "height": 1440
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "httpErrors": [],
+    "remoteRequests": [],
+    "diagnosticFailure": null,
+    "browser": {
+      "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "version": "158.0.8127.90"
+    },
+    "build": {
+      "sha256": "8faeedcac05ee5d827ab80d86e70605f785458064fb72d8fb7369d8bd8f2dd03",
+      "fileCount": 73
+    },
+    "finishedAt": "2026-12-03T09:09:15.924Z"
+  },
+  "warnings": [
+    {
+      "source": "npm run build and capture script internal build",
+      "severity": "warning",
+      "message": "Vite: Some chunks are larger than 500 kB after minification.",
+      "detail": "dist/assets/index-Bcq99JFw.js: 551.14 kB, gzip 169.94 kB；两次构建均以 0 退出。未修改构建配置。"
+    },
+    {
+      "source": "read-only baseline metadata command",
+      "severity": "warning",
+      "message": "Node DEP0190: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.",
+      "detail": "固定 npm.cmd --version 元数据查询触发；该只读命令以 0 退出。此为终端诊断警告，非网页控制台错误。"
+    }
+  ],
+  "failures": [],
+  "visualInspection": {
+    "method": "Actual image viewing using local view_image, without image modification.",
+    "viewedImages": [
+      "workflow/materials/architecture-1.png",
+      "screenshots/prototypes/contact-1366.png",
+      "screenshots/prototypes/contact-1920.png",
+      "screenshots/prototypes/contact-2560.png"
+    ],
+    "architectureReference": "references/UAV_RF_OSR_architecture_final_edit.pdf",
+    "architectureRender": "已实际查看工作树中现有最终 PDF 渲染图；本次未写入或重新生成 references/ 或 workflow/ 材料。",
+    "findings": "三张 contact sheets 均可见第 01/04/08 章的 step0–4，共 15 个缩略图/张；未见空白截图。实际查看范围为所列图像。",
+    "limitation": "本任务仅捕获与核对产物，不构成逐张原分辨率文字可读性、科研结论或设计质量验收。"
+  },
+  "sourceIntegrity": {
+    "protectedTrackedFiles": 283,
+    "protectedTrackedSha256Before": "c0683ebe77675f3e020b5b48d21e72a4d33f0a7edc69a31737bcf597a63b3134",
+    "protectedTrackedSha256After": "c0683ebe77675f3e020b5b48d21e72a4d33f0a7edc69a31737bcf597a63b3134",
+    "protectedTrackedFilesUnchanged": true,
+    "scriptHashesBefore": {
+      "scripts/capture.mjs": "194f9d39010511bcc79d2ab72f1392d3734bb90e1d76da7e8ea8ed9bbb723a37",
+      "scripts/lib.mjs": "ee133f28b882b80b6d570f8eed6ec6ecfae9da04703779ca064c1c40dbe32ade",
+      "scripts/contact_sheets.py": "45784930f4cfb9df1ddee8a356f449eabf3d1c0ad38861039c6d4b73966c6645",
+      "scripts/verify.mjs": "85c8963382f0942ee1aeaa9faca2431e0e4c3272d99e66971779b7d90f7e85ca"
+    },
+    "scriptHashesAfter": {
+      "scripts/capture.mjs": "194f9d39010511bcc79d2ab72f1392d3734bb90e1d76da7e8ea8ed9bbb723a37",
+      "scripts/lib.mjs": "ee133f28b882b80b6d570f8eed6ec6ecfae9da04703779ca064c1c40dbe32ade",
+      "scripts/contact_sheets.py": "45784930f4cfb9df1ddee8a356f449eabf3d1c0ad38861039c6d4b73966c6645",
+      "scripts/verify.mjs": "85c8963382f0942ee1aeaa9faca2431e0e4c3272d99e66971779b7d90f7e85ca"
+    },
+    "acceptanceScriptsUnchanged": true,
+    "changedPathsBeforeReportWrite": [
+      "screenshots/prototypes/chapter-01-1366-step0.png",
+      "screenshots/prototypes/chapter-01-1366-step1.png",
+      "screenshots/prototypes/chapter-01-1366-step2.png",
+      "screenshots/prototypes/chapter-01-1366-step3.png",
+      "screenshots/prototypes/chapter-01-1366-step4.png",
+      "screenshots/prototypes/chapter-01-1920-step0.png",
+      "screenshots/prototypes/chapter-01-1920-step1.png",
+      "screenshots/prototypes/chapter-01-1920-step2.png",
+      "screenshots/prototypes/chapter-01-1920-step3.png",
+      "screenshots/prototypes/chapter-01-1920-step4.png",
+      "screenshots/prototypes/chapter-01-2560-step0.png",
+      "screenshots/prototypes/chapter-01-2560-step1.png",
+      "screenshots/prototypes/chapter-01-2560-step2.png",
+      "screenshots/prototypes/chapter-01-2560-step3.png",
+      "screenshots/prototypes/chapter-01-2560-step4.png",
+      "screenshots/prototypes/chapter-04-1366-step0.png",
+      "screenshots/prototypes/chapter-04-1366-step1.png",
+      "screenshots/prototypes/chapter-04-1366-step2.png",
+      "screenshots/prototypes/chapter-04-1366-step3.png",
+      "screenshots/prototypes/chapter-04-1366-step4.png",
+      "screenshots/prototypes/chapter-04-1920-step0.png",
+      "screenshots/prototypes/chapter-04-1920-step1.png",
+      "screenshots/prototypes/chapter-04-1920-step2.png",
+      "screenshots/prototypes/chapter-04-1920-step3.png",
+      "screenshots/prototypes/chapter-04-1920-step4.png",
+      "screenshots/prototypes/chapter-04-2560-step0.png",
+      "screenshots/prototypes/chapter-04-2560-step1.png",
+      "screenshots/prototypes/chapter-04-2560-step2.png",
+      "screenshots/prototypes/chapter-04-2560-step3.png",
+      "screenshots/prototypes/chapter-04-2560-step4.png",
+      "screenshots/prototypes/chapter-08-1366-step0.png",
+      "screenshots/prototypes/chapter-08-1366-step1.png",
+      "screenshots/prototypes/chapter-08-1366-step2.png",
+      "screenshots/prototypes/chapter-08-1366-step3.png",
+      "screenshots/prototypes/chapter-08-1366-step4.png",
+      "screenshots/prototypes/chapter-08-1920-step0.png",
+      "screenshots/prototypes/chapter-08-1920-step1.png",
+      "screenshots/prototypes/chapter-08-1920-step2.png",
+      "screenshots/prototypes/chapter-08-1920-step3.png",
+      "screenshots/prototypes/chapter-08-1920-step4.png",
+      "screenshots/prototypes/chapter-08-2560-step0.png",
+      "screenshots/prototypes/chapter-08-2560-step1.png",
+      "screenshots/prototypes/chapter-08-2560-step2.png",
+      "screenshots/prototypes/chapter-08-2560-step3.png",
+      "screenshots/prototypes/chapter-08-2560-step4.png",
+      "screenshots/prototypes/manifest.json",
+      "screenshots/prototypes/contact-1366.png",
+      "screenshots/prototypes/contact-1920.png",
+      "screenshots/prototypes/contact-2560.png"
+    ],
+    "allObservedChangesWithinAllowedPaths": true,
+    "initialWorktreeClean": true,
+    "noAuthoritativeProjectWrites": true,
+    "noSubagentsStarted": true,
+    "changedPathsFinal": [
+      "screenshots/prototypes/chapter-01-1366-step0.png",
+      "screenshots/prototypes/chapter-01-1366-step1.png",
+      "screenshots/prototypes/chapter-01-1366-step2.png",
+      "screenshots/prototypes/chapter-01-1366-step3.png",
+      "screenshots/prototypes/chapter-01-1366-step4.png",
+      "screenshots/prototypes/chapter-01-1920-step0.png",
+      "screenshots/prototypes/chapter-01-1920-step1.png",
+      "screenshots/prototypes/chapter-01-1920-step2.png",
+      "screenshots/prototypes/chapter-01-1920-step3.png",
+      "screenshots/prototypes/chapter-01-1920-step4.png",
+      "screenshots/prototypes/chapter-01-2560-step0.png",
+      "screenshots/prototypes/chapter-01-2560-step1.png",
+      "screenshots/prototypes/chapter-01-2560-step2.png",
+      "screenshots/prototypes/chapter-01-2560-step3.png",
+      "screenshots/prototypes/chapter-01-2560-step4.png",
+      "screenshots/prototypes/chapter-04-1366-step0.png",
+      "screenshots/prototypes/chapter-04-1366-step1.png",
+      "screenshots/prototypes/chapter-04-1366-step2.png",
+      "screenshots/prototypes/chapter-04-1366-step3.png",
+      "screenshots/prototypes/chapter-04-1366-step4.png",
+      "screenshots/prototypes/chapter-04-1920-step0.png",
+      "screenshots/prototypes/chapter-04-1920-step1.png",
+      "screenshots/prototypes/chapter-04-1920-step2.png",
+      "screenshots/prototypes/chapter-04-1920-step3.png",
+      "screenshots/prototypes/chapter-04-1920-step4.png",
+      "screenshots/prototypes/chapter-04-2560-step0.png",
+      "screenshots/prototypes/chapter-04-2560-step1.png",
+      "screenshots/prototypes/chapter-04-2560-step2.png",
+      "screenshots/prototypes/chapter-04-2560-step3.png",
+      "screenshots/prototypes/chapter-04-2560-step4.png",
+      "screenshots/prototypes/chapter-08-1366-step0.png",
+      "screenshots/prototypes/chapter-08-1366-step1.png",
+      "screenshots/prototypes/chapter-08-1366-step2.png",
+      "screenshots/prototypes/chapter-08-1366-step3.png",
+      "screenshots/prototypes/chapter-08-1366-step4.png",
+      "screenshots/prototypes/chapter-08-1920-step0.png",
+      "screenshots/prototypes/chapter-08-1920-step1.png",
+      "screenshots/prototypes/chapter-08-1920-step2.png",
+      "screenshots/prototypes/chapter-08-1920-step3.png",
+      "screenshots/prototypes/chapter-08-1920-step4.png",
+      "screenshots/prototypes/chapter-08-2560-step0.png",
+      "screenshots/prototypes/chapter-08-2560-step1.png",
+      "screenshots/prototypes/chapter-08-2560-step2.png",
+      "screenshots/prototypes/chapter-08-2560-step3.png",
+      "screenshots/prototypes/chapter-08-2560-step4.png",
+      "screenshots/prototypes/manifest.json",
+      "reports/prototype-capture.json",
+      "screenshots/prototypes/contact-1366.png",
+      "screenshots/prototypes/contact-1920.png",
+      "screenshots/prototypes/contact-2560.png"
+    ]
+  },
+  "requiredOutputs": [
+    "screenshots/prototypes/contact-1366.png",
+    "screenshots/prototypes/contact-1920.png",
+    "screenshots/prototypes/contact-2560.png",
+    "reports/prototype-capture.json"
+  ],
+  "finalVerification": {
+    "checkedAt": "2026-12-03T09:11:15.973458+00:00",
+    "method": "Read-back JSON; verify all 48 PNG SHA-256 values and required files; git status --porcelain=v1 --untracked-files=all; git ls-files -z and protected-file digest; git rev-parse HEAD; live Python/Pillow versions.",
+    "pngHashesVerified": 48,
+    "requiredOutputCount": 4,
+    "changedPathCount": 50,
+    "protectedTrackedSha256": "c0683ebe77675f3e020b5b48d21e72a4d33f0a7edc69a31737bcf597a63b3134",
+    "allChecksPassed": true,
+    "errors": []
+  }
+}
