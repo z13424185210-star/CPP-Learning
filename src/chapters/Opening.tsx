@@ -1,179 +1,289 @@
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ChapterProps } from '../types';
 import './Opening.css';
 
-// Deterministic drawings only: neither recorded RF nor model-generated features.
-const WINDOW_TIME = 0.53;
-const WINDOW_WIDTH = 0.12;
-const WAVE_WIDTH = 270;
-const SPECTRUM_WIDTH = 415;
-const SPECTRUM_HEIGHT = 230;
-const palette = ['#102c43', '#15354d', '#193c56', '#20465f', '#265369', '#2c6174', '#327582', '#398e95', '#43a7a9', '#65bbbc', '#98cec6', '#c6d9b2', '#e6d49b', '#f2d492', '#f8e3b3'];
+// Sampling and display settings for this synthetic demonstration.
+const sampleCount = 768;
+const windowSize = 64;
+const hop = 16;
+const waveWidth = 1280;
+const spectrumTop = 211;
+const spectrumHeight = 267;
+const tau = 2 * Math.PI;
+const palette = ['#101e34', '#152d47', '#1d405d', '#205775', '#236f89', '#2a8c99', '#47a8a7', '#76c2b6', '#afd2b2', '#e6d8a8', '#fae3ae'];
+const starts = Array.from({ length: 1 + Math.floor((sampleCount - windowSize) / hop) }, (_, index) => index * hop);
+const lastColumn = starts.length - 1;
+const sampleX = (index: number) => waveWidth * index / (sampleCount - 1);
+const centerX = (column: number) => sampleX(starts[column] + (windowSize - 1) / 2);
+const columnWidth = sampleX(hop);
+const spectrumLeft = centerX(0) - columnWidth / 2;
+const spectrumRight = centerX(lastColumn) + columnWidth / 2;
 
-function noise(x: number, y: number) {
-  const value = Math.sin(x * 127.1 + y * 311.7 + 23.4) * 43758.5453;
-  return value - Math.floor(value);
+const samples = Array.from({ length: sampleCount }, (_, index) => {
+  const time = index / (sampleCount - 1);
+  const chirp = tau * (57 * time + 88 * time * time);
+  // The integrated phase stays continuous at both changes of frequency.
+  const hopping = tau * (-141 * time + 69 * Math.max(0, time - .31) - 103 * Math.max(0, time - .63));
+  const burstDistance = (time - .58) / .054;
+  const burst = .38 * Math.exp(-(burstDistance * burstDistance));
+  const carrier = .42 + .13 * Math.sin(tau * 2 * time);
+  const tone = tau * 242 * time;
+  return {
+    i: carrier * Math.cos(chirp) + .27 * Math.cos(hopping) + burst * Math.cos(tone),
+    q: carrier * Math.sin(chirp) + .27 * Math.sin(hopping) + burst * Math.sin(tone),
+  };
+});
+
+function wavePath(channel: 'i' | 'q', baseline: number) {
+  return samples.map((sample, index) => `${index ? 'L' : 'M'}${sampleX(index).toFixed(2)},${(baseline - sample[channel] * 39).toFixed(2)}`).join(' ');
 }
 
-// This grid is a display resolution, never a claimed model input dimension.
 function makeSpectrum() {
-  const columns = 112;
-  const rows = 56;
+  const hann = Array.from({ length: windowSize }, (_, n) => .5 - .5 * Math.cos(tau * n / (windowSize - 1)));
+  const kernels = hann.map((_, row) => {
+    const bin = windowSize / 2 - 1 - row;
+    return hann.map((weight, n) => {
+      const angle = tau * bin * n / windowSize;
+      return { cosine: weight * Math.cos(angle), sine: weight * Math.sin(angle) };
+    });
+  });
+  let peak = 0;
+  const powers = starts.map(start => kernels.map(kernel => {
+    let real = 0;
+    let imaginary = 0;
+    kernel.forEach(({ cosine, sine }, n) => {
+      const { i, q } = samples[start + n];
+      real += i * cosine + q * sine;
+      imaginary += q * cosine - i * sine;
+    });
+    const power = real * real + imaginary * imaginary;
+    peak = Math.max(peak, power);
+    return power;
+  }));
   const paths = palette.map(() => '');
-  const cellWidth = SPECTRUM_WIDTH / columns;
-  const cellHeight = SPECTRUM_HEIGHT / rows;
-  for (let row = 0; row < rows; row++) {
-    for (let column = 0; column < columns; column++) {
-      const time = column / columns;
-      const frequency = row / rows;
-      const envelope = Math.pow(Math.max(0, Math.sin(time * 18.7 + 0.5)), 5);
-      const ridge = 0.23 + 0.018 * Math.sin(time * 20);
-      const upperBand = Math.exp(-Math.pow((frequency - ridge) / 0.025, 2));
-      const hopping = time < 0.25 ? 0.66 : time < 0.48 ? 0.45 : time < 0.74 ? 0.7 : 0.49;
-      const lowerBand = Math.exp(-Math.pow((frequency - hopping) / 0.033, 2));
-      const sideBand = Math.exp(-Math.pow((frequency - 0.87) / 0.018, 2));
-      const burst = Math.exp(-Math.pow((time - 0.56) / 0.022, 2)) * Math.exp(-Math.pow((frequency - 0.47) / 0.32, 2));
-      const strength = 0.055 + noise(column, row) * 0.18 + upperBand * (0.34 + envelope * 0.42) + lowerBand * (0.45 + noise(column, 3) * 0.35) + sideBand * 0.2 + burst * 0.28;
-      const index = Math.min(palette.length - 1, Math.floor(strength * palette.length));
-      paths[index] += `M${(column * cellWidth).toFixed(2)},${(row * cellHeight).toFixed(2)}h${cellWidth.toFixed(2)}v${cellHeight.toFixed(2)}h-${cellWidth.toFixed(2)}Z`;
-    }
-  }
+  powers.forEach((bins, column) => {
+    const left = spectrumLeft + column * columnWidth;
+    bins.forEach((power, row) => {
+      const relative = Math.max(power / peak, 1e-8);
+      const shade = Math.max(0, Math.round((1 + 10 * Math.log10(relative) / 42) * (palette.length - 1)));
+      const right = left + columnWidth;
+      const top = row * spectrumHeight / windowSize;
+      const bottom = (row + 1) * spectrumHeight / windowSize;
+      paths[shade] += `M${left.toFixed(2)} ${top.toFixed(2)}H${right.toFixed(2)}V${bottom.toFixed(2)}H${left.toFixed(2)}Z`;
+    });
+  });
   return paths;
 }
-const spectrum = makeSpectrum();
 
-function makeWave(quadrature: boolean) {
-  return Array.from({ length: 541 }, (_, index) => {
-    const time = index / 540;
-    const phase = 2 * Math.PI * (9 * time + 3.2 * time * time);
-    const envelope = 0.48 + 0.2 * Math.sin(time * 15.2) + 0.16 * Math.cos(time * 34.3);
-    const value = envelope * Math.sin(phase + (quadrature ? Math.PI / 2 : 0)) + 0.1 * Math.sin(2.4 * phase + 0.6) + 0.04 * Math.cos(7.3 * phase);
-    return `${index === 0 ? 'M' : 'L'}${(time * WAVE_WIDTH).toFixed(2)},${(-value * 33).toFixed(2)}`;
-  }).join(' ');
-}
-const inPhaseWave = makeWave(false);
-const quadratureWave = makeWave(true);
-const rotors = [{ x: 65, y: 79, angle: -22 }, { x: 219, y: 79, angle: 28 }, { x: 65, y: 211, angle: 29 }, { x: 219, y: 211, angle: -24 }];
-const cloud = Array.from({ length: 74 }, (_, index) => {
-  const cluster = index % 3;
+const spectrum = makeSpectrum();
+const iPath = wavePath('i', 42);
+const qPath = wavePath('q', 125);
+const rfPath = 'M1326 457C1416 512 1513 617 1570 735';
+const rotorPositions = [{ x: -137, y: -64, angle: 12 }, { x: 125, y: -75, angle: -13 }, { x: -177, y: 62, angle: -9 }, { x: 165, y: 70, angle: 11 }];
+const representationPoints = Array.from({ length: 38 }, (_, index) => {
+  const group = index % 3;
+  const centers = [[175, 235], [371, 173], [524, 265]];
   const angle = index * 2.39996;
-  const radius = 11 + Math.sqrt(noise(index, 7)) * 43;
-  const centers = [[90, 153], [228, 133], [284, 205]];
-  return { x: centers[cluster][0] + Math.cos(angle) * radius, y: centers[cluster][1] + Math.sin(angle) * radius * 0.49, radius: 2.9 + noise(index, 8) * 1.7, color: ['#82b0f1', '#62c1bb', '#b8abdb'][cluster] };
+  const radius = 12 + ((index * 17) % 57);
+  return { x: centers[group][0] + Math.cos(angle) * radius, y: centers[group][1] + Math.sin(angle) * radius * .54, group };
 });
-const explanations = [
-  ['通信场景', '从无人机通信 RF 出发，走向表征与决策。'],
-  ['RF 观测', 'I/Q 记录射频观测，时频分析从这里开始。'],
-  ['时频表示', '局部时间窗，对应谱图中的一个时间区段。'],
-  ['进入表征', '表征既要支持已知识别，也要面对未知拒识。'],
-  ['研究三问', '已知可分之后，如何面对未知？'],
+
+const scenes = [
+  { heading: '从无人机通信 RF 出发', diagram: '无人机发出的通信射频信号传播至接收端。', note: '通信场景 · 原理示意' },
+  { heading: '从接收端到 I/Q 观测', diagram: '接收端引出两条同步时间轨迹。I 和 Q 分别是同一合成复信号的实部与虚部。', note: '原理示意 · I + jQ 为确定性合成复信号，非实测' },
+  { heading: '同一段信号，逐窗看频率', diagram: '固定 Hann 窗沿合成 I/Q 滑动。当前窗中心与下方新揭示的 STFT 谱列位于同一时间坐标。', note: '原理示意 · 固定 Hann 窗等步长滑动。双边功率按全图峰值归一，经对数压缩后着色。' },
+  { heading: '从时频谱图进入潜在表征', diagram: '同一示意谱图经学习编码指向潜在 token，右侧独立平面示意可用于识别和拒识的表征。', note: '原理示意 · 谱图由同一合成信号计算。token 和概念投影为手绘示意，格数仅作示意。' },
+  { heading: '已知可分之后，如何面对未知？', diagram: '原理示意。RF 观测经 STFT 和学习编码进入潜在表征，目标是支持已知识别与未知拒识。', note: '原理示意 · 表征点为概念投影，非实测输出' },
 ] as const;
 
-function Drone() {
-  return <g className="opening-drone" aria-label="无人机俯视工程示意">
-    {rotors.map(({ x, y }, index) => <g key={`arm-${index}`}>
-      <path d={`M${index % 2 ? 162 : 122} ${index < 2 ? 125 : 165}L${x} ${y}`} stroke="#172f41" strokeWidth="23" />
-      <path d={`M${index % 2 ? 162 : 122} ${index < 2 ? 125 : 165}L${x} ${y}`} stroke="#b4c5d2" strokeWidth="13" />
-      <path d={`M${index % 2 ? 162 : 122} ${index < 2 ? 125 : 165}L${x} ${y}`} stroke="#5f7a8d" strokeWidth="5" />
+function useScanColumn(focus: number) {
+  const previous = useRef(focus);
+  const [column, setColumn] = useState(lastColumn);
+  useLayoutEffect(() => {
+    const from = previous.current;
+    previous.current = focus;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (from !== 1 || focus !== 2 || motion.matches) {
+      setColumn(lastColumn);
+      return;
+    }
+    let frame = 0;
+    const started = performance.now();
+    function draw(now: number) {
+      const progress = Math.min(1, Math.max(0, (now - started) / 710));
+      setColumn(Math.floor(progress * lastColumn));
+      if (progress < 1) frame = window.requestAnimationFrame(draw);
+    }
+    function finishIfReduced() {
+      if (!motion.matches) return;
+      window.cancelAnimationFrame(frame);
+      setColumn(lastColumn);
+    }
+    setColumn(0);
+    motion.addEventListener('change', finishIfReduced);
+    frame = window.requestAnimationFrame(draw);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      motion.removeEventListener('change', finishIfReduced);
+    };
+  }, [focus]);
+  return focus === 2 ? column : lastColumn;
+}
+
+function Drone({ metal }: { metal: string }) {
+  return <g transform="translate(1225 423) rotate(-11) scale(1.42)" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M-25 26L-43 57L-21 77H31L52 53L29 20" fill="#04111d" stroke="#658195" strokeWidth="3" />
+    {rotorPositions.map(({ x, y }, index) => <g key={x}>
+      <path d={`M${index % 2 ? 37 : -37} ${index < 2 ? -14 : 28}L${x} ${y + 11}`} stroke="#071522" strokeWidth="31" />
+      <path d={`M${index % 2 ? 37 : -37} ${index < 2 ? -19 : 22}L${x} ${y}`} stroke={metal} strokeWidth="24" />
+      <path d={`M${index % 2 ? 40 : -40} ${index < 2 ? -23 : 18}L${x} ${y - 4}`} stroke="#9cb7c7" strokeOpacity=".62" strokeWidth="2.6" />
     </g>)}
-    <path d="M123 104L161 104L176 127L176 165L160 188L124 188L109 165L109 127Z" fill="url(#opening-body-metal)" stroke="#d6e2ea" strokeWidth="2.5" />
-    <path d="M126 113H158L166 130V157L158 174H126L118 157V130Z" fill="#1d374a" stroke="#7792a6" strokeWidth="1.5" />
-    <path d="M126 113H158L162 122H122Z" fill="#a8c1d0" />
-    {Array.from({ length: 6 }, (_, index) => <path key={index} d={`M127 ${133 + index * 5}h29`} stroke="#607b8f" strokeWidth="1.7" />)}
-    <path d="M131 188v12h23v-12" fill="#2a4355" stroke="#9eb4c4" strokeWidth="2" />
-    <rect x="128" y="201" width="29" height="16" rx="4" fill="#152b3c" stroke="#a4bbcb" strokeWidth="2" />
-    <circle cx="142.5" cy="209" r="5.5" fill="#0a2031" stroke="#78afca" strokeWidth="1.5" />
-    <path d="M169 136h17m-17 18h17M115 120l-8-12m62 12l8-12" stroke="#8aa4b7" strokeWidth="2" />
-    <path d="M176 146h27" stroke="#81bbb8" strokeWidth="2.5" /><circle cx="205" cy="146" r="4" fill="#88c4c0" />
-    {rotors.map(({ x, y, angle }, index) => <g key={index} transform={`translate(${x} ${y})`}>
-      <circle r="52" fill="none" stroke="#5b768b" strokeWidth="1.2" /><circle r="47" fill="none" stroke="#334e62" strokeDasharray="3 5" />
-      <g transform={`rotate(${angle})`}>
-        <path d="M-3-4C-16-13-42-12-46-5C-39 3-17 5 0 3C16 12 41 12 46 5C39-3 18-5 3-3Z" fill="#7893a5" fillOpacity=".35" stroke="#c0d0dc" strokeWidth="1.8" />
-        <path d="M-43-5L42 5" stroke="#dce7ed" strokeWidth="1" />
+    <path d="M-59-16L-39-47L31-50L68-19L61 32L31 54L-39 47L-65 20Z" fill="#0b1f2d" stroke="#8ea8bb" strokeWidth="2.4" />
+    <path d="M-59-16L-39-47L31-50L68-19L41 19L-37 19Z" fill={metal} stroke="#a8c0ce" strokeWidth="1.6" />
+    <path d="M-37-35L25-38L46-21L28-1H-29L-44-15Z" fill="#183447" stroke="#799bb1" strokeWidth="1.5" />
+    <path d="M-27-27H23M-24-20H29M-20-13H23M-39 31H40" stroke="#83a8be" strokeWidth="2" />
+    <path d="M42 19L61 32L31 54H-39L-37 19Z" fill="#274359" stroke="#68899e" strokeWidth="1.5" />
+    <path d="M29 54L44 65L76 62" fill="none" stroke="#70ccc0" strokeWidth="3" /><circle cx="76" cy="62" r="4.5" fill="#8bdfd0" />
+    <rect x="-24" y="29" width="46" height="25" rx="6" fill="#0b1d2d" stroke="#9ab6c8" strokeWidth="2" />
+    <circle cx="-2" cy="41" r="8" fill="#112c41" stroke="#77bbcf" strokeWidth="2" /><path d="M-6 39l5-3" stroke="#a3d8db" strokeWidth="2" />
+    {rotorPositions.map(({ x, y, angle }) => <g key={x} transform={`translate(${x} ${y})`}>
+      <path d="M-13 1V12Q0 25 13 12V1Z" fill="#17364b" stroke="#819eaf" strokeWidth="2" />
+      <ellipse cy="-5" rx="75" ry="27" transform={`rotate(${angle})`} fill="#6aabbb" fillOpacity=".07" stroke="#83b1c3" strokeOpacity=".63" strokeWidth="1.2" />
+      <g transform={`rotate(${angle - 10})`}>
+        <path d="M0-5C-15-17-54-17-68-9C-60 0-20 4 0 3C17 15 53 15 68 7C60-1 22-7 0-5Z" fill="#547f93" fillOpacity=".73" stroke="#b5cfda" strokeWidth="1.6" />
+        <path d="M-60-9L60 7" stroke="#bed6db" strokeWidth="1" />
       </g>
-      <circle r="10" fill="#193246" stroke="#a6bac9" strokeWidth="2" /><circle r="3" fill="#d5e1ea" />
-      {[0, 1, 2, 3].map(bolt => <circle key={bolt} cx={Math.cos(bolt * Math.PI / 2 + Math.PI / 4) * 15} cy={Math.sin(bolt * Math.PI / 2 + Math.PI / 4) * 15} r="1.6" fill="#9fb5c5" />)}
+      <ellipse cy="-2" rx="12" ry="8" fill="#456879" stroke="#bad0da" strokeWidth="2" /><circle cy="-3" r="3" fill="#e0eaf0" />
     </g>)}
+  </g>;
+}
+
+function Receiver() {
+  return <g transform="translate(1570 735)" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M-60 89L-19 119H79L38 89Z" fill="#091a29" stroke="#45697e" strokeWidth="2" />
+    <path d="M-37 75L-8 59H37L64 78L36 97H-12Z" fill="#39586c" stroke="#a2becb" strokeWidth="2" />
+    <path d="M-37 75L-12 97H36L64 78V95L37 115H-14L-37 92Z" fill="#193549" stroke="#83a4b7" strokeWidth="2" />
+    <path d="M0 72V-1M-24-28L0-1L24-28M-32-15L0 11L32-15" fill="none" stroke="#b3d5dd" strokeWidth="3" />
+    <circle r="5" fill="#b3e6de" /><path d="M49 95h13" stroke="#84d1c2" strokeWidth="4" />
   </g>;
 }
 
 export default function Opening({ step, replayKey }: ChapterProps) {
   const focus = Math.max(0, Math.min(4, step));
-  const [focusName, explanation] = explanations[focus];
-  const waveWindow = 405 + WAVE_WIDTH * (WINDOW_TIME - WINDOW_WIDTH / 2);
-  const spectrumWindow = 790 + SPECTRUM_WIDTH * (WINDOW_TIME - WINDOW_WIDTH / 2);
-  return <section className="chapter chapter-opening" data-focus={focus} data-replay={replayKey} aria-label="让射频表征面向未知：从物理观测到表征空间">
+  const { heading, diagram, note } = scenes[focus];
+  const id = `opening-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const column = useScanColumn(focus);
+  const selectedX = centerX(column);
+  const windowLeft = sampleX(starts[column]);
+  const windowWidth = sampleX(windowSize - 1);
+  const visibleRight = selectedX + columnWidth / 2;
+  return <section className="chapter chapter-opening" data-focus={focus} data-replay={replayKey} aria-label="无人机射频开集识别">
     <div className="opening-heading">
-      <p className="opening-eyebrow">从信号到表征 <span>／</span> FROM SIGNAL TO REPRESENTATION</p>
-      <h1><span>Beyond Closed-Set</span><span>Discriminability<span className="opening-title-period">.</span></span></h1>
-      <p className="opening-subtitle">让射频表征面向未知</p>
-      <p className="opening-premise">从物理观测到表征空间，什么信息值得被保留？</p>
+      <p className="opening-model"><strong>HPRL</strong><span>Hierarchical Predictive Reciprocal Learning</span></p>
+      <h1><span>无人机射频</span><span>开集识别</span></h1>
+      <p className="opening-step-title" aria-live="polite">{heading}</p>
     </div>
-    <aside className="opening-question" aria-label="两种决策问题">
-      <div className="opening-question-line" /><p>识别目标，还是<br />判断是否见过？</p><span>Recognition meets the unknown.</span>
-    </aside>
-    <figure className="opening-science" aria-label="无人机通信 RF 到 I/Q 观测、STFT 谱图和潜在表征的完整示意链">
-      <svg viewBox="0 0 1760 330" className="opening-chain" role="img" aria-labelledby="opening-chain-title opening-chain-desc">
-        <title id="opening-chain-title">从无人机通信 RF 进入表征空间</title>
-        <desc id="opening-chain-desc">完整路径常驻。人工 I/Q 波形的时间窗对应 STFT 谱图的时间区段，谱图经编码进入抽象表征。所有波形、谱图和空间点均为原理示意，非实测输出。</desc>
+    <figure className="opening-figure">
+      <svg className="opening-scene" viewBox="0 0 1920 1080" role="img" aria-label={diagram}>
         <defs>
-          <linearGradient id="opening-body-metal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#5f7b8d" /><stop offset=".46" stopColor="#314d61" /><stop offset="1" stopColor="#142c3f" /></linearGradient>
-          <marker id="opening-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="context-stroke" strokeWidth="1.4" /></marker>
-          <clipPath id="opening-spectrum-clip"><rect width={SPECTRUM_WIDTH} height={SPECTRUM_HEIGHT} /></clipPath>
-          <pattern id="opening-spectrum-grid" width={SPECTRUM_WIDTH / 28} height={SPECTRUM_HEIGHT / 14} patternUnits="userSpaceOnUse"><path d={`M${SPECTRUM_WIDTH / 28} 0H0V${SPECTRUM_HEIGHT / 14}`} fill="none" stroke="#a5c8d7" strokeOpacity=".11" strokeWidth=".6" /></pattern>
+          <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#183c51" /><stop offset="1" stopColor="#0a1d2c" /></linearGradient>
+          <linearGradient id={`${id}-metal`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#a5c2cf" /><stop offset=".42" stopColor="#486c82" /><stop offset="1" stopColor="#1c394c" /></linearGradient>
+          <linearGradient id={`${id}-power`}><stop stopColor={palette[0]} /><stop offset=".58" stopColor={palette[6]} /><stop offset="1" stopColor={palette[palette.length - 1]} /></linearGradient>
+          <marker id={`${id}-arrow`} viewBox="0 0 12 12" markerWidth="7" markerHeight="7" refX="10" refY="6" orient="auto"><path d="M2 2L10 6L2 10" fill="none" stroke="#9ab9cb" strokeWidth="1.6" /></marker>
+          <clipPath id={`${id}-scan`}><rect x={spectrumLeft} y="0" width={visibleRight - spectrumLeft} height={spectrumHeight} /></clipPath>
+          <clipPath id={`${id}-terrain`}><path d="M705 198H1833V901H667Z" /></clipPath>
         </defs>
-        <g className="opening-object opening-source">
-          <Drone /><text x="142" y="306" textAnchor="middle" className="opening-object-label">UAV communication RF</text><path className="opening-focus-rule" d="M30 324H254" />
+        <g className="opening-scene-camera">
+          <g className="opening-flight" clipPath={`url(#${id}-terrain)`}>
+            <path d="M700 200H1833V901H667Z" fill={`url(#${id}-sky)`} />
+            <path d="M656 622L847 523L931 571L1065 487L1117 536L1202 526L1299 587L1449 513L1524 558L1637 475L1866 552V906H656Z" fill="#133247" stroke="#597f91" strokeOpacity=".62" strokeWidth="1.5" />
+            <path d="M658 700L788 661L943 690L1065 621L1187 647L1320 595L1419 666L1507 626L1672 661L1863 581V910H650Z" fill="#0e293b" stroke="#365c70" strokeWidth="1.7" />
+            <path d="M666 758L1133 673L1474 656L1872 674V910H666Z" fill="#0b2435" />
+            <g fill="none" stroke="#43677a" strokeOpacity=".62" strokeWidth="1.4">
+              {[754, 943, 1132, 1321, 1510, 1699, 1888, 2077].map(x => <path key={x} d={`M1460 650L${x} 943`} />)}
+              {[702, 727, 765, 815, 880].map(y => <path key={y} d={`M690 ${y}H1833`} />)}
+            </g>
+            <path d="M893 750L1178 716L1398 727L1470 743L1410 767L1064 804Z" fill="#122d3e" stroke="#577a8b" strokeOpacity=".6" />
+            <path d="M951 757L1231 725L1374 736L1332 746L1041 781Z" fill="none" stroke="#9fbcc6" strokeOpacity=".49" strokeWidth="2" strokeDasharray="17 13" />
+            <Drone metal={`url(#${id}-metal)`} />
+            <path d={rfPath} fill="none" stroke="#548892" strokeWidth="2" strokeDasharray="6 8" />
+            <path d={rfPath} pathLength="1" className="opening-radio-trace" />
+            <g fill="none" stroke="#86cfc5" strokeWidth="2.3" opacity=".82">
+              <path d="M1374 458Q1370 489 1342 502M1406 473Q1403 513 1369 529M1441 498Q1438 541 1401 560" />
+            </g>
+            <path d="M1038 258H1115L1164 329M1615 809H1714" fill="none" stroke="#99b8c7" strokeWidth="1.7" />
+            <text x="1034" y="253" textAnchor="end">无人机通信 RF</text><text x="1730" y="818">接收端</text>
+          </g>
+          <g className="opening-receiver"><Receiver /></g>
         </g>
-        <g className="opening-object opening-observation">
-          <g className="opening-wavefronts" fill="none" stroke="#7aafb8" strokeWidth="2">
-            {[0, 1, 2, 3].map(index => <path key={index} d={`M${280 + index * 18} ${109 - index * 9}Q${303 + index * 22} 146 ${280 + index * 18} ${183 + index * 9}`} opacity={0.95 - index * 0.15} />)}
-          </g>
-          <g stroke="#8fb8c8" fill="none" strokeWidth="2"><path d="M358 131v40m-13-51l13 13 13-13m-13 51l-12 16h24Z" /><path d="M371 147H389" markerEnd="url(#opening-arrow)" /></g>
-          <g className="opening-wave-grid" stroke="#385165" strokeWidth="1">
-            {[75, 115, 155, 185, 225].map(y => <path key={y} d={`M405 ${y}H675`} />)}
-            {[405, 450, 495, 540, 585, 630, 675].map(x => <path key={x} d={`M${x} 75V225`} />)}
-          </g>
-          <path d="M405 115H675M405 185H675" fill="none" stroke="#6b879c" strokeWidth="1" />
-          <text x="383" y="123" className="opening-i-label">I</text><text x="378" y="193" className="opening-q-label">Q</text>
-          <path d={inPhaseWave} transform="translate(405 115)" className="opening-wave-i" /><path d={quadratureWave} transform="translate(405 185)" className="opening-wave-q" />
-          <g className="opening-analysis-window"><rect x={waveWindow} y="72" width={WAVE_WIDTH * WINDOW_WIDTH} height="158" /><path d={`M${waveWindow} 237v7h${WAVE_WIDTH * WINDOW_WIDTH}v-7`} /></g>
-          <text x="535" y="306" textAnchor="middle" className="opening-object-label">RF observation · I/Q</text><path className="opening-focus-rule" d="M414 324H655" />
+        <g className="opening-reception-link">
+          <path className="opening-flow" d="M419 657H447Q465 657 465 638V563H482" markerEnd={`url(#${id}-arrow)`} />
+          <text x="321" y="723" textAnchor="middle">接收端</text>
         </g>
-        <g className="opening-time-correspondence"><path d={`M${405 + WAVE_WIDTH * WINDOW_TIME} 72V1H${790 + SPECTRUM_WIDTH * WINDOW_TIME}V20`} /><text x="807" y="-10" textAnchor="middle">同一时间位置</text></g>
-        <g className="opening-stft-edge"><path className="opening-flow-line" d="M701 146H764" markerEnd="url(#opening-arrow)" /><text x="730" y="116" textAnchor="middle" className="opening-edge-label">STFT</text></g>
-        <g className="opening-object opening-time-frequency">
-          <g transform="translate(790 20)">
-            <g clipPath="url(#opening-spectrum-clip)" shapeRendering="crispEdges">{spectrum.map((d, index) => <path key={palette[index]} d={d} fill={palette[index]} />)}<rect width={SPECTRUM_WIDTH} height={SPECTRUM_HEIGHT} fill="url(#opening-spectrum-grid)" /></g>
-            <rect width={SPECTRUM_WIDTH} height={SPECTRUM_HEIGHT} fill="none" stroke="#8aa9bf" strokeWidth="1.6" />
+        <g className="opening-analysis" data-column={column} data-scan-state={focus === 2 && column < lastColumn ? 'scanning' : 'settled'}>
+          <g className="opening-traces">
+            <rect className="opening-plot-back" width={waveWidth} height="166" />
+            <g className="opening-plot-grid">
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(index => <path key={index} d={`M${index * waveWidth / 8} 0V166`} />)}
+              <path d={`M0 42H${waveWidth}M0 83H${waveWidth}M0 125H${waveWidth}`} />
+            </g>
+            <text x="-20" y="51" textAnchor="end" className="opening-i-label">I</text><text x="-20" y="134" textAnchor="end" className="opening-q-label">Q</text>
+            <path className="opening-wave-i" d={iPath} /><path className="opening-wave-q" d={qPath} />
+            <text className="opening-observation-only" x={waveWidth} y="208" textAnchor="end">相对时间 →</text>
           </g>
-          <g className="opening-spectrum-window"><rect x={spectrumWindow} y="20" width={SPECTRUM_WIDTH * WINDOW_WIDTH} height={SPECTRUM_HEIGHT} /><path d={`M${spectrumWindow} 14v-5h${SPECTRUM_WIDTH * WINDOW_WIDTH}v5`} /></g>
-          <g className="opening-spectrum-axes"><path d="M778 250V20M790 262H1205" markerEnd="url(#opening-arrow)" /><text x="754" y="220" transform="rotate(-90 754 220)" textAnchor="middle">频率</text><text x="1205" y="291" textAnchor="end">时间</text></g>
-          <text x="791" y="306" className="opening-object-label">STFT spectrogram</text><path className="opening-focus-rule" d="M790 324H1058" />
+          <g className="opening-spectrum" transform={`translate(0 ${spectrumTop})`}>
+            <rect x={spectrumLeft} width={spectrumRight - spectrumLeft} height={spectrumHeight} className="opening-plot-back" />
+            <g clipPath={`url(#${id}-scan)`} shapeRendering="crispEdges">
+              {spectrum.map((d, index) => <path key={palette[index]} d={d} fill={palette[index]} />)}
+            </g>
+            <rect x={spectrumLeft} width={spectrumRight - spectrumLeft} height={spectrumHeight} className="opening-spectrum-border" />
+          </g>
+          <g className="opening-scan-overlay">
+            <rect x={windowLeft} y="0" width={windowWidth} height="166" className="opening-window" />
+            <path d={`M${selectedX} 166V${spectrumTop}`} className="opening-window-guide" />
+            <rect x={selectedX - columnWidth / 2} y={spectrumTop} width={columnWidth} height={spectrumHeight} className="opening-spectrum-selection" />
+            <text x={spectrumLeft} y="199" className="opening-window-label">窗中心 → 对应谱列</text>
+            <text x={spectrumLeft - 61} y="344" transform={`rotate(-90 ${spectrumLeft - 61} 344)`} textAnchor="middle">相对频率</text>
+            <text x={spectrumLeft - 17} y="237" textAnchor="end">+</text><text x={spectrumLeft - 17} y="350" textAnchor="end">0</text><text x={spectrumLeft - 17} y="476" textAnchor="end">−</text>
+            <text x={spectrumRight} y="515" textAnchor="end">相对时间 →</text>
+            <rect x={spectrumLeft} y="501" width="171" height="10" fill={`url(#${id}-power)`} />
+            <text x={spectrumLeft + 188} y="515">相对功率</text>
+          </g>
         </g>
-        <g className="opening-encoding-edge"><path className="opening-flow-line" d="M1230 146H1317" markerEnd="url(#opening-arrow)" /><path key={`encoding-${focus}-${replayKey}`} className="opening-encoding-trace" d="M1230 146H1317" /><text x="1273" y="116" textAnchor="middle" className="opening-edge-label">编码</text></g>
-        <g className="opening-object opening-representation" transform="translate(1340 0)">
-          <g className="opening-token-strip">{Array.from({ length: 14 }, (_, index) => <g key={index}><rect x={index * 28.5} y="45" width="23" height="42" rx="2" fill={['#29475d', '#385c77', '#416b87', '#477b94', '#50778d'][index % 5]} stroke="#8aaabd" strokeWidth="1.1" /><path d={`M${index * 28.5 + 4} 51h15`} stroke="#b3cad7" strokeOpacity=".55" /></g>)}</g>
-          {/* A conceptual projection, never a claimed t-SNE/UMAP result. */}
-          <g fill="none" stroke="#3a566c" strokeWidth="1">
-            <path d="M12 216L135 121L393 203L269 283ZM56 230L179 135M100 244L223 149M144 258L267 163M188 272L311 177M53 184L310 266M94 153L352 235" />
-            <path d="M45 155C42 126 93 109 132 124C173 140 155 175 112 181C81 184 48 175 45 155Z" />
-            <path d="M177 133C188 105 231 95 266 113C300 131 281 156 248 161C215 168 179 157 177 133Z" />
-            <path d="M239 208C230 182 268 168 301 182C340 193 344 223 309 235C281 245 247 232 239 208Z" />
+        <g className="opening-encoding">
+          <text x="115" y="489">STFT 谱图</text>
+          <path className="opening-flow opening-grow" pathLength="1" d="M645 599H703" markerEnd={`url(#${id}-arrow)`} />
+          <text x="841" y="534" textAnchor="middle">学习编码</text>
+          <g className="opening-tokens" transform="translate(721 564)">
+            {[0, 1, 2, 3, 4].map(index => <g key={index}><rect x={index * 48} width="37" height="68" rx="4" fill="#22465f" stroke="#98bcdf" strokeWidth="1.8" /><path d={`M${index * 48 + 8} 13h21m-21 11h13`} stroke="#8ab6e6" strokeWidth="2" /></g>)}
+            <text x="115" y="106" textAnchor="middle">潜在 token</text>
           </g>
-          <g stroke="#7c9bb3" strokeWidth="1.2" strokeOpacity=".55">{cloud.filter((_, index) => index % 5 === 0).map((point, index) => <path key={index} d={`M${point.x - 4} ${point.y + 4}l10-3`} />)}</g>
-          {cloud.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r={point.radius} fill={point.color} />)}
-          <g fill="#081c2b" stroke="#e69a82" strokeWidth="2.3"><circle cx="107" cy="155" r="5.5" /><circle cx="201" cy="217" r="5.5" /><circle cx="331" cy="143" r="5.5" /></g>
-          <text x="398" y="284" textAnchor="end" className="opening-projection-note">概念投影</text><text x="0" y="23" className="opening-object-label">Latent representation</text><path className="opening-focus-rule" d="M0 324H396" />
+          <path className="opening-flow opening-grow" pathLength="1" d="M971 599H1080" markerEnd={`url(#${id}-arrow)`} />
+        </g>
+        <g className="opening-abstract-position" transform="translate(1090 338)">
+          <g className="opening-abstract">
+            <text x="25" y="49" className="opening-concept-title">潜在表征</text><text x="619" y="49" textAnchor="end">概念投影</text>
+            <path d="M22 306L246 100L635 217L421 425Z" fill="#122f46" stroke="#62849b" strokeWidth="1.8" />
+            <path d="M91 327L314 120M160 349L382 141M227 370L450 162M295 390L520 182M361 408L589 204M83 251L475 372M141 198L532 317M197 146L586 260" fill="none" stroke="#35566d" strokeWidth="1.3" />
+            {representationPoints.map(({ x, y, group }, index) => <circle key={index} cx={x} cy={y} r="5" fill={['#8cb9f7', '#75cbc3', '#bcafe8'][group]} />)}
+            <g fill="none" stroke="#ffba9e" strokeWidth="3"><circle cx="185" cy="224" r="11" /><circle cx="324" cy="299" r="11" /><circle cx="571" cy="179" r="11" /></g>
+            <circle cx="39" cy="476" r="5" fill="#8cb9f7" /><text x="61" y="485">已知识别</text>
+            <circle cx="245" cy="476" r="9" fill="none" stroke="#ffba9e" strokeWidth="2.5" /><text x="270" y="485">未知拒识</text>
+          </g>
+        </g>
+        <g className="opening-source-reprise">
+          <text x="107" y="791">STFT 谱图</text>
+          <path className="opening-flow" d="M366 855H434" markerEnd={`url(#${id}-arrow)`} />
+          <text x="450" y="862">学习编码</text>
+          <path className="opening-flow" d="M585 855H950Q1011 855 1058 790" markerEnd={`url(#${id}-arrow)`} />
         </g>
       </svg>
-      <div className="opening-dual-task"><span>已知识别</span><i>／</i><span>未知拒识</span></div>
-      <figcaption>原理示意 · 人工波形、谱图与潜在表征，非实测输出；点数与格数不代表模型维度。</figcaption>
+      <figcaption>{note}</figcaption>
     </figure>
-    <div className="opening-inquiry" aria-label="Content 到 Granularity 到 Geometry 三个研究问题">
-      <div><strong>Content</strong><span>学什么</span></div><svg viewBox="0 0 138 16" aria-hidden="true"><path d="M1 8H135m-8-7l8 7-8 7" /></svg>
-      <div><strong>Granularity</strong><span>什么粒度</span></div><svg viewBox="0 0 138 16" aria-hidden="true"><path d="M1 8H135m-8-7l8 7-8 7" /></svg>
-      <div><strong>Geometry</strong><span>怎样组织</span></div>
-    </div>
-    <p className="opening-explanation" aria-live="polite"><span>{focusName}</span>{explanation}</p>
+    {focus === 4 && <ol className="opening-questions" aria-label="三项研究问题">
+      <li><span>Content</span><strong>该表征什么？</strong></li>
+      <li><span>Granularity</span><strong>以什么粒度表征？</strong></li>
+      <li><span>Geometry</span><strong>怎样组织表征以支持拒识？</strong></li>
+    </ol>}
   </section>;
 }

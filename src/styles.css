@@ -50,6 +50,15 @@ button:disabled { cursor: default; opacity: .35; }
 .stage-dark .presentation-progress { background: #28404f; }
 .stage-dark .presentation-progress span, .stage-dark .chapter-dot[aria-current] span { background: #82b0f1; }
 .presentation-notice { position: absolute; z-index: 20; right: 80px; top: 90px; font-size: 22px; }
+
+:root:has(.viewport[data-hprl-presentation])::view-transition { pointer-events: none; }
+:root:has(.viewport[data-hprl-presentation])::view-transition-group(root) { animation-duration: 200ms; }
+:root:has(.viewport[data-hprl-presentation])::view-transition-old(root) { animation-duration: 200ms; }
+:root:has(.viewport[data-hprl-presentation])::view-transition-new(root) { animation-duration: 200ms; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  :root:has(.viewport[data-hprl-presentation])::view-transition-group(root),
+  :root:has(.viewport[data-hprl-presentation])::view-transition-old(root),
+  :root:has(.viewport[data-hprl-presentation])::view-transition-new(root) { animation-duration: 0.001ms; }
 }

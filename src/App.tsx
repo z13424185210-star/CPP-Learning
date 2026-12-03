@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Opening from './chapters/Opening';
 import OpenWorld from './chapters/OpenWorld';
 import Beyond from './chapters/Beyond';
@@ -22,6 +23,24 @@ const chapters = [
   { component: Evidence, title: 'Experimental Evidence', zh: '验证计划' },
   { component: Conclusion, title: 'Conclusion', zh: '研究收束' },
 ] as const;
+const lastChapter = chapters.length - 1;
+const lastStep = 4;
+
+interface PresentationState {
+  chapter: number;
+  step: number;
+  replayKey: number;
+}
+
+interface ChapterTransition {
+  ready: Promise<void>;
+  finished: Promise<void>;
+  skipTransition(): void;
+}
+
+type TransitionDocument = Document & {
+  startViewTransition?: (update: () => void) => ChapterTransition;
+};
 
 function integerParam(value: string | null, fallback: number, min: number, max: number) {
   if (value === null || !/^-?\d+$/.test(value)) return fallback;
@@ -29,24 +48,61 @@ function integerParam(value: string | null, fallback: number, min: number, max: 
   return Number.isSafeInteger(number) ? Math.max(min, Math.min(max, number)) : fallback;
 }
 
-function fromUrl() {
+function fromUrl(): PresentationState {
   const params = new URLSearchParams(window.location.search);
   return {
-    chapter: integerParam(params.get('chapter'), 1, 1, 10) - 1,
-    step: integerParam(params.get('step'), 0, 0, 4),
+    chapter: integerParam(params.get('chapter'), 1, 1, chapters.length) - 1,
+    step: integerParam(params.get('step'), 0, 0, lastStep),
     replayKey: 0,
   };
 }
 
+function firstStep(chapter: number, current: PresentationState): PresentationState {
+  return { chapter, step: 0, replayKey: current.replayKey + 1 };
+}
+
 export default function App() {
   const [state, setState] = useState(fromUrl);
+  const requested = useRef(state);
+  const runningTransition = useRef<ChapterTransition | null>(null);
   const [viewport, setViewport] = useState(() => ({ width: innerWidth, height: innerHeight }));
   const [fullscreen, setFullscreen] = useState(false);
   const [notice, setNotice] = useState('');
   const { chapter, step, replayKey } = state;
   const scale = Math.min(viewport.width / 1920, viewport.height / 1080);
   const Chapter = chapters[chapter].component;
-  const dark = chapter === 0 || chapter === 9;
+  const dark = chapter === 0 || chapter === lastChapter;
+
+  const navigate = useCallback((update: (current: PresentationState) => PresentationState, animate = true) => {
+    const current = requested.current;
+    const next = update(current);
+    if (next === current) return;
+    // Input advances the requested position even while the browser captures a frame.
+    requested.current = next;
+    const previous = runningTransition.current;
+    if (previous) {
+      runningTransition.current = null;
+      previous.skipTransition();
+    }
+    const owner = document as TransitionDocument;
+    if (previous || !animate || next.chapter === current.chapter || !owner.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setState(next);
+      return;
+    }
+    try {
+      const transition = owner.startViewTransition(() => {
+        if (requested.current === next) flushSync(() => setState(next));
+      });
+      runningTransition.current = transition;
+      const release = () => {
+        if (runningTransition.current === transition) runningTransition.current = null;
+      };
+      void transition.ready.catch(() => undefined);
+      void transition.finished.then(release, release);
+    } catch {
+      setState(next);
+    }
+  }, []);
 
   useLayoutEffect(() => {
     const resize = () => setViewport({ width: innerWidth, height: innerHeight });
@@ -63,7 +119,7 @@ export default function App() {
   }, [chapter, step]);
 
   useEffect(() => {
-    const pop = () => setState(previous => ({ ...fromUrl(), replayKey: previous.replayKey + 1 }));
+    const pop = () => navigate(current => ({ ...fromUrl(), replayKey: current.replayKey + 1 }), false);
     const changed = () => setFullscreen(Boolean(document.fullscreenElement));
     window.addEventListener('popstate', pop);
     document.addEventListener('fullscreenchange', changed);
@@ -71,15 +127,21 @@ export default function App() {
       window.removeEventListener('popstate', pop);
       document.removeEventListener('fullscreenchange', changed);
     };
-  }, []);
+  }, [navigate]);
 
-  const goTo = useCallback((next: number) => {
-    setState(current => next < 0 || next > 9 || next === current.chapter ? current : {
-      chapter: next, step: 0, replayKey: current.replayKey + 1,
+  const goTo = useCallback((index: number) => {
+    navigate(current => index < 0 || index > lastChapter || index === current.chapter ? current : firstStep(index, current));
+  }, [navigate]);
+
+  const moveBy = useCallback((direction: number) => {
+    navigate(current => {
+      const index = current.chapter + direction;
+      return index < 0 || index > lastChapter ? current : firstStep(index, current);
     });
-  }, []);
+  }, [navigate]);
 
   const toggleFullscreen = useCallback(async () => {
+    runningTransition.current?.skipTransition();
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
@@ -91,39 +153,37 @@ export default function App() {
 
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
-      const target = event.target;
+      const target = event.target instanceof Element ? event.target : null;
       if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
+      if (target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
       const key = event.key.toLowerCase();
       if (!['arrowleft', 'arrowright', 'arrowup', 'arrowdown', ' ', 'f', 'r', 'home', 'end'].includes(key)) return;
+      if (key === ' ' && target?.closest('button, summary, [role="button"], [role="switch"], [role="checkbox"]')) return;
       event.preventDefault();
       if (event.repeat) return;
       if (key === 'f') { void toggleFullscreen(); return; }
-      setState(current => {
-        if (key === 'r') return { ...current, step: 0, replayKey: current.replayKey + 1 };
+      if (key.startsWith('arrow')) {
+        moveBy(key === 'arrowleft' || key === 'arrowup' ? -1 : 1);
+        return;
+      }
+      navigate(current => {
+        if (key === 'r') return firstStep(current.chapter, current);
         if (key === 'home' || key === 'end') {
-          const next = key === 'home' ? 0 : 9;
-          return next === current.chapter && current.step === 0 ? current : {
-            chapter: next, step: 0, replayKey: current.replayKey + 1,
-          };
+          const index = key === 'home' ? 0 : lastChapter;
+          return index === current.chapter && current.step === 0 ? current : firstStep(index, current);
         }
-        if (key === ' ') {
-          if (current.step < 4) return { ...current, step: current.step + 1 };
-          if (current.chapter === 9) return current;
-          return { chapter: current.chapter + 1, step: 0, replayKey: current.replayKey + 1 };
-        }
-        const next = current.chapter + (['arrowleft', 'arrowup'].includes(key) ? -1 : 1);
-        return next < 0 || next > 9 || next === current.chapter ? current : {
-          chapter: next, step: 0, replayKey: current.replayKey + 1,
-        };
+        if (current.step < lastStep) return { ...current, step: current.step + 1 };
+        return current.chapter === lastChapter ? current : firstStep(current.chapter + 1, current);
       });
     };
     window.addEventListener('keydown', keydown);
     return () => window.removeEventListener('keydown', keydown);
-  }, [toggleFullscreen]);
+  }, [moveBy, navigate, toggleFullscreen]);
 
+  const progress = chapter * (lastStep + 1) + step + 1;
+  const total = chapters.length * (lastStep + 1);
   return (
-    <main className={`viewport${dark ? ' viewport-dark' : ''}`}>
+    <main className={`viewport${dark ? ' viewport-dark' : ''}`} data-hprl-presentation>
       <div className={`stage${dark ? ' stage-dark' : ''}`} data-testid="stage"
         data-chapter={chapter + 1} data-chapter-index={chapter} data-step={step} data-replay-key={replayKey}
         style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
@@ -136,18 +196,18 @@ export default function App() {
           </button>
         </header>
         <Chapter key={`${chapter}-${replayKey}`} step={step} replayKey={replayKey} />
-        <div className="presentation-progress" role="progressbar" aria-label="汇报进度" aria-valuemin={1} aria-valuemax={50} aria-valuenow={chapter * 5 + step + 1}>
-          <span style={{ width: `${((chapter * 5 + step + 1) / 50) * 100}%` }} />
+        <div className="presentation-progress" role="progressbar" aria-label="汇报进度" aria-valuemin={1} aria-valuemax={total} aria-valuenow={progress}>
+          <span style={{ width: `${progress / total * 100}%` }} />
         </div>
         <footer className="presentation-footer">
-          <span className="step-status">STEP <b>{step}</b> / 4</span>
+          <span className="step-status">STEP <b>{step}</b> / {lastStep}</span>
           <nav className="chapter-nav" aria-label="章节导航">
-            <button onClick={() => goTo(chapter - 1)} disabled={chapter === 0} aria-label="上一章">←</button>
+            <button onClick={() => moveBy(-1)} disabled={chapter === 0} aria-label="上一章">←</button>
             {chapters.map((item, index) => <button key={item.title} className="chapter-dot" aria-label={`第${index + 1}章 ${item.zh}`} aria-current={index === chapter ? 'step' : undefined} title={`${String(index + 1).padStart(2, '0')} · ${item.zh}`} onClick={() => goTo(index)}><span /></button>)}
-            <button onClick={() => goTo(chapter + 1)} disabled={chapter === 9} aria-label="下一章">→</button>
+            <button onClick={() => moveBy(1)} disabled={chapter === lastChapter} aria-label="下一章">→</button>
           </nav>
           <span className="keyboard-hint">← → 切章 <i>·</i> Space 推进 <i>·</i> R 重播 <i>·</i> F 全屏</span>
-          <span className="page-number">{String(chapter + 1).padStart(2, '0')} <small>/ 10</small></span>
+          <span className="page-number">{String(chapter + 1).padStart(2, '0')} <small>/ {chapters.length}</small></span>
         </footer>
         {notice && <p className="presentation-notice" role="status">{notice}</p>}
       </div>
