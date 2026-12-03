@@ -19,11 +19,12 @@ const shots: Shot[] = [
   { x: 474, y: 162, zoom: 1.76 },
   { x: 480, y: 420, zoom: 1.47 },
   { x: 1115, y: 346, zoom: 1.25 },
-  { x: 1260, y: 349, zoom: 1.29 },
+  { x: 1260, y: 344, zoom: 1.2 },
 ];
 const steps = ['双流总览', '层级判别', '类别条件预测', '全类别有符号残差', '互反评分与拒识'];
 const speakingSeconds = [8, 20, 30, 36, 26];
-const motionEnds = [740, 1040, 1340, 2490, 1890];
+const cameraEnds = [645, 645, 645, 340, 360];
+const motionEnds = [740, 1040, 1340, 730, 730];
 const explanations = [
   '同一完整谱图产生细判别特征与类别条件预测证据，两路汇入同一个联合表征。',
   '空间、时间和频率三路先融合。型号线性头前的细特征分流到全类拼接。',
@@ -86,15 +87,31 @@ const deltaY = 207;
 const sigmoidY = 286;
 const flatY = 342;
 const projectedY = 439;
-const projectionAt = (i: number) => 1400 + i * 205;
-const concatenateAt = (i: number) => 1660 + i * 205;
 const predictionAt = (i: number) => 735 + i * 125;
-const deltaAt = (i: number) => 805 + i * 120;
 const predictionRoute = (y: number) => `M748 481H769V${y}H812`;
 const residualRoute = (y: number) => `M885 ${y}H915V485H950V174H985`;
 const projectIn = (x: number) => `M${x} 350V361H${sharedX}V373`;
 const projectOut = (x: number) => `M${sharedX} 411V420H${x}V430`;
 const joinSlot = (c: Candidate) => `M${c.x} 449V459H${c.slot}V475`;
+
+// Candidates overlap in time, but each result appears only when its packet arrives.
+const residualTravel = { input: 100, sigmoid: 95, flatten: 95, projection: 85, concatenate: 60, fineFeature: 70, mapping: 38 };
+const residualInputAt = (i: number) => 48 + i * 22;
+const deltaAt = (i: number, j: number) => residualInputAt(i) + residualTravel.input + j * 4;
+const sigmoidAt = (i: number, j: number) => deltaAt(i, j) + 36;
+const flattenAt = (i: number, j: number) => sigmoidAt(i, j) + residualTravel.sigmoid + 22;
+const projectionAt = (i: number) => 435 + i * 22;
+const concatenateAt = (i: number) => projectionAt(i) + residualTravel.projection + 10;
+const fineFeatureAt = 500;
+const mappingAt = 635;
+const mappedAt = mappingAt + residualTravel.mapping;
+
+const conceptAt = 180;
+const conceptTravel = 70;
+const winnerAt = 407;
+const winnerTravel = 53;
+const rejectAt = 550;
+const rejectTravel = 115;
 
 function cue(step: number, at: number, duration = 0) {
   return { 'data-arch-cue': step, 'data-arch-at': at, 'data-arch-duration': duration };
@@ -187,7 +204,7 @@ function Input({ id }: { id: string }) {
       <path d='M89 86h20l8 7-8 7H89l-8-7zM84 89L62 77m50 12 22-12m-50 20-22 12m50-12 22 12' />
       {[[62, 77], [134, 77], [62, 109], [134, 109]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r='9' />)}
     </g>
-    <path d='M29 130q6-13 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0' fill='none' stroke={colors.blue} strokeWidth='1.9' />
+    <path d='M29 130q6-13 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0' fill='none' stroke={colors.blue} strokeWidth='1.9' />
     <Text x={105} y={165} size={26} center>I/Q → STFT</Text>
     <Wire id={id} d='M105 173V215' tone='muted' />
     <Text x={30} y={209} size={18} tone='muted'>原理示意</Text>
@@ -322,6 +339,7 @@ function Predictive({ id }: { id: string }) {
 const signed = ['#8bb4df', '#eef0f3', '#e2a1ae'];
 const sigmoid = ['#7954ad', '#b9a6d8', '#e7dff2'];
 const signLabels = ['−', '0', '+'];
+const sigmoidLabels = ['＞½', '＝½', '＜½'];
 
 function matrixCell(x: number, y: number, index: number): Point {
   return [x + (index % 3 - 1) * 22, y + (Math.floor(index / 3) - .5) * 18];
@@ -358,16 +376,15 @@ function Residuals({ id }: { id: string }) {
         const [dx, dy] = matrixCell(c.x, deltaY, j);
         const [qx, qy] = matrixCell(c.x, sigmoidY, j);
         const [fx, fy] = stripCell(c.x, j);
-        const start = deltaAt(i);
         return <g key={j}>
-          <g {...cue(3, start + j * 8)} transform={`translate(${dx} ${dy})`}><Tile sign={sign} kind='signed' /></g>
-          <g {...cue(3, start + 245 + j * 15)} transform={`translate(${qx} ${qy})`}><Tile sign={sign} kind='sigmoid' /></g>
-          <g {...cue(3, start + 470 + j * 12)} transform={`translate(${fx} ${fy})`}><Tile sign={sign} kind='flat' /></g>
+          <g {...cue(3, deltaAt(i, j))} transform={`translate(${dx} ${dy})`}><Tile sign={sign} kind='signed' /></g>
+          <g {...cue(3, sigmoidAt(i, j) + residualTravel.sigmoid)} transform={`translate(${qx} ${qy})`}><Tile sign={sign} kind='sigmoid' /></g>
+          <g {...cue(3, flattenAt(i, j) + residualTravel.flatten)} transform={`translate(${fx} ${fy})`}><Tile sign={sign} kind='flat' /></g>
         </g>;
       })}
       <Wire id={id} d={projectIn(c.x)} tone='purple' />
       <Wire id={id} d={projectOut(c.x)} tone='purple' />
-      <g {...cue(3, projectionAt(i) + 190)}><Strip x={c.x - 29} y={projectedY} w={60} h={15} tone='purple' variant={i} /></g>
+      <g {...cue(3, projectionAt(i) + residualTravel.projection)}><Strip x={c.x - 29} y={projectedY} w={60} h={15} tone='purple' variant={i} /></g>
       <Eq x={c.x + 31} y={419} w={44} h={38} tex={`q'_${c.label}`} size={25} tone='purple' />
       <Wire id={id} d={joinSlot(c)} tone='purple' />
     </g>)}
@@ -389,11 +406,11 @@ function Residuals({ id }: { id: string }) {
     <Box x={985} y={472} w={375} h={60} tone='purple'>
       <Wire id={id} d={lines.fineFeaturePort} tone='purple' />
       {[
-        { x: 1020, tex: 'z_f', at: 1625 },
-        { x: 1089, tex: "q'_1", at: concatenateAt(0) + 150 },
-        { x: 1166, tex: "q'_2", at: concatenateAt(1) + 150 },
-        { x: 1237, tex: String.raw`\ldots`, at: 2050 },
-        { x: 1311, tex: "q'_K", at: concatenateAt(2) + 150 },
+        { x: 1020, tex: 'z_f', at: fineFeatureAt + residualTravel.fineFeature },
+        { x: 1089, tex: "q'_1", at: concatenateAt(0) + residualTravel.concatenate },
+        { x: 1166, tex: "q'_2", at: concatenateAt(1) + residualTravel.concatenate },
+        { x: 1237, tex: String.raw`\ldots`, at: 624 },
+        { x: 1311, tex: "q'_K", at: concatenateAt(2) + residualTravel.concatenate },
       ].map(({ x, tex, at }) => <g key={tex}>
         <rect x={x - 24} y='476' width='48' height='26' rx='4' fill='#fcfbfe' stroke='#ad99c9' />
         <g {...cue(3, at)}><Eq x={x - 23} y={474} w={46} h={30} tex={tex} size={23} tone='purple' /></g>
@@ -402,7 +419,7 @@ function Residuals({ id }: { id: string }) {
     </Box>
     <Wire id={id} d='M1170 532V549' tone='purple' />
     <Box x={1032} y={549} w={276} h={39} tone='purple'>
-      <g {...cue(3, 2340)}><Eq x={1032} y={547} w={276} tex={String.raw`\tilde h=F_\omega(h)`} size={31} /></g>
+      <g {...cue(3, mappedAt)}><Eq x={1032} y={547} w={276} tex={String.raw`\tilde h=F_\omega(h)`} size={31} /></g>
     </Box>
   </g>;
 }
@@ -410,7 +427,13 @@ function Residuals({ id }: { id: string }) {
 function ConceptSpace() {
   return <g>
     <rect x='1432' y='132' width='304' height='80' rx='5' fill='#f5eee5' />
-    <Text x={1441} y={153} size={18} tone='gold'>概念投影 · 原理示意</Text>
+    <Text x={1441} y={151} size={18} tone='gold'>概念投影 · 原理示意</Text>
+    <g className='arch-detail' data-detail='4'>
+      <path d='M1613 139l6 11h-12z' fill={colors.gold} />
+      <Text x={1625} y={151} size={17} tone='muted'>互反点</Text>
+      <circle cx='1685' cy='145' r='5.5' stroke={colors.red} strokeWidth='1.5' fill='none' />
+      <Text x={1696} y={151} size={17} tone='muted'>未知</Text>
+    </g>
     {[[1471, 174, 'teal'], [1706, 173, 'blue']] .map(([x, y, tone]) => <g key={tone} fill={colors[tone as Tone]}>
       {[[0, 0], [11, -8], [15, 8], [26, 1]].map(([dx, dy], i) => <circle key={i} cx={Number(x) + dx} cy={Number(y) + dy} r='3.4' />)}
     </g>)}
@@ -418,11 +441,10 @@ function ConceptSpace() {
       <path d='M1538 169l6 11h-12zM1611 183l6 11h-12zM1665 159l6 11h-12z' />
     </g>
     <g stroke={colors.red} fill='none' strokeWidth='1.5'><circle cx='1492' cy='178' r='6.1' /><circle cx='1652' cy='195' r='6.1' /></g>
-    <g {...cue(4, 860)}>
+    <g {...cue(4, conceptAt + conceptTravel)}>
       <path d='M1460 191l6 6-6 6-6-6z' fill={colors.purple} />
       <Eq x={1475} y={182} w={35} h={30} tex={String.raw`\tilde h`} tone='purple' size={23} />
     </g>
-    <g className='arch-detail' data-detail='4'><Text x={1727} y={203} size={16} tone='muted' end>三角：互反点 · 空心：未知</Text></g>
   </g>;
 }
 
@@ -447,7 +469,7 @@ function Geometry({ id }: { id: string }) {
     <Text x={1439} y={320} size={18} tone='gold'>评分示意</Text>
     <path d='M1444 352H1725' stroke='#a6b5c0' />
     {scores.map(({ label, x, height: barHeight }, i) => <g key={label}>
-      <g transform={`translate(${x} 352)`}><g {...cue(4, 880 + i * 65, 145)} data-arch-effect='grow'>
+      <g transform={`translate(${x} 352)`}><g {...cue(4, 264 + i * 18, 105)} data-arch-effect='grow'>
         <rect x='-19' y={-barHeight} width='38' height={barHeight} rx='2.5' fill={i === 1 ? colors.gold : '#9aabb8'} />
       </g></g>
       <Eq x={x - 28} y={350} w={56} h={34} tex={`s_${label}`} size={26} tone={i === 1 ? 'gold' : 'ink'} />
@@ -456,12 +478,12 @@ function Geometry({ id }: { id: string }) {
     <path d='M1480 384V391H1691V384M1561 384V391' fill='none' stroke={colors.gold} strokeWidth='1.3' />
     <Wire id={id} d='M1584 391V398' tone='gold' />
     <Box x={1460} y={398} w={248} h={40} tone='gold'>
-      <g {...cue(4, 1315)}><Eq x={1460} y={396} w={248} tex={String.raw`k^*=\arg\max_k s_k`} size={31} /></g>
+      <g {...cue(4, winnerAt + winnerTravel)}><Eq x={1460} y={396} w={248} tex={String.raw`k^*=\arg\max_k s_k`} size={31} /></g>
     </Box>
     <Wire id={id} d={lines.winnerScore} tone='gold' />
     <path d='M1500 454H1666L1682 483L1666 514H1500L1484 483Z' fill='#faf1e6' stroke={colors.gold} strokeWidth='1.5' />
     <Eq x={1492} y={454} w={184} h={60} tex={String.raw`s_{k^*}\ge\tau_{k^*}\,?`} size={32} />
-    <g {...cue(4, 1340)}>
+    <g {...cue(4, winnerAt + winnerTravel)}>
       <Box x={1698} y={464} w={47} h={38} tone='gold'>
         <Eq x={1698} y={464} w={47} h={38} tex={String.raw`\tau_{k^*}`} size={26} tone='gold' />
       </Box>
@@ -472,7 +494,7 @@ function Geometry({ id }: { id: string }) {
     <Text x={1670} y={533} size={21} tone='red'>&lt;</Text>
     <Box x={1434} y={548} w={147} h={41} tone='green'><Text x={1508} y={575} size={23} tone='green' center bold>接受型号 k*</Text></Box>
     <Box x={1586} y={548} w={149} h={41} tone='red'><Text x={1660} y={575} size={22} tone='red' center bold>Unknown 拒识</Text></Box>
-    <g className='arch-detail' data-detail='4' {...cue(4, 1770)}>
+    <g className='arch-detail' data-detail='4' {...cue(4, rejectAt + rejectTravel)}>
       <path d='M1591 588H1730' stroke={colors.red} strokeWidth='4' strokeLinecap='round' />
     </g>
   </g>;
@@ -511,32 +533,32 @@ function Trajectories() {
     <Flight step={2} at={620} duration={115} path={lines.contextFeature} tone='blue' />
     <Flight step={2} at={590} duration={145} path={lines.classCondition} tone='teal' />
     <Flight step={2} at={590} duration={145} path={lines.positionCondition} tone='teal' />
-    <Flight step={3} at={350} duration={270} path={lines.targetToResidual} tone='blue' />
+    <Flight step={3} at={12} duration={132} path={lines.targetToResidual} tone='blue' />
     {candidates.map((c, i) => <g key={c.label}>
       <Flight step={2} at={predictionAt(i)} duration={185} path={predictionRoute(c.predictionY)} tone='blue' />
-      <Flight step={3} at={520 + i * 120} duration={285} path={residualRoute(c.predictionY)} tone='blue' />
+      <Flight step={3} at={residualInputAt(i)} duration={residualTravel.input} path={residualRoute(c.predictionY)} tone='blue' />
       {c.signs.map((sign, j) => {
         const [dx, dy] = matrixCell(c.x, deltaY, j);
         const [qx, qy] = matrixCell(c.x, sigmoidY, j);
         const [fx, fy] = stripCell(c.x, j);
         return <g key={j}>
-          <Flight step={3} at={deltaAt(i) + 85 + j * 15} duration={160} path={`M${dx} ${dy}L${qx} ${qy}`} tone='purple' cell={{ sign, move: 'sigmoid' }} />
-          <Flight step={3} at={deltaAt(i) + 310 + j * 12} duration={160} path={`M${qx} ${qy}C${qx} ${qy + 26} ${fx} ${fy - 19} ${fx} ${fy}`} tone='purple' cell={{ sign, move: 'flatten' }} />
+          <Flight step={3} at={sigmoidAt(i, j)} duration={residualTravel.sigmoid} path={`M${dx} ${dy}L${qx} ${qy}`} tone='purple' cell={{ sign, move: 'sigmoid' }} />
+          <Flight step={3} at={flattenAt(i, j)} duration={residualTravel.flatten} path={`M${qx} ${qy}C${qx} ${qy + 26} ${fx} ${fy - 19} ${fx} ${fy}`} tone='purple' cell={{ sign, move: 'flatten' }} />
         </g>;
       })}
-      <Flight step={3} at={projectionAt(i)} duration={190} path={`${projectIn(c.x)}V411${projectOut(c.x).replace(`M${sharedX} 411`, '')}`} tone='purple' />
-      <Flight step={3} at={concatenateAt(i)} duration={150} path={joinSlot(c)} tone='purple' />
+      <Flight step={3} at={projectionAt(i)} duration={residualTravel.projection} path={`${projectIn(c.x)}V411${projectOut(c.x).replace(`M${sharedX} 411`, '')}`} tone='purple' />
+      <Flight step={3} at={concatenateAt(i)} duration={residualTravel.concatenate} path={joinSlot(c)} tone='purple' />
     </g>)}
-    <Flight step={3} at={1460} duration={165} path='M961 362V488H996' tone='purple' />
-    <Flight step={3} at={2220} duration={120} path='M1170 532V549' tone='purple' />
-    <Flight step={3} at={2340} duration={140} path='M1308 568H1400V532' tone='purple' />
-    <Flight step={4} at={320} duration={420} path={lines.joint} tone='purple' />
-    <Flight step={4} at={720} duration={140} path={lines.concept} tone='purple' />
-    <Flight step={4} at={747} duration={130} path={lines.references} tone='gold' />
-    <Flight step={4} at={1175} duration={140} path={lines.winner} tone='gold' />
-    <Flight step={4} at={1350} duration={180} path={lines.winnerScore} tone='gold' />
-    <Flight step={4} at={1390} duration={140} path={lines.threshold} tone='gold' />
-    <Flight step={4} at={1530} duration={240} path={lines.reject} tone='red' />
+    <Flight step={3} at={fineFeatureAt} duration={residualTravel.fineFeature} path='M961 362V488H996' tone='purple' />
+    <Flight step={3} at={mappingAt} duration={residualTravel.mapping} path='M1170 532V549' tone='purple' />
+    <Flight step={3} at={mappedAt} duration={52} path='M1308 568H1400V532' tone='purple' />
+    <Flight step={4} at={25} duration={155} path={lines.joint} tone='purple' />
+    <Flight step={4} at={conceptAt} duration={conceptTravel} path={lines.concept} tone='purple' />
+    <Flight step={4} at={205} duration={59} path={lines.references} tone='gold' />
+    <Flight step={4} at={winnerAt} duration={winnerTravel} path={lines.winner} tone='gold' />
+    <Flight step={4} at={467} duration={65} path={lines.winnerScore} tone='gold' />
+    <Flight step={4} at={473} duration={65} path={lines.threshold} tone='gold' />
+    <Flight step={4} at={rejectAt} duration={rejectTravel} path={lines.reject} tone='red' />
   </g>;
 }
 
@@ -697,7 +719,7 @@ export default function Architecture({ step, replayKey }: ChapterProps) {
         finish();
         return;
       }
-      const t = clamp(elapsed / 645);
+      const t = clamp(elapsed / cameraEnds[focus]);
       const eased = t * t * (3 - 2 * t);
       place(t === 1 ? destination : {
         x: from.x + (destination.x - from.x) * eased,
@@ -744,6 +766,13 @@ export default function Architecture({ step, replayKey }: ChapterProps) {
       <span><i className='arch-line' />特征与推理</span>
       <span><i className='arch-line arch-training' />训练监督</span>
       <span><i className='arch-line arch-ema' />Context → Target 参数 EMA</span>
+      {focus === 3 && <span role='group' aria-label='q 色阶'>
+        q 色阶
+        {sigmoidLabels.map((label, i) => <span key={label}>
+          <svg width='22' height='18' viewBox='-11 -9 22 18' aria-hidden='true'><Tile sign={i - 1} kind='sigmoid' /></svg>
+          {label}
+        </span>)}
+      </span>}
       <strong>原理示意 · 非实测 · 格数仅供示意</strong>
     </div>
     <div className='arch-note'>
