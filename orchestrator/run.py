@@ -60,6 +60,13 @@ def source_hash(tree):
     for p in sorted(files): digest.update(str(p.relative_to(tree)).encode()); digest.update(p.read_bytes())
     return digest.hexdigest()
 
+def npm_args(*arguments):
+    exe=shutil.which('npm.cmd') or shutil.which('npm')
+    if not exe: raise RuntimeError('npm unavailable')
+    cli=Path(exe).parent/'node_modules/npm/bin/npm-cli.js'
+    if cli.exists(): return [shutil.which('node') or 'node',str(cli),*arguments]
+    return [exe,*arguments]
+
 def validate_report(report, tree):
     required = ['task_id','reviewer_role','git_version','passed','scores','evidence','issues','unverified']
     if any(k not in report for k in required): raise ValueError('Review schema missing fields')
@@ -200,11 +207,14 @@ class Scheduler:
         t['actual_outputs']=t.get('outputs',[])
 
     def repair(self,t):
-        n=t.get('round',0)+1
+        base_id=t.get('base_id',t['id'])
+        base=self.state['tasks'][base_id]
+        n=base.get('repair_count',0)+1
+        base['repair_count']=n
         limit=self.config['repair_rounds']+self.config['special_repair_rounds']
         if n>limit: t['status']='BLOCKED'; t['remaining_issues']='Finite repair limit reached'; return
-        repair_id=f"{t.get('base_id',t['id'])}-fix{n}"
-        review_id=f"{t.get('base_id',t['id'])}-review{n}"
+        repair_id=f"{base_id}-fix{n}"
+        review_id=f"{base_id}-review{n}"
         repair=dict(id=repair_id,role='Repair Session',kind='development',deps=[],prompt=t.get('repair_prompt','prompts/repair.txt'),allowed=t.get('repair_allowed',['src']),outputs=t.get('repair_outputs',[]),repair_report=t['report'],status='PENDING',attempts=0,sessions=[],review_results=[])
         review=dict(t,id=review_id,deps=[repair_id],status='PENDING',attempts=0,sessions=[],review_results=[],round=n,base_id=t.get('base_id',t['id']),parent_review=t['id'])
         # Review result gets its own report so previous evidence is never overwritten.
@@ -280,6 +290,19 @@ class Scheduler:
                                 # Candidate workspace holds unreviewed integration; accepted/master move only after all gates pass.
                                 final=json.loads((ROOT/'reports/final-acceptance.json').read_text(encoding='utf-8-sig'))
                                 if not final['passed']: self.state['status']='BLOCKED'; break
+                                try:
+                                    # Ignored build outputs do not merge from worktrees. Materialize and test the actual user's launch directory.
+                                    self.event('building_delivery_directory')
+                                    command(npm_args('ci'),timeout=600)
+                                    command(npm_args('run','typecheck'),timeout=180)
+                                    command(npm_args('run','build'),timeout=300)
+                                    command([shutil.which('node') or 'node','scripts/verify.mjs','--report','reports/root-engineering.json'],timeout=900)
+                                    rootreport=json.loads((ROOT/'reports/root-engineering.json').read_text(encoding='utf-8-sig'))
+                                    self.state['root_verification']=rootreport
+                                    if rootreport.get('passed') is False: raise RuntimeError('Delivery directory verification failed')
+                                    command([sys.executable,'-X','utf8','orchestrator/check_originals.py'])
+                                except Exception as e:
+                                    self.state['status']='BLOCKED'; self.event('delivery_directory_failed',error=str(e)); break
                                 command(['git','branch','-f','accepted','HEAD'])
                                 command(['git','branch','-f','master','HEAD'])
                                 self.state['accepted_commit']=command(['git','rev-parse','HEAD'])
