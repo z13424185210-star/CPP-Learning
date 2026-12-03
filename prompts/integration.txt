@@ -3,3 +3,5 @@
 这是10分钟现场科研汇报，不是SaaS网站。Apple Keynote镜头+Distill科学解释；深海军蓝开场结尾，中间清澈浅灰白。大排版、独特构图、精确SVG、科学上有意义的动效。默认构图必须已经精彩且讲得通，step逐步揭示逻辑，不让观众等长动画。空间与热力图有纹理细节，但标明示意。避免普通圆角卡片列表、巨大无效留白、小字堆积、装饰粒子/发光边框。向PDF靠拢技术关系，视觉需要原创重绘。必要动效CSS/SVG即可，不强行3D。离线，无CDN/远程资源。专业英文+中文主解释，最多少量一行脚注。允许系统中文字体但选定英文字体应本地打包。
 
 统一全部十章与App的术语、字体、字号、转场、快捷键与页面安全区。实际npm ci、typecheck、build，再启动本地用Playwright获取初步截图（只允许写screenshots/integration），看每页并修复集成产生的真实布局/交互问题。你可以改src/，但不要推翻已经审查的样板或门禁。完善README.md、TALK_SCRIPT.md与操作说明，讲稿≤570秒，每页step一致，最后30秒余量。用户无需模型/API/联网。确保Start-HPRL.ps1/cmd可用已构建dist离线启动。不要修改scripts/verify/capture验收标准；若发现其缺陷写reports/integration-notes.md留证据。主稿中文为主，公式有一致符号。输出reports/integration-notes.md已解决项/待定项。
+
+先读取reports/prototype-review.json，落实唯一非阻断字号建议：Architecture总览的Masked sparse CNN、同品牌训练条件等副标签在1366下偏小。优先把实现细节集中到STEP2，让总览关键关系更清晰，保留所有科学路径、公式、图例与镜头顺序。依据实际截图作有限调整，最终统一截图及独立视觉审查必须覆盖改后的总览和STEP2，不得引用旧截图作为修复证据。
