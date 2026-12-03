@@ -1,0 +1,55 @@
+{
+  "task_id": "final-academic",
+  "reviewer_role": "academic",
+  "git_version": "9c0fcddfeba6da0f3094df60e5e4f9f95ddbef22",
+  "passed": false,
+  "scores": {
+    "academic": 21.5,
+    "narrative": 22.0
+  },
+  "visual_review": true,
+  "evidence": [
+    {"path": "workflow/PHASE2_REQUEST.txt", "observation": "验收结论为未通过。学术 21.5/25、叙事 22.0/25，均低于 22.5 门槛。学术扣分为第 08 章训练线归属 1.5 分、第 09 章校准顺序 1 分、原始资料独立取证缺口 1 分。叙事扣分为实际动画及终态取证缺口 1.5 分、第 04 章训练提示与第 08 章图例辨识合计 1 分、第 09 章对未见型号任务的措辞 0.5 分。原始资料和动态验收的缺口独立阻断通过。visual_review 表示实际查看一张架构原页渲染图及六张静态页面截图。版本采用任务指定 SHA。"},
+    {"path": "workflow/materials/architecture-1.png", "observation": "实际查看架构渲染图。左侧以 RF 观测经 STFT 生成完整 X，再从 X 块遮盖得到 X_C。上轨完整 X 进入 Open-RFNet 并分品牌和型号，下轨完整 X 与 X_C 分别进入 Target 和 Context。图中蓝色虚线标明 Context→Target 的 EMA，且 Target 标注 stop-grad。右侧完整显示有符号残差、逐元素变换、共享投影、有序全类拼接、F_ω、逐类评分以及赢家类阈值。原图图脚注明评分与损失待定。"},
+    {"path": "src/components/Science.tsx", "observation": "公共谱图和 token 组件使用人工纹理及绘制格数。谱图可见文字标明原理示意及非真实模型输出，token 的无障碍标签说明格数无模型维度含义。"},
+    {"path": "src/chapters/Opening.tsx", "observation": "01 静态源码支持同源 STFT 陈述。wavePath 和 makeSpectrum 读取同一 samples 数组。后者对每窗复数 I+jQ 乘 Hann 权重，按正负频率计算功率，再以全图峰值归一和对数着色。中心游标、采样窗和揭示谱列共用列索引。学习后的点集另行构造并标为概念投影。讲稿所指的窗列关系与代码吻合。"},
+    {"path": "src/chapters/OpenWorld.tsx", "observation": "02 的定义保留了闭集选赢家和开集判断是否接受两个动作。固定示意坐标及赢家域判定可推出重叠未知 U₁ 被接受、远处未知 U₂ 被拒识、边缘已知 B 被误拒。终步源码同时列出三种结果，并保持样本真实身份可辨。"},
+    {"path": "src/chapters/Beyond.tsx", "observation": "03 源码给五种代表方法各标一个独立原始条目标识。Vaze 等 MLS 为 2110.06207，Bendale 与 Boult OpenMax 为 1511.06233，Chen 等 ARPL 为 2103.00953，Gao 等 Open-RFNet 为 2508.12689，Assran 等 I-JEPA 为 2301.08243。五项与 PHASE2_RELATED_WORK.md 一一对应。页面解释分别指向最大原始 logit、激活距离尾部及未知概率、相对类别外参照及对抗约束、RF 多域表征以及图像潜在目标预测。IG-OpenMax 的归属写在 Open-RFNet 原论文介绍中。终步把品牌—型号粒度归给本研究，并标明三问待实验检验。以上核对覆盖引用的定位和版本内表述一致性。"},
+    {"path": "src/chapters/Predictive.tsx", "observation": "04 的前三步明确区分类别标签、输入空间重建与潜在目标。两条路径复用同一谱图纹理和掩码编号，Target 在完整图编码后选位置。预测标记由固定目标逐格加候选残差生成，右侧矩阵读取同一残差数据。A1、A2、B1 三张截图支持条件、预测与对应矩阵同步切换，也支持目标和位置顺序保持固定。源码的教学矩阵中 A1 的平方和高于 A2，正确条件没有被配置成最小平方残差。这些数量关系只用于核对教学数据。"},
+    {"path": "src/chapters/Hierarchy.tsx", "observation": "05 以相同 A1、A2、B1 标识从平坦型号进入品牌树。已见品牌 A 下出现未见 A3，A3 与已知训练候选分开标识。A1 正确、A2 同品牌困难负条件、B1 跨品牌概念对照各有解释。末步同时列出品牌 L_c、型号 L_f+λ_i L_intra 和预测 L_pred+λ_m L_mis，并说明协同收益待验证、RF 距离待测及推理枚举全部已知型号。"},
+    {"path": "src/chapters/Geometry.tsx", "observation": "06 各步共用固定点集坐标，分界、正向原型、相对 A 的类别外参照及示意接受域各有独立对象。未知点既可邻近已知簇也可远离接受域。最终标出 h̃ 与各类 r_k 的评分接口，图上距离和区域只承担概念解释，S 与 L_rec 形式待定。"},
+    {"path": "src/chapters/Evolution.tsx", "observation": "07 两个 2×2 教学矩阵的四格均含两个幅值为 a 的元素，均方值同为 a²/2，位置与符号格局不同。候选指数乘法调制的画面标为历史。最终路线使用带符号逐元素变换，负、零、正对应大于、等于、小于 1/2，按行保序展开到同一个 G_η，再按候选顺序同 z_f 拼接并经 F_ω。页脚标明实际成本和识别表现待测。"},
+    {"path": "src/chapters/Architecture.tsx", "observation": "08 的静态定义覆盖 Open-RFNet 三路、P_c 与 P_f、两个线性头及头前 z_f 的分流，也覆盖完整 Target、遮盖 Context、Context→Target EMA、stop-grad、掩码位置筛选、类别及位置嵌入和全已知候选。源码及 step3 附图支持 Δ_k=Ẑ_T^(k)−Z_T、q_k=σ(−Δ_k/T)、逐候选保序 Flatten 与共享 G_η、有序全类拼接和 F_ω。step4 附图支持逐类评分、先取 argmax、再读赢家自身阈值，等号接受、低于阈值直接拒识。S、L_rec 保持待定，训练线归属问题见 issues。"},
+    {"path": "src/chapters/Evidence.tsx", "observation": "09 源码含三条可失败的研究假设。Content 比较不同学习目标并干预上下文与条件。Granularity 分别移除层级监督与同品牌困难负条件，并分层报告。Geometry 固定几何头检验联合特征，再固定特征检验几何头，列出误接、误拒和成本。代码和已看截图均保留最终模型真实结果待填，已核材料中没有最终性能数值。"},
+    {"path": "src/chapters/Conclusion.tsx", "observation": "10 的源码含完整指定英文总结及对应中文。细型号特征和全类残差投影在拼接后进入 F_ω，互反参照在输出空间参与组织。末页标明研究设计原理示意及假设待真实实验检验。"},
+    {"path": "TALK_SCRIPT.md", "observation": "全文逐章逐步审读。开场区分物理观测、时频表示和学习特征，经闭集能力是否充分引出 Content、Granularity、Geometry，在验证设计和完整英文结尾收束。讲稿说明正确和未知条件的残差表现须实测，明确品牌层级的 RF 距离待测，08 口播保留完整 Target 推理、赢家阈值和评分损失待定。十章口播预算相加为 540 秒，操作及转场 30 秒，08 口播 120 秒。"},
+    {"path": "STORYBOARD.md", "observation": "逐章核对了指读顺序、三问及章间交接。04 以同位置潜在 token 接差异，05 使用标签树，06 再换到独立特征平面，07 从差异信息回到 08 完整架构，09 接证伪条件，10 保留实验边界。分镜明确第 02、07 章的分步细节仍以施工指南作对照。"},
+    {"path": "RESEARCH.md", "observation": "第 8 节属于历史冲突索引。在已供十章源码和讲稿中，I/Q 位于 STFT 前的观测说明，旧指数调制出现在第 07 章的历史分支，最终拼接使用 z_f 与全部 q′_k，未见原始 I/Q JEPA、旧 SRE 三路 384 维、候选指数门控或历史评分公式被接入最终模型。该索引用于定位冲突，裁决依据为架构渲染图及任务明确的公式。"}
+  ],
+  "issues": [
+    {"severity": "blocker", "page": "全局 · 独立取证", "defect": "附件提供了权威 PDF 的原页渲染图，但未提供原 PDF 文件本身或其他原始资料正文。五条论文只有文献标识和项目转述。实际页面证据只覆盖第 04 章终态三种条件、第 08 章两个局部终态及第 09 章一个终态。直接读取原始资料、独立核验方法原文和核查全部实际动画终态均为必需门禁。", "recommendation": "补齐 references/UAV_RF_OSR_architecture_final_edit.pdf 及项目索引对应的原始资料。以 PHASE2_RELATED_WORK.md 的五个唯一标识核对原文。以同版本实际页面留存各章稳定帧，并保留 01、04、05、06、07、08 重点机制的连续帧。", "recheck": "读取原 PDF 并逐区对照实际原页渲染，逐项记录原始论文支撑的陈述及原始历史资料的冲突。核验实际动画起始、中途和终态，复查直达、逐步播放及重播是否得到相同科学状态，再重评两项分数。"},
+    {"severity": "major", "page": "08 · step2 类别条件预测", "defect": "src/chapters/Architecture.tsx 中 Predictive 的红虚线 M850 536V558 从标为 K 的最后候选 token 条带下缘接入 L_pred+λ_m L_mis。按 SVG 连线读序，这将预测监督挂在固定末位候选 K 上。权威图把监督接在条件预测和共同目标上，且明确正确条件与同品牌困难错配；固定末位 K 与训练条件身份没有这种对应关系。该问题由源码坐标可定位，待查看实际 step2 确认投影观感。", "recommendation": "修改 src/chapters/Architecture.tsx，将预测损失连到明确标注的训练条件预测与共同目标，或在全类扇出前标出对应的条件预测训练端口。", "recheck": "查看 step2 和总览实际画面及生成候选的连续帧。红虚线可追溯到正确与同品牌困难错配的训练预测和 Z_T，三个条件输入、全候选扇出和 Context→Target EMA 均能独立辨认。"},
+    {"severity": "major", "page": "09 · step1–4 校准协议", "defect": "src/chapters/Evidence.tsx 和第 09 章 step3 截图先显示独立校准并拟合各类阈值，下一格才显示预定已知接受目标、小样本规则及指标。顺序使观众可将预指定的校准规则理解为在看过校准数据并拟合后才选定。step2 起源码也移除了明确写出划分与校准目标待冻结的可见句子。", "recommendation": "在 src/chapters/Evidence.tsx 将预先约定接受目标、小样本规则和指标放到拟合阈值之前，拟合完成后再锁定阈值并盲测。让拟议协议的状态在各步可见，并同步 TALK_SCRIPT.md 和 STORYBOARD.md。", "recheck": "第 09 章稳定帧和口播按预先约定、独立拟合、锁定阈值、盲测的读序呈现。保留录制会话互斥、同品牌和跨品牌分层以及真实结果待填。"},
+    {"severity": "minor", "page": "04 · step3 B1 条件", "defect": "src/chapters/Predictive.tsx 的 B1 条件文案写明仅作概念对照，但同一状态仍在候选说明旁显示潜在对齐与错配监督和损失式。该组合容易让观众把 B1 读作已确定纳入的训练负条件。step4 的已附截图不含这块监督面板。", "recommendation": "修改 src/chapters/Predictive.tsx，将训练监督标在 A1 与 A2 的训练设计上。B1 选中时就地保留跨品牌概念对照说明。", "recheck": "查看 step3 的 A1、A2、B1 三种实际稳定帧。能区分规定的同品牌困难负条件和概念对照，切换时共同目标与位置顺序稳定。"},
+    {"severity": "minor", "page": "08 · step4 概念投影", "defect": "1920×1080 的 step4 截图中，右侧空心未知点压到三角与空心符号的解释文字上。该区域承担互反参照和未知身份的区分。", "recommendation": "在 src/chapters/Architecture.tsx 的 ConceptSpace 中为图例安排独立位置，并维持图上的已知与未知重叠示例。", "recheck": "检查 step4 终态和镜头落定阶段，三角、空心未知与图例互不遮挡，评分及赢家阈值仍可连读。"},
+    {"severity": "minor", "page": "09 · Granularity 假设", "defect": "src/chapters/Evidence.tsx 的层级有助识别新型号，在 step3 画面中可能被读成输出未见型号的具体身份。最终模型输出的是已知型号或 Unknown。", "recommendation": "在 src/chapters/Evidence.tsx 明写层级监督及同品牌困难负条件能否帮助拒识已知品牌的未见型号，保留同品牌及跨品牌的分层报告。", "recheck": "第 09 章 step3、step4 与讲稿的假设都指向未见型号拒识，表头与结果待填状态仍清楚。"}
+  ],
+  "images_viewed": [
+    {"path": "workflow/materials/architecture-1.png", "observation": "看到完整原页布局。左侧同一个完整谱图分出块遮盖视图，中部 Target 与 Context 之间的 EMA 向上，品牌及型号监督另用红虚线。右中候选矩阵进入逐元素变换和同一共享投影，最右先求最大分再在菱形内读赢家类阈值。底部图例区分特征流、训练监督和 EMA，并标评分与损失待定。"},
+    {"path": "screenshots/final/chapter-04-1920-step4.png", "observation": "实际看到 A1 蓝色选中、右侧当前预测 A1、第一块矩阵紫框。上下两条谱图标相同 1–4 遮盖位置，目标和预测 token 用相同编号对齐。右侧公式为预测减目标，底部明确原理示意及残差排序边界。"},
+    {"path": "screenshots/final/chapter-04-1920-step4-condition-a2.png", "observation": "实际看到 A2 蓝色选中和同品牌困难负条件，连接从 A2 上方进入 Predictor。预测标记更新，中间 A2 矩阵切为紫框。X、X_C、掩码位置与固定目标行保持原构图。"},
+    {"path": "screenshots/final/chapter-04-1920-step4-condition-b1.png", "observation": "实际看到 B1 蓝色选中和跨品牌普通错配，右侧当前预测 B1，第三块 B1 矩阵紫框。预测 token 内点位再次改变，目标条带和 1–4 顺序保留。"},
+    {"path": "screenshots/final/chapter-08-1920-step3.png", "observation": "实际看到三个候选示意矩阵含负、零、正号，对应逐元素变换、按行 Flatten、同一 G_η 和各自输出条带。z_f 上方紫线进入拼接槽，q′_1、q′_2、…、q′_K 与 z_f 拼接后进入 F_ω。图脚的正温度条件、保序说明及示意标识可读。"},
+    {"path": "screenshots/final/chapter-08-1920-step4.png", "observation": "实际看到 h̃ 的连线接入 s_k=S(h̃,r_k)，s₂ 示意柱最高，再到 argmax、赢家阈值及 ≥ 和 < 两支，Unknown 分支有红色下划线。底部解释该示例赢家低于自身阈值、等号接受及评分损失待定。概念图中的一个空心未知轮廓与图例文字叠在一起。"},
+    {"path": "screenshots/final/chapter-09-1920-step3.png", "observation": "实际看到最终模型真实结果待填，训练到盲测的四段协议，以及 Content、Granularity 的对照和反证条件。该步显示两行，Geometry 尚未出现。画面无性能图表或数值。校准框和锁定协议框的可见顺序支持报告所列歧义。"}
+  ],
+  "unverified": [
+    "原 PDF 文件本身的直接读取、渲染图与原文件的逐项同一性核验，以及 RESEARCH.md 所索引的其他原始资料和历史版本正文。当前实际观看的是任务附带的架构原页 PNG。",
+    "五篇论文原文的独立查阅及作者、条目和具体表述的原文核验。已完成的是两份随附材料之间的一一对应检查。",
+    "十章随附 TSX 之外的 src 文件、CSS、应用入口、共享导航、构建和产物与当前 Git 版本的对应关系。git_version 使用任务给定值，未执行 git rev-parse HEAD。",
+    "浏览器实际运行中的 01 窗列同步、04 条件切换过程、05 标签移动、06 参照变化、07 格子重排、08 连续取景及候选生成、中途打断和重播，以及 02、03 直达与顺播的稳定态一致性。",
+    "尚未附图的章节与步进状态，尤其是 04 step3、08 总览及 step1–2、09 Geometry 终态和 10 英文终态。1920×1080 所看截图的浏览器构建版本、其他分辨率、真实投影以及独立视觉验收也待核。",
+    "阈值比较的平分处理、最终阈值拟合规则、S 与 L_rec 的具体形式、其他损失实现、训练日程、模型参数及维度仍待研究确定。",
+    "最终模型效果、真实得分分布、计算成本、消融收益、最终数据划分与校准协议、真人汇报时长均欠实证。540 秒口播和 570 秒总时长是文档预算。"
+  ]
+}
