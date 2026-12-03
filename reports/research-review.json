@@ -1,0 +1,203 @@
+{
+  "task_id": "research-review",
+  "reviewer_role": "independent_academic_reviewer",
+  "git_version": "ba1b0cf561bf9316dcab05151f1ae07698143ee5",
+  "passed": true,
+  "review_scope": "独立审查 RESEARCH.md、REFERENCE_INDEX.md、PROJECT_SPEC.md 和 reports/research-open-items.md。直接读取全部七份 references 原资料，实际查看最终 PDF 第1页的内存渲染、指定附图、四张独立参考图、DOCX 嵌图及 TXT 五张内嵌 SVG。通过仅表示研究文档符合本阶段要求，不代表科研假设已获验证、最终模型已实现或网页通过验收。未发现 blocker、major 或需要修复的 minor 问题。",
+  "scores": {
+    "academic": 25,
+    "narrative": 24,
+    "visual": null,
+    "interaction": null,
+    "engineering": null
+  },
+  "score_scope": "学术准确性与研究叙事分别按既有25分上限评估，依据下列原件和文档证据；分数是审查判断，不是科研指标。研究叙事已清楚区分三个问题及证据需求，实际十分钟讲解效果尚未验证。网页视觉、动画交互和工程稳定性均未评分，不计算全项目总分。visual_review 仅记录本次确实进行了资料图像核查。",
+  "evidence": [
+    {
+      "path": "AGENTS.md",
+      "observation": "已直接读取：最终 PDF 是唯一模型权威，原 references 不可修改；科研数值与图形须区分实测和原理示意；审查者只写指定报告。本次未修改被审查文档、工作流、规则或原始材料。"
+    },
+    {
+      "path": "references/UAV_RF_OSR_architecture_final_edit.pdf",
+      "observation": "直接打开原 PDF 并提取唯一页文本，页面为1600×780；用 PyMuPDF 以1.6倍在内存渲染2560×1248图像并实际查看完整画面。文字提取不包含完整数学公式，公式与箭头以实际渲染为准。原件 SHA-256 为60a3ed9ec5fd1e0c9ad17244a7efba5f36c3fc63544283767663503bfaf19e09，与 REFERENCE_INDEX R01 一致。"
+    },
+    {
+      "path": "workflow/materials/architecture-1.png",
+      "observation": "实际查看用户指定的共享源附图及对应原 PDF 渲染。工作树配套图与共享源逐字节相同，且与本次原 PDF 内存渲染的 PNG 字节完全相同，SHA-256 为c1f447896ddd8c924f7de074d0fec0240f45b6adfacd01f0d550da3903f6a0d5。不是仅凭文件名或提取文字认定图像一致。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A01–A03（第25–26、44–49、57、75行）：与原 PDF 第1页左侧实际连线一致。I/Q 是 RF 观测，经 STFT 得完整 X；同一样本经 Block Masking 得 X_C。完整 X 进入 Open-RFNet 和 Target，X_C 进入 Context，没有将原始 I/Q 作为最终预测输入。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A04–A05（第57–63行）：对照原 PDF 模块01，ResNet-18 空间纹理、Time Transformer 时间 token、Frequency Transformer 频率 token 三路先 Fusion，再由 P_c、P_f 生成 z_c、z_f。未根据图示叠层数推断实际层数。第42行明确前部 Fusion 输出 h 与后部拼接 h 的重名，并将讲解别名标为非新增网络。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A06–A08（第65–67行）：原 PDF 模块01品牌线性头标 L_c，型号线性头标 L_f+λ_i L_intra；文档保留对应作用域及符号，未擅定交叉熵或对比损失。原图 z_f 连到模块03，最终 h 公式没有 z_c 直接拼接项；文档未添加品牌预筛或 Top-1 候选裁剪。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A09–A10（第75–90行）：原 PDF 模块02中完整 X 的蓝色实线进入 Target，遮盖 X_C 的实线进入 Context，Context 注明 Masked sparse CNN。文档使用 Z_T=Select_pT(E_Target(X))、F_C=E_Context(X_C) 仅展开数据关系，明确 Target 实例、token 化及 Select 实现未定，没有照搬旧一维 Teacher。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A11–A13（第77、92–96行）：实际查看原 PDF 模块02，蓝色虚线 EMA 从下方 Context 向上指向 Target，Target 框内标 EMA / stop-grad；Target 到 Z_T 的水平实线标 Select masked target positions。文档准确说明参数由 Context EMA 到 Target、预测目标停止梯度、先编码完整谱图再只选遮盖位置，并要求目标/预测位置和顺序对齐。EMA 不是样本特征回流。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A14–A15（第87、100行）：原 PDF 模块02的 F_C、Class + mask-position embeddings 中 c_k 和 p_T 均进入 RF Predictor；内部为 Conditional fusion、DW Conv + BN + ReLU、MLP projection。文档保留这些可见组成，同时不将示意堆叠数量解释成真实层数、维度或参数量。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A16–A17（第102–110行）：与原 PDF 左下 Same-brand conditions、correct c_y / wrong c_k、Hard-negative prediction 及红色监督框一致，预测监督为 L_pred+λ_m L_mis。文档将同品牌困难负条件与潜在对齐如实记录，采样数、单成员品牌回退、margin、距离与归约均待定，且明确正确条件不保证逐样本残差最小。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A18–A21（第114、124–130行）：原 PDF 模块03写 k=1,…,K、Δ_k=Ẑ_T^(k)−Z_T、Δ_k∈R^(M×D)，Z_T 与候选预测均有实线输入残差模块。文档保留全部已知候选和同一组目标位置，减法方向是预测减目标；M、D、K仅为符号，不移植旧20类、150×256等配置。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A22–A25（第130–154行）：原 PDF 模块03明确 Monotonic decreasing transform 和 Element-wise transform of signed residuals，公式 q_k=σ(−Δ_k/T)。文档未加 abs、平方、均值、范数或类间 Softmax；说明 T>0 时 q(0)=1/2、负残差映射到大于1/2、正残差小于1/2、dq/dΔ=−q(1−q)/T<0、q(−a)=1−q(a)。这些数学解释正确，明确不推出绝对误差越大 q 越低，也不把 q 当作最终类别评分。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A26–A28（第156–164行）：原 PDF 模块03的 Shared residual projection 写 q′_k=G_η(Flatten(q_k))，并注 Same projector for every class。文档准确规定每个候选完整 M×D 的 q_k 先 Flatten，再送同一组 η；共享参数不意味着共享输出。没有按位置先拼候选再池化的旧 SRE，没有逐类独立 G_k。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A29–A31（第166–184行）：原 PDF 模块03明确 h=[z_f;q′_1;…;q′_K] 后接 h̃=F_ω(h)。文档保留全部候选及顺序、独立 F_ω 步骤，说明共享 G_η 不自动带来拼接置换不变性；没有用候选均值、赢家残差、z_f⊙q_k 或粗/细/SRE固定384维替代。F_ω 结构和输出维度保留待定。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A32–A33（第190–211行）：原 PDF 模块04写 s_k=S(h̃,r_k)，同一个 h̃ 与各 r_k 直接产生逐类兼容性分数，页脚注明 Reciprocal score and loss TBD。文档只保留 S 与 L_rec 符号，未填距离减内积、余弦、欧氏距离、半径损失或旧 ARPL 公式；也未将互反点解释成越近越属于该类的正向中心。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A34–A36（第193–209行）：原 PDF 模块04先 k*=argmax_k s_k，再在菱形内判断 s_k*≥τ_k*，Yes 到 Known/Model k*，No 到 Unknown/Reject。文档包含等号接受、赢家自身类别阈值、赢家未达阈值直接拒识；没有先按 s_k−τ_k 取赢家、使用单一全局阈值或回退到次高类别。并列处理及校准方法待定。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A37–A39（第51、112–116、215–226行）：由原 PDF 的 Feature / inference flow 图例及残差输入可确认推理计算 Δ_k 必须保留完整谱图 Target 前向和全部已知候选预测。文档明确 stop-grad 不等于删除 Target，推理没有真实标签/品牌预筛、未知类别嵌入、损失反传或 EMA 更新。红色虚线监督、蓝色虚线参数更新与实线特征流被区分。"
+    },
+    {
+      "path": "reports/research-open-items.md",
+      "observation": "A40 与 D01–D16（第19–36行）：逐项保留评分、L_rec、各监督损失、完整训练目标及日程、温度、G_η/F_ω结构和维度、编码器/Predictor实现、EMA统计、STFT/掩码、类别表与困难采样、全类计算、校准、并列规则、最终数据协议、相关工作原论文等缺口；均有证据限制、补齐条件和展示处理。已定路径没有被重新列为可随意选择的实现。"
+    },
+    {
+      "path": "RESEARCH.md",
+      "observation": "A41–A43（第5、11–19、239–267行）：科学主线按 Content / Granularity / Geometry 提出可被否定的研究假设；人工谱图、残差、分数、散点和阈值须就近标原理示意。明确不能预设正确条件总是最小残差、未知全类高残差/居中/低模长，不能从 q 单调性推导最终 s 单调或性能优势；历史门控和外部组件只允许作为有标签的历程或视觉参考。"
+    },
+    {
+      "path": "PROJECT_SPEC.md",
+      "observation": "A44–A45 与 T01–T16（第94–125行）：将起始/中间/结束帧、往返、重播及讲稿的科学一致性列为后续真实验收对象，没有声称当前已运行网页。Evidence 章无真实结果时必须明确待填，不得用旧统计或人工曲线替代最终性能；构建、键盘、全屏、离线和多分辨率均如实保持待执行。"
+    },
+    {
+      "path": "REFERENCE_INDEX.md",
+      "observation": "独立重新计算第32–39行全部7份原文件及配套图的SHA-256、字节数，均与索引一致；8份文件与共享源同相对路径逐字节相同。R01为唯一A类权威；R02/R03/R04为历史，R05/R06/R07为外部或草案，D01仅为配套查看证据。DOCX实际198个w:p、8表、唯一嵌图85837字节及其哈希均与索引一致；TXT实际402非空行、5张内嵌SVG，与索引读取范围相符。"
+    },
+    {
+      "path": "references/论文核心叙事.txt",
+      "observation": "直接阅读一至十三节全部非空正文并查看5张内嵌SVG。第5.3节实际使用 v_k 的平方聚合、q_k=exp(−Av_k)、u_k=z_f⊙q_k，第七/十二/十三节仍沿用旧调制叙事；九节将分析图称为拟开展实验。REFERENCE_INDEX第78–81行、RESEARCH历史差异表及待定清单H04准确指出这些不能覆盖最终有符号Sigmoid/共享投影/全类拼接/F_ω路径，未把图形当作实测优势。"
+    },
+    {
+      "path": "references/DroneRFa开集识别框架与训练讲解报告.docx",
+      "observation": "直接从原DOCX读取全部198个段落（包含8表）并实际查看唯一嵌图。P057–P079是原始波形Student/Teacher；P100–P118是按位置拼20候选的SRE、128维粗/细/残差三路384维融合与具体ARPL公式；P120为全局τ。REFERENCE_INDEX与RESEARCH将其明确隔离为历史实现。P198引用的覆盖文件、脚本和更新日志未提供；待定清单H01没有虚称已独立核验这些实证。"
+    },
+    {
+      "path": "references/0f0b5984db05a472d695195944f2507.png",
+      "observation": "实际查看整图，标题为‘七、整篇论文的叙事应该怎样组织？’，从Introduction三类Motivation到Method、Experiments与Conclusion，末句强调围绕三个Motivation。REFERENCE_INDEX R04正确将它当作历史叙事组织参考，不当作最终架构或固定网页章节数量的权威。"
+    },
+    {
+      "path": "references/37810e634606d86cfbea7daad6135fe.png",
+      "observation": "实际查看Figure 2图和图注：Current/Goal经ViT Encoder，Shared DiT对应Action/Future两模式，右侧为双向动作注意力与因果前缀。REFERENCE_INDEX R05只借鉴token、分区和注意力矩阵的画法，正确指出这里的q_h是查询token，未将机器人组件迁入最终HPRL。"
+    },
+    {
+      "path": "references/3d636c7a141603e0f2c226210fead06.png",
+      "observation": "实际查看DroneRFb-Spectra场景I主结果表及表下注，所有性能单元格均为横线。五个种子均值±标准差和已知校准集95%接受率是拟定协议文字，不能证明最终模型已完成实验。REFERENCE_INDEX R06、PROJECT_SPEC第96行及待定清单D15/H02均保留这一边界，没有合并成DroneRFa最终协议或生成性能排名。"
+    },
+    {
+      "path": "references/ee5a8fc66b074626dddc480297c16c6.png",
+      "observation": "实际查看Figure 3图及图注，外部JEPA-WAM含V-JEPA 2.1、LLM Predictor、Action Expert和Flow Matching，图注末句称target仅训练使用。REFERENCE_INDEX R07、RESEARCH第116行明确不移植该限制：HPRL推理需要原PDF中的Z_T来计算残差，Teacher/Target前向仍须存在。"
+    },
+    {
+      "path": "reports/research-open-items.md",
+      "observation": "第38–59行E01–E12只列待获取的最终数据/划分、主结果、Content与Granularity消融、上下文/条件诊断、有符号残差归因、几何归因、真实分布、阈值、多种子、效率和复现链。没有可追溯至最终PDF模型的性能文件或实验结果，文档将其如实保持开放；这符合用户‘不因缺失真实结果阻塞概念展示’的边界。"
+    },
+    {
+      "path": "PROJECT_SPEC.md",
+      "observation": "对照workflow/USER_REQUEST第326–578、611–809、859–899、981–1132行及AGENTS/GOAL，产品十章、600秒以内、约两分钟架构讲解、React/TypeScript/Vite、精细SVG、16:9与三种分辨率、方向键/Space/F/R、资源本地化和实际离线测试均有对应。第127–158行未降低原评分/否决门槛或把研究文档交付等同全项目完成；第141行research-a1路径处于被审查research任务自身的文件契约上下文，不构成本次review写入授权。"
+    },
+    {
+      "path": "REFERENCE_INDEX.md",
+      "observation": "对四份被审查Markdown实际检查：均非空、UTF-8可读，全部本地Markdown文件链接存在。索引对外部论文全文、旧协议、代码和日志的未覆盖范围有明确说明，没有把截图阅读夸大成论文复现或DOCX逐页排版验收。"
+    }
+  ],
+  "issues": [],
+  "unverified": [
+    "D01–D04：S、L_rec、互反点具体参数化和约束，以及L_c/L_f/L_intra/L_pred/L_mis的具体公式、归约、权重与数值仍未确定；本审查没有补造实现。",
+    "D05、D09：最终训练日程、完整L_total、跨模块梯度/冻结安排、优化器、EMA动量/初始化/缓冲统计等未提供，历史六阶段及更新数不能作为最终依据。",
+    "D06–D08：T的数值及可学习性、G_η/F_ω结构、M/D/K/d_f及输出维度、Target/Context/Predictor精确实例未确定；T>0只作为图示单调递减所需数学条件。",
+    "D10–D12：最终STFT参数、归一化、Block Masking形状/比例、目标位置协议、品牌型号表、困难条件回退和全类计算/评估掩码方案待定义。",
+    "D13–D15：逐类阈值校准方法、并列处理、最终数据版本/划分/统计单位/评价协议未冻结；不能从旧全局τ或空结果表草案推断。",
+    "D16：本次只使用本地原资料，未查阅其提及的相关工作原论文全文或核验第三方复现代码，故不对逐方法技术结论、原创性或公平性能排名背书。",
+    "E01–E12：尚无与最终PDF模型建立版本关联的真实主结果、消融、残差/嵌入分布、分数文件、多种子统计、鲁棒性/效率测量或完整复现链；所有预期优势仍为研究假设。",
+    "历史DOCX引用的协议v2.3、seed-0-coverage.md、optimization.py、Ours-seed0-JEPA-to-geometry.json未在本次原材料集合中提供，未验证其覆盖统计或训练记录的真实性。",
+    "未实现或运行最终科研模型，未验证实际Teacher梯度/EMA代码、候选计算、推理数值与阈值实现。本次验证的是文档与最终图的符合性。",
+    "未进行网页构建、键盘/全屏/重播/离线测试、三个分辨率截图或动画关键帧审查，也未验证600秒现场讲解。资料图像核查不等于网页视觉验收。",
+    "DOCX仅直接读取全部正文/表格XML并查看嵌图，未进行其逐页排版渲染验收；TXT内嵌SVG已实际解码查看，其概念布局不作为最终网页视觉质量评分。"
+  ],
+  "visual_review": true,
+  "visual_review_scope": "仅核查下列实际查看过的原资料图像，未对不存在的网页截图或动画声称视觉验收。所有PDF/SVG渲染及DOCX解包图均在内存处理，未写额外文件。",
+  "images_viewed": [
+    {
+      "path": "references/UAV_RF_OSR_architecture_final_edit.pdf",
+      "observation": "实际查看第1页完整内存渲染，2560×1248。左栏完整STFT谱图X先分至Target，遮盖X_C分至Context；模块02蓝色EMA虚线向上由Context到Target，Target标stop-grad，输出前标只选masked target positions。模块03蓝框写预测减目标的有符号Δ，后接负号Sigmoid、共享G_η(Flatten)、含z_f和所有q′的拼接与F_ω；右栏以同一h̃与r_k逐类评分，先argmax再赢家阈值，等号接受。页脚明确示意特征、层/投影示意和评分/损失TBD。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/workflow/materials/architecture-1.png",
+      "observation": "实际通过图像查看工具打开用户指定附图，2560×1248，已与独立从原PDF渲染的整页交叉查看。左侧I/Q仅连接STFT；上中部空间/时间/频率三路Fusion后分品牌和型号；下中部潜在预测有类别与mask位置嵌入、同品牌正确/错误条件。右中部公式没有绝对值、平方或指数乘法门控，最右侧Known/Unknown两分支和≥阈值均可见；红色虚线监督与蓝色EMA虚线区分清楚。"
+    },
+    {
+      "path": "references/0f0b5984db05a472d695195944f2507.png",
+      "observation": "实际查看1866×1052中文截图。标题为论文叙事怎样组织；表格从Introduction的内容/粒度/几何Motivation到Related Work、六个Method小节、Experiments与Conclusion，底部建议围绕三个Motivation。它没有定义最终Sigmoid/全类拼接实现或提供真实结果。"
+    },
+    {
+      "path": "references/37810e634606d86cfbea7daad6135fe.png",
+      "observation": "实际查看1338×614外部Figure 2。左侧Current和Goal输入ViT Encoder；Shared DiT上方分别为金色Action Head与蓝色Latent Head；下方两排Action/Future模式token；右侧两幅注意力矩阵分别为双向动作和因果前缀。图注说明未来query并行预测，此q不是HPRL有符号残差变换。"
+    },
+    {
+      "path": "references/3d636c7a141603e0f2c226210fead06.png",
+      "observation": "实际查看1345×645表3。数据名DroneRFb-Spectra场景I，指标Known Acc、AUROC、AUPR-U、FAR-U、OSCR带方向箭头；所有方法包括本文方法的性能格都是横线。底部写拟填五种子均值±标准差并说明横线尚无实测值；95%为拟定已知校准接受率，不能据此声称最终已有结果。"
+    },
+    {
+      "path": "references/ee5a8fc66b074626dddc480297c16c6.png",
+      "observation": "实际查看1416×794的JEPA-WAM Figure 3。左为Transition Prediction，Target与Current V-JEPA 2.1接图像、LLM Predictor和MLP；右为Action Expert/DiT及Flow Matching；图注最后说target branch仅训练使用。该限制属于机器人外部图，不能覆盖HPRL残差推理所需的Target前向。"
+    },
+    {
+      "path": "references/DroneRFa开集识别框架与训练讲解报告.docx",
+      "observation": "实际查看ZIP内word/media/image1.png，1620×665。顶端同一连续I/Q分两路：左为STFT/Open-RFNet及128维粗/细特征，右为原始波形Student/Teacher及20候选SRE到128维；两路进入384维融合向量/ARPL，最后Known或Unknown。实际画面直接证明它是与最终谱图预测及全类拼接不同的历史版本。"
+    },
+    {
+      "path": "references/论文核心叙事.txt",
+      "observation": "实际解码并查看第4.2节SVG1。两个粗粒度椭圆Coarse A/B内分别含A1/A2、B1/B2，橙色Unknown A3在Coarse A内另成小簇，底部说明共享上层语义而型号不同。这是标签粒度的原理图，不提供真实RF嵌入统计。"
+    },
+    {
+      "path": "references/论文核心叙事.txt",
+      "observation": "实际解码并查看第5.3节SVG2。蓝色Known簇位于右上，橙色空心困难Unknown沿箭头移向左下互反点附近的橙色实心分布；图内标原始困难Unknown与预测调制后Unknown。这是旧门控的预期几何示意，不能当作最终F_ω对未知的保证或实测效果。"
+    },
+    {
+      "path": "references/论文核心叙事.txt",
+      "observation": "实际解码并查看第九节Figure 1/SVG3。横轴Closed-Set Accuracy、纵轴OSR AUROC，蓝色散点和上升参考趋势，右端金色竖向差异标记；没有数值刻度或真实测量来源。对应正文明确为拟开展分析，不能推出性能增益数值。"
+    },
+    {
+      "path": "references/论文核心叙事.txt",
+      "observation": "实际解码并查看第九节Figure 2/SVG4。灰色Far Unknown分布偏左，橙色Near Unknown在中部，蓝色Known偏右，横轴Known Compatibility Score，分布有重叠且没有实测刻度。这是拟分析的示意分布，并非最终模型真实分数直方图。"
+    },
+    {
+      "path": "references/论文核心叙事.txt",
+      "observation": "实际解码并查看第九节Figure 3/SVG5。左右Before/After Modulation两幅散点图，蓝/青已知点保留两侧，橙色点从混杂位置移到下方灰色三角互反点附近。这是历史调制假设的原理示意，不能当作最终联合特征空间实证。"
+    }
+  ]
+}
