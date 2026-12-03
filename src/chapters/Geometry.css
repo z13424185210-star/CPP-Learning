@@ -1,13 +1,34 @@
-.chapter-geometry { background: var(--paper); color: var(--ink); --stub-line: #ced9e2; --stub-accent: var(--blue); --stub-muted: var(--muted); }
-.chapter-geometry .foundation-stub { position: absolute; inset: 125px 80px 136px; }
-.chapter-geometry .stub-kicker { margin: 16px 0 26px; font-size: 21px; font-weight: 500; letter-spacing: 2px; color: var(--stub-muted); }
-.chapter-geometry h1 { margin: 0; font-size: 62px; line-height: 1.23; font-weight: 600; letter-spacing: -1px; }
-.chapter-geometry .stub-subtitle { margin: 24px 0 0; font-size: 32px; line-height: 1.35; color: var(--stub-muted); }
-.chapter-geometry .stub-sequence { position: absolute; top: 330px; left: 0; right: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
-.chapter-geometry .stub-sequence-item { border-top: 2px solid var(--stub-line); padding-top: 28px; font-size: 27px; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; transition: border-color 180ms ease; }
-.chapter-geometry .stub-sequence-item[data-active="true"] { border-top: 4px solid var(--stub-accent); padding-top: 26px; }
-.chapter-geometry .stub-sequence-number { display: block; font-size: 46px; line-height: 1; margin-bottom: 26px; color: var(--stub-muted); font-weight: 500; }
-.chapter-geometry .stub-sequence-item[data-active="true"] .stub-sequence-number { color: var(--stub-accent); }
-.chapter-geometry .stub-focus { position: absolute; left: 0; top: 620px; margin: 0; display: flex; align-items: center; gap: 32px; font-size: 36px; line-height: 1.4; }
-.chapter-geometry .stub-focus > span { font-size: 25px; color: var(--stub-muted); }
-.chapter-geometry .stub-note { position: absolute; top: 786px; margin: 0; font-size: 20px; line-height: 26px; color: var(--stub-muted); }
+.chapter-geometry { background: var(--paper); color: var(--ink); }
+.chapter-geometry .geometry-heading { position: absolute; left: 80px; top: 133px; }
+.chapter-geometry .geometry-heading > p { margin: 0 0 16px; font-size: 20px; letter-spacing: 2px; color: var(--gold); font-weight: 600; }
+.chapter-geometry h1 { margin: 0; font-size: 62px; line-height: 1.23; font-weight: 600; letter-spacing: -1.8px; }
+.chapter-geometry .geometry-subtitle { margin-top: 20px; font-size: 29px; line-height: 1.4; color: var(--muted); }
+.chapter-geometry .geometry-subtitle span { margin-left: 22px; color: var(--ink); }
+.chapter-geometry .geometry-field { position: absolute; margin: 0; left: 80px; top: 335px; width: 1260px; height: 550px; }
+.chapter-geometry .geometry-field svg { width: 100%; height: 100%; overflow: visible; }
+.chapter-geometry .geometry-field text { font-family: inherit; font-size: 26px; }
+.chapter-geometry .geometry-field .geometry-legend text { font-size: 20px; fill: var(--muted); }
+.chapter-geometry .geometry-contours { stroke-width: 1.1; opacity: .6; }
+.chapter-geometry .geometry-boundary, .chapter-geometry .geometry-prototypes, .chapter-geometry .geometry-reciprocals, .chapter-geometry .geometry-exterior, .chapter-geometry .geometry-unknowns { transition: opacity 240ms ease, stroke-width 240ms ease; }
+.chapter-geometry .geometry-boundary, .chapter-geometry .geometry-prototypes { opacity: .65; }
+.chapter-geometry .geometry-reciprocals { opacity: .72; }
+.chapter-geometry .geometry-exterior { fill: #9b6b32; opacity: .6; }
+.chapter-geometry .geometry-unknowns, .chapter-geometry .geometry-unknown-labels { opacity: .8; transition: opacity 220ms ease; }
+.chapter-geometry[data-step="0"] .geometry-boundary, .chapter-geometry[data-step="1"] .geometry-prototypes, .chapter-geometry[data-step="2"] .geometry-reciprocals, .chapter-geometry[data-step="2"] .geometry-exterior, .chapter-geometry[data-step="3"] .geometry-unknowns, .chapter-geometry[data-step="3"] .geometry-unknown-labels { opacity: 1; }
+.chapter-geometry[data-step="0"] .geometry-boundary > path:first-child { stroke-width: 4; }
+.chapter-geometry[data-step="3"] .geometry-unknowns circle { stroke-width: 4; }
+.chapter-geometry .geometry-explanation { position: absolute; left: 1410px; top: 337px; width: 440px; }
+.chapter-geometry .geometry-mode { margin: 0 0 24px; color: var(--gold); font-size: 23px; font-weight: 600; }
+.chapter-geometry .geometry-explanation h2 { font-size: 34px; line-height: 1.5; font-weight: 500; white-space: pre-line; margin: 0; letter-spacing: -1px; }
+.chapter-geometry .geometry-detail { font-size: 25px; line-height: 1.7; color: var(--muted); white-space: pre-line; margin: 23px 0 30px; }
+.chapter-geometry .geometry-score { border-top: 1px solid #cbd6df; padding-top: 28px; font-size: 34px; transition: border-color 240ms; }
+.chapter-geometry .geometry-score-input { font-size: 24px; }
+.chapter-geometry .geometry-score-arrow { display: block; margin: 13px 0; font-size: 26px; color: var(--gold); }
+.chapter-geometry .geometry-score-arrow > span { font-size: 21px; margin-left: 10px; color: var(--muted); }
+.chapter-geometry .geometry-score > p { margin-top: 15px; font-size: 22px; color: var(--muted); }
+.chapter-geometry[data-step="4"] .geometry-score { border-color: var(--gold); color: #9c672c; }
+.chapter-geometry .geometry-takeaway { position: absolute; left: 80px; top: 908px; margin: 0; font-size: 29px; line-height: 36px; }
+.chapter-geometry .geometry-takeaway > span { font-family: Inter, sans-serif; font-size: 22px; color: var(--gold); border-right: 1px solid #cbd6df; padding-right: 22px; margin-right: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .chapter-geometry .geometry-boundary, .chapter-geometry .geometry-prototypes, .chapter-geometry .geometry-reciprocals, .chapter-geometry .geometry-exterior, .chapter-geometry .geometry-unknowns, .chapter-geometry .geometry-unknown-labels, .chapter-geometry .geometry-score { transition: none; }
+}
