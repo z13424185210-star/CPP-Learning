@@ -1,0 +1,1 @@
+新建独立最终修复会话。读取指定真实审查JSON，修复全部有证据的blocker/major及合理minor。不得改调度规则、脚本验收标准和历史审查报告。保留研究TBD，不能编造。执行npm ci（缺依赖）、typecheck/build，再node scripts/verify.mjs与node scripts/capture.mjs --scope final，必须更新同名真实截图与reports/engineering-actual.json，供新会话复审。只改任务允许路径，不能写共享根。

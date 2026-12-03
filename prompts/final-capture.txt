@@ -1,0 +1,1 @@
+独立实际验证当前完整网页。npm ci（缺依赖），npm run typecheck、npm run build、node scripts/verify.mjs、node scripts/capture.mjs --scope final。不能改源码/测试门禁来掩盖失败。生成screenshots/final/每章三分辨率step0/2/4截图与三contact sheets，reports/engineering-actual.json和reports/final-capture.json精确记录全部结果。若任一失败，必须报告真实失败，不伪造通过。必要修复交由独立修复任务。不能依赖CDN，实际离线浏览器测试必须完成。报告不能把自动化通过说成主观视觉验收。

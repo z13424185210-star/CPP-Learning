@@ -1,0 +1,1 @@
+新建独立修复会话。逐条读取指定报告，只修有证据的问题，优先学术/运行/旗舰/严重布局。不得改调度规则/验收测试/报告历史。src可写范围由任务限定。需要npm ci（缺node_modules时）、typecheck/build；对视觉修复必须运行node scripts/capture.mjs --scope prototypes，重新生成同名截图供全新复审，不能沿用旧截图。若脚本问题导致生成失败，准确留证据，不能假装截图更新。全部只写本worktree。

@@ -1,0 +1,484 @@
+{
+  "tasks": [
+    {
+      "id": "research",
+      "role": "Research Session",
+      "deps": [],
+      "prompt": "prompts/research.txt",
+      "allowed": [
+        "RESEARCH.md",
+        "REFERENCE_INDEX.md",
+        "PROJECT_SPEC.md",
+        "reports/research-open-items.md"
+      ],
+      "outputs": [
+        "RESEARCH.md",
+        "REFERENCE_INDEX.md",
+        "PROJECT_SPEC.md",
+        "reports/research-open-items.md"
+      ],
+      "images": [
+        "workflow/materials/architecture-1.png",
+        "references/0f0b5984db05a472d695195944f2507.png",
+        "references/37810e634606d86cfbea7daad6135fe.png",
+        "references/3d636c7a141603e0f2c226210fead06.png",
+        "references/ee5a8fc66b074626dddc480297c16c6.png"
+      ]
+    },
+    {
+      "id": "research-review",
+      "role": "Academic Reviewer",
+      "deps": [
+        "research"
+      ],
+      "prompt": "prompts/research-review.txt",
+      "allowed": [
+        "reports/research-review.json"
+      ],
+      "outputs": [
+        "reports/research-review.json"
+      ],
+      "report": "reports/research-review.json",
+      "images": [
+        "workflow/materials/architecture-1.png"
+      ],
+      "repair_allowed": [
+        "RESEARCH.md",
+        "REFERENCE_INDEX.md",
+        "PROJECT_SPEC.md",
+        "reports/research-open-items.md"
+      ],
+      "minimum_scores": {}
+    },
+    {
+      "id": "narrative",
+      "role": "Academic Narrative Session",
+      "deps": [
+        "research-review"
+      ],
+      "prompt": "prompts/narrative.txt",
+      "allowed": [
+        "STORYBOARD.md",
+        "TALK_SCRIPT.md"
+      ],
+      "outputs": [
+        "STORYBOARD.md",
+        "TALK_SCRIPT.md"
+      ]
+    },
+    {
+      "id": "creative",
+      "role": "Creative Director Session",
+      "deps": [
+        "research-review"
+      ],
+      "prompt": "prompts/creative.txt",
+      "allowed": [
+        "DESIGN.md"
+      ],
+      "outputs": [
+        "DESIGN.md"
+      ]
+    },
+    {
+      "id": "design-review",
+      "role": "Narrative and Design Reviewer",
+      "deps": [
+        "narrative",
+        "creative"
+      ],
+      "prompt": "prompts/design-review.txt",
+      "allowed": [
+        "reports/design-review.json"
+      ],
+      "outputs": [
+        "reports/design-review.json"
+      ],
+      "report": "reports/design-review.json",
+      "images": [
+        "workflow/materials/architecture-1.png"
+      ],
+      "repair_allowed": [
+        "STORYBOARD.md",
+        "TALK_SCRIPT.md",
+        "DESIGN.md"
+      ],
+      "minimum_scores": {}
+    },
+    {
+      "id": "foundation",
+      "role": "Foundation Session",
+      "deps": [
+        "design-review"
+      ],
+      "prompt": "prompts/foundation.txt",
+      "allowed": [
+        "package.json",
+        "package-lock.json",
+        "index.html",
+        "tsconfig.json",
+        "tsconfig.app.json",
+        "tsconfig.node.json",
+        "vite.config.ts",
+        "src",
+        "scripts",
+        "Start-HPRL.ps1",
+        "Start-HPRL.cmd"
+      ],
+      "outputs": [
+        "package.json",
+        "package-lock.json",
+        "index.html",
+        "src/App.tsx",
+        "src/styles.css",
+        "src/types.ts",
+        "src/components/Science.tsx",
+        "scripts/capture.mjs",
+        "scripts/verify.mjs",
+        "scripts/serve.py",
+        "Start-HPRL.ps1",
+        "Start-HPRL.cmd"
+      ],
+      "timeout": 2400
+    },
+    {
+      "id": "opening",
+      "role": "Opening Session",
+      "deps": [
+        "foundation"
+      ],
+      "prompt": "prompts/opening.txt",
+      "allowed": [
+        "src/chapters/Opening.tsx",
+        "src/chapters/Opening.css"
+      ],
+      "outputs": [
+        "src/chapters/Opening.tsx",
+        "src/chapters/Opening.css"
+      ]
+    },
+    {
+      "id": "predictive",
+      "role": "Predictive Learning Session",
+      "deps": [
+        "foundation"
+      ],
+      "prompt": "prompts/predictive.txt",
+      "allowed": [
+        "src/chapters/Predictive.tsx",
+        "src/chapters/Predictive.css"
+      ],
+      "outputs": [
+        "src/chapters/Predictive.tsx",
+        "src/chapters/Predictive.css"
+      ]
+    },
+    {
+      "id": "architecture",
+      "role": "Architecture Session",
+      "deps": [
+        "foundation"
+      ],
+      "prompt": "prompts/architecture.txt",
+      "allowed": [
+        "src/chapters/Architecture.tsx",
+        "src/chapters/Architecture.css"
+      ],
+      "outputs": [
+        "src/chapters/Architecture.tsx",
+        "src/chapters/Architecture.css"
+      ],
+      "images": [
+        "workflow/materials/architecture-1.png"
+      ],
+      "timeout": 2400
+    },
+    {
+      "id": "prototype-capture",
+      "role": "Prototype QA Capture",
+      "deps": [
+        "opening",
+        "predictive",
+        "architecture"
+      ],
+      "prompt": "prompts/prototype-capture.txt",
+      "allowed": [
+        "screenshots/prototypes",
+        "reports/prototype-capture.json"
+      ],
+      "outputs": [
+        "screenshots/prototypes/contact-1366.png",
+        "screenshots/prototypes/contact-1920.png",
+        "screenshots/prototypes/contact-2560.png",
+        "reports/prototype-capture.json"
+      ],
+      "timeout": 1800
+    },
+    {
+      "id": "prototype-review",
+      "role": "Independent Academic and Visual Reviewer",
+      "deps": [
+        "prototype-capture"
+      ],
+      "prompt": "prompts/prototype-review.txt",
+      "allowed": [
+        "reports/prototype-review.json"
+      ],
+      "outputs": [
+        "reports/prototype-review.json"
+      ],
+      "report": "reports/prototype-review.json",
+      "images": [
+        "screenshots/prototypes/contact-1366.png",
+        "screenshots/prototypes/contact-1920.png",
+        "screenshots/prototypes/contact-2560.png",
+        "screenshots/prototypes/chapter-08-1920-step3.png",
+        "workflow/materials/architecture-1.png"
+      ],
+      "repair_allowed": [
+        "src/chapters/Opening.tsx",
+        "src/chapters/Opening.css",
+        "src/chapters/Predictive.tsx",
+        "src/chapters/Predictive.css",
+        "src/chapters/Architecture.tsx",
+        "src/chapters/Architecture.css",
+        "screenshots/prototypes",
+        "reports/prototype-capture.json"
+      ],
+      "minimum_scores": {
+        "academic": 22.5,
+        "narrative": 22.5,
+        "visual": 22.5,
+        "total": 90
+      },
+      "repair_prompt": "prompts/repair-visual.txt",
+      "timeout": 1800
+    },
+    {
+      "id": "context-pages",
+      "role": "Open World and Perspective Session",
+      "deps": [
+        "prototype-review"
+      ],
+      "prompt": "prompts/context-pages.txt",
+      "allowed": [
+        "src/chapters/OpenWorld.tsx",
+        "src/chapters/OpenWorld.css",
+        "src/chapters/Beyond.tsx",
+        "src/chapters/Beyond.css"
+      ],
+      "outputs": [
+        "src/chapters/OpenWorld.tsx",
+        "src/chapters/OpenWorld.css",
+        "src/chapters/Beyond.tsx",
+        "src/chapters/Beyond.css"
+      ]
+    },
+    {
+      "id": "granularity-pages",
+      "role": "Hierarchical and Evolution Session",
+      "deps": [
+        "prototype-review"
+      ],
+      "prompt": "prompts/granularity-pages.txt",
+      "allowed": [
+        "src/chapters/Hierarchy.tsx",
+        "src/chapters/Hierarchy.css",
+        "src/chapters/Evolution.tsx",
+        "src/chapters/Evolution.css"
+      ],
+      "outputs": [
+        "src/chapters/Hierarchy.tsx",
+        "src/chapters/Hierarchy.css",
+        "src/chapters/Evolution.tsx",
+        "src/chapters/Evolution.css"
+      ]
+    },
+    {
+      "id": "geometry-ending",
+      "role": "Geometry, Evidence and Conclusion Session",
+      "deps": [
+        "prototype-review"
+      ],
+      "prompt": "prompts/geometry-ending.txt",
+      "allowed": [
+        "src/chapters/Geometry.tsx",
+        "src/chapters/Geometry.css",
+        "src/chapters/Evidence.tsx",
+        "src/chapters/Evidence.css",
+        "src/chapters/Conclusion.tsx",
+        "src/chapters/Conclusion.css"
+      ],
+      "outputs": [
+        "src/chapters/Geometry.tsx",
+        "src/chapters/Geometry.css",
+        "src/chapters/Evidence.tsx",
+        "src/chapters/Evidence.css",
+        "src/chapters/Conclusion.tsx",
+        "src/chapters/Conclusion.css"
+      ]
+    },
+    {
+      "id": "integration",
+      "role": "Integration Session",
+      "deps": [
+        "context-pages",
+        "granularity-pages",
+        "geometry-ending"
+      ],
+      "prompt": "prompts/integration.txt",
+      "allowed": [
+        "src",
+        "README.md",
+        "TALK_SCRIPT.md",
+        "Start-HPRL.ps1",
+        "Start-HPRL.cmd",
+        "scripts/serve.py",
+        "screenshots/integration",
+        "reports/integration-notes.md"
+      ],
+      "outputs": [
+        "README.md",
+        "TALK_SCRIPT.md",
+        "reports/integration-notes.md"
+      ],
+      "timeout": 2400
+    },
+    {
+      "id": "final-capture",
+      "role": "Final Automated Verification Session",
+      "deps": [
+        "integration"
+      ],
+      "prompt": "prompts/final-capture.txt",
+      "allowed": [
+        "screenshots/final",
+        "reports/engineering-actual.json",
+        "reports/final-capture.json"
+      ],
+      "outputs": [
+        "screenshots/final/contact-1366.png",
+        "screenshots/final/contact-1920.png",
+        "screenshots/final/contact-2560.png",
+        "reports/engineering-actual.json",
+        "reports/final-capture.json"
+      ],
+      "timeout": 2400
+    },
+    {
+      "id": "final-academic",
+      "role": "Final Independent Academic Reviewer",
+      "deps": [
+        "final-capture"
+      ],
+      "prompt": "prompts/final-academic.txt",
+      "allowed": [
+        "reports/final-academic.json"
+      ],
+      "outputs": [
+        "reports/final-academic.json"
+      ],
+      "report": "reports/final-academic.json",
+      "images": [
+        "workflow/materials/architecture-1.png"
+      ],
+      "repair_allowed": [
+        "src",
+        "RESEARCH.md",
+        "STORYBOARD.md",
+        "TALK_SCRIPT.md",
+        "reports/research-open-items.md",
+        "screenshots/final",
+        "reports/engineering-actual.json"
+      ],
+      "minimum_scores": {
+        "academic": 22.5,
+        "narrative": 22.5
+      },
+      "repair_prompt": "prompts/repair-final.txt",
+      "timeout": 1800
+    },
+    {
+      "id": "final-visual",
+      "role": "Final Independent Visual Reviewer",
+      "deps": [
+        "final-capture"
+      ],
+      "prompt": "prompts/final-visual.txt",
+      "allowed": [
+        "reports/final-visual.json"
+      ],
+      "outputs": [
+        "reports/final-visual.json"
+      ],
+      "report": "reports/final-visual.json",
+      "images": [
+        "screenshots/final/contact-1366.png",
+        "screenshots/final/contact-1920.png",
+        "screenshots/final/contact-2560.png",
+        "screenshots/final/chapter-08-1920-step3.png"
+      ],
+      "repair_allowed": [
+        "src",
+        "screenshots/final",
+        "reports/engineering-actual.json"
+      ],
+      "minimum_scores": {
+        "visual": 22.5,
+        "interaction": 13.5
+      },
+      "repair_prompt": "prompts/repair-final.txt",
+      "timeout": 1800
+    },
+    {
+      "id": "final-engineering",
+      "role": "Final Independent Engineering Reviewer",
+      "deps": [
+        "final-capture"
+      ],
+      "prompt": "prompts/final-engineering.txt",
+      "allowed": [
+        "reports/final-engineering.json"
+      ],
+      "outputs": [
+        "reports/final-engineering.json"
+      ],
+      "report": "reports/final-engineering.json",
+      "images": [],
+      "repair_allowed": [
+        "src",
+        "Start-HPRL.ps1",
+        "Start-HPRL.cmd",
+        "scripts/serve.py",
+        "screenshots/final",
+        "reports/engineering-actual.json"
+      ],
+      "minimum_scores": {
+        "engineering": 9
+      },
+      "repair_prompt": "prompts/repair-final.txt",
+      "timeout": 2400
+    },
+    {
+      "id": "delivery",
+      "role": "Final Delivery Integration",
+      "deps": [
+        "final-academic",
+        "final-visual",
+        "final-engineering"
+      ],
+      "prompt": "prompts/delivery.txt",
+      "allowed": [
+        "README.md",
+        "DELIVERY.md",
+        "reports/final-acceptance.json"
+      ],
+      "outputs": [
+        "README.md",
+        "DELIVERY.md",
+        "reports/final-acceptance.json"
+      ],
+      "timeout": 1200
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+只读取已实现网页，npm ci（缺依赖时），npm run typecheck与build，运行node scripts/capture.mjs --scope prototypes，实际生成指定三个样板在三分辨率step0/2/4截图和contact sheets。脚本若失败不得改验收脚本；在reports/prototype-capture.json中准确报告失败和证据。若脚本正常，报告实际执行命令、输出截图、控制台错误、运行Git版本。只允许写screenshots/prototypes/和reports/prototype-capture.json。

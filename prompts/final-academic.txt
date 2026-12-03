@@ -1,0 +1,3 @@
+最终唯一模型权威 references/UAV_RF_OSR_architecture_final_edit.pdf。必须实际查看附图 workflow/materials/architecture-1.png，同时读取原PDF。历史文档只作历程。禁止原始I/Q JEPA、SRE三路384维、候选相关指数门控作为最终方案。最终 Δ_k=Ẑ_T^(k)−Z_T；q_k=σ(−Δ_k/T) 是有符号逐元素单调递减变换；共享 G_η(Flatten(q_k))；h=[z_f;q′_1;…;q′_K]；h̃=F_ω(h)；s_k=S(h̃,r_k)，k*=argmax s_k，s_k*≥τ_k*接受否则拒识。S与L_rec具体形式待定。Target看完整STFT谱图、Context看BlockMasking谱图、EMA由Context到Target且stop-grad、只选遮盖目标位置；类+掩码位置embedding；同品牌困难负条件。品牌粗监督L_c，型号细监督L_f+λ_i L_intra；预测L_pred+λ_m L_mis，具体形式勿编造。图形数值若人工构造须显式原理示意，所有优势均研究假设，不能让正确条件必然最小残差或未知必然高残差。
+
+最终全新独立学术审查。直接读取全部必要原始资料并查看最终PDF图，不只信RESEARCH。核查全部src/十章、科学公式、训练/推理流、示意声明、讲稿、证据页、历史方案区别。核查核心科学问题三动机与假设/结论边界。无虚构实验数据；互反评分/损失TBD，不能把品牌标签当RF相似性定论。发现一票否决项passed=false。scores academic/narrative各25；必须各≥22.5。对其余维度可不评分，不能代替视觉审查。提供逐项证据和未核实事项。
