@@ -1,32 +1,42 @@
-.chapter-conclusion { background: #081c2b; color: #f4f7fb; }
-.chapter-conclusion h1 { position: absolute; left: 80px; top: 145px; margin: 0; font-size: 76px; line-height: 94px; font-weight: 600; letter-spacing: -2.5px; }
-.chapter-conclusion .conclusion-subtitle { position: absolute; left: 84px; top: 255px; margin: 0; font-size: 42px; line-height: 1.4; font-weight: 400; letter-spacing: -1px; color: #b8c8d6; }
-.chapter-conclusion .conclusion-research { position: absolute; left: 84px; top: 335px; margin: 0; font-size: 25px; line-height: 38px; color: #b8c8d6; }
-.chapter-conclusion .conclusion-diagram { position: absolute; left: 80px; top: 409px; margin: 0; width: 1760px; height: 460px; }
-.chapter-conclusion .conclusion-diagram svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.chapter-conclusion .conclusion-main-svg, .chapter-conclusion .conclusion-compact-svg { fill: currentColor; }
-.chapter-conclusion .conclusion-main-svg text, .chapter-conclusion .conclusion-compact-svg text { font-family: inherit; }
-.chapter-conclusion .conclusion-main-svg text:not([font-size]), .chapter-conclusion .conclusion-compact-svg text:not([font-size]) { font-size: 25px; }
-.chapter-conclusion .conclusion-main-svg text.conclusion-question { font-size: 37px; font-weight: 500; letter-spacing: -1px; }
-.chapter-conclusion .conclusion-main-svg text.conclusion-question-cn { font-size: 27px; }
-.chapter-conclusion .conclusion-flow { fill: none; stroke: #a0bacf; stroke-width: 2; }
-.chapter-conclusion .conclusion-content-track { color: #91b7ed; }
-.chapter-conclusion .conclusion-granularity-track { color: #80d0cb; }
-.chapter-conclusion .conclusion-geometry-track { color: #d9b27d; }
-.chapter-conclusion .conclusion-content-track, .chapter-conclusion .conclusion-granularity-track, .chapter-conclusion .conclusion-geometry-track, .chapter-conclusion .conclusion-joint-track { opacity: .72; transition: opacity 220ms ease; }
-.chapter-conclusion[data-step="0"] .conclusion-content-track, .chapter-conclusion[data-step="1"] .conclusion-granularity-track, .chapter-conclusion[data-step="2"] .conclusion-geometry-track, .chapter-conclusion[data-step="3"] .conclusion-main-svg > g { opacity: 1; }
-.chapter-conclusion .conclusion-intent { position: absolute; left: 80px; top: 878px; margin: 0; font-size: 30px; line-height: 36px; letter-spacing: -.6px; }
-.chapter-conclusion .conclusion-schematic { position: absolute; left: 80px; top: 920px; margin: 0; font-size: 20px; line-height: 24px; color: #a6b9c8; }
-.chapter-conclusion .conclusion-joint-formula { position: absolute; left: 790px; top: 393px; font-size: 26px; color: #c2cfe0; }
-.chapter-conclusion[data-step="4"] .conclusion-research { left: 100px; top: 270px; width: 1720px; font-size: 30px; line-height: 42px; }
-.chapter-conclusion .conclusion-core-english { position: absolute; left: 100px; top: 370px; width: 1720px; height: 240px; font-family: Inter, sans-serif; font-size: 42px; line-height: 60px; letter-spacing: -.5px; font-weight: 500; margin: 0; }
-.chapter-conclusion .conclusion-core-english > span { display: block; white-space: nowrap; }
-.chapter-conclusion .conclusion-core-english > span:first-child { color: #a5c5f3; }
-.chapter-conclusion .conclusion-core-english > span:nth-child(2) { color: #87d4ce; }
-.chapter-conclusion .conclusion-core-english > span:nth-child(3) { color: #dfbc8c; }
-.chapter-conclusion .conclusion-core-chinese { position: absolute; left: 100px; top: 630px; width: 1720px; font-size: 27px; line-height: 40px; letter-spacing: -.3px; color: #b8c8d6; margin: 0; }
-.chapter-conclusion .conclusion-diagram-compact { left: 100px; top: 690px; width: 1720px; height: 170px; }
-.chapter-conclusion[data-step="4"] .conclusion-schematic { left: 100px; top: 918px; }
+.chapter-conclusion { background: #081c2b; color: #f4f7fb; isolation: isolate; overflow: hidden; }
+.chapter-conclusion .conclusion-definitions { position: absolute; }
+.chapter-conclusion .conclusion-heading { position: absolute; top: 127px; left: 96px; }
+.chapter-conclusion h1 { margin: 0; font-size: 76px; line-height: 1.18; font-weight: 640; letter-spacing: -1.5px; }
+.chapter-conclusion .conclusion-heading p { margin: 12px 0 0; color: #bbcddd; font-size: 34px; line-height: 1.35; }
+.chapter-conclusion .conclusion-diagram { position: absolute; top: 310px; left: 96px; width: 1728px; height: 550px; margin: 0; transform-origin: 0 0; transition: transform 370ms ease, opacity 165ms ease; }
+.chapter-conclusion[data-step='4'] .conclusion-diagram { opacity: 0; transform: translateY(275px) scale(.82); pointer-events: none; }
+.chapter-conclusion figure svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+.chapter-conclusion figure text { font: 27px inherit; font-family: inherit; font-size: 27px; }
+.chapter-conclusion figure text.conclusion-symbol { font-size: 38px; }
+.chapter-conclusion figure text.conclusion-track-title { font-size: 36px; font-weight: 600; }
+.chapter-conclusion .conclusion-blue { color: #a0c6f7; }
+.chapter-conclusion .conclusion-teal { color: #83d4cc; }
+.chapter-conclusion .conclusion-gold { color: #f1c992; }
+.chapter-conclusion .conclusion-muted { color: #b5c9d9; }
+.chapter-conclusion figure text:is(.conclusion-blue, .conclusion-teal, .conclusion-gold, .conclusion-muted) { fill: currentColor; }
+.chapter-conclusion .conclusion-line { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.chapter-conclusion .conclusion-content-track, .chapter-conclusion .conclusion-granularity-track, .chapter-conclusion .conclusion-geometry-track, .chapter-conclusion .conclusion-reference { transform-origin: 0 0; transition: transform 380ms cubic-bezier(.2,.7,.2,1), opacity 210ms ease; }
+.chapter-conclusion[data-step='0'] .conclusion-content-track { transform: translate(203px, 82px) scale(1.4); }
+.chapter-conclusion .conclusion-granularity-track { opacity: 0; transform: translateY(42px); }
+.chapter-conclusion .conclusion-geometry-track { opacity: 0; transform: translate(70px, 24px) scale(.96); }
+.chapter-conclusion .conclusion-diagram .conclusion-reference { transform: translate(26px, -20px); opacity: 0; }
+.chapter-conclusion .conclusion-joint-track { opacity: 0; transition: opacity 170ms ease; }
+.chapter-conclusion .conclusion-grow { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 540ms cubic-bezier(.24,.63,.3,1); }
+.chapter-conclusion:is([data-step='1'], [data-step='2'], [data-step='3'], [data-step='4']) .conclusion-granularity-track { opacity: 1; transform: translateY(0); }
+.chapter-conclusion:is([data-step='2'], [data-step='3'], [data-step='4']) .conclusion-geometry-track, .chapter-conclusion:is([data-step='2'], [data-step='3'], [data-step='4']) .conclusion-diagram .conclusion-reference { opacity: 1; transform: translate(0, 0); }
+.chapter-conclusion:is([data-step='3'], [data-step='4']) .conclusion-joint-track { opacity: 1; }
+.chapter-conclusion:is([data-step='1'], [data-step='2'], [data-step='3'], [data-step='4']) .conclusion-granularity-track .conclusion-grow, .chapter-conclusion:is([data-step='3'], [data-step='4']) .conclusion-joint-track .conclusion-grow { stroke-dashoffset: 0; }
+.chapter-conclusion .conclusion-summary { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(23px); transition: transform 330ms cubic-bezier(.2,.7,.2,1), opacity 230ms ease; }
+.chapter-conclusion[data-step='4'] .conclusion-summary { opacity: 1; visibility: visible; transform: translateY(0); }
+.chapter-conclusion .conclusion-core-english { position: absolute; top: 314px; left: 96px; right: 96px; margin: 0; font-size: 45px; line-height: 1.27; letter-spacing: -.45px; font-weight: 550; }
+.chapter-conclusion .conclusion-core-english span { display: block; }
+.chapter-conclusion .conclusion-core-english span:nth-child(1) { color: #add0fa; }
+.chapter-conclusion .conclusion-core-english span:nth-child(2) { color: #99ddd5; }
+.chapter-conclusion .conclusion-core-english span:nth-child(3), .chapter-conclusion .conclusion-core-english span:nth-child(4) { color: #f0c992; }
+.chapter-conclusion .conclusion-core-chinese { position: absolute; top: 577px; left: 96px; right: 96px; margin: 0; color: #d9e5ee; font-size: 30px; line-height: 1.42; }
+.chapter-conclusion .conclusion-diagram-compact { position: absolute; top: 694px; left: 96px; width: 1728px; height: 176px; margin: 0; border-top: 1px solid #45647a; }
+.chapter-conclusion .conclusion-notes { position: absolute; bottom: 141px; left: 96px; right: 96px; display: flex; align-items: center; justify-content: space-between; gap: 24px; color: #acc4d5; font-size: 23px; line-height: 32px; }
+.chapter-conclusion .conclusion-notes span:first-child { color: #eed2a4; }
 @media (prefers-reduced-motion: reduce) {
-  .chapter-conclusion .conclusion-content-track, .chapter-conclusion .conclusion-granularity-track, .chapter-conclusion .conclusion-geometry-track, .chapter-conclusion .conclusion-joint-track { transition: none; }
+  .chapter-conclusion *, .chapter-conclusion *::before, .chapter-conclusion *::after { transition: none !important; animation: none !important; }
 }
