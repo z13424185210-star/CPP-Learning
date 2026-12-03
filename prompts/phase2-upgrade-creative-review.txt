@@ -1,0 +1,2 @@
+先读 AGENTS.md、RESEARCH.md 及 VISUAL_UPGRADE.md（若已存在）。第二阶段用户全文位于 AUTHORITATIVE_PROJECT/workflow/PHASE2_REQUEST.txt，方法原论文核对见 AUTHORITATIVE_PROJECT/PHASE2_RELATED_WORK.md，两者是只读 Bootstrap 输入。最终架构只以原 PDF 和其渲染图为准。所有模型图示、演示值须清晰标注原理示意；禁填未知公式、性能、维度。保留本地资源与五步控制。
+对照基线实际图和第二阶段用户任务，审查设计是否可执行、不同构图是否真实不同、每章关键帧和动作是否讲清科学。分别核查01的信号-STFT关系、04三种学习目标、05语义粒度、06示意几何、07历史与最终、08共享投影与一体相机、09诚实证据、10中英收束。定性判据落实到状态和真实过程，避免只用分数判定；此门禁只评设计可行性。

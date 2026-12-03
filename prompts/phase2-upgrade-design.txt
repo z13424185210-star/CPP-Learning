@@ -1,0 +1,4 @@
+先读 AGENTS.md、RESEARCH.md 及 VISUAL_UPGRADE.md（若已存在）。第二阶段用户全文位于 AUTHORITATIVE_PROJECT/workflow/PHASE2_REQUEST.txt，方法原论文核对见 AUTHORITATIVE_PROJECT/PHASE2_RELATED_WORK.md，两者是只读 Bootstrap 输入。最终架构只以原 PDF 和其渲染图为准。所有模型图示、演示值须清晰标注原理示意；禁填未知公式、性能、维度。保留本地资源与五步控制。
+读外部审查结论和候选真实历史截图（附图）及权威架构图。设计十章五步，有当前目标/开端/过渡/终态、保留科学对象、触发方式、可跳过/减弱动效和转场节奏。重点交付01/03/04/05/06/07/08的不同主构图、连续科学变换与记忆点；02误拒/误接保持，09精简，10收束。移除旧 step0 完整揭示限制，更新 DESIGN/STORYBOARD 的冲突条款，以状态可独立理解代替。卡点保留120秒架构、总约570秒。明确 Motion CSS/React 可实现路径，设计不改前端。设计指南应集中实际画面而不重复 RESEARCH。
+
+有限交付仅写 VISUAL_UPGRADE.md。它作为施工规范覆盖旧 DESIGN/STORYBOARD 中的 step0 全量揭示限制；三份最终文档由 integration 同步。

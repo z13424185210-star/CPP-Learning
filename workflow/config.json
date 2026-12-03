@@ -1,11 +1,12 @@
 {
   "max_parallel": 3,
-  "max_sessions": 60,
-  "max_hours": 4,
+  "max_sessions": 90,
+  "max_hours": 12,
   "retries": 2,
   "repair_rounds": 3,
   "special_repair_rounds": 2,
   "default_timeout": 1800,
   "codex": "codex",
-  "model": null
+  "model": null,
+  "worker_sandbox": "workspace-write"
 }

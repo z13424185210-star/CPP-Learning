@@ -1,0 +1,4 @@
+最终全新独立工程审查。读取scripts/verify.mjs和capture.mjs、reports/phase2-engineering-actual.json，亲自npm run typecheck/build及node scripts/verify.mjs --report tmp/engineering-review.json（不要覆盖reports/phase2-engineering-actual.json）（可在本worktree生成未追踪dist/node_modules，不改门禁），实际验证10章、快捷键、Space最后一步切页、F全屏、R、回返动画、1920/2560/1366等比适配、console与资源、离线冷加载无外网依赖及离线遍历。测试输出可仅写本报告，不覆盖已有自动报告。原始资料哈希与索引一致。Windows一键脚本安全、本地监听、无CDN、运行时不联网。确认实际能重播，animation不无限阻塞。评分engineering满分10，通过须≥9。不把未测事项标通过。只写指定独立审查JSON，不能改测试或源代码。
+
+使用 reports/phase2-engineering-actual.json。重跑 node scripts/verify.mjs --scope final --no-capture --report tmp/engineering-review.json；不得覆盖已集成的任何截图。核对重播/打断、三分辨率一致性、阻断外网冷启、全资源预热后完全断网。
+正式的第二阶段 QA 实际入口在 orchestrator/phase2_qa/，以本审查专属隔离工作树的机器重跑记录 independentRun 为执行证据。记录包含明确的三个实际退出码、gitVersion、原始科研资料哈希验证及取证文件前后哈希。直接审查已附两份脚本与机器结果，勿把无文件工具误判为命令未实际执行。不得假称你自己执行了这些命令。历史 scripts/ 命令属于第一阶段。

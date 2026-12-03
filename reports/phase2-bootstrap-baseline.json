@@ -1,0 +1,146 @@
+{
+  "git_version": "ff97a94f20be1e26acf6ffee8f97bfc5bccaa852",
+  "scope": "旧候选版上的第二阶段 QA 工具预检，非第二阶段验收。",
+  "engineering": {
+    "summary": {
+      "passed": 13,
+      "failed": 1
+    },
+    "checks": [
+      {
+        "name": "production warm-up: every built file loads over HTTP",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "network offline: all 50 sequential chapter states",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "keyboard: chapter changes, reentry, Space boundary, Home/End, replay",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "keyboard: editable controls, modifiers and key repeat are ignored",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "navigation buttons: all ten chapters and reentry reset",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "fullscreen: F enters/exits, button enters/exits, resize recovers",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "uniform stage scaling: three resolutions and letterboxing",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "cold direct URLs: all 50 states, no remote dependencies",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "direct and sequential: same visible scientific content, focus and geometry",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "direct and sequential: exact raster match or narrowly localized edge difference",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "URL normalization and browser back/forward",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "offline launcher: Python serves dist and rejects traversal/listing/foreign Host",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "console and resource health",
+        "status": "passed",
+        "error": null
+      },
+      {
+        "name": "final screenshot coverage: 10 chapters × 5 steps × 3 resolutions",
+        "status": "failed",
+        "error": "AssertionError [ERR_ASSERTION]: The captured evidence is missing or refers to a different build"
+      }
+    ],
+    "rasterComparisons": [
+      {
+        "chapter": 1,
+        "step": 1,
+        "stem": "tmp/verification/chapter-1-step-1",
+        "classification": "strict-edge-only",
+        "changedPixels": 1,
+        "pixelsOutsideSharedEdgeNeighborhood": 0,
+        "fraction": 4.822530864197531e-07
+      },
+      {
+        "chapter": 1,
+        "step": 2,
+        "stem": "tmp/verification/chapter-1-step-2",
+        "classification": "strict-edge-only",
+        "changedPixels": 1,
+        "pixelsOutsideSharedEdgeNeighborhood": 0,
+        "fraction": 4.822530864197531e-07
+      },
+      {
+        "chapter": 1,
+        "step": 3,
+        "stem": "tmp/verification/chapter-1-step-3",
+        "classification": "strict-edge-only",
+        "changedPixels": 1,
+        "pixelsOutsideSharedEdgeNeighborhood": 0,
+        "fraction": 4.822530864197531e-07
+      },
+      {
+        "chapter": 2,
+        "step": 2,
+        "stem": "tmp/verification/chapter-2-step-2",
+        "classification": "strict-edge-only",
+        "changedPixels": 4,
+        "pixelsOutsideSharedEdgeNeighborhood": 0,
+        "fraction": 1.9290123456790124e-06
+      },
+      {
+        "chapter": 4,
+        "step": 3,
+        "stem": "tmp/verification/chapter-4-step-3",
+        "classification": "strict-edge-only",
+        "changedPixels": 12,
+        "pixelsOutsideSharedEdgeNeighborhood": 0,
+        "fraction": 5.787037037037037e-06
+      },
+      {
+        "chapter": 4,
+        "step": 4,
+        "stem": "tmp/verification/chapter-4-step-4",
+        "classification": "strict-edge-only",
+        "changedPixels": 12,
+        "pixelsOutsideSharedEdgeNeighborhood": 0,
+        "fraction": 5.787037037037037e-06
+      }
+    ]
+  },
+  "motion": [
+    "旗舰残差镜头由 Space 实际触发",
+    "1366×768、1920×1080、2560×1440 均产出开始/中间/结束帧且复测无资源错误"
+  ],
+  "notes": [
+    "仅选取一个基线连续镜头，未生成旧基线的新版完整验收截图。",
+    "正式截图完整性门禁仍为失败，第二阶段需全量取证。"
+  ]
+}

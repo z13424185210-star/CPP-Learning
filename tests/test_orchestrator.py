@@ -19,6 +19,23 @@ class Tests(unittest.TestCase):
                 return original(source,destination)
             with patch.object(mod.os,'replace',side_effect=replace_once): mod.atomic(p,{'preserved':True})
             self.assertTrue(json.loads(p.read_text())['preserved']); self.assertEqual(len(calls),3)
+    def test_structured_delivery_cannot_escape_or_overwrite_a_different_base(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            tree=Path(d)/'tree'; tree.mkdir()
+            payload=Path(d)/'result.json'
+            task={'git_head':'expected','allowed':['chapter.tsx'],'outputs':['chapter.tsx'],'input_hashes':{}}
+            def response(base,name):
+                payload.write_text(json.dumps({'baseCommit':base,'files':[{'path':name,'content':'science'}]}))
+            with patch.object(mod,'command',return_value='expected'):
+                response('expected','../chapter.tsx')
+                with self.assertRaises(ValueError): mod.materialize_delivery(tree,task,payload)
+                response('other','chapter.tsx')
+                with self.assertRaises(ValueError): mod.materialize_delivery(tree,task,payload)
+                response('expected','chapter.tsx')
+                mod.materialize_delivery(tree,task,payload)
+                self.assertEqual((tree/'chapter.tsx').read_text(),'science')
+                with self.assertRaises(ValueError): mod.materialize_delivery(tree,task,payload)
     def test_ownership(self):
         self.assertTrue(mod.owns('src/opening.tsx',['src/opening.tsx']))
         self.assertFalse(mod.owns('src/App.tsx',['src/opening.tsx']))
@@ -30,6 +47,25 @@ class Tests(unittest.TestCase):
         self.assertFalse(s.budget_ok()); s.state={'sessions':2,'elapsed_seconds':14400}; self.assertFalse(s.budget_ok())
     def test_reject_fake_review(self):
         with self.assertRaises(ValueError): mod.validate_report({'passed':True},Path('.'))
+    def test_review_does_not_run_repair_evidence_preflight(self):
+        from concurrent.futures import Future
+        from unittest.mock import Mock
+
+        scheduler=mod.Scheduler.__new__(mod.Scheduler)
+        scheduler.phase2_evidence=Mock()
+        scheduler.integrate=Mock()
+        scheduler.event=Mock()
+        scheduler.completed=0
+        completed=Future()
+        completed.set_result({'exit_code':0,'session_ids':['recorded-session']})
+        task={'id':'upgrade-review','worktree':'.','report':'review.json','runs':[],'sessions':[],
+              'review_results':[{'passed':True}],'qa_after_repair':{'evidence_scope':'upgrade'}}
+
+        scheduler.done(task,completed)
+
+        scheduler.phase2_evidence.assert_not_called()
+        scheduler.integrate.assert_called_once_with(task,Path('.'))
+        self.assertEqual(task['status'],'ACCEPTED')
     def test_resource_limit_classification(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'run.jsonl'

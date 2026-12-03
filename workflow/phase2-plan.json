@@ -1,0 +1,1721 @@
+{
+  "phase": "Visual & Scientific Storytelling Upgrade",
+  "delivery_gate": true,
+  "baseline": "hprl-phase1-candidate",
+  "tasks": [
+    {
+      "id": "upgrade-design",
+      "role": "独立视觉叙事设计",
+      "deps": [],
+      "prompt": "prompts/phase2-upgrade-design.txt",
+      "allowed": [
+        "VISUAL_UPGRADE.md"
+      ],
+      "outputs": [
+        "VISUAL_UPGRADE.md"
+      ],
+      "images": [
+        "screenshots/prototypes/contact-1920.png",
+        "workflow/materials/architecture-1.png"
+      ],
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "AGENTS.md",
+          "characters": 5000,
+          "bootstrap": false
+        },
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "PHASE2_RELATED_WORK.md",
+          "characters": 4500,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "STORYBOARD.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/prototype-review.json",
+          "characters": 12000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "upgrade-creative-review",
+      "role": "独立创意设计审查",
+      "deps": [
+        "upgrade-design"
+      ],
+      "prompt": "prompts/phase2-upgrade-creative-review.txt",
+      "allowed": [
+        "reports/upgrade-creative-review.json"
+      ],
+      "outputs": [
+        "reports/upgrade-creative-review.json"
+      ],
+      "report": "reports/upgrade-creative-review.json",
+      "images": [
+        "screenshots/prototypes/contact-1920.png",
+        "workflow/materials/architecture-1.png"
+      ],
+      "repair_allowed": [
+        "VISUAL_UPGRADE.md"
+      ],
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "AGENTS.md",
+          "characters": 5000,
+          "bootstrap": false
+        },
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "PHASE2_RELATED_WORK.md",
+          "characters": 4500,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 24000,
+          "bootstrap": false
+        },
+        {
+          "path": "STORYBOARD.md",
+          "characters": 10000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "upgrade-architecture",
+      "role": "独立开发 旗舰架构与全类别流",
+      "deps": [
+        "upgrade-creative-review"
+      ],
+      "prompt": "prompts/phase2-upgrade-architecture.txt",
+      "allowed": [
+        "src/chapters/Architecture.tsx",
+        "src/chapters/Architecture.css"
+      ],
+      "outputs": [
+        "src/chapters/Architecture.tsx",
+        "src/chapters/Architecture.css"
+      ],
+      "images": [
+        "workflow/materials/architecture-1.png"
+      ],
+      "build_env": true,
+      "browser_qa": true,
+      "timeout": 3600,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "AGENTS.md",
+          "characters": 5000,
+          "bootstrap": false
+        },
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "PHASE2_RELATED_WORK.md",
+          "characters": 4500,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 24000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/types.ts",
+          "characters": 4000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/Science.tsx",
+          "characters": 8000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/styles.css",
+          "characters": 10000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/upgrade-creative-review.json",
+          "characters": 22000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "upgrade-opening",
+      "role": "独立开发 开场／转场／结尾",
+      "deps": [
+        "upgrade-creative-review"
+      ],
+      "prompt": "prompts/phase2-upgrade-opening.txt",
+      "allowed": [
+        "src/chapters/Opening.tsx",
+        "src/chapters/Opening.css",
+        "src/chapters/Conclusion.tsx",
+        "src/chapters/Conclusion.css",
+        "src/App.tsx",
+        "src/styles.css"
+      ],
+      "outputs": [
+        "src/chapters/Opening.tsx",
+        "src/chapters/Opening.css",
+        "src/chapters/Conclusion.tsx",
+        "src/chapters/Conclusion.css",
+        "src/App.tsx",
+        "src/styles.css"
+      ],
+      "build_env": true,
+      "browser_qa": true,
+      "timeout": 2700,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "AGENTS.md",
+          "characters": 5000,
+          "bootstrap": false
+        },
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "PHASE2_RELATED_WORK.md",
+          "characters": 4500,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 24000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/types.ts",
+          "characters": 4000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/Science.tsx",
+          "characters": 8000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/styles.css",
+          "characters": 10000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Conclusion.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Conclusion.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/App.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/upgrade-creative-review.json",
+          "characters": 22000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "upgrade-motivations",
+      "role": "独立开发 内容与语义粒度",
+      "deps": [
+        "upgrade-creative-review"
+      ],
+      "prompt": "prompts/phase2-upgrade-motivations.txt",
+      "allowed": [
+        "src/chapters/Predictive.tsx",
+        "src/chapters/Predictive.css",
+        "src/chapters/Hierarchy.tsx",
+        "src/chapters/Hierarchy.css"
+      ],
+      "outputs": [
+        "src/chapters/Predictive.tsx",
+        "src/chapters/Predictive.css",
+        "src/chapters/Hierarchy.tsx",
+        "src/chapters/Hierarchy.css"
+      ],
+      "images": [
+        "workflow/materials/architecture-1.png"
+      ],
+      "build_env": true,
+      "browser_qa": true,
+      "timeout": 2700,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "AGENTS.md",
+          "characters": 5000,
+          "bootstrap": false
+        },
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "PHASE2_RELATED_WORK.md",
+          "characters": 4500,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 24000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/types.ts",
+          "characters": 4000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/Science.tsx",
+          "characters": 8000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/styles.css",
+          "characters": 10000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Predictive.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Predictive.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Hierarchy.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Hierarchy.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/upgrade-creative-review.json",
+          "characters": 22000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "upgrade-context",
+      "role": "独立开发 开放世界／方法思想／证据",
+      "deps": [
+        "upgrade-creative-review"
+      ],
+      "prompt": "prompts/phase2-upgrade-context.txt",
+      "allowed": [
+        "src/chapters/OpenWorld.tsx",
+        "src/chapters/OpenWorld.css",
+        "src/chapters/Beyond.tsx",
+        "src/chapters/Beyond.css",
+        "src/chapters/Evidence.tsx",
+        "src/chapters/Evidence.css"
+      ],
+      "outputs": [
+        "src/chapters/OpenWorld.tsx",
+        "src/chapters/OpenWorld.css",
+        "src/chapters/Beyond.tsx",
+        "src/chapters/Beyond.css",
+        "src/chapters/Evidence.tsx",
+        "src/chapters/Evidence.css"
+      ],
+      "images": [
+        "workflow/materials/architecture-1.png"
+      ],
+      "build_env": true,
+      "browser_qa": true,
+      "timeout": 2700,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "AGENTS.md",
+          "characters": 5000,
+          "bootstrap": false
+        },
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "PHASE2_RELATED_WORK.md",
+          "characters": 4500,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 24000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/types.ts",
+          "characters": 4000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/Science.tsx",
+          "characters": 8000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/styles.css",
+          "characters": 10000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/OpenWorld.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/OpenWorld.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Beyond.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Beyond.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evidence.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evidence.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/upgrade-creative-review.json",
+          "characters": 22000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "upgrade-geometry",
+      "role": "独立开发 互反空间与残差演进",
+      "deps": [
+        "upgrade-creative-review"
+      ],
+      "prompt": "prompts/phase2-upgrade-geometry.txt",
+      "allowed": [
+        "src/chapters/Geometry.tsx",
+        "src/chapters/Geometry.css",
+        "src/chapters/Evolution.tsx",
+        "src/chapters/Evolution.css"
+      ],
+      "outputs": [
+        "src/chapters/Geometry.tsx",
+        "src/chapters/Geometry.css",
+        "src/chapters/Evolution.tsx",
+        "src/chapters/Evolution.css"
+      ],
+      "images": [
+        "workflow/materials/architecture-1.png"
+      ],
+      "build_env": true,
+      "browser_qa": true,
+      "timeout": 2700,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "AGENTS.md",
+          "characters": 5000,
+          "bootstrap": false
+        },
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "PHASE2_RELATED_WORK.md",
+          "characters": 4500,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 24000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/types.ts",
+          "characters": 4000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/Science.tsx",
+          "characters": 8000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/styles.css",
+          "characters": 10000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Geometry.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Geometry.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evolution.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evolution.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/upgrade-creative-review.json",
+          "characters": 22000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "upgrade-motion-capture",
+      "role": "独立采集与工程核验",
+      "deps": [
+        "upgrade-opening",
+        "upgrade-context",
+        "upgrade-motivations",
+        "upgrade-geometry",
+        "upgrade-architecture"
+      ],
+      "prompt": "prompts/phase2-upgrade-motion-capture.txt",
+      "allowed": [
+        "screenshots/upgrade",
+        "reports/phase2-upgrade-capture.json",
+        "reports/phase2-upgrade-engineering.json"
+      ],
+      "outputs": [
+        "screenshots/upgrade/contact-1366.png",
+        "screenshots/upgrade/contact-1920.png",
+        "screenshots/upgrade/contact-2560.png",
+        "screenshots/upgrade/motion/contact-1920.png",
+        "screenshots/upgrade/motion/manifest.json",
+        "reports/phase2-upgrade-capture.json",
+        "reports/phase2-upgrade-engineering.json"
+      ],
+      "build_env": true,
+      "browser_qa": true,
+      "timeout": 2700,
+      "structured_delivery": true,
+      "evidence_scope": "upgrade",
+      "engineering_report": "reports/phase2-upgrade-engineering.json",
+      "preflight_outputs": [
+        "screenshots/upgrade/contact-1366.png",
+        "screenshots/upgrade/contact-1920.png",
+        "screenshots/upgrade/contact-2560.png",
+        "screenshots/upgrade/motion/contact-1920.png",
+        "screenshots/upgrade/motion/manifest.json",
+        "reports/phase2-upgrade-engineering.json"
+      ],
+      "structured_inputs": [
+        {
+          "path": "reports/phase2-upgrade-engineering.json",
+          "characters": 18000,
+          "bootstrap": false
+        },
+        {
+          "path": "screenshots/upgrade/motion/manifest.json",
+          "characters": 6000,
+          "bootstrap": false
+        }
+      ],
+      "images": [
+        "screenshots/upgrade/contact-1920.png",
+        "screenshots/upgrade/motion/contact-1920.png"
+      ]
+    },
+    {
+      "id": "upgrade-motion-review",
+      "role": "独立科学动画与视觉复审",
+      "deps": [
+        "upgrade-motion-capture"
+      ],
+      "prompt": "prompts/phase2-upgrade-motion-review.txt",
+      "allowed": [
+        "reports/upgrade-motion-review.json"
+      ],
+      "outputs": [
+        "reports/upgrade-motion-review.json"
+      ],
+      "report": "reports/upgrade-motion-review.json",
+      "images": [
+        "screenshots/prototypes/contact-1920.png",
+        "screenshots/upgrade/contact-1366.png",
+        "screenshots/upgrade/motion/contact-1920.png",
+        "workflow/materials/architecture-1.png",
+        "screenshots/upgrade/motion/contact-1366.png",
+        "screenshots/upgrade/motion/contact-2560.png",
+        "screenshots/upgrade/chapter-08-1366-step0.png",
+        "screenshots/upgrade/chapter-08-1366-step3.png"
+      ],
+      "repair_allowed": [
+        "src",
+        "screenshots/upgrade",
+        "reports/phase2-upgrade-engineering.json"
+      ],
+      "visual_required": true,
+      "minimum_scores": {
+        "visual": 22.5,
+        "interaction": 13.5
+      },
+      "repair_prompt": "prompts/phase2-repair-upgrade.txt",
+      "build_env": true,
+      "browser_qa": true,
+      "timeout": 2700,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 13000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/phase2-upgrade-engineering.json",
+          "characters": 20000,
+          "bootstrap": false
+        },
+        {
+          "path": "screenshots/upgrade/motion/manifest.json",
+          "characters": 6500,
+          "bootstrap": false
+        },
+        {
+          "path": "src/App.tsx",
+          "characters": 18000,
+          "bootstrap": false
+        }
+      ],
+      "repair_source_inputs": [
+        {
+          "path": "src/App.tsx",
+          "characters": 18000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/styles.css",
+          "characters": 13000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.tsx",
+          "characters": 45000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.css",
+          "characters": 13000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.tsx",
+          "characters": 29000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.css",
+          "characters": 18000,
+          "bootstrap": false
+        }
+      ],
+      "qa_after_repair": {
+        "evidence_scope": "upgrade",
+        "engineering_report": "reports/phase2-upgrade-engineering.json"
+      },
+      "require_engineering_pass": "reports/phase2-upgrade-engineering.json"
+    },
+    {
+      "id": "integration",
+      "role": "叙事／讲稿与整体整合",
+      "deps": [
+        "upgrade-motion-review"
+      ],
+      "prompt": "prompts/phase2-integration.txt",
+      "allowed": [
+        "STORYBOARD.md",
+        "TALK_SCRIPT.md",
+        "DESIGN.md",
+        "README.md",
+        "reports/integration-notes.md"
+      ],
+      "outputs": [
+        "STORYBOARD.md",
+        "TALK_SCRIPT.md",
+        "DESIGN.md",
+        "README.md",
+        "reports/integration-notes.md"
+      ],
+      "build_env": true,
+      "browser_qa": true,
+      "timeout": 2300,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 24000,
+          "bootstrap": false
+        },
+        {
+          "path": "STORYBOARD.md",
+          "characters": 36000,
+          "bootstrap": false
+        },
+        {
+          "path": "TALK_SCRIPT.md",
+          "characters": 27000,
+          "bootstrap": false
+        },
+        {
+          "path": "DESIGN.md",
+          "characters": 36000,
+          "bootstrap": false
+        },
+        {
+          "path": "README.md",
+          "characters": 7000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "final-capture",
+      "role": "Final Automated Verification Session",
+      "deps": [
+        "integration"
+      ],
+      "prompt": "prompts/phase2-final-capture.txt",
+      "allowed": [
+        "screenshots/final",
+        "reports/phase2-engineering-actual.json",
+        "reports/final-capture.json"
+      ],
+      "outputs": [
+        "screenshots/final/contact-1366.png",
+        "screenshots/final/contact-1920.png",
+        "screenshots/final/contact-2560.png",
+        "reports/phase2-engineering-actual.json",
+        "reports/final-capture.json",
+        "screenshots/final/motion/contact-1920.png",
+        "screenshots/final/motion/manifest.json"
+      ],
+      "timeout": 2400,
+      "build_env": true,
+      "browser_qa": true,
+      "structured_delivery": true,
+      "evidence_scope": "final",
+      "engineering_report": "reports/phase2-engineering-actual.json",
+      "preflight_outputs": [
+        "screenshots/final/contact-1366.png",
+        "screenshots/final/contact-1920.png",
+        "screenshots/final/contact-2560.png",
+        "reports/phase2-engineering-actual.json",
+        "screenshots/final/motion/contact-1920.png",
+        "screenshots/final/motion/manifest.json"
+      ],
+      "structured_inputs": [
+        {
+          "path": "reports/phase2-engineering-actual.json",
+          "characters": 18000,
+          "bootstrap": false
+        },
+        {
+          "path": "screenshots/final/motion/manifest.json",
+          "characters": 6000,
+          "bootstrap": false
+        }
+      ],
+      "images": [
+        "screenshots/final/contact-1920.png",
+        "screenshots/final/motion/contact-1920.png"
+      ]
+    },
+    {
+      "id": "final-academic",
+      "role": "Final Independent Academic Reviewer",
+      "deps": [
+        "final-capture"
+      ],
+      "prompt": "prompts/phase2-final-academic.txt",
+      "allowed": [
+        "reports/final-academic.json"
+      ],
+      "outputs": [
+        "reports/final-academic.json"
+      ],
+      "report": "reports/final-academic.json",
+      "images": [
+        "workflow/materials/architecture-1.png",
+        "screenshots/final/chapter-04-1920-step4-condition-a2.png",
+        "screenshots/final/chapter-04-1920-step4-condition-b1.png",
+        "screenshots/final/chapter-04-1920-step4.png",
+        "screenshots/final/chapter-08-1920-step3.png",
+        "screenshots/final/chapter-08-1920-step4.png",
+        "screenshots/final/chapter-09-1920-step3.png",
+        "screenshots/final/contact-1920.png",
+        "screenshots/final/motion/contact-1920.png",
+        "screenshots/final/chapter-08-1920-step2.png",
+        "references/0f0b5984db05a472d695195944f2507.png",
+        "references/37810e634606d86cfbea7daad6135fe.png",
+        "references/3d636c7a141603e0f2c226210fead06.png",
+        "references/ee5a8fc66b074626dddc480297c16c6.png"
+      ],
+      "repair_allowed": [
+        "src",
+        "RESEARCH.md",
+        "STORYBOARD.md",
+        "TALK_SCRIPT.md",
+        "reports/research-open-items.md"
+      ],
+      "minimum_scores": {
+        "academic": 22.5,
+        "narrative": 22.5
+      },
+      "repair_prompt": "prompts/phase2-repair-final.txt",
+      "timeout": 1800,
+      "build_env": true,
+      "browser_qa": false,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "PHASE2_RELATED_WORK.md",
+          "characters": 4500,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 24000,
+          "bootstrap": false
+        },
+        {
+          "path": "TALK_SCRIPT.md",
+          "characters": 36000,
+          "bootstrap": false
+        },
+        {
+          "path": "STORYBOARD.md",
+          "characters": 42000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/Science.tsx",
+          "characters": 22000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Beyond.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Conclusion.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evidence.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evolution.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Geometry.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Hierarchy.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/OpenWorld.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Predictive.tsx",
+          "characters": 60000,
+          "bootstrap": false
+        },
+        {
+          "path": "REFERENCE_INDEX.md",
+          "characters": 33000,
+          "bootstrap": false
+        },
+        {
+          "path": "workflow/source-hashes.json",
+          "characters": 9000,
+          "bootstrap": false
+        },
+        {
+          "path": "tmp/phase2-source-audit/architecture-authoritative.txt",
+          "characters": 28000,
+          "bootstrap": true
+        },
+        {
+          "path": "references/论文核心叙事.txt",
+          "characters": 70000,
+          "bootstrap": false
+        },
+        {
+          "path": "tmp/phase2-source-audit/history-docx.txt",
+          "characters": 65000,
+          "bootstrap": true
+        },
+        {
+          "path": "tmp/phase2-source-audit/2110.06207-methods.txt",
+          "characters": 32000,
+          "bootstrap": true
+        },
+        {
+          "path": "tmp/phase2-source-audit/1511.06233-methods.txt",
+          "characters": 32000,
+          "bootstrap": true
+        },
+        {
+          "path": "tmp/phase2-source-audit/2103.00953-methods.txt",
+          "characters": 32000,
+          "bootstrap": true
+        },
+        {
+          "path": "tmp/phase2-source-audit/2508.12689-methods.txt",
+          "characters": 32000,
+          "bootstrap": true
+        },
+        {
+          "path": "tmp/phase2-source-audit/2301.08243-methods.txt",
+          "characters": 32000,
+          "bootstrap": true
+        }
+      ],
+      "repair_source_inputs": [
+        {
+          "path": "reports/research-open-items.md",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/App.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Beyond.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Beyond.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Conclusion.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Conclusion.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evidence.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evidence.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evolution.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evolution.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Geometry.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Geometry.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Hierarchy.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Hierarchy.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/OpenWorld.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/OpenWorld.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Predictive.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Predictive.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/FoundationStub.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/Science.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/main.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/styles.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/types.ts",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/vite-env.d.ts",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "STORYBOARD.md",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "TALK_SCRIPT.md",
+          "characters": 65000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "final-visual",
+      "role": "Final Independent Visual Reviewer",
+      "deps": [
+        "final-capture"
+      ],
+      "prompt": "prompts/phase2-final-visual.txt",
+      "allowed": [
+        "reports/final-visual.json"
+      ],
+      "outputs": [
+        "reports/final-visual.json"
+      ],
+      "report": "reports/final-visual.json",
+      "images": [
+        "screenshots/final/contact-1366.png",
+        "screenshots/final/contact-1920.png",
+        "screenshots/final/contact-2560.png",
+        "screenshots/final/chapter-08-1920-step3.png",
+        "screenshots/final/motion/contact-1920.png",
+        "screenshots/prototypes/contact-1920.png",
+        "screenshots/final/motion/contact-1366.png",
+        "screenshots/final/motion/contact-2560.png",
+        "screenshots/final/chapter-08-1366-step0.png",
+        "screenshots/final/chapter-08-1366-step4.png",
+        "screenshots/final/phase1-comparison-1920.png",
+        "workflow/materials/architecture-1.png",
+        "screenshots/final/chapter-08-1366-step3.png",
+        "screenshots/final/chapter-08-2560-step4.png"
+      ],
+      "repair_allowed": [
+        "src"
+      ],
+      "minimum_scores": {
+        "visual": 22.5,
+        "interaction": 13.5
+      },
+      "repair_prompt": "prompts/phase2-repair-final.txt",
+      "timeout": 1800,
+      "visual_required": true,
+      "build_env": true,
+      "browser_qa": true,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "workflow/PHASE2_REQUEST.txt",
+          "characters": 20000,
+          "bootstrap": true
+        },
+        {
+          "path": "RESEARCH.md",
+          "characters": 21000,
+          "bootstrap": false
+        },
+        {
+          "path": "VISUAL_UPGRADE.md",
+          "characters": 13000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/phase2-engineering-actual.json",
+          "characters": 20000,
+          "bootstrap": false
+        },
+        {
+          "path": "screenshots/final/motion/manifest.json",
+          "characters": 6500,
+          "bootstrap": false
+        }
+      ],
+      "repair_source_inputs": [
+        {
+          "path": "src/App.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Beyond.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Beyond.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Conclusion.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Conclusion.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evidence.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evidence.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evolution.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evolution.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Geometry.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Geometry.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Hierarchy.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Hierarchy.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/OpenWorld.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/OpenWorld.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Predictive.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Predictive.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/FoundationStub.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/Science.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/main.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/styles.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/types.ts",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/vite-env.d.ts",
+          "characters": 65000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "final-engineering",
+      "role": "Final Independent Engineering Reviewer",
+      "deps": [
+        "final-capture"
+      ],
+      "prompt": "prompts/phase2-final-engineering.txt",
+      "allowed": [
+        "reports/final-engineering.json",
+        "reports/phase2-engineering-independent.json"
+      ],
+      "outputs": [
+        "reports/final-engineering.json",
+        "reports/phase2-engineering-independent.json"
+      ],
+      "report": "reports/final-engineering.json",
+      "images": [
+        "workflow/materials/architecture-1.png"
+      ],
+      "repair_allowed": [
+        "src",
+        "Start-HPRL.ps1",
+        "Start-HPRL.cmd",
+        "scripts/serve.py"
+      ],
+      "minimum_scores": {
+        "engineering": 9
+      },
+      "repair_prompt": "prompts/phase2-repair-final.txt",
+      "timeout": 2400,
+      "build_env": true,
+      "browser_qa": true,
+      "structured_delivery": true,
+      "evidence_scope": "final",
+      "evidence_audit_only": true,
+      "engineering_report": "reports/phase2-engineering-independent.json",
+      "require_engineering_pass": "reports/phase2-engineering-independent.json",
+      "preflight_outputs": [
+        "reports/phase2-engineering-independent.json"
+      ],
+      "structured_inputs": [
+        {
+          "path": "reports/phase2-engineering-independent.json",
+          "characters": 48000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/phase2-engineering-actual.json",
+          "characters": 48000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/App.tsx",
+          "characters": 17000,
+          "bootstrap": false
+        },
+        {
+          "path": "Start-HPRL.ps1",
+          "characters": 6000,
+          "bootstrap": false
+        },
+        {
+          "path": "Start-HPRL.cmd",
+          "characters": 6000,
+          "bootstrap": false
+        },
+        {
+          "path": "scripts/serve.py",
+          "characters": 12000,
+          "bootstrap": false
+        },
+        {
+          "path": "REFERENCE_INDEX.md",
+          "characters": 33000,
+          "bootstrap": false
+        },
+        {
+          "path": "workflow/source-hashes.json",
+          "characters": 9000,
+          "bootstrap": false
+        },
+        {
+          "path": "tmp/phase2-source-audit/architecture-authoritative.txt",
+          "characters": 28000,
+          "bootstrap": true
+        },
+        {
+          "path": "orchestrator/phase2_qa/verify.mjs",
+          "characters": 40000,
+          "bootstrap": true
+        },
+        {
+          "path": "orchestrator/phase2_qa/capture.mjs",
+          "characters": 14000,
+          "bootstrap": true
+        }
+      ],
+      "repair_source_inputs": [
+        {
+          "path": "scripts/serve.py",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/App.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Architecture.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Beyond.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Beyond.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Conclusion.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Conclusion.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evidence.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evidence.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evolution.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Evolution.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Geometry.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Geometry.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Hierarchy.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Hierarchy.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Opening.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/OpenWorld.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/OpenWorld.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Predictive.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/chapters/Predictive.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/FoundationStub.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/components/Science.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/main.tsx",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/styles.css",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/types.ts",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "src/vite-env.d.ts",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "Start-HPRL.cmd",
+          "characters": 65000,
+          "bootstrap": false
+        },
+        {
+          "path": "Start-HPRL.ps1",
+          "characters": 65000,
+          "bootstrap": false
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "role": "Final Delivery Integration",
+      "deps": [
+        "final-academic",
+        "final-visual",
+        "final-engineering"
+      ],
+      "prompt": "prompts/phase2-delivery.txt",
+      "allowed": [
+        "README.md",
+        "DELIVERY.md",
+        "reports/final-acceptance.json"
+      ],
+      "outputs": [
+        "README.md",
+        "DELIVERY.md",
+        "reports/final-acceptance.json"
+      ],
+      "timeout": 1200,
+      "report": "reports/final-acceptance.json",
+      "minimum_scores": {
+        "academic": 22.5,
+        "narrative": 22.5,
+        "visual": 22.5,
+        "interaction": 13.5,
+        "engineering": 9,
+        "total": 90
+      },
+      "repair_allowed": [
+        "README.md",
+        "DELIVERY.md",
+        "reports/final-acceptance.json"
+      ],
+      "build_env": false,
+      "browser_qa": false,
+      "structured_delivery": true,
+      "structured_inputs": [
+        {
+          "path": "README.md",
+          "characters": 9000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/final-academic.json",
+          "characters": 19000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/final-visual.json",
+          "characters": 19000,
+          "bootstrap": false
+        },
+        {
+          "path": "reports/final-engineering.json",
+          "characters": 19000,
+          "bootstrap": false
+        }
+      ]
+    }
+  ]
+}
