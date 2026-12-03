@@ -1,164 +1,206 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { ChapterProps } from '../types';
 import './OpenWorld.css';
 
-type DecisionMode = 'closed' | 'open';
+type Winner = 'A' | 'B';
 type SampleId = 'overlap' | 'far' | 'edge';
 
-// Fixed drawing coordinates, not embeddings, measurements or model outputs.
-function cluster(cx: number, cy: number, rx: number, ry: number, phase: number) {
-  return Array.from({ length: 53 }, (_, index) => {
+// Fixed drawing coordinates for a qualitative example of two different decisions.
+const domains = {
+  A: { x: 307, y: 263, rx: 171, ry: 112, color: '#315fae' },
+  B: { x: 765, y: 268, rx: 171, ry: 109, color: '#146f73' },
+};
+
+function cluster(winner: Winner, phase: number) {
+  const { x, y, rx, ry } = domains[winner];
+  return Array.from({ length: 37 }, (_, index) => {
     const angle = index * 2.399963 + phase;
-    const radius = Math.sqrt((index + 0.6) / 54);
+    const radius = Math.sqrt((index + 0.5) / 37) * 0.81;
     return {
-      x: cx + Math.cos(angle) * rx * radius + Math.sin(index * 1.9) * 7,
-      y: cy + Math.sin(angle) * ry * radius + Math.cos(index * 1.3) * 6,
-      r: index % 7 === 0 ? 5.7 : 4.4,
+      x: x + Math.cos(angle) * rx * radius + 12 * Math.sin(angle * 1.7),
+      y: y + Math.sin(angle) * ry * radius,
     };
   });
 }
 
-const knownA = cluster(305, 252, 153, 99, 0.2);
-const knownB = cluster(785, 284, 158, 109, 1.4);
+const knownA = cluster('A', 0.2);
+const knownB = cluster('B', 1.4);
+const sampleOrder = ['overlap', 'far', 'edge'] as const;
 const samples = {
-  overlap: { x: 325, y: 218, identity: '未知 U₁', winner: 'A', description: '未知也可能落在已知簇内', shape: 'diamond' },
-  far: { x: 1005, y: 108, identity: '未知 U₂', winner: 'B', description: '远处未知，仍会被闭集规则分配', shape: 'diamond' },
-  edge: { x: 849, y: 399, identity: '已知 B', winner: 'B', description: '已知边缘样本也可能被误拒', shape: 'circle' },
+  overlap: {
+    x: 360, y: 247, identity: '重叠未知 U₁', unknown: true, winner: 'A',
+    detail: '落在已知 A 的点簇内。', labelX: 402, labelY: 180, align: 'start',
+    leader: 'M369 237L394 191', route: 'M372 250Q430 270 470 218', head: 'M455 224L470 218L467 234', winnerX: 481, winnerY: 222,
+  },
+  far: {
+    x: 1021, y: 136, identity: '远处未知 U₂', unknown: true, winner: 'B',
+    detail: '位于 B 侧，远离已知点簇。', labelX: 1091, labelY: 188, align: 'end',
+    leader: 'M1030 143L1046 165H1091', route: 'M1009 133Q957 128 918 211', head: 'M930 200L918 211L916 195', winnerX: 905, winnerY: 242,
+  },
+  edge: {
+    x: 825, y: 414, identity: '边缘已知 B', unknown: false, winner: 'B',
+    detail: '真实身份为 B，位于点簇边缘。', labelX: 912, labelY: 419, align: 'start',
+    leader: 'M837 414H900', route: 'M820 400Q809 365 758 341', head: 'M775 341L758 341L768 354', winnerX: 730, winnerY: 346,
+  },
 } as const;
 
+type Sample = (typeof samples)[SampleId];
+type Selection = { id: SampleId; step: number; replayKey: number };
+
+function openDecision(sample: Sample) {
+  const domain = domains[sample.winner];
+  const x = (sample.x - domain.x) / domain.rx;
+  const y = (sample.y - domain.y) / domain.ry;
+  const accepted = x * x + y * y <= 1;
+  return {
+    accepted,
+    action: accepted ? `接受为 ${sample.winner}` : '拒识为未知',
+    outcome: sample.unknown
+      ? (accepted ? '误接受' : '正确拒识')
+      : (accepted ? '正确接受' : '误拒绝'),
+  };
+}
+
 const focus = [
-  '闭集选择：在给定的已知类别集合中作答。',
-  '未知可能远离已知，也可能与已知表征重叠。',
-  '有赢家，并不能确认样本属于已知类别。',
-  '未知误接受与已知误拒绝，需要同时检验。',
+  '已知类别先定义了模型能够选择的答案。',
+  '未知既可能远离已知，也可能与已知表征重叠。',
+  '闭集规则给每个样本一个赢家。把赢家直接当成身份，就可能误接。',
+  '接受域增加了第二道判断，误接受与误拒绝仍然可能发生。',
   '闭集判别性是否充分？',
 ] as const;
 
 export default function OpenWorld({ step, replayKey }: ChapterProps) {
-  const [override, setOverride] = useState<DecisionMode | null>(null);
-  const [selected, setSelected] = useState<SampleId>('overlap');
-  const mode = override ?? (step >= 3 ? 'open' : 'closed');
+  const id = `ow-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const [selection, setSelection] = useState<Selection | null>(null);
+  // A sample choice belongs to one visit to a step. Navigation and replay share the same defaults as direct entry.
+  const currentSelection = selection?.step === step && selection.replayKey === replayKey ? selection : null;
+  if (selection && !currentSelection) setSelection(null);
+
+  const selected = currentSelection?.id ?? (step === 0 ? 'edge' : 'overlap');
   const sample = samples[selected];
-  const isUnknown = sample.shape === 'diamond';
-  const closedFocus = mode === 'closed';
+  const decision = openDecision(sample);
+  const visibleSamples = step === 0 ? sampleOrder.slice(2) : sampleOrder;
+  const showRegions = step >= 2;
+  const showAcceptance = step >= 3;
+  const showOutcomes = step === 4;
 
   return (
-    <section className="chapter chapter-openworld" data-step={step} data-replay-key={replayKey} data-mode={mode} aria-label="分类之后，还有一道问题">
-      <div className="ow-heading">
+    <section className="chapter chapter-openworld" data-step={step} data-replay-key={replayKey} aria-label="分类之后，还有一道问题">
+      <header className="ow-heading">
         <h1>分类之后，还有一道问题</h1>
-        <p>选择一个已知类，是否就意味着应该接受？</p>
-      </div>
+        <p>从已知类别里选出赢家后，是否应该接受它？</p>
+      </header>
 
-      <div className="ow-mode" role="group" aria-label="决策任务解释">
-        <span>同一空间 · 切换问题</span>
-        <button type="button" aria-pressed={closedFocus} onClick={() => setOverride('closed')}>闭集选择</button>
-        <button type="button" aria-pressed={!closedFocus} onClick={() => setOverride('open')}>开集判断</button>
-      </div>
+      <div className="ow-plot">
+        <svg className="ow-space" viewBox="0 0 1120 550" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+          <title id={`${id}-title`}>固定样本空间中的闭集选择与开集判断</title>
+          <desc id={`${id}-desc`}>已知 A 为实心圆，已知 B 为实心方块，未知为轮廓菱形。分类分界划分赢家，接受域限定哪些赢家被接受。全部位置和区域均为原理示意。</desc>
+          <defs>
+            <pattern id={`${id}-grid`} width="42" height="42" patternUnits="userSpaceOnUse">
+              <path d="M42 0H0V42" fill="none" stroke="#dce5eb" />
+            </pattern>
+            <clipPath id={`${id}-reveal`}>
+              <rect x="18" y="60" width="1084" height="414" className={step === 2 ? 'ow-region-wipe' : undefined} />
+            </clipPath>
+          </defs>
+          <text x="18" y="31" className="ow-meta">概念投影 · 原理示意 / 非实测</text>
+          <g transform="translate(482 23)" className="ow-legend">
+            <circle r="6" fill={domains.A.color} /><text x="15" y="7">已知 A</text>
+            <rect x="108" y="-6" width="12" height="12" fill={domains.B.color} /><text x="130" y="7">已知 B</text>
+            {step >= 1 && <><path d="M232-8l8 8-8 8-8-8Z" className="ow-unknown-mark" /><text x="249" y="7">未知</text></>}
+          </g>
+          <text x="1102" y="31" textAnchor="end" className="ow-meta">点选带标注的样本</text>
+          <rect x="18" y="60" width="1084" height="414" fill={`url(#${id}-grid)`} stroke="#bdcbd5" />
 
-      <svg className="ow-space" viewBox="0 0 1140 550" role="group" aria-labelledby="ow-space-title ow-space-desc">
-        <title id="ow-space-title">已知与未知共存的概念分类空间</title>
-        <desc id="ow-space-desc">蓝色和青色圆点表示已知类 A、B。菱形未知位于已知簇内、边界附近与远处。点选轮廓样本可解释闭集强制选择与开集接受拒识的差别。所有位置和分界均为原理示意，非实测输出。</desc>
-        <defs>
-          <pattern id="ow-grid" width="42" height="42" patternUnits="userSpaceOnUse">
-            <path d="M42 0H0V42" fill="none" stroke="#dfe6ec" strokeWidth="1" />
-          </pattern>
-          <pattern id="ow-a-texture" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
-            <path d="M0 0V7" stroke="#3e73ce" strokeOpacity=".15" strokeWidth="1.4" />
-          </pattern>
-          <pattern id="ow-b-texture" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
-            <path d="M0 0V7" stroke="#168b8e" strokeOpacity=".17" strokeWidth="1.4" />
-          </pattern>
-          <marker id="ow-selection-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M1 1L9 5L1 9" fill="none" stroke="#b95a4c" strokeWidth="1.6" />
-          </marker>
-        </defs>
+          {showRegions && <g clipPath={`url(#${id}-reveal)`}>
+            <path d="M18 60H544C520 148 565 243 542 327Q523 403 548 474H18Z" fill="#315fae" fillOpacity=".07" />
+            <path d="M544 60H1102V474H548Q523 403 542 327C565 243 520 148 544 60Z" fill="#146f73" fillOpacity=".07" />
+          </g>}
+          {showAcceptance && <g>
+            {(['A', 'B'] as const).map(winner => {
+              const domain = domains[winner];
+              return <ellipse key={winner} cx={domain.x} cy={domain.y} rx={domain.rx} ry={domain.ry} stroke={domain.color} fill={domain.color}
+                className={`ow-domain${step === 3 ? ' ow-domain-enter' : ''}`} />;
+            })}
+            <text x="140" y="394" className="ow-domain-label">A 接受域</text>
+            <text x="635" y="395" className="ow-domain-label">B 接受域</text>
+          </g>}
+          <g key={replayKey} className={step === 0 ? 'ow-clouds-enter' : undefined}>
+            <g className="ow-cloud ow-cloud-a" fill={domains.A.color}>
+              {knownA.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r="5.2" />)}
+            </g>
+            <g className="ow-cloud ow-cloud-b" fill={domains.B.color}>
+              {knownB.map((point, index) => <rect key={index} x={point.x - 4.6} y={point.y - 4.6} width="9.2" height="9.2" />)}
+            </g>
+          </g>
+          <text x="176" y="141" className="ow-class-label ow-a-label">已知 A</text>
+          <text x="674" y="144" className="ow-class-label ow-b-label">已知 B</text>
 
-        <text x="20" y="28" className="ow-plot-meta">概念投影</text>
-        <g className="ow-legend" transform="translate(195 21)">
-          <circle r="6" fill="var(--blue)" /><text x="15" y="7">已知</text>
-          <path d="M113-8L121 0L113 8L105 0Z" fill="var(--paper)" stroke="var(--unknown)" strokeWidth="2.5" /><text x="132" y="7">未知</text>
-        </g>
-        <text x="1115" y="28" textAnchor="end" className="ow-plot-hint">点选轮廓样本</text>
-        <path d="M20 55H1115V470H20Z" fill="url(#ow-grid)" />
-        <path d="M20 470H1115M20 470V55" fill="none" stroke="#b9c7d2" strokeWidth="1.7" />
+          {showRegions && <g>
+            <path d="M544 60C520 148 565 243 542 327Q523 403 548 474" pathLength="1" className={`ow-boundary${step === 2 ? ' ow-draw' : ''}`} />
+            <text x="559" y="94" className="ow-boundary-label">分类分界</text>
+            <text x="35" y="94" className="ow-region-label">A 赢家区</text>
+            <text x="1087" y="94" textAnchor="end" className="ow-region-label">B 赢家区</text>
+          </g>}
+          {step === 2 && <g key={selected} className="ow-route">
+            <path d={sample.route} pathLength="1" className="ow-draw" />
+            <g className="ow-route-end"><path d={sample.head} /><text x={sample.winnerX} y={sample.winnerY}>{sample.winner}</text></g>
+          </g>}
 
-        <g className="ow-cluster-a">
-          <ellipse cx="305" cy="252" rx="205" ry="143" transform="rotate(-14 305 252)" fill="#eaf0fa" />
-          <ellipse cx="305" cy="252" rx="205" ry="143" transform="rotate(-14 305 252)" fill="url(#ow-a-texture)" />
-          {[1, 0.76, 0.51].map(scale => <ellipse key={scale} cx="305" cy="252" rx={205 * scale} ry={143 * scale} transform="rotate(-14 305 252)" fill="none" stroke="#3e73ce" strokeOpacity={0.17 + scale * 0.08} strokeWidth="1.5" />)}
-          {knownA.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r={point.r} fill="var(--blue)" opacity={0.58 + (index % 4) * 0.1} />)}
-          <text x="135" y="107" className="ow-class-name">Known A</text>
-          <path d="M226 111L246 128" stroke="var(--blue)" strokeWidth="1.6" />
-        </g>
-        <g className="ow-cluster-b">
-          <ellipse cx="785" cy="284" rx="214" ry="151" transform="rotate(13 785 284)" fill="#e5f1f0" />
-          <ellipse cx="785" cy="284" rx="214" ry="151" transform="rotate(13 785 284)" fill="url(#ow-b-texture)" />
-          {[1, 0.76, 0.51].map(scale => <ellipse key={scale} cx="785" cy="284" rx={214 * scale} ry={151 * scale} transform="rotate(13 785 284)" fill="none" stroke="#168b8e" strokeOpacity={0.17 + scale * 0.08} strokeWidth="1.5" />)}
-          {knownB.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r={point.r} fill="var(--teal)" opacity={0.58 + (index % 4) * 0.1} />)}
-          <text x="790" y="138" className="ow-class-name">Known B</text>
-          <path d="M836 147L828 163" stroke="var(--teal)" strokeWidth="1.6" />
-        </g>
-
-        <path className={`ow-class-boundary${closedFocus ? ' is-emphasized' : ''}`} d="M587 57C560 138 609 201 581 280S600 410 571 469" />
-        <text x="592" y="83" className="ow-boundary-label">分类分界</text>
-
-        <g className={`ow-unknowns${step === 1 || step === 2 ? ' is-emphasized' : ''}`}>
-          <path d="M578 352L589 363L578 374L567 363Z" fill="var(--paper)" stroke="var(--unknown)" strokeWidth="3" />
-          <text x="598" y="392" className="ow-unknown-label">未知 U₃</text>
-        </g>
-
-        <g className={`ow-selection-arrow${closedFocus && step === 2 ? ' is-emphasized' : ''}`}>
-          <path key={`${selected}-${replayKey}`} d={selected === 'overlap' ? 'M337 211Q397 170 452 183' : selected === 'far' ? 'M995 119Q967 160 940 204' : 'M842 389Q810 356 778 350'} markerEnd="url(#ow-selection-head)" />
-          <text x={selected === 'overlap' ? 463 : selected === 'far' ? 918 : 735} y={selected === 'overlap' ? 191 : selected === 'far' ? 236 : 340} className="ow-winner">{sample.winner}</text>
-        </g>
-
-        {(Object.keys(samples) as SampleId[]).map(id => {
-          const item = samples[id];
-          const active = selected === id;
-          return <g key={id} className={`ow-sample ow-sample-${id}${active ? ' is-selected' : ''}`} role="button" tabIndex={0} aria-label={`查看${item.identity}：${item.description}`} aria-pressed={active} onClick={() => setSelected(id)} onKeyDown={event => { if (event.key === 'Enter') setSelected(id); }}>
-            <circle cx={item.x} cy={item.y} r="25" className="ow-sample-halo" />
-            <circle cx={item.x} cy={item.y} r="31" fill="transparent" />
-            {item.shape === 'diamond'
-              ? <path d={`M${item.x} ${item.y - 11}l11 11-11 11-11-11Z`} className="ow-unknown-mark" />
-              : <circle cx={item.x} cy={item.y} r="8" className="ow-known-mark" />}
-            {id === 'overlap' && <><path d="M313 211L264 173H208" className="ow-callout-line" /><text x="190" y="162" className="ow-sample-label">重叠未知 U₁</text></>}
-            {id === 'far' && <><path d="M1017 108H1060" className="ow-callout-line" /><text x="1040" y="151" textAnchor="middle" className="ow-sample-label">远处 U₂</text></>}
-            {id === 'edge' && <><path d="M860 403L907 440H1028" className="ow-known-callout" /><text x="930" y="432" className="ow-sample-label">边缘已知 B</text></>}
-          </g>;
+          {visibleSamples.map(sampleId => {
+            const item = samples[sampleId];
+            const outcome = openDecision(item);
+            return <g key={sampleId} className={step === 1 && item.unknown ? 'ow-unknown-enter' : undefined}>
+              {sampleId === selected && <circle cx={item.x} cy={item.y} r="21" className="ow-selected-ring" />}
+              {item.unknown
+                ? <path d={`M${item.x} ${item.y - 11}l11 11-11 11-11-11Z`} className="ow-unknown-mark" />
+                : <rect x={item.x - 8} y={item.y - 8} width="16" height="16" className="ow-known-mark" />}
+              <path d={item.leader} pathLength="1" className={`ow-leader${showOutcomes ? ' ow-draw' : ''}`} />
+              <text x={item.labelX} y={item.labelY} textAnchor={item.align} className="ow-sample-label">{item.identity}</text>
+              {showOutcomes && <text x={item.labelX} y={item.labelY + 27} textAnchor={item.align} className="ow-outcome-label">{outcome.outcome}</text>}
+            </g>;
+          })}
+          <path d="M18 496H1102" className="ow-plot-rule" />
+          <text x="18" y="532" className="ow-plot-caption">
+            {showAcceptance ? '示意规则：赢家区内再用该类接受域区分接受与拒识。' : showRegions ? '分界两侧始终有赢家，连线追踪所选样本得到的标签。' : '样本进入后保持固定坐标。'}
+          </text>
+        </svg>
+        {visibleSamples.map(sampleId => {
+          const item = samples[sampleId];
+          return <button key={sampleId} type="button" className="ow-sample-button"
+            style={{ left: item.x, top: item.y }} aria-label={`查看${item.identity}`} aria-pressed={selected === sampleId}
+            onClick={() => setSelection({ id: sampleId, step, replayKey })}
+            onKeyDown={event => { if (event.key === ' ' || event.key === 'Enter') event.stopPropagation(); }} />;
         })}
+      </div>
 
-        <g className="ow-sample-readout" aria-live="polite">
-          <path d="M20 498H1115" stroke="#d6e0e7" strokeWidth="1.5" />
-          <text x="20" y="533" className={isUnknown ? 'ow-readout-unknown' : 'ow-readout-known'}>{sample.identity}</text>
-          <text x="170" y="533">{closedFocus ? `强制选择 → ${sample.winner} 类` : isUnknown ? '仍需判断是否接受 · 未知可能误接受' : '仍需判断是否接受 · 已知可能被误拒'}</text>
-          {closedFocus && <text x="1115" y="533" textAnchor="end" className="ow-readout-detail">{step === 2 && isUnknown ? '可能误接受 · 原理示意' : '选择不等于身份确认'}</text>}
-        </g>
-      </svg>
-
-      <aside className="ow-questions" aria-label="分类与拒识的两个问题">
-        <div className={`ow-question ow-question-closed${closedFocus || step === 4 ? ' is-active' : ''}`}>
-          <span className="ow-question-kicker">CLASS SELECTION</span>
-          <h2>Which known class?</h2>
-          <p>在已知集合内，选一个赢家</p>
-          <div className="ow-choice"><span>{sample.identity}</span><span className="ow-inline-arrow" aria-hidden="true" /><strong>{sample.winner}</strong></div>
-          <span className="ow-selection-warning">有赢家 ≠ 已知身份</span>
-        </div>
-        <div className={`ow-question ow-question-open${!closedFocus || step === 4 ? ' is-active' : ''}`}>
-          <span className="ow-question-kicker">ACCEPTANCE DECISION</span>
-          <h2>Known or Unknown?</h2>
-          <p>还需要一道接受 / 拒识判断</p>
-          <svg className="ow-decision" viewBox="0 0 520 100" role="img" aria-label="接受为已知型号，或拒识为未知；两种错误仍需权衡">
-            <path d="M260 5V33M104 58V33H416V58" fill="none" stroke="currentColor" strokeWidth="2.3" />
-            <path d="M99 51L104 59L109 51M411 51L416 59L421 51" fill="none" stroke="currentColor" strokeWidth="2.3" />
-            <text x="104" y="94" textAnchor="middle" className="ow-accept">接受 · 型号 k</text>
-            <text x="416" y="94" textAnchor="middle" className="ow-reject">拒识 · 未知</text>
-          </svg>
-          <span className="ow-decision-caveat">误接受 / 误拒绝仍需权衡</span>
-        </div>
+      <aside className="ow-panel" aria-live="polite" aria-atomic="true">
+        {step === 0 && <><h2>先建立已知空间</h2><p>已知集合给出两个候选型号。</p><div className="ow-candidates"><b>A</b><b>B</b></div></>}
+        {step === 1 && <><h2>未知进入同一空间</h2><p>U₁ 与已知 A 的点簇重叠，U₂ 出现在较远处。</p></>}
+        {step === 2 && <><h2>闭集必须选一个赢家</h2><p>模型把空间划给已知候选，每个位置都有一个已知类标签。</p></>}
+        {showAcceptance && <><h2>{showOutcomes ? '两类错误可以同时出现' : '有赢家之后，再判断是否接受'}</h2><p>落在赢家的示意接受域内就接受，落在域外就拒识。</p></>}
+        {!showOutcomes && <div className="ow-readout">
+          <h3>{sample.identity}</h3>
+          {step < 2 ? <p>{sample.detail}</p> : <>
+            <p className="ow-result">赢家 {sample.winner}{showAcceptance ? ` → ${decision.action}` : ''}</p>
+            <p>{showAcceptance ? decision.outcome : sample.unknown ? '若直接接受该标签，就会误接受。' : '赢家与该样本的真实标签一致。'}</p>
+          </>}
+        </div>}
+        {showOutcomes && <>
+          <ul className="ow-outcome-list" aria-label="三个示意样本的结果">
+            {sampleOrder.map(sampleId => {
+              const item = samples[sampleId];
+              const result = openDecision(item);
+              return <li key={sampleId} data-selected={sampleId === selected}>
+                <span>{item.identity}</span><strong>{result.outcome}</strong>
+              </li>;
+            })}
+          </ul>
+          <p className="ow-result">所选样本 · 赢家 {sample.winner} → {decision.action}</p>
+        </>}
       </aside>
 
-      <p className={`ow-focus${step === 4 ? ' ow-focus-question' : ''}`} key={`${step}-${replayKey}`} aria-live="polite">{focus[step]}</p>
-      <p className="ow-footnote">空间点与分界为原理示意，非实测输出；切换只解释决策任务，不证明拒识性能。</p>
+      <p className="ow-focus">{focus[step] ?? focus[0]}</p>
     </section>
   );
 }

@@ -1,57 +1,82 @@
 .chapter-beyond { background: var(--paper); color: var(--ink); }
-.chapter-beyond .by-heading { position: absolute; left: 80px; top: 141px; }
-.chapter-beyond .by-heading h1 { margin: 0; font-size: 62px; line-height: 1.24; font-weight: 600; letter-spacing: -1px; }
-.chapter-beyond .by-heading p { margin: 18px 0 0; font-size: 30px; line-height: 42px; color: var(--muted); }
-.chapter-beyond .by-focus { position: absolute; left: 565px; top: 237px; right: 80px; margin: 0; font-size: 27px; line-height: 42px; font-weight: 500; animation: by-focus-emphasis 220ms ease-out; }
-.chapter-beyond .by-map { position: absolute; left: 80px; top: 316px; width: 1760px; height: 580px; overflow: visible; }
-.chapter-beyond .by-map text { font-family: inherit; fill: var(--ink); }
-.chapter-beyond .by-map .by-eyebrow { font-size: 21px; fill: var(--muted); letter-spacing: 1px; }
-.chapter-beyond .by-feature-title { font-size: 33px; font-weight: 500; letter-spacing: -.7px; }
-.chapter-beyond .by-foundation-space text { font-size: 22px; font-weight: 500; }
-.chapter-beyond .by-discriminability { font-size: 31px; font-weight: 600; letter-spacing: -.5px; }
-.chapter-beyond .by-foundation-line { fill: none; stroke: #a4b3bf; stroke-width: 2; transition: stroke 180ms; }
-.chapter-beyond .by-foundation-node { fill: #718697; transition: fill 180ms; }
-.chapter-beyond .by-foundation-label { font-size: 23px; }
-.chapter-beyond .by-foundation.is-active .by-foundation-line { stroke: var(--blue); }
-.chapter-beyond .by-foundation.is-active .by-foundation-node { fill: var(--blue); }
-.chapter-beyond .by-foundation.is-active .by-feature-title { fill: #315fae; }
-.chapter-beyond .by-transition { color: #7a8d9b; }
-.chapter-beyond .by-transition-base { stroke: currentColor; stroke-width: 2; fill: none; }
-.chapter-beyond .by-transition-trace { stroke: var(--blue); stroke-width: 3; fill: none; stroke-dasharray: 116; stroke-dashoffset: 116; transition: stroke-dashoffset 240ms ease; }
-.chapter-beyond .by-transition.is-active .by-transition-trace { stroke-dashoffset: 0; animation: by-trace 240ms ease-out; }
-.chapter-beyond .by-representation { font-size: 43px; font-weight: 500; letter-spacing: -1.8px; }
-.chapter-beyond .by-shaping { font-size: 60px; font-weight: 600; letter-spacing: -1.8px; }
-.chapter-beyond .by-pivot-rule { fill: none; stroke: #adbdc9; stroke-width: 2; transition: stroke 180ms, stroke-width 180ms; }
-.chapter-beyond .by-transition.is-active .by-pivot-rule { stroke: var(--blue); stroke-width: 4; }
-.chapter-beyond .by-transition.is-active .by-shaping { fill: #315fae; }
-.chapter-beyond .by-pivot-question { font-size: 26px; }
-.chapter-beyond .by-axis { --by-axis-color: #53729a; color: var(--by-axis-color); }
-.chapter-beyond .by-axis-granularity { --by-axis-color: #227e80; }
-.chapter-beyond .by-axis-geometry { --by-axis-color: #9c713a; }
-.chapter-beyond .by-axis-line { fill: none; stroke: var(--by-axis-color); stroke-opacity: .55; stroke-width: 2; transition: stroke-opacity 180ms, stroke-width 180ms; }
-.chapter-beyond .by-axis.is-active .by-axis-line { stroke-opacity: 1; stroke-width: 3.7; }
-.chapter-beyond .by-axis.is-active .by-axis-line { animation: by-axis-emphasis 240ms ease-out; }
-.chapter-beyond .by-axis-title { font-size: 38px; font-weight: 600; letter-spacing: -.6px; transition: fill 180ms; }
-.chapter-beyond .by-axis.is-active .by-axis-title { fill: var(--by-axis-color); }
-.chapter-beyond .by-axis-question { font-size: 26px; font-weight: 500; letter-spacing: -.3px; }
-.chapter-beyond .by-axis-chinese { font-size: 26px; }
-.chapter-beyond .by-map .by-glyph-label { font-size: 20px; fill: #465d6e; }
-.chapter-beyond .by-map .by-novel { fill: #ad4538; }
-.chapter-beyond .by-glyph-arrow { fill: none; stroke: currentColor; stroke-width: 1.8; }
-.chapter-beyond .by-content-drawing, .chapter-beyond .by-hierarchy-drawing, .chapter-beyond .by-geometry-drawing { opacity: .87; transition: opacity 180ms; }
-.chapter-beyond .by-axis.is-active .by-content-drawing, .chapter-beyond .by-axis.is-active .by-hierarchy-drawing, .chapter-beyond .by-axis.is-active .by-geometry-drawing { opacity: 1; }
-.chapter-beyond .by-return-line { fill: none; stroke: #93a4b1; stroke-width: 1.6; }
-.chapter-beyond .by-convergence { color: #7a8d9b; }
-.chapter-beyond .by-convergence-line { fill: none; stroke: currentColor; stroke-width: 1.8; transition: stroke 180ms, stroke-width 180ms; }
-.chapter-beyond .by-convergence text { font-size: 31px; font-weight: 500; letter-spacing: -.8px; }
-.chapter-beyond .by-convergence.is-active { color: var(--ink); }
-.chapter-beyond .by-convergence.is-active .by-convergence-line { stroke-width: 2.7; }
-.chapter-beyond .by-convergence.is-active text { font-weight: 600; }
-.chapter-beyond .by-footnote { position: absolute; left: 80px; top: 918px; margin: 0; font-size: 20px; line-height: 26px; color: var(--muted); }
-@keyframes by-focus-emphasis { from { transform: translateY(3px); } to { transform: translateY(0); } }
-@keyframes by-trace { from { stroke-dashoffset: 116; } to { stroke-dashoffset: 0; } }
-@keyframes by-axis-emphasis { from { stroke-opacity: .55; } to { stroke-opacity: 1; } }
+.chapter-beyond .by-heading { position: absolute; left: 80px; right: 80px; top: 137px; }
+.chapter-beyond .by-heading h1 { margin: 0; font-size: 62px; line-height: 1.24; font-weight: 600; }
+.chapter-beyond .by-heading p { margin: 14px 0 0; font-size: 30px; line-height: 1.45; color: #506777; }
+.chapter-beyond .by-research { position: absolute; left: 80px; right: 80px; top: 326px; display: grid; grid-template-columns: 318px minmax(0, 1fr); gap: 58px; }
+.chapter-beyond .by-index { border-top: 1px solid #b8c8d3; }
+.chapter-beyond .by-index h2 { margin: 17px 0 20px; color: #506777; font-size: 24px; font-weight: 550; }
+.chapter-beyond .by-index ul, .chapter-beyond .by-anchors { list-style: none; padding: 0; margin: 0; }
+.chapter-beyond .by-index li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 0 15px; border-top: 1px solid #d4dfe7; }
+.chapter-beyond .by-index li strong { font-size: 26px; font-weight: 650; }
+.chapter-beyond .by-index li span { font-size: 23px; color: #506777; }
+.chapter-beyond .by-index .by-index-current { border-color: #526f86; color: #264b66; animation: hprl-by-index-in 270ms ease-out backwards; }
+.chapter-beyond .by-studies { display: flex; gap: 42px; }
+.chapter-beyond .by-study { flex: 1; min-width: 0; padding-top: 19px; border-top: 3px solid #315f7b; }
+.chapter-beyond .by-study[data-method='arpl'] { border-color: #9e6b33; }
+.chapter-beyond .by-study[data-method='rf'] { border-color: #22797b; }
+.chapter-beyond .by-study header { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 20px; row-gap: 6px; }
+.chapter-beyond .by-study h2 { margin: 0; font-size: 43px; font-weight: 650; line-height: 1.15; }
+.chapter-beyond .by-study header p { margin: 0; color: #506777; font-size: 22px; }
+.chapter-beyond .by-figure { display: block; width: 100%; height: 232px; margin: 27px 0 14px; overflow: visible; }
+.chapter-beyond .by-study:only-child .by-figure { width: 850px; height: 294px; margin-top: 24px; margin-bottom: 16px; }
+.chapter-beyond .by-figure text { font-family: inherit; font-size: 23px; fill: var(--ink); font-weight: 550; }
+.chapter-beyond .by-figure .by-svg-note { font-size: 21px; font-weight: 450; fill: #40586a; }
+.chapter-beyond .by-guide { fill: none; stroke: #7c92a3; stroke-width: 1.7; }
+.chapter-beyond .by-trace { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: hprl-by-draw 430ms ease-out backwards; }
+.chapter-beyond .by-figure { color: #315f7b; }
+.chapter-beyond .by-point, .chapter-beyond .by-logit-peak { fill: #315fae; }
+.chapter-beyond .by-logit { fill: #8ca9ce; transform-box: fill-box; transform-origin: center bottom; animation: hprl-by-bar 370ms ease-out backwards; }
+.chapter-beyond .by-logit-peak { fill: #315fae; }
+.chapter-beyond .by-study[data-method='mls'] .by-trace { animation-delay: 150ms; }
+.chapter-beyond .by-tail { fill: #f4e0c5; stroke: #a56e34; stroke-width: 1.5; transform-box: fill-box; transform-origin: left center; animation: hprl-by-tail 350ms ease-out backwards; }
+.chapter-beyond .by-tail-point { fill: #9c642c; }
+.chapter-beyond .by-study[data-method='openmax'] .by-trace { animation-delay: 135ms; }
+.chapter-beyond .by-reciprocal-space { fill: #f3e7d7; stroke: #b9956d; stroke-width: 1.5; }
+.chapter-beyond .by-class-island { fill: #e8eff8; stroke: #91afd3; stroke-width: 1.5; }
+.chapter-beyond .by-reciprocal-point { fill: #935b28; animation: hprl-by-point-in 430ms ease-out backwards; }
+.chapter-beyond .by-rf-mark { fill: #dbeceb; stroke: #267b80; stroke-width: 2; }
+.chapter-beyond .by-rf-mark path { fill: none; stroke-linecap: round; }
+.chapter-beyond .by-token { fill: #dae7f7; stroke: #5381b3; stroke-width: 1.5; }
+.chapter-beyond .by-token-strong { fill: #a8c5e7; }
+.chapter-beyond .by-latent-enter { animation: hprl-by-index-in 260ms ease-out 225ms backwards; }
+.chapter-beyond .by-image-context { fill: #d7e7eb; stroke: #7395a3; stroke-width: 1.5; }
+.chapter-beyond .by-image-contour { fill: #9cbab2; }
+.chapter-beyond .by-image-sun { fill: #ceaa71; }
+.chapter-beyond .by-image-mask { fill: var(--paper); stroke: #6b8291; stroke-width: 1.7; stroke-dasharray: 5 4; }
+.chapter-beyond .by-claim { max-width: 840px; margin: 0; padding-top: 17px; border-top: 1px solid #bdcbd6; font-size: 27px; line-height: 1.47; }
+.chapter-beyond .by-studies:has(.by-study + .by-study) .by-claim { font-size: 25px; }
+.chapter-beyond .by-map { position: absolute; left: 80px; top: 326px; width: 1760px; height: 532px; }
+.chapter-beyond .by-map-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chapter-beyond .by-content-link { color: #315fae; }
+.chapter-beyond .by-granularity-link { color: #146f73; }
+.chapter-beyond .by-geometry-link { color: #936128; }
+.chapter-beyond .by-merge { color: #526b7d; }
+.chapter-beyond .by-merge .by-trace { animation-duration: 330ms; animation-delay: 235ms; }
+.chapter-beyond .by-anchors { position: absolute; left: 0; top: 20px; width: 421px; }
+.chapter-beyond .by-anchors li { display: flex; gap: 16px; align-items: center; justify-content: space-between; height: 77px; border-top: 1px solid #c5d3dd; padding-right: 12px; animation: hprl-by-index-in 310ms ease-out backwards; }
+.chapter-beyond .by-anchors strong { font-size: 27px; font-weight: 650; }
+.chapter-beyond .by-anchors span { font-size: 24px; color: #40586a; }
+.chapter-beyond .by-anchors li[data-method='hierarchy'] { border-top-color: #80aeb0; }
+.chapter-beyond .by-questions { position: absolute; left: 600px; top: 43px; width: 572px; display: grid; grid-auto-rows: 153px; }
+.chapter-beyond .by-questions article { --by-topic-color: #315fae; padding: 12px 16px 0 24px; border-top: 2px solid var(--by-topic-color); }
+.chapter-beyond .by-questions article[data-question='granularity'] { --by-topic-color: #146f73; }
+.chapter-beyond .by-questions article[data-question='geometry'] { --by-topic-color: #936128; }
+.chapter-beyond .by-questions p { margin: 0; color: var(--by-topic-color); font-size: 24px; font-weight: 650; }
+.chapter-beyond .by-questions h2 { margin: 4px 0 7px; font-size: 33px; font-weight: 650; line-height: 1.25; }
+.chapter-beyond .by-questions span { font-size: 25px; line-height: 1.35; }
+.chapter-beyond .by-synthesis { position: absolute; left: 1344px; top: 137px; width: 416px; padding: 20px 0 0; border-top: 3px solid #2d4d65; }
+.chapter-beyond .by-synthesis h2 { margin: 0; font-size: 43px; font-weight: 650; line-height: 1.28; }
+.chapter-beyond .by-synthesis p { margin: 16px 0 15px; font-size: 27px; line-height: 1.25; color: #334f66; }
+.chapter-beyond .by-synthesis span { color: #506777; font-size: 23px; }
+.chapter-beyond .by-footnote { position: absolute; left: 80px; right: 80px; top: 917px; margin: 0; font-size: 23px; color: #506777; line-height: 1.35; }
+
+@keyframes hprl-by-draw { from { stroke-dashoffset: 1; } }
+@keyframes hprl-by-bar { from { transform: scaleY(.01); } }
+@keyframes hprl-by-tail { from { transform: scaleX(.01); } }
+@keyframes hprl-by-index-in { from { transform: translateX(-24px); opacity: 0; } }
+@keyframes hprl-by-point-in { from { transform: translate(63px, -24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .chapter-beyond .by-focus { animation: none; }
-  .chapter-beyond .by-map * { transition: none; animation: none; }
+  .chapter-beyond .by-index .by-index-current, .chapter-beyond .by-trace,
+  .chapter-beyond .by-logit, .chapter-beyond .by-tail, .chapter-beyond .by-reciprocal-point,
+  .chapter-beyond .by-latent-enter, .chapter-beyond .by-anchors li { animation: none; }
 }

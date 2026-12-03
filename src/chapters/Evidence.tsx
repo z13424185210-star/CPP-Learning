@@ -1,66 +1,71 @@
 import type { ChapterProps } from '../types';
 import './Evidence.css';
 
-const questions = [
-  { name: 'Content', color: 'blue', change: ['判别 / 重建 / 潜在 / 条件预测', '上下文与条件使用诊断'], output: '额外信息是否有用？' },
-  { name: 'Granularity', color: 'teal', change: ['层级监督 × 同品牌困难条件', '两类未见型号分别统计'], output: '细粒度拒识有何变化？' },
-  { name: 'Geometry', color: 'gold', change: ['符号 / 全类 / 联合映射 / 几何头', '每次控制单一因素并报告成本'], output: '哪些组织方式有贡献？' },
+const protocol = [
+  { title: '训练', detail: '只用已知型号。同一录制的切窗随录制会话分组。' },
+  { title: '独立校准', detail: '用单独留出的已知录制，按赢家类别拟合各类阈值。' },
+  { title: '锁定协议', detail: '预定已知接受目标、小样本规则和指标，再锁定阈值。' },
+  { title: '盲测', detail: '用独立已知录制及整类留出的未见型号评估。' },
 ] as const;
-const focus = [
-  '研究设计 · 三条收益假设均待检验',
-  '先冻结数据与独立校准协议，再进入测试。',
-  '共同输入与测试样本，受控预算，同时报告计算成本。',
-  '用受控对照回答 Content → Granularity → Geometry。',
-  '来源可追溯，且保留重叠、误接、误拒与负结果。',
-];
+
+const questions = [
+  {
+    id: 'content', name: 'Content', hypothesis: '预测提供互补信息',
+    compare: '对照判别、重建、无类别条件潜在预测与类别条件预测。另做上下文遮换与条件置换。',
+    against: '已知分类能力相近时，拒识收益达不到预设目标，或干预后仍无可重复的变化。',
+  },
+  {
+    id: 'granularity', name: 'Granularity', hypothesis: '层级有助识别新型号',
+    compare: '分别去掉层级监督和同品牌困难负条件。对同品牌、跨品牌未见型号分层报告。',
+    against: '同品牌未见组缺少稳定收益，或去掉相应训练机制后收益仍然保留。',
+  },
+  {
+    id: 'geometry', name: 'Geometry', hypothesis: '联合表征与几何有贡献',
+    compare: '固定几何头对照细特征与全类残差联合表征，再固定表征对照几何头。',
+    against: '受控对照的收益达不到预设目标，或降低误接的同时，已知误拒超过预设容许范围。',
+  },
+] as const;
+
+const metrics = [
+  { name: '已知识别', detail: '型号准确率与误拒率' },
+  { name: '未知拒识', detail: '误接率、AUROC、OSCR 与得分分布' },
+  { name: '计算成本', detail: '推理耗时与计算量' },
+] as const;
 
 export default function Evidence({ step, replayKey }: ChapterProps) {
   return <section className="chapter chapter-evidence" data-step={step} data-replay={replayKey} aria-label="这些设计，是否真的帮助拒识？">
-    <div className="evidence-heading">
-      <p>EXPERIMENTAL QUESTIONS / FROM HYPOTHESES TO EVIDENCE</p>
+    <header className="evidence-heading">
       <h1>这些设计，是否真的帮助拒识？</h1>
-      <div className="evidence-status"><span className="evidence-empty-mark" aria-hidden="true" />最终模型真实结果待填<span aria-live="polite">{focus[step] ?? focus[0]}</span></div>
-    </div>
+      <p className="evidence-status">最终模型真实结果待填</p>
+    </header>
 
-    <div className="evidence-protocol" aria-label="拟议的训练、独立校准、锁定、测试路线">
-      <svg viewBox="0 0 1760 100" role="img" aria-label="拟议协议：训练到独立校准，再锁定定义与阈值，最后测试。录制级隔离、校准目标及划分均待确认。">
-        <path d="M15 37H1725" stroke="#ccd6df" fill="none" strokeWidth="2" />
-        {[{ x: 15, title: '训练', en: 'Train', note: '录制级隔离待确认' }, { x: 545, title: '独立校准', en: 'Calibrate', note: '校准目标待确认' }, { x: 1120, title: '锁定', en: 'Lock', note: '定义、阈值与版本' }, { x: 1570, title: '测试', en: 'Test', note: '锁定后评估' }].map((node, i) => <g key={node.en}>
-          <circle cx={node.x + 10} cy="37" r="9" fill={i === 2 ? '#b47b36' : '#152735'} stroke="#f7f9fb" strokeWidth="4" />
-          <text x={node.x + 30} y="44" className="evidence-route-title">{node.title}<tspan dx="14" className="evidence-route-en">{node.en}</tspan></text>
-          <text x={node.x + 10} y="91" className="evidence-route-note">{node.note}</text>
-          {i < 3 && <path d={`M${node.x + (i === 0 ? 470 : i === 1 ? 510 : 385)} 31l10 6-10 6`} fill="none" stroke="#607282" strokeWidth="2" />}
-        </g>)}
-      </svg>
-    </div>
-    <div className="evidence-groups">
-      <p><span>Near / Far unknown</span>同品牌未见型号 / 跨品牌未见型号（划分待冻结）</p>
-      <p>语义分组，不代表实测 RF 距离或拒识难度</p>
-    </div>
-
-    <div className="evidence-experiments">
-      <div className="evidence-section-title"><h2>三问，三组受控验证</h2><span>输入与协议固定 → 单一因素对照</span></div>
-      {questions.map((q, i) => <div key={q.name} className={`evidence-pair evidence-pair-${q.color}`} data-question={i}>
-        <div className="evidence-question"><span>{String(i + 1).padStart(2, '0')}</span><h3>{q.name}</h3></div>
-        <div className="evidence-change">{q.change.map(line => <p key={line}>{line}</p>)}</div>
-        <div className="evidence-output"><span>→</span><p>{q.output}<strong>待真实实验</strong></p></div>
-      </div>)}
-    </div>
-
-    <div className="evidence-results">
-      <div className="evidence-section-title"><h2>主结果</h2><span>拟议指标 · 定义 / 版本待确认</span></div>
-      <table aria-label="最终模型主结果空表，所有数值待真实实验">
-        <thead><tr><th scope="col">待评估对象</th><th scope="col">已知<br />Acc.</th><th scope="col">AUROC</th><th scope="col">OSCR</th><th scope="col">未知<br />误接受</th></tr></thead>
-        <tbody>{['强判别基线', '最终 HPRL'].map(name => <tr key={name}><th scope="row">{name}<small>{name === '强判别基线' ? '版本待确认' : '按唯一权威架构'}</small></th>{['acc', 'auroc', 'oscr', 'unknown'].map(metric => <td key={metric}>待真实<br />实验</td>)}</tr>)}</tbody>
-      </table>
-      <p className="evidence-metric-note">正负类、得分方向、统计单位与多次运行方案待冻结</p>
-    </div>
-
-    <div className="evidence-provenance">
-      <p className="evidence-failures">真实分析空位<span>重叠 / 误接 / 误拒 / 负结果</span><b>待真实实验</b></p>
-      <div className="evidence-source-chain" aria-label="结果需要的来源链">
-        {['最终模型版本', '数据划分', 'S / 损失与校准定义', '原始分数', '评价指标'].map((item, i) => <span key={item}>{i > 0 && <i>→</i>}{item}</span>)}
+    {step === 0 ? <div className="evidence-measures">
+      <h2>拟报告的证据</h2>
+      <dl>{metrics.map(metric => <div key={metric.name}><dt>{metric.name}</dt><dd>{metric.detail}</dd></div>)}</dl>
+    </div> : <>
+      <div className="evidence-protocol" aria-label="拟议的训练、校准和测试协议">
+        <ol key={replayKey}>
+          {protocol.map(node => <li key={node.title}><h2>{node.title}</h2><p>{node.detail}</p></li>)}
+        </ol>
+        <p className="evidence-controls">各方法共用输入、测试样本和校准目标。训练、校准与测试的录制会话互斥。</p>
       </div>
-    </div>
+      {step >= 2 && <table className="evidence-tests" aria-label="三条研究假设的受控对照与反证条件">
+        <colgroup><col className="evidence-topic-column" /><col className="evidence-compare-column" /><col /></colgroup>
+        <thead><tr><th scope="col">研究假设</th><th scope="col">怎么做对照</th><th scope="col">什么结果会削弱假设</th></tr></thead>
+        <tbody>{questions.slice(0, step - 1).map((question, index) => <tr key={question.id} data-question={question.id} data-entering={index === step - 2}>
+          <th scope="row"><strong>{question.name}</strong><span>{question.hypothesis}</span></th>
+          <td>{question.compare}</td>
+          <td>{question.against}</td>
+        </tr>)}</tbody>
+      </table>}
+      {step === 1 && <p className="evidence-split">对未知测试样本按品牌归属分层，分别统计同品牌和跨品牌未见型号。具体划分与校准目标待冻结。</p>}
+    </>}
+
+    <footer className="evidence-foot">
+      {step === 4 ? <>
+        <p>发布证据需关联模型版本、数据划分、锁定协议、原始得分与指标。</p>
+        <p>同时报告已知误拒、未知误接、计算成本及负结果。</p>
+      </> : step >= 2 ? <p>训练预算对齐，预先定义有意义的收益与不确定性估计，据此判断对照结果。</p> : null}
+    </footer>
   </section>;
 }
