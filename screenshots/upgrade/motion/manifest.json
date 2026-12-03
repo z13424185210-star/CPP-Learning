@@ -1,12 +1,13 @@
 {
-  "version": 1,
+  "version": 2,
   "scope": "upgrade",
   "browser": "158.0.8127.90",
   "build": {
-    "sha256": "aac57590240d7b70e00878edafb20d5af4e102fa8f41ef6960446cf7f9af4588",
+    "sha256": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
     "fileCount": 73
   },
-  "input": "Real keyboard input with normal motion, timestamps relative to input",
+  "input": "Real keyboard input with normal motion, keyframe timestamps relative to input",
+  "recordingMethod": "Chromium Page.startScreencast: each emitted compositor frame, with actual recording timestamps",
   "clips": [
     {
       "chapter": 1,
@@ -28,47 +29,52 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1366-rf-observation-early.jpg",
           "label": "early",
-          "elapsedMs": 74,
+          "elapsedMs": 72,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 6
+          "animations": 6,
+          "scanState": "settled"
         },
         {
           "filename": "1366-rf-observation-middle.jpg",
           "label": "middle",
-          "elapsedMs": 222,
+          "elapsedMs": 213,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 3
+          "animations": 3,
+          "scanState": "settled"
         },
         {
           "filename": "1366-rf-observation-late.jpg",
           "label": "late",
-          "elapsedMs": 364,
+          "elapsedMs": 369,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1366-rf-observation-end.jpg",
           "label": "end",
-          "elapsedMs": 466,
+          "elapsedMs": 477,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         }
       ]
     },
@@ -92,47 +98,52 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1366-stft-window-early.jpg",
           "label": "early",
-          "elapsedMs": 66,
+          "elapsedMs": 118,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 4
+          "animations": 4,
+          "scanState": "scanning"
         },
         {
           "filename": "1366-stft-window-middle.jpg",
           "label": "middle",
-          "elapsedMs": 234,
+          "elapsedMs": 350,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 2
+          "animations": 0,
+          "scanState": "scanning"
         },
         {
           "filename": "1366-stft-window-late.jpg",
           "label": "late",
-          "elapsedMs": 366,
+          "elapsedMs": 583,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "scanning"
         },
         {
           "filename": "1366-stft-window-end.jpg",
           "label": "end",
-          "elapsedMs": 541,
+          "elapsedMs": 765,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         }
       ]
     },
@@ -156,7 +167,8 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1366-latent-representation-early.jpg",
@@ -166,37 +178,41 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 27
+          "animations": 27,
+          "scanState": "settled"
         },
         {
           "filename": "1366-latent-representation-middle.jpg",
           "label": "middle",
-          "elapsedMs": 211,
+          "elapsedMs": 225,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 25
+          "animations": 24,
+          "scanState": "settled"
         },
         {
           "filename": "1366-latent-representation-late.jpg",
           "label": "late",
-          "elapsedMs": 370,
+          "elapsedMs": 366,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 14
+          "animations": 13,
+          "scanState": "settled"
         },
         {
           "filename": "1366-latent-representation-end.jpg",
           "label": "end",
-          "elapsedMs": 569,
+          "elapsedMs": 532,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         }
       ]
     },
@@ -220,32 +236,33 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1366-opening-to-open-world-early.jpg",
           "label": "early",
-          "elapsedMs": 67,
+          "elapsedMs": 75,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 12
+          "animations": 10
         },
         {
           "filename": "1366-opening-to-open-world-middle.jpg",
           "label": "middle",
-          "elapsedMs": 225,
+          "elapsedMs": 215,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 12
+          "animations": 10
         },
         {
           "filename": "1366-opening-to-open-world-late.jpg",
           "label": "late",
-          "elapsedMs": 367,
+          "elapsedMs": 371,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -255,7 +272,7 @@
         {
           "filename": "1366-opening-to-open-world-end.jpg",
           "label": "end",
-          "elapsedMs": 629,
+          "elapsedMs": 579,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -289,7 +306,7 @@
         {
           "filename": "1366-forced-closed-choice-early.jpg",
           "label": "early",
-          "elapsedMs": 76,
+          "elapsedMs": 77,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -299,7 +316,7 @@
         {
           "filename": "1366-forced-closed-choice-middle.jpg",
           "label": "middle",
-          "elapsedMs": 393,
+          "elapsedMs": 216,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -309,17 +326,17 @@
         {
           "filename": "1366-forced-closed-choice-late.jpg",
           "label": "late",
-          "elapsedMs": 496,
+          "elapsedMs": 370,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 2
+          "animations": 4
         },
         {
           "filename": "1366-forced-closed-choice-end.jpg",
           "label": "end",
-          "elapsedMs": 682,
+          "elapsedMs": 608,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -363,7 +380,7 @@
         {
           "filename": "1366-acceptance-and-rejection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 225,
+          "elapsedMs": 223,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -373,7 +390,7 @@
         {
           "filename": "1366-acceptance-and-rejection-late.jpg",
           "label": "late",
-          "elapsedMs": 366,
+          "elapsedMs": 363,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -383,7 +400,7 @@
         {
           "filename": "1366-acceptance-and-rejection-end.jpg",
           "label": "end",
-          "elapsedMs": 757,
+          "elapsedMs": 486,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -417,7 +434,7 @@
         {
           "filename": "1366-representation-axes-early.jpg",
           "label": "early",
-          "elapsedMs": 79,
+          "elapsedMs": 72,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -427,7 +444,7 @@
         {
           "filename": "1366-representation-axes-middle.jpg",
           "label": "middle",
-          "elapsedMs": 223,
+          "elapsedMs": 225,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -437,7 +454,7 @@
         {
           "filename": "1366-representation-axes-late.jpg",
           "label": "late",
-          "elapsedMs": 362,
+          "elapsedMs": 365,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -447,7 +464,7 @@
         {
           "filename": "1366-representation-axes-end.jpg",
           "label": "end",
-          "elapsedMs": 510,
+          "elapsedMs": 554,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -481,7 +498,7 @@
         {
           "filename": "1366-prediction-target-early.jpg",
           "label": "early",
-          "elapsedMs": 372,
+          "elapsedMs": 72,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -491,7 +508,7 @@
         {
           "filename": "1366-prediction-target-middle.jpg",
           "label": "middle",
-          "elapsedMs": 539,
+          "elapsedMs": 213,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -501,17 +518,17 @@
         {
           "filename": "1366-prediction-target-late.jpg",
           "label": "late",
-          "elapsedMs": 710,
+          "elapsedMs": 370,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
           ],
-          "animations": 5
+          "animations": 8
         },
         {
           "filename": "1366-prediction-target-end.jpg",
           "label": "end",
-          "elapsedMs": 976,
+          "elapsedMs": 644,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -545,7 +562,7 @@
         {
           "filename": "1366-signed-difference-early.jpg",
           "label": "early",
-          "elapsedMs": 99,
+          "elapsedMs": 70,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -555,12 +572,12 @@
         {
           "filename": "1366-signed-difference-middle.jpg",
           "label": "middle",
-          "elapsedMs": 215,
+          "elapsedMs": 223,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
           ],
-          "animations": 50
+          "animations": 49
         },
         {
           "filename": "1366-signed-difference-late.jpg",
@@ -575,7 +592,7 @@
         {
           "filename": "1366-signed-difference-end.jpg",
           "label": "end",
-          "elapsedMs": 883,
+          "elapsedMs": 648,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -609,7 +626,7 @@
         {
           "filename": "1366-semantic-zoom-early.jpg",
           "label": "early",
-          "elapsedMs": 70,
+          "elapsedMs": 66,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -619,7 +636,7 @@
         {
           "filename": "1366-semantic-zoom-middle.jpg",
           "label": "middle",
-          "elapsedMs": 234,
+          "elapsedMs": 222,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -629,7 +646,7 @@
         {
           "filename": "1366-semantic-zoom-late.jpg",
           "label": "late",
-          "elapsedMs": 382,
+          "elapsedMs": 362,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -639,7 +656,7 @@
         {
           "filename": "1366-semantic-zoom-end.jpg",
           "label": "end",
-          "elapsedMs": 674,
+          "elapsedMs": 616,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -673,7 +690,7 @@
         {
           "filename": "1366-same-brand-negative-early.jpg",
           "label": "early",
-          "elapsedMs": 98,
+          "elapsedMs": 79,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -683,7 +700,7 @@
         {
           "filename": "1366-same-brand-negative-middle.jpg",
           "label": "middle",
-          "elapsedMs": 262,
+          "elapsedMs": 218,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -693,17 +710,17 @@
         {
           "filename": "1366-same-brand-negative-late.jpg",
           "label": "late",
-          "elapsedMs": 366,
+          "elapsedMs": 372,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
           ],
-          "animations": 5
+          "animations": 4
         },
         {
           "filename": "1366-same-brand-negative-end.jpg",
           "label": "end",
-          "elapsedMs": 686,
+          "elapsedMs": 619,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -732,47 +749,52 @@
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "false"
         },
         {
           "filename": "1366-reciprocal-geometry-early.jpg",
           "label": "early",
-          "elapsedMs": 78,
+          "elapsedMs": 73,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 3
+          "animations": 3,
+          "chapterMotion": "true"
         },
         {
           "filename": "1366-reciprocal-geometry-middle.jpg",
           "label": "middle",
-          "elapsedMs": 219,
+          "elapsedMs": 216,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 2
+          "animations": 2,
+          "chapterMotion": "true"
         },
         {
           "filename": "1366-reciprocal-geometry-late.jpg",
           "label": "late",
-          "elapsedMs": 371,
+          "elapsedMs": 372,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 2
+          "animations": 2,
+          "chapterMotion": "true"
         },
         {
           "filename": "1366-reciprocal-geometry-end.jpg",
           "label": "end",
-          "elapsedMs": 517,
+          "elapsedMs": 489,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "true"
         }
       ]
     },
@@ -796,47 +818,52 @@
           "viewBoxes": [
             "0 0 1760 394"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "false"
         },
         {
           "filename": "1366-residual-transform-early.jpg",
           "label": "early",
-          "elapsedMs": 100,
+          "elapsedMs": 75,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 17
+          "animations": 17,
+          "chapterMotion": "true"
         },
         {
           "filename": "1366-residual-transform-middle.jpg",
           "label": "middle",
-          "elapsedMs": 380,
+          "elapsedMs": 213,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 12
+          "animations": 16,
+          "chapterMotion": "true"
         },
         {
           "filename": "1366-residual-transform-late.jpg",
           "label": "late",
-          "elapsedMs": 451,
+          "elapsedMs": 368,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 12
+          "animations": 12,
+          "chapterMotion": "true"
         },
         {
           "filename": "1366-residual-transform-end.jpg",
           "label": "end",
-          "elapsedMs": 775,
+          "elapsedMs": 709,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "true"
         }
       ]
     },
@@ -861,51 +888,56 @@
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1366-overview-to-hierarchy-early.jpg",
           "label": "early",
-          "elapsedMs": 202,
+          "elapsedMs": 140,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "9.61078658469512 2.1405212910270848 1634.6670351145067 594.4243764052752"
+            "7.298898285523819 1.692404916626117 1670.0490374984538 607.2905590903468"
           ],
-          "animations": 4
+          "animations": 4,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-overview-to-hierarchy-middle.jpg",
           "label": "middle",
-          "elapsedMs": 774,
+          "elapsedMs": 482,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "-26 -19.818181818181813 1000 363.6363636363636"
+            "-3.784403710925176 -9.565713852476847 1125.909045340811 409.42147103302216"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-overview-to-hierarchy-late.jpg",
           "label": "late",
-          "elapsedMs": 946,
+          "elapsedMs": 810,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
             "-26 -19.818181818181813 1000 363.6363636363636"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-overview-to-hierarchy-end.jpg",
           "label": "end",
-          "elapsedMs": 1197,
+          "elapsedMs": 1106,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
             "-26 -19.818181818181813 1000 363.6363636363636"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -930,51 +962,56 @@
             "0 0 1760 640",
             "-26 -19.818181818181813 1000 363.6363636363636"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1366-target-and-context-paths-early.jpg",
           "label": "early",
-          "elapsedMs": 314,
+          "elapsedMs": 139,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-38.915965045570545 14.23667462756137 1027.6497010126143 373.6908003682234"
+            "-32.614226307161175 -2.237503507010018 1014.1659552439664 368.7876200887151"
           ],
-          "animations": 3
+          "animations": 3,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-target-and-context-paths-middle.jpg",
           "label": "middle",
-          "elapsedMs": 764,
+          "elapsedMs": 660,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-118.63411996350425 202.3014549011712 1197.2676108599164 435.3700403126969"
+            "-118.41375906018624 201.82763377415947 1196.8009040809545 435.2003287567108"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-target-and-context-paths-late.jpg",
           "label": "late",
-          "elapsedMs": 1088,
+          "elapsedMs": 1094,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
             "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-target-and-context-paths-end.jpg",
           "label": "end",
-          "elapsedMs": 1437,
+          "elapsedMs": 1395,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
             "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -999,51 +1036,56 @@
             "0 0 1760 640",
             "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1366-all-class-shared-projection-early.jpg",
           "label": "early",
-          "elapsedMs": 232,
+          "elapsedMs": 169,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "-32.76183516444428 184.7506370459322 1228.744743028039 446.81627019201414"
+            "-56.08038843573013 189.54236981976652 1220.1049391744873 443.67452333617723"
           ],
-          "animations": 4
+          "animations": 4,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-all-class-shared-projection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 1133,
+          "elapsedMs": 1135,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-all-class-shared-projection-late.jpg",
           "label": "late",
-          "elapsedMs": 2002,
+          "elapsedMs": 2017,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-all-class-shared-projection-end.jpg",
           "label": "end",
-          "elapsedMs": 2611,
+          "elapsedMs": 2559,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -1068,51 +1110,56 @@
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1366-matching-and-rejection-early.jpg",
           "label": "early",
-          "elapsedMs": 167,
+          "elapsedMs": 161,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "416.69173095027793 90.37655881002928 1406.4907342572667 511.45117609355157"
+            "428.2582584816131 91.14104649415296 1403.4279830775843 510.3374483918488"
           ],
-          "animations": 3
+          "animations": 3,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-matching-and-rejection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 840,
+          "elapsedMs": 831,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-matching-and-rejection-late.jpg",
           "label": "late",
-          "elapsedMs": 1441,
+          "elapsedMs": 1435,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1366-matching-and-rejection-end.jpg",
           "label": "end",
-          "elapsedMs": 2010,
+          "elapsedMs": 1949,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -1137,28 +1184,29 @@
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1366-architecture-to-evidence-early.jpg",
           "label": "early",
-          "elapsedMs": 65,
+          "elapsedMs": 70,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
-          "animations": 10
+          "animations": 8
         },
         {
           "filename": "1366-architecture-to-evidence-middle.jpg",
           "label": "middle",
-          "elapsedMs": 221,
+          "elapsedMs": 211,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
-          "animations": 10
+          "animations": 8
         },
         {
           "filename": "1366-architecture-to-evidence-late.jpg",
           "label": "late",
-          "elapsedMs": 376,
+          "elapsedMs": 365,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -1166,7 +1214,7 @@
         {
           "filename": "1366-architecture-to-evidence-end.jpg",
           "label": "end",
-          "elapsedMs": 506,
+          "elapsedMs": 456,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -1194,51 +1242,56 @@
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1366-replay-full-architecture-early.jpg",
           "label": "early",
-          "elapsedMs": 273,
+          "elapsedMs": 71,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 1,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1366-replay-full-architecture-middle.jpg",
           "label": "middle",
-          "elapsedMs": 341,
+          "elapsedMs": 226,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1366-replay-full-architecture-late.jpg",
           "label": "late",
-          "elapsedMs": 420,
+          "elapsedMs": 372,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1366-replay-full-architecture-end.jpg",
           "label": "end",
-          "elapsedMs": 600,
+          "elapsedMs": 516,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -1268,7 +1321,7 @@
         {
           "filename": "1366-closing-thesis-early.jpg",
           "label": "early",
-          "elapsedMs": 75,
+          "elapsedMs": 72,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
@@ -1285,12 +1338,12 @@
             "0 0 1728 550",
             "0 0 1728 176"
           ],
-          "animations": 4
+          "animations": 3
         },
         {
           "filename": "1366-closing-thesis-late.jpg",
           "label": "late",
-          "elapsedMs": 371,
+          "elapsedMs": 369,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
@@ -1301,7 +1354,7 @@
         {
           "filename": "1366-closing-thesis-end.jpg",
           "label": "end",
-          "elapsedMs": 507,
+          "elapsedMs": 478,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
@@ -1331,47 +1384,52 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1920-rf-observation-early.jpg",
           "label": "early",
-          "elapsedMs": 397,
+          "elapsedMs": 71,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 6,
+          "scanState": "settled"
         },
         {
           "filename": "1920-rf-observation-middle.jpg",
           "label": "middle",
-          "elapsedMs": 615,
+          "elapsedMs": 212,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 3,
+          "scanState": "settled"
         },
         {
           "filename": "1920-rf-observation-late.jpg",
           "label": "late",
-          "elapsedMs": 719,
+          "elapsedMs": 368,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1920-rf-observation-end.jpg",
           "label": "end",
-          "elapsedMs": 853,
+          "elapsedMs": 458,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         }
       ]
     },
@@ -1395,47 +1453,52 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1920-stft-window-early.jpg",
           "label": "early",
-          "elapsedMs": 71,
+          "elapsedMs": 116,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 4
+          "animations": 4,
+          "scanState": "scanning"
         },
         {
           "filename": "1920-stft-window-middle.jpg",
           "label": "middle",
-          "elapsedMs": 213,
+          "elapsedMs": 347,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 2
+          "animations": 2,
+          "scanState": "scanning"
         },
         {
           "filename": "1920-stft-window-late.jpg",
           "label": "late",
-          "elapsedMs": 369,
+          "elapsedMs": 578,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 2
+          "animations": 0,
+          "scanState": "scanning"
         },
         {
           "filename": "1920-stft-window-end.jpg",
           "label": "end",
-          "elapsedMs": 543,
+          "elapsedMs": 832,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         }
       ]
     },
@@ -1459,47 +1522,52 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1920-latent-representation-early.jpg",
           "label": "early",
-          "elapsedMs": 77,
+          "elapsedMs": 70,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 27
+          "animations": 27,
+          "scanState": "settled"
         },
         {
           "filename": "1920-latent-representation-middle.jpg",
           "label": "middle",
-          "elapsedMs": 327,
+          "elapsedMs": 210,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 24
+          "animations": 24,
+          "scanState": "settled"
         },
         {
           "filename": "1920-latent-representation-late.jpg",
           "label": "late",
-          "elapsedMs": 591,
+          "elapsedMs": 366,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 13,
+          "scanState": "settled"
         },
         {
           "filename": "1920-latent-representation-end.jpg",
           "label": "end",
-          "elapsedMs": 750,
+          "elapsedMs": 518,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         }
       ]
     },
@@ -1523,42 +1591,43 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "1920-opening-to-open-world-early.jpg",
           "label": "early",
-          "elapsedMs": 69,
+          "elapsedMs": 68,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 12
+          "animations": 10
         },
         {
           "filename": "1920-opening-to-open-world-middle.jpg",
           "label": "middle",
-          "elapsedMs": 225,
+          "elapsedMs": 224,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 12
+          "animations": 5
         },
         {
           "filename": "1920-opening-to-open-world-late.jpg",
           "label": "late",
-          "elapsedMs": 424,
+          "elapsedMs": 481,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 2
+          "animations": 1
         },
         {
           "filename": "1920-opening-to-open-world-end.jpg",
           "label": "end",
-          "elapsedMs": 1103,
+          "elapsedMs": 662,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -1592,7 +1661,7 @@
         {
           "filename": "1920-forced-closed-choice-early.jpg",
           "label": "early",
-          "elapsedMs": 71,
+          "elapsedMs": 69,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -1602,17 +1671,17 @@
         {
           "filename": "1920-forced-closed-choice-middle.jpg",
           "label": "middle",
-          "elapsedMs": 215,
+          "elapsedMs": 223,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 5
+          "animations": 4
         },
         {
           "filename": "1920-forced-closed-choice-late.jpg",
           "label": "late",
-          "elapsedMs": 369,
+          "elapsedMs": 362,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -1622,7 +1691,7 @@
         {
           "filename": "1920-forced-closed-choice-end.jpg",
           "label": "end",
-          "elapsedMs": 688,
+          "elapsedMs": 609,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -1656,7 +1725,7 @@
         {
           "filename": "1920-acceptance-and-rejection-early.jpg",
           "label": "early",
-          "elapsedMs": 91,
+          "elapsedMs": 70,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -1666,7 +1735,7 @@
         {
           "filename": "1920-acceptance-and-rejection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 218,
+          "elapsedMs": 211,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -1676,7 +1745,7 @@
         {
           "filename": "1920-acceptance-and-rejection-late.jpg",
           "label": "late",
-          "elapsedMs": 370,
+          "elapsedMs": 367,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -1686,7 +1755,7 @@
         {
           "filename": "1920-acceptance-and-rejection-end.jpg",
           "label": "end",
-          "elapsedMs": 545,
+          "elapsedMs": 491,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -1720,7 +1789,7 @@
         {
           "filename": "1920-representation-axes-early.jpg",
           "label": "early",
-          "elapsedMs": 101,
+          "elapsedMs": 66,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -1730,7 +1799,7 @@
         {
           "filename": "1920-representation-axes-middle.jpg",
           "label": "middle",
-          "elapsedMs": 215,
+          "elapsedMs": 220,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -1740,7 +1809,7 @@
         {
           "filename": "1920-representation-axes-late.jpg",
           "label": "late",
-          "elapsedMs": 370,
+          "elapsedMs": 362,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -1750,7 +1819,7 @@
         {
           "filename": "1920-representation-axes-end.jpg",
           "label": "end",
-          "elapsedMs": 526,
+          "elapsedMs": 479,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -1784,7 +1853,7 @@
         {
           "filename": "1920-prediction-target-early.jpg",
           "label": "early",
-          "elapsedMs": 149,
+          "elapsedMs": 72,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1794,27 +1863,27 @@
         {
           "filename": "1920-prediction-target-middle.jpg",
           "label": "middle",
-          "elapsedMs": 570,
+          "elapsedMs": 211,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
           ],
-          "animations": 5
+          "animations": 8
         },
         {
           "filename": "1920-prediction-target-late.jpg",
           "label": "late",
-          "elapsedMs": 762,
+          "elapsedMs": 367,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
           ],
-          "animations": 0
+          "animations": 8
         },
         {
           "filename": "1920-prediction-target-end.jpg",
           "label": "end",
-          "elapsedMs": 1112,
+          "elapsedMs": 638,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1848,7 +1917,7 @@
         {
           "filename": "1920-signed-difference-early.jpg",
           "label": "early",
-          "elapsedMs": 74,
+          "elapsedMs": 64,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1858,17 +1927,17 @@
         {
           "filename": "1920-signed-difference-middle.jpg",
           "label": "middle",
-          "elapsedMs": 214,
+          "elapsedMs": 220,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
           ],
-          "animations": 50
+          "animations": 49
         },
         {
           "filename": "1920-signed-difference-late.jpg",
           "label": "late",
-          "elapsedMs": 369,
+          "elapsedMs": 360,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1878,7 +1947,7 @@
         {
           "filename": "1920-signed-difference-end.jpg",
           "label": "end",
-          "elapsedMs": 684,
+          "elapsedMs": 638,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1912,7 +1981,7 @@
         {
           "filename": "1920-semantic-zoom-early.jpg",
           "label": "early",
-          "elapsedMs": 69,
+          "elapsedMs": 75,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -1922,17 +1991,17 @@
         {
           "filename": "1920-semantic-zoom-middle.jpg",
           "label": "middle",
-          "elapsedMs": 226,
+          "elapsedMs": 213,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
           ],
-          "animations": 6
+          "animations": 5
         },
         {
           "filename": "1920-semantic-zoom-late.jpg",
           "label": "late",
-          "elapsedMs": 374,
+          "elapsedMs": 368,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -1942,7 +2011,7 @@
         {
           "filename": "1920-semantic-zoom-end.jpg",
           "label": "end",
-          "elapsedMs": 705,
+          "elapsedMs": 624,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -1976,7 +2045,7 @@
         {
           "filename": "1920-same-brand-negative-early.jpg",
           "label": "early",
-          "elapsedMs": 67,
+          "elapsedMs": 73,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -1986,7 +2055,7 @@
         {
           "filename": "1920-same-brand-negative-middle.jpg",
           "label": "middle",
-          "elapsedMs": 228,
+          "elapsedMs": 213,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -1996,7 +2065,7 @@
         {
           "filename": "1920-same-brand-negative-late.jpg",
           "label": "late",
-          "elapsedMs": 362,
+          "elapsedMs": 368,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -2006,7 +2075,7 @@
         {
           "filename": "1920-same-brand-negative-end.jpg",
           "label": "end",
-          "elapsedMs": 639,
+          "elapsedMs": 628,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -2035,47 +2104,52 @@
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "false"
         },
         {
           "filename": "1920-reciprocal-geometry-early.jpg",
           "label": "early",
-          "elapsedMs": 75,
+          "elapsedMs": 77,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 3
+          "animations": 3,
+          "chapterMotion": "true"
         },
         {
           "filename": "1920-reciprocal-geometry-middle.jpg",
           "label": "middle",
-          "elapsedMs": 214,
+          "elapsedMs": 216,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 2
+          "animations": 2,
+          "chapterMotion": "true"
         },
         {
           "filename": "1920-reciprocal-geometry-late.jpg",
           "label": "late",
-          "elapsedMs": 371,
+          "elapsedMs": 373,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 2
+          "animations": 2,
+          "chapterMotion": "true"
         },
         {
           "filename": "1920-reciprocal-geometry-end.jpg",
           "label": "end",
-          "elapsedMs": 512,
+          "elapsedMs": 504,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "true"
         }
       ]
     },
@@ -2099,47 +2173,52 @@
           "viewBoxes": [
             "0 0 1760 394"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "false"
         },
         {
           "filename": "1920-residual-transform-early.jpg",
           "label": "early",
-          "elapsedMs": 73,
+          "elapsedMs": 76,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 17
+          "animations": 17,
+          "chapterMotion": "true"
         },
         {
           "filename": "1920-residual-transform-middle.jpg",
           "label": "middle",
-          "elapsedMs": 212,
+          "elapsedMs": 215,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 16
+          "animations": 16,
+          "chapterMotion": "true"
         },
         {
           "filename": "1920-residual-transform-late.jpg",
           "label": "late",
-          "elapsedMs": 366,
+          "elapsedMs": 367,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 12
+          "animations": 12,
+          "chapterMotion": "true"
         },
         {
           "filename": "1920-residual-transform-end.jpg",
           "label": "end",
-          "elapsedMs": 1024,
+          "elapsedMs": 708,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "true"
         }
       ]
     },
@@ -2164,51 +2243,56 @@
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1920-overview-to-hierarchy-early.jpg",
           "label": "early",
-          "elapsedMs": 133,
+          "elapsedMs": 144,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "6.199222601108204 1.459607904756865 1685.3396495073373 612.8507816390318"
+            "6.821427084934157 1.5926315124230541 1676.790387032735 609.7419589209945"
           ],
-          "animations": 4
+          "animations": 4,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-overview-to-hierarchy-middle.jpg",
           "label": "middle",
-          "elapsedMs": 493,
+          "elapsedMs": 492,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "-4.600960050106664 -9.958176513587091 1120.0570571474664 407.2934753263514"
+            "-5.744408889619649 -10.504866928807076 1112.0885429141497 404.3958337869635"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-overview-to-hierarchy-late.jpg",
           "label": "late",
-          "elapsedMs": 806,
+          "elapsedMs": 802,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
             "-26 -19.818181818181813 1000 363.6363636363636"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-overview-to-hierarchy-end.jpg",
           "label": "end",
-          "elapsedMs": 1096,
+          "elapsedMs": 1098,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
             "-26 -19.818181818181813 1000 363.6363636363636"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -2233,51 +2317,56 @@
             "0 0 1760 640",
             "-26 -19.818181818181813 1000 363.6363636363636"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1920-target-and-context-paths-early.jpg",
           "label": "early",
-          "elapsedMs": 134,
+          "elapsedMs": 136,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-32.6142263179122 -2.237503478677212 1014.1659552669809 368.78762009708396"
+            "-32.290835784338185 -3.090111387449724 1013.4736635425587 368.53587765183954"
           ],
-          "animations": 3
+          "animations": 3,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-target-and-context-paths-middle.jpg",
           "label": "middle",
-          "elapsedMs": 664,
+          "elapsedMs": 666,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-118.40867945892035 201.81670889264902 1196.7901457649828 435.19641664181194"
+            "-118.62889871989262 202.29023080179712 1197.256552807373 435.3660192026812"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-target-and-context-paths-late.jpg",
           "label": "late",
-          "elapsedMs": 1084,
+          "elapsedMs": 1082,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
             "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-target-and-context-paths-end.jpg",
           "label": "end",
-          "elapsedMs": 1395,
+          "elapsedMs": 1410,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
             "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -2302,18 +2391,20 @@
             "0 0 1760 640",
             "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1920-all-class-shared-projection-early.jpg",
           "label": "early",
-          "elapsedMs": 174,
+          "elapsedMs": 167,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "-59.956525350425295 190.33720029180577 1218.6757707793577 443.1548257379482"
+            "-51.16325740010984 188.5333897461313 1221.9207895927025 444.3348325791646"
           ],
-          "animations": 4
+          "animations": 4,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-all-class-shared-projection-middle.jpg",
@@ -2324,29 +2415,32 @@
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-all-class-shared-projection-late.jpg",
           "label": "late",
-          "elapsedMs": 2010,
+          "elapsedMs": 2000,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-all-class-shared-projection-end.jpg",
           "label": "end",
-          "elapsedMs": 2571,
+          "elapsedMs": 2545,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -2371,51 +2465,56 @@
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1920-matching-and-rejection-early.jpg",
           "label": "early",
-          "elapsedMs": 161,
+          "elapsedMs": 168,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "429.5927466042833 91.22918536686399 1403.0749907780378 510.20908755565006"
+            "431.33622010631836 91.34431657222521 1402.6139317397049 510.041429723529"
           ],
-          "animations": 3
+          "animations": 3,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-matching-and-rejection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 832,
+          "elapsedMs": 839,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-matching-and-rejection-late.jpg",
           "label": "late",
-          "elapsedMs": 1438,
+          "elapsedMs": 1449,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "1920-matching-and-rejection-end.jpg",
           "label": "end",
-          "elapsedMs": 1952,
+          "elapsedMs": 1943,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -2440,28 +2539,29 @@
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1920-architecture-to-evidence-early.jpg",
           "label": "early",
-          "elapsedMs": 76,
+          "elapsedMs": 70,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
-          "animations": 10
+          "animations": 8
         },
         {
           "filename": "1920-architecture-to-evidence-middle.jpg",
           "label": "middle",
-          "elapsedMs": 217,
+          "elapsedMs": 225,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
-          "animations": 10
+          "animations": 0
         },
         {
           "filename": "1920-architecture-to-evidence-late.jpg",
           "label": "late",
-          "elapsedMs": 373,
+          "elapsedMs": 363,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -2469,7 +2569,7 @@
         {
           "filename": "1920-architecture-to-evidence-end.jpg",
           "label": "end",
-          "elapsedMs": 525,
+          "elapsedMs": 453,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -2497,51 +2597,56 @@
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1920-replay-full-architecture-early.jpg",
           "label": "early",
-          "elapsedMs": 488,
+          "elapsedMs": 79,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 1,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1920-replay-full-architecture-middle.jpg",
           "label": "middle",
-          "elapsedMs": 734,
+          "elapsedMs": 220,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1920-replay-full-architecture-late.jpg",
           "label": "late",
-          "elapsedMs": 864,
+          "elapsedMs": 375,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "1920-replay-full-architecture-end.jpg",
           "label": "end",
-          "elapsedMs": 1042,
+          "elapsedMs": 472,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -2571,7 +2676,7 @@
         {
           "filename": "1920-closing-thesis-early.jpg",
           "label": "early",
-          "elapsedMs": 79,
+          "elapsedMs": 73,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
@@ -2582,7 +2687,7 @@
         {
           "filename": "1920-closing-thesis-middle.jpg",
           "label": "middle",
-          "elapsedMs": 218,
+          "elapsedMs": 214,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
@@ -2593,7 +2698,7 @@
         {
           "filename": "1920-closing-thesis-late.jpg",
           "label": "late",
-          "elapsedMs": 375,
+          "elapsedMs": 367,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
@@ -2604,7 +2709,7 @@
         {
           "filename": "1920-closing-thesis-end.jpg",
           "label": "end",
-          "elapsedMs": 528,
+          "elapsedMs": 486,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
@@ -2634,47 +2739,52 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "2560-rf-observation-early.jpg",
           "label": "early",
-          "elapsedMs": 77,
+          "elapsedMs": 74,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 6
+          "animations": 6,
+          "scanState": "settled"
         },
         {
           "filename": "2560-rf-observation-middle.jpg",
           "label": "middle",
-          "elapsedMs": 257,
+          "elapsedMs": 214,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 3
+          "animations": 3,
+          "scanState": "settled"
         },
         {
           "filename": "2560-rf-observation-late.jpg",
           "label": "late",
-          "elapsedMs": 404,
+          "elapsedMs": 371,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "2560-rf-observation-end.jpg",
           "label": "end",
-          "elapsedMs": 594,
+          "elapsedMs": 507,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         }
       ]
     },
@@ -2698,47 +2808,52 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "2560-stft-window-early.jpg",
           "label": "early",
-          "elapsedMs": 85,
+          "elapsedMs": 125,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 4
+          "animations": 4,
+          "scanState": "scanning"
         },
         {
           "filename": "2560-stft-window-middle.jpg",
           "label": "middle",
-          "elapsedMs": 309,
+          "elapsedMs": 341,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 2
+          "animations": 2,
+          "scanState": "scanning"
         },
         {
           "filename": "2560-stft-window-late.jpg",
           "label": "late",
-          "elapsedMs": 552,
+          "elapsedMs": 578,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "scanning"
         },
         {
           "filename": "2560-stft-window-end.jpg",
           "label": "end",
-          "elapsedMs": 796,
+          "elapsedMs": 955,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         }
       ]
     },
@@ -2762,47 +2877,52 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "2560-latent-representation-early.jpg",
           "label": "early",
-          "elapsedMs": 142,
+          "elapsedMs": 68,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 27
+          "animations": 27,
+          "scanState": "settled"
         },
         {
           "filename": "2560-latent-representation-middle.jpg",
           "label": "middle",
-          "elapsedMs": 608,
+          "elapsedMs": 223,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 10
+          "animations": 25,
+          "scanState": "settled"
         },
         {
           "filename": "2560-latent-representation-late.jpg",
           "label": "late",
-          "elapsedMs": 763,
+          "elapsedMs": 364,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 13,
+          "scanState": "settled"
         },
         {
           "filename": "2560-latent-representation-end.jpg",
           "label": "end",
-          "elapsedMs": 920,
+          "elapsedMs": 525,
           "heading": "无人机射频开集识别",
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         }
       ]
     },
@@ -2826,32 +2946,33 @@
           "viewBoxes": [
             "0 0 1920 1080"
           ],
-          "animations": 0
+          "animations": 0,
+          "scanState": "settled"
         },
         {
           "filename": "2560-opening-to-open-world-early.jpg",
           "label": "early",
-          "elapsedMs": 73,
+          "elapsedMs": 67,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 12
+          "animations": 10
         },
         {
           "filename": "2560-opening-to-open-world-middle.jpg",
           "label": "middle",
-          "elapsedMs": 340,
+          "elapsedMs": 225,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 12
+          "animations": 5
         },
         {
           "filename": "2560-opening-to-open-world-late.jpg",
           "label": "late",
-          "elapsedMs": 505,
+          "elapsedMs": 362,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -2861,7 +2982,7 @@
         {
           "filename": "2560-opening-to-open-world-end.jpg",
           "label": "end",
-          "elapsedMs": 713,
+          "elapsedMs": 557,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -2895,7 +3016,7 @@
         {
           "filename": "2560-forced-closed-choice-early.jpg",
           "label": "early",
-          "elapsedMs": 66,
+          "elapsedMs": 71,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -2905,7 +3026,7 @@
         {
           "filename": "2560-forced-closed-choice-middle.jpg",
           "label": "middle",
-          "elapsedMs": 280,
+          "elapsedMs": 211,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -2915,17 +3036,17 @@
         {
           "filename": "2560-forced-closed-choice-late.jpg",
           "label": "late",
-          "elapsedMs": 448,
+          "elapsedMs": 367,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 3
+          "animations": 4
         },
         {
           "filename": "2560-forced-closed-choice-end.jpg",
           "label": "end",
-          "elapsedMs": 697,
+          "elapsedMs": 623,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -2959,7 +3080,7 @@
         {
           "filename": "2560-acceptance-and-rejection-early.jpg",
           "label": "early",
-          "elapsedMs": 82,
+          "elapsedMs": 78,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -2969,17 +3090,17 @@
         {
           "filename": "2560-acceptance-and-rejection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 236,
+          "elapsedMs": 220,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
           ],
-          "animations": 3
+          "animations": 2
         },
         {
           "filename": "2560-acceptance-and-rejection-late.jpg",
           "label": "late",
-          "elapsedMs": 391,
+          "elapsedMs": 361,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -2989,7 +3110,7 @@
         {
           "filename": "2560-acceptance-and-rejection-end.jpg",
           "label": "end",
-          "elapsedMs": 590,
+          "elapsedMs": 519,
           "heading": "分类之后，还有一道问题",
           "viewBoxes": [
             "0 0 1120 550"
@@ -3033,17 +3154,17 @@
         {
           "filename": "2560-representation-axes-middle.jpg",
           "label": "middle",
-          "elapsedMs": 216,
+          "elapsedMs": 223,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
           ],
-          "animations": 3
+          "animations": 2
         },
         {
           "filename": "2560-representation-axes-late.jpg",
           "label": "late",
-          "elapsedMs": 366,
+          "elapsedMs": 363,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -3053,7 +3174,7 @@
         {
           "filename": "2560-representation-axes-end.jpg",
           "label": "end",
-          "elapsedMs": 556,
+          "elapsedMs": 471,
           "heading": "从判别能力，走向表征塑造",
           "viewBoxes": [
             "0 0 600 212"
@@ -3087,7 +3208,7 @@
         {
           "filename": "2560-prediction-target-early.jpg",
           "label": "early",
-          "elapsedMs": 153,
+          "elapsedMs": 76,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3097,7 +3218,7 @@
         {
           "filename": "2560-prediction-target-middle.jpg",
           "label": "middle",
-          "elapsedMs": 333,
+          "elapsedMs": 216,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3107,7 +3228,7 @@
         {
           "filename": "2560-prediction-target-late.jpg",
           "label": "late",
-          "elapsedMs": 491,
+          "elapsedMs": 374,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3117,7 +3238,7 @@
         {
           "filename": "2560-prediction-target-end.jpg",
           "label": "end",
-          "elapsedMs": 731,
+          "elapsedMs": 640,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3151,7 +3272,7 @@
         {
           "filename": "2560-signed-difference-early.jpg",
           "label": "early",
-          "elapsedMs": 105,
+          "elapsedMs": 78,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3161,7 +3282,7 @@
         {
           "filename": "2560-signed-difference-middle.jpg",
           "label": "middle",
-          "elapsedMs": 279,
+          "elapsedMs": 216,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3171,17 +3292,17 @@
         {
           "filename": "2560-signed-difference-late.jpg",
           "label": "late",
-          "elapsedMs": 673,
+          "elapsedMs": 373,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
           ],
-          "animations": 0
+          "animations": 49
         },
         {
           "filename": "2560-signed-difference-end.jpg",
           "label": "end",
-          "elapsedMs": 829,
+          "elapsedMs": 652,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3215,7 +3336,7 @@
         {
           "filename": "2560-semantic-zoom-early.jpg",
           "label": "early",
-          "elapsedMs": 75,
+          "elapsedMs": 71,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -3225,7 +3346,7 @@
         {
           "filename": "2560-semantic-zoom-middle.jpg",
           "label": "middle",
-          "elapsedMs": 343,
+          "elapsedMs": 212,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -3235,17 +3356,17 @@
         {
           "filename": "2560-semantic-zoom-late.jpg",
           "label": "late",
-          "elapsedMs": 531,
+          "elapsedMs": 367,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
           ],
-          "animations": 4
+          "animations": 5
         },
         {
           "filename": "2560-semantic-zoom-end.jpg",
           "label": "end",
-          "elapsedMs": 750,
+          "elapsedMs": 626,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -3279,7 +3400,7 @@
         {
           "filename": "2560-same-brand-negative-early.jpg",
           "label": "early",
-          "elapsedMs": 111,
+          "elapsedMs": 75,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -3289,17 +3410,17 @@
         {
           "filename": "2560-same-brand-negative-middle.jpg",
           "label": "middle",
-          "elapsedMs": 284,
+          "elapsedMs": 214,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
           ],
-          "animations": 6
+          "animations": 5
         },
         {
           "filename": "2560-same-brand-negative-late.jpg",
           "label": "late",
-          "elapsedMs": 453,
+          "elapsedMs": 369,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -3309,7 +3430,7 @@
         {
           "filename": "2560-same-brand-negative-end.jpg",
           "label": "end",
-          "elapsedMs": 722,
+          "elapsedMs": 638,
           "heading": "熟悉的品牌，未见的型号",
           "viewBoxes": [
             "0 0 1760 535"
@@ -3338,47 +3459,52 @@
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "false"
         },
         {
           "filename": "2560-reciprocal-geometry-early.jpg",
           "label": "early",
-          "elapsedMs": 79,
+          "elapsedMs": 67,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 3
+          "animations": 3,
+          "chapterMotion": "true"
         },
         {
           "filename": "2560-reciprocal-geometry-middle.jpg",
           "label": "middle",
-          "elapsedMs": 289,
+          "elapsedMs": 224,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 2
+          "animations": 2,
+          "chapterMotion": "true"
         },
         {
           "filename": "2560-reciprocal-geometry-late.jpg",
           "label": "late",
-          "elapsedMs": 446,
+          "elapsedMs": 364,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 2
+          "animations": 2,
+          "chapterMotion": "true"
         },
         {
           "filename": "2560-reciprocal-geometry-end.jpg",
           "label": "end",
-          "elapsedMs": 661,
+          "elapsedMs": 532,
           "heading": "分开已知，也要描述类别之外",
           "viewBoxes": [
             "0 0 1760 583"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "true"
         }
       ]
     },
@@ -3402,47 +3528,52 @@
           "viewBoxes": [
             "0 0 1760 394"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "false"
         },
         {
           "filename": "2560-residual-transform-early.jpg",
           "label": "early",
-          "elapsedMs": 126,
+          "elapsedMs": 71,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 17
+          "animations": 17,
+          "chapterMotion": "true"
         },
         {
           "filename": "2560-residual-transform-middle.jpg",
           "label": "middle",
-          "elapsedMs": 299,
+          "elapsedMs": 212,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 16
+          "animations": 16,
+          "chapterMotion": "true"
         },
         {
           "filename": "2560-residual-transform-late.jpg",
           "label": "late",
-          "elapsedMs": 476,
+          "elapsedMs": 368,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 12
+          "animations": 12,
+          "chapterMotion": "true"
         },
         {
           "filename": "2560-residual-transform-end.jpg",
           "label": "end",
-          "elapsedMs": 789,
+          "elapsedMs": 708,
           "heading": "预测差异，应该怎样使用？",
           "viewBoxes": [
             "0 0 1760 282"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "true"
         }
       ]
     },
@@ -3467,51 +3598,56 @@
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "2560-overview-to-hierarchy-early.jpg",
           "label": "early",
-          "elapsedMs": 210,
+          "elapsedMs": 142,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "12.533912303982902 2.575264108685701 1579.5998232468103 574.3999357261129"
+            "5.235393103713818 1.2475200799084973 1698.1107274143312 617.4948099688478"
           ],
-          "animations": 4
+          "animations": 4,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-overview-to-hierarchy-middle.jpg",
           "label": "middle",
-          "elapsedMs": 822,
+          "elapsedMs": 484,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "-26 -19.818181818181813 1000 363.6363636363636"
+            "-2.6845532614221383 -9.034160027590843 1134.020962897034 412.3712592352851"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-overview-to-hierarchy-late.jpg",
           "label": "late",
-          "elapsedMs": 1031,
+          "elapsedMs": 809,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
             "-26 -19.818181818181813 1000 363.6363636363636"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-overview-to-hierarchy-end.jpg",
           "label": "end",
-          "elapsedMs": 1247,
+          "elapsedMs": 1135,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
             "-26 -19.818181818181813 1000 363.6363636363636"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -3536,51 +3672,56 @@
             "0 0 1760 640",
             "-26 -19.818181818181813 1000 363.6363636363636"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "2560-target-and-context-paths-early.jpg",
           "label": "early",
-          "elapsedMs": 193,
+          "elapsedMs": 130,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-26.266438122443503 -19.10413943053564 1000.5709155572703 363.84396929355285"
+            "-31.363679927529176 -5.538463168141334 1011.4886887457217 367.8140686348079"
           ],
-          "animations": 3
+          "animations": 3,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-target-and-context-paths-middle.jpg",
           "label": "middle",
-          "elapsedMs": 650,
+          "elapsedMs": 659,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-113.27434612085801 190.71153053414443 1185.9129746313067 431.2410816841115"
+            "-118.52805576289495 202.07342367044183 1197.0429767003163 435.2883551637514"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-target-and-context-paths-late.jpg",
           "label": "late",
-          "elapsedMs": 1085,
+          "elapsedMs": 1094,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
             "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-target-and-context-paths-end.jpg",
           "label": "end",
-          "elapsedMs": 1463,
+          "elapsedMs": 1419,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
             "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -3605,51 +3746,56 @@
             "0 0 1760 640",
             "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "2560-all-class-shared-projection-early.jpg",
           "label": "early",
-          "elapsedMs": 341,
+          "elapsedMs": 165,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "-15.721712165994745 181.23803950397914 1235.1042145306058 449.1288052838566"
+            "-56.41409552530058 189.610817662714 1219.981820145222 443.6297527800807"
           ],
-          "animations": 4
+          "animations": 4,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-all-class-shared-projection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 1145,
+          "elapsedMs": 1144,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-all-class-shared-projection-late.jpg",
           "label": "late",
-          "elapsedMs": 2009,
+          "elapsedMs": 2013,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-all-class-shared-projection-end.jpg",
           "label": "end",
-          "elapsedMs": 2617,
+          "elapsedMs": 2555,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -3674,51 +3820,56 @@
             "0 0 1760 640",
             "411 90 1408 512"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "2560-matching-and-rejection-early.jpg",
           "label": "early",
-          "elapsedMs": 232,
+          "elapsedMs": 170,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "439.07658839361227 91.85518375591039 1400.568589858545 509.297669039471"
+            "431.9756969244298 91.38653911451487 1402.4448559811883 509.979947629523"
           ],
-          "animations": 3
+          "animations": 3,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-matching-and-rejection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 842,
+          "elapsedMs": 837,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-matching-and-rejection-late.jpg",
           "label": "late",
-          "elapsedMs": 1442,
+          "elapsedMs": 1431,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "moving"
         },
         {
           "filename": "2560-matching-and-rejection-end.jpg",
           "label": "end",
-          "elapsedMs": 1998,
+          "elapsedMs": 1957,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -3743,28 +3894,29 @@
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "2560-architecture-to-evidence-early.jpg",
           "label": "early",
-          "elapsedMs": 75,
+          "elapsedMs": 73,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
-          "animations": 10
+          "animations": 8
         },
         {
           "filename": "2560-architecture-to-evidence-middle.jpg",
           "label": "middle",
-          "elapsedMs": 312,
+          "elapsedMs": 213,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
-          "animations": 10
+          "animations": 8
         },
         {
           "filename": "2560-architecture-to-evidence-late.jpg",
           "label": "late",
-          "elapsedMs": 502,
+          "elapsedMs": 368,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -3772,7 +3924,7 @@
         {
           "filename": "2560-architecture-to-evidence-end.jpg",
           "label": "end",
-          "elapsedMs": 684,
+          "elapsedMs": 493,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -3800,51 +3952,56 @@
             "0 0 1760 640",
             "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "2560-replay-full-architecture-early.jpg",
           "label": "early",
-          "elapsedMs": 197,
+          "elapsedMs": 76,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 1,
+          "chapterMotion": "settled"
         },
         {
           "filename": "2560-replay-full-architecture-middle.jpg",
           "label": "middle",
-          "elapsedMs": 332,
+          "elapsedMs": 226,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "2560-replay-full-architecture-late.jpg",
           "label": "late",
-          "elapsedMs": 606,
+          "elapsedMs": 368,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         },
         {
           "filename": "2560-replay-full-architecture-end.jpg",
           "label": "end",
-          "elapsedMs": 847,
+          "elapsedMs": 518,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
             "0 0 1760 640"
           ],
-          "animations": 0
+          "animations": 0,
+          "chapterMotion": "settled"
         }
       ]
     },
@@ -3885,29 +4042,29 @@
         {
           "filename": "2560-closing-thesis-middle.jpg",
           "label": "middle",
-          "elapsedMs": 298,
+          "elapsedMs": 216,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
             "0 0 1728 176"
           ],
-          "animations": 2
+          "animations": 3
         },
         {
           "filename": "2560-closing-thesis-late.jpg",
           "label": "late",
-          "elapsedMs": 536,
+          "elapsedMs": 372,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
             "0 0 1728 176"
           ],
-          "animations": 0
+          "animations": 1
         },
         {
           "filename": "2560-closing-thesis-end.jpg",
           "label": "end",
-          "elapsedMs": 757,
+          "elapsedMs": 526,
           "heading": "面向开集识别的表征塑造",
           "viewBoxes": [
             "0 0 1728 550",
@@ -3918,5 +4075,6 @@
       ]
     }
   ],
+  "recordings": [],
   "errors": []
 }

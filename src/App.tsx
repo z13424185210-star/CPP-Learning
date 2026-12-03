@@ -65,6 +65,7 @@ export default function App() {
   const [state, setState] = useState(fromUrl);
   const requested = useRef(state);
   const runningTransition = useRef<ChapterTransition | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState(() => ({ width: innerWidth, height: innerHeight }));
   const [fullscreen, setFullscreen] = useState(false);
   const [notice, setNotice] = useState('');
@@ -184,7 +185,7 @@ export default function App() {
   const total = chapters.length * (lastStep + 1);
   return (
     <main className={`viewport${dark ? ' viewport-dark' : ''}`} data-hprl-presentation>
-      <div className={`stage${dark ? ' stage-dark' : ''}`} data-testid="stage"
+      <div ref={stage} tabIndex={-1} className={`stage${dark ? ' stage-dark' : ''}`} data-testid="stage"
         data-chapter={chapter + 1} data-chapter-index={chapter} data-step={step} data-replay-key={replayKey}
         style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
         <header className="presentation-header">
@@ -201,7 +202,12 @@ export default function App() {
         </div>
         <footer className="presentation-footer">
           <span className="step-status">STEP <b>{step}</b> / {lastStep}</span>
-          <nav className="chapter-nav" aria-label="章节导航">
+          <nav className="chapter-nav" aria-label="章节导航" onClickCapture={event => {
+            // Pointer clicks hand focus to the stage before the chapter transition starts.
+            if (event.detail > 0 && event.target instanceof Element && event.target.closest('button')) {
+              stage.current?.focus({ preventScroll: true });
+            }
+          }}>
             <button onClick={() => moveBy(-1)} disabled={chapter === 0} aria-label="上一章">←</button>
             {chapters.map((item, index) => <button key={item.title} className="chapter-dot" aria-label={`第${index + 1}章 ${item.zh}`} aria-current={index === chapter ? 'step' : undefined} title={`${String(index + 1).padStart(2, '0')} · ${item.zh}`} onClick={() => goTo(index)}><span /></button>)}
             <button onClick={() => moveBy(1)} disabled={chapter === lastChapter} aria-label="下一章">→</button>

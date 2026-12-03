@@ -1,8 +1,8 @@
 {
   "scope": "upgrade",
-  "createdAt": "2026-12-03T12:22:32.354Z",
+  "createdAt": "2026-12-03T12:44:23.209Z",
   "build": {
-    "sha256": "aac57590240d7b70e00878edafb20d5af4e102fa8f41ef6960446cf7f9af4588",
+    "sha256": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
     "fileCount": 73
   },
   "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",

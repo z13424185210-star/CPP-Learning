@@ -1,6 +1,6 @@
 {
   "task": "production-engineering-verification",
-  "startedAt": "2026-12-03T12:24:52.396Z",
+  "startedAt": "2026-12-03T12:46:03.030Z",
   "reportPath": "reports/phase2-upgrade-engineering.json",
   "scope": "Actual production-build engineering checks across ten chapters; scientific and visual acceptance is evaluated separately.",
   "offlineScope": {
@@ -12,18 +12,18 @@
     {
       "name": "production warm-up: every built file loads over HTTP",
       "status": "passed",
-      "durationMs": 984,
+      "durationMs": 918,
       "detail": {
         "resources": [
           {
-            "url": "/assets/index-Bh1H4e1i.js",
+            "url": "/assets/index-BNfA4zYN.js",
             "status": 200,
-            "bytes": 617392
+            "bytes": 617968
           },
           {
-            "url": "/assets/index-CwBMO7Tu.css",
+            "url": "/assets/index-DKLEdRqc.css",
             "status": 200,
-            "bytes": 87806
+            "bytes": 88177
           },
           {
             "url": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
@@ -404,7 +404,7 @@
     {
       "name": "network offline: all 50 sequential chapter states",
       "status": "passed",
-      "durationMs": 23386,
+      "durationMs": 14455,
       "detail": {
         "count": 50,
         "states": [
@@ -615,7 +615,7 @@
     {
       "name": "keyboard: chapter changes, reentry, Space boundary, Home/End, replay",
       "status": "passed",
-      "durationMs": 1695,
+      "durationMs": 865,
       "detail": {
         "replayIncremented": true,
         "rapidSpaceResult": "chapter1 step4",
@@ -634,7 +634,7 @@
     {
       "name": "keyboard: editable controls, modifiers and key repeat are ignored",
       "status": "passed",
-      "durationMs": 880,
+      "durationMs": 535,
       "detail": {
         "editableKinds": 4,
         "repeatKeys": 6,
@@ -643,22 +643,27 @@
     },
     {
       "name": "navigation buttons: all ten chapters and reentry reset",
-      "status": "failed",
-      "durationMs": 5270,
-      "error": "page.waitForFunction: Timeout 5000ms exceeded.\n    at state (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:66:14)\n    at press (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:77:82)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:216:7\n    at async check (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:35:20)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:212:3",
-      "screenshot": "tmp/verification/failure-5.png"
+      "status": "passed",
+      "durationMs": 1672,
+      "detail": {
+        "chapterButtons": 10,
+        "arrowButtons": 2
+      }
     },
     {
       "name": "fullscreen: F enters/exits, button enters/exits, resize recovers",
-      "status": "failed",
-      "durationMs": 5349,
-      "error": "page.waitForFunction: Timeout 5000ms exceeded.\n    at state (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:66:14)\n    at C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:240:11\n    at async check (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:35:20)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:228:3",
-      "screenshot": "tmp/verification/failure-6.png"
+      "status": "passed",
+      "durationMs": 227,
+      "detail": {
+        "realFullscreenAPI": true,
+        "keyboardAndButton": "passed",
+        "environment": "headless system browser; physical projector/fullscreen UI still requires rehearsal"
+      }
     },
     {
       "name": "uniform stage scaling: three resolutions and letterboxing",
       "status": "passed",
-      "durationMs": 1222,
+      "durationMs": 811,
       "detail": [
         {
           "viewport": {
@@ -815,7 +820,7 @@
     {
       "name": "cold direct URLs: all 50 states, no remote dependencies",
       "status": "passed",
-      "durationMs": 35477,
+      "durationMs": 15737,
       "detail": {
         "count": 50,
         "cacheDisabledByRouting": true
@@ -824,7 +829,7 @@
     {
       "name": "direct and sequential: same visible scientific content, focus and geometry",
       "status": "passed",
-      "durationMs": 36,
+      "durationMs": 14,
       "detail": {
         "checked": 50,
         "semanticMismatches": []
@@ -832,37 +837,15 @@
     },
     {
       "name": "direct and sequential: exact raster match or narrowly localized edge difference",
-      "status": "passed",
-      "durationMs": 808,
-      "detail": {
-        "count": 50,
-        "edgeDifferences": 2,
-        "comparisons": [
-          {
-            "chapter": 6,
-            "step": 1,
-            "stem": "tmp/verification/chapter-6-step-1",
-            "classification": "strict-edge-only",
-            "changedPixels": 559,
-            "pixelsOutsideSharedEdgeNeighborhood": 0,
-            "fraction": 0.000269579475308642
-          },
-          {
-            "chapter": 8,
-            "step": 2,
-            "stem": "tmp/verification/chapter-8-step-2",
-            "classification": "strict-edge-only",
-            "changedPixels": 13,
-            "pixelsOutsideSharedEdgeNeighborhood": 0,
-            "fraction": 0.00000626929012345679
-          }
-        ]
-      }
+      "status": "failed",
+      "durationMs": 1444,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(comparisons.every(item=>item.classification==='strict-edge-only'))\n\n    at file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:343:12\n    at async check (file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:35:20)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:332:3",
+      "screenshot": "tmp/verification/failure-10.png"
     },
     {
       "name": "URL normalization and browser back/forward",
       "status": "passed",
-      "durationMs": 11566,
+      "durationMs": 6429,
       "detail": {
         "cases": [
           [
@@ -902,7 +885,7 @@
     {
       "name": "offline launcher: Python serves dist and rejects traversal/listing/foreign Host",
       "status": "passed",
-      "durationMs": 2046,
+      "durationMs": 1312,
       "detail": {
         "bind": "127.0.0.1",
         "productionPage": "chapter8 step3",
@@ -913,8 +896,8 @@
     {
       "name": "normal motion: interrupted progression and replay settle to the direct-entry state",
       "status": "failed",
-      "durationMs": 30186,
-      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(outcomes.every(result => result.step4Matches && result.replayMatches))\n\n    at file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:401:14\n    at async check (file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:35:20)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:376:3",
+      "durationMs": 26902,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(outcomes.every(result => result.step4Matches && result.replayMatches\n\n    at file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:425:14\n    at async check (file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:35:20)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:394:3",
       "screenshot": "tmp/verification/failure-13.png"
     },
     {
@@ -930,7 +913,7 @@
     {
       "name": "final screenshot coverage: 10 chapters × 5 steps × 3 resolutions",
       "status": "passed",
-      "durationMs": 395,
+      "durationMs": 154,
       "detail": {
         "count": 150,
         "screenshots": [
@@ -1095,7 +1078,7 @@
     }
   ],
   "build": {
-    "sha256": "aac57590240d7b70e00878edafb20d5af4e102fa8f41ef6960446cf7f9af4588",
+    "sha256": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
     "fileCount": 73
   },
   "browser": {
@@ -1124,59 +1107,155 @@
       "changedPixels": 13,
       "pixelsOutsideSharedEdgeNeighborhood": 0,
       "fraction": 0.00000626929012345679
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "stem": "tmp/verification/chapter-8-step-4",
+      "classification": "material-raster-difference",
+      "changedPixels": 677,
+      "pixelsOutsideSharedEdgeNeighborhood": 11,
+      "fraction": 0.00032648533950617285
     }
   ],
   "normalMotionConsistency": [
     {
       "chapter": 1,
       "step4Matches": true,
-      "replayMatches": true
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "exact",
+        "changedPixels": 0
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
     },
     {
       "chapter": 2,
       "step4Matches": true,
-      "replayMatches": true
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "exact",
+        "changedPixels": 0
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
     },
     {
       "chapter": 3,
       "step4Matches": true,
-      "replayMatches": true
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "exact",
+        "changedPixels": 0
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
     },
     {
       "chapter": 4,
-      "step4Matches": false,
-      "replayMatches": true
+      "step4Matches": true,
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "exact",
+        "changedPixels": 0
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
     },
     {
       "chapter": 5,
       "step4Matches": true,
-      "replayMatches": true
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "exact",
+        "changedPixels": 0
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
     },
     {
       "chapter": 6,
       "step4Matches": true,
-      "replayMatches": true
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "exact",
+        "changedPixels": 0
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
     },
     {
       "chapter": 7,
       "step4Matches": true,
-      "replayMatches": true
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "exact",
+        "changedPixels": 0
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
     },
     {
       "chapter": 8,
-      "step4Matches": false,
-      "replayMatches": true
+      "step4Matches": true,
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "material-raster-difference",
+        "changedPixels": 677,
+        "pixelsOutsideSharedEdgeNeighborhood": 11,
+        "fraction": 0.00032648533950617285
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
+    },
+    {
+      "chapter": 9,
+      "step4Matches": true,
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "exact",
+        "changedPixels": 0
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
     },
     {
       "chapter": 10,
       "step4Matches": true,
-      "replayMatches": true
+      "replayMatches": true,
+      "step4Raster": {
+        "classification": "exact",
+        "changedPixels": 0
+      },
+      "replayRaster": {
+        "classification": "exact",
+        "changedPixels": 0
+      }
     }
   ],
-  "finishedAt": "2026-12-03T12:26:54.060Z",
+  "finishedAt": "2026-12-03T12:47:16.772Z",
   "status": "failed",
   "summary": {
-    "passed": 12,
-    "failed": 3
+    "passed": 13,
+    "failed": 2
   }
 }

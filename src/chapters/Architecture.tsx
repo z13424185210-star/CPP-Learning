@@ -67,17 +67,18 @@ const lines = {
   contextFeature: 'M442 481H558',
   classCondition: 'M460 555V545H600V535',
   positionCondition: 'M550 576H697V535',
-  fineFeature: 'M815 207V65H961V488H996',
+  fineFeature: 'M815 207V65H961V488H985',
+  fineFeaturePort: 'M985 488H996',
   targetToResidual: 'M756 397H937V150H985',
   predictionsToResidual: 'M915 485H950V174H985',
   joint: 'M1308 568H1400V274H1432',
   concept: 'M1400 274V197H1460',
   references: 'M1680 235V251',
-  winner: 'M1561 383V390H1584V398',
+  winner: 'M1561 384V391H1584V398',
   winnerScore: 'M1584 438V454',
-  threshold: 'M1697 483H1684',
-  accept: 'M1529 498V530H1508V548',
-  reject: 'M1639 498V530H1658V548',
+  threshold: 'M1698 483H1682',
+  accept: 'M1529 514V530H1508V548',
+  reject: 'M1639 514V530H1658V548',
 };
 
 const sharedX = 1170;
@@ -186,7 +187,7 @@ function Input({ id }: { id: string }) {
       <path d='M89 86h20l8 7-8 7H89l-8-7zM84 89L62 77m50 12 22-12m-50 20-22 12m50-12 22 12' />
       {[[62, 77], [134, 77], [62, 109], [134, 109]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r='9' />)}
     </g>
-    <path d='M29 130q6-13 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0' fill='none' stroke={colors.blue} strokeWidth='1.9' />
+    <path d='M29 130q6-13 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0' fill='none' stroke={colors.blue} strokeWidth='1.9' />
     <Text x={105} y={165} size={26} center>I/Q → STFT</Text>
     <Wire id={id} d='M105 173V215' tone='muted' />
     <Text x={30} y={209} size={18} tone='muted'>原理示意</Text>
@@ -202,12 +203,12 @@ function Input({ id }: { id: string }) {
 }
 
 const lanes = [
-  { name: 'ResNet-18', detail: 'Conv + BN + ReLU · Residual block', y: 102 },
-  { name: 'Time Transformer', detail: '时间 token · Self-Attention · FFN', y: 167 },
-  { name: 'Frequency Transformer', detail: '频率 token · Self-Attention · FFN', y: 232 },
+  { name: 'ResNet-18', domain: null, detail: 'Conv + BN + ReLU · Residual block', y: 102 },
+  { name: 'Time Transformer', domain: 'Time', detail: '时间 token · Self-Attention · FFN', y: 167 },
+  { name: 'Frequency Transformer', domain: 'Frequency', detail: '频率 token · Self-Attention · FFN', y: 232 },
 ];
 
-function Hierarchical({ id }: { id: string }) {
+function Hierarchical({ id, overview }: { id: string; overview: boolean }) {
   const heads = [
     { y: 114, sub: 'c', name: '品牌', tone: 'teal' },
     { y: 207, sub: 'f', name: '型号', tone: 'purple' },
@@ -215,13 +216,20 @@ function Hierarchical({ id }: { id: string }) {
   return <g>
     <Heading x={252} y={54} index={1}>层级判别</Heading>
     <Text x={910} y={53} size={24} tone='teal' end>Open-RFNet</Text>
-    {lanes.map(({ name, detail, y }, i) => <g key={name}>
+    {lanes.map(({ name, domain, detail, y }, i) => <g key={name}>
       <Wire id={id} d={`M549 ${y}H578`} tone='teal' />
       <Box x={249} y={y - 26} w={300} h={52} tone='teal'>
         {i === 0 ? <Tensor x={261} y={y - 9} /> : <Strip x={257} y={y} w={51} h={15} tone='teal' variant={i} />}
-        <g className='arch-lane-name'><Text x={314} y={y + 8} size={22} bold>{name}</Text></g>
+        <g className='arch-lane-name'>
+          {overview && domain ? (
+            <Text x={320} y={y - 4} size={24} bold>
+              <tspan>{`${domain} `}</tspan><tspan x={320} dy={23}>Transformer</tspan>
+            </Text>
+          ) : <Text x={314} y={y + 8} size={overview ? 26 : 21} bold>{name}</Text>}
+        </g>
         <g className='arch-detail' data-detail='1'><Text x={314} y={y + 17} size={13.5} tone='muted'>{detail}</Text></g>
       </Box>
+      {overview && <circle cx={549} cy={y} r='3.5' fill={colors.teal} />}
     </g>)}
     <Box x={578} y={76} w={71} h={182} tone='teal'>
       <Text x={613} y={158} size={24} center bold>融合</Text>
@@ -231,7 +239,7 @@ function Hierarchical({ id }: { id: string }) {
       <Wire id={id} d={`M649 167H663V${y}H677`} tone={tone} />
       <Box x={677} y={y - 19} w={51} h={38} tone={tone}><Eq x={677} y={y - 21} w={51} tex={`P_${sub}`} size={26} tone={tone} /></Box>
       <Wire id={id} d={`M728 ${y}H746`} tone={tone} />
-      <Eq x={744} y={y - 48} w={59} tex={`z_${sub}`} size={25} tone={tone} />
+      <Eq x={744} y={y - 50} w={59} h={38} tex={`z_${sub}`} size={32} tone={tone} />
       <Strip x={747} y={y} w={60} h={16} tone={tone} />
       <Wire id={id} d={`M805 ${y}H831`} tone={tone} />
       <Box x={831} y={y - 19} w={80} h={38} tone={tone}><Text x={871} y={y + 7} size={20} center>线性头</Text></Box>
@@ -269,8 +277,8 @@ function Predictive({ id }: { id: string }) {
       <Text x={560} y={402} size={24} center>选遮盖位置</Text>
     </Box>
     <Strip x={660} y={397} w={99} h={18} />
-    <Eq x={669} y={362} w={79} h={26} tex='Z_T' size={24} tone='blue' />
-    <Eq x={470} y={451} w={67} h={30} tex='F_C' size={23} tone='blue' />
+    <Eq x={669} y={355} w={79} h={34} tex='Z_T' size={29} tone='blue' />
+    <Eq x={470} y={444} w={67} h={33} tex='F_C' size={29} tone='blue' />
     <Wire id={id} d={lines.classCondition} tone='teal' /><Wire id={id} d={lines.positionCondition} tone='teal' />
     <Box x={431} y={555} w={58} h={36} tone='teal'><Eq x={431} y={551} w={58} tex='c_k' size={24} tone='teal' /></Box>
     <Box x={492} y={555} w={58} h={36} tone='teal'><Eq x={492} y={551} w={58} tex='p_T' size={24} tone='teal' /></Box>
@@ -290,13 +298,13 @@ function Predictive({ id }: { id: string }) {
         <Text x={653} y={532} size={13} tone='blue' center>MLP projection</Text>
       </g>
     </Box>
-    <Eq x={810} y={400} w={81} h={39} tex={String.raw`\hat Z_T^{(k)}`} size={26} tone='blue' />
+    <Eq x={810} y={397} w={81} h={44} tex={String.raw`\hat Z_T^{(k)}`} size={32} tone='blue' />
     <g className='arch-detail' data-detail='2'><Text x={657} y={427} size={18} tone='blue'>同位对齐 · 同序</Text></g>
     <Wire id={id} d='M885 452H915V528H885M885 485H915' tone='blue' arrow={false} />
     {candidates.map(({ label, predictionY }, i) => <g key={label}>
       <Wire id={id} d={predictionRoute(predictionY)} tone='blue' />
       <g {...cue(2, predictionAt(i) + 185)}>
-        <Text x={800} y={predictionY + 6} size={18} tone='blue' end>{label}</Text>
+        <Text x={800} y={predictionY - 6} size={25} tone='blue' end bold>{label}</Text>
         <Strip x={812} y={predictionY} w={75} h={16} variant={i} />
       </g>
     </g>)}
@@ -344,8 +352,8 @@ function Residuals({ id }: { id: string }) {
       <Wire id={id} d={`M${c.x} 180V189`} tone='purple' />
       <Wire id={id} d={`M${c.x} 225V232M${c.x} 266V268`} tone='purple' arrow={false} />
       <Wire id={id} d={`M${c.x} 304V333`} tone='purple' />
-      <Eq x={c.x + 32} y={186} w={49} h={40} tex={`\\Delta_${c.label}`} size={21} tone='purple' />
-      <Eq x={c.x + 32} y={265} w={49} h={40} tex={`q_${c.label}`} size={21} tone='purple' />
+      <Eq x={c.x + 33} y={186} w={43} h={40} tex={`\\Delta_${c.label}`} size={26} tone='purple' />
+      <Eq x={c.x + 33} y={265} w={43} h={40} tex={`q_${c.label}`} size={26} tone='purple' />
       {c.signs.map((sign, j) => {
         const [dx, dy] = matrixCell(c.x, deltaY, j);
         const [qx, qy] = matrixCell(c.x, sigmoidY, j);
@@ -360,11 +368,11 @@ function Residuals({ id }: { id: string }) {
       <Wire id={id} d={projectIn(c.x)} tone='purple' />
       <Wire id={id} d={projectOut(c.x)} tone='purple' />
       <g {...cue(3, projectionAt(i) + 190)}><Strip x={c.x - 29} y={projectedY} w={60} h={15} tone='purple' variant={i} /></g>
-      <Eq x={c.x + 30} y={421} w={43} h={32} tex={`q'_${c.label}`} size={20} tone='purple' />
+      <Eq x={c.x + 31} y={419} w={44} h={38} tex={`q'_${c.label}`} size={25} tone='purple' />
       <Wire id={id} d={joinSlot(c)} tone='purple' />
     </g>)}
     <Box x={985} y={232} w={376} h={34} tone='purple'>
-      <Eq x={987} y={229} w={369} tex={String.raw`q_k=\sigma(-\Delta_k/T)`} size={28} />
+      <Eq x={987} y={229} w={369} h={42} tex={String.raw`q_k=\sigma(-\Delta_k/T)`} size={28} />
     </Box>
     <Text x={1221} y={217} size={23} tone='purple' center>…</Text>
     <Text x={1221} y={295} size={23} tone='purple' center>…</Text>
@@ -379,6 +387,7 @@ function Residuals({ id }: { id: string }) {
       <Text x={1358} y={399} size={17} tone='purple' end>同一组参数 η</Text>
     </g>
     <Box x={985} y={472} w={375} h={60} tone='purple'>
+      <Wire id={id} d={lines.fineFeaturePort} tone='purple' />
       {[
         { x: 1020, tex: 'z_f', at: 1625 },
         { x: 1089, tex: "q'_1", at: concatenateAt(0) + 150 },
@@ -386,10 +395,10 @@ function Residuals({ id }: { id: string }) {
         { x: 1237, tex: String.raw`\ldots`, at: 2050 },
         { x: 1311, tex: "q'_K", at: concatenateAt(2) + 150 },
       ].map(({ x, tex, at }) => <g key={tex}>
-        <rect x={x - 24} y='476' width='48' height='24' rx='4' fill='#fcfbfe' stroke='#ad99c9' />
-        <g {...cue(3, at)}><Eq x={x - 23} y={473} w={46} h={30} tex={tex} size={19} tone='purple' /></g>
+        <rect x={x - 24} y='476' width='48' height='26' rx='4' fill='#fcfbfe' stroke='#ad99c9' />
+        <g {...cue(3, at)}><Eq x={x - 23} y={474} w={46} h={30} tex={tex} size={23} tone='purple' /></g>
       </g>)}
-      <Eq x={987} y={501} w={368} h={31} tex={String.raw`h=[z_f;q'_1;\ldots;q'_K]`} size={26} />
+      <Eq x={987} y={502} w={368} h={30} tex={String.raw`h=[z_f;q'_1;\ldots;q'_K]`} size={28} />
     </Box>
     <Wire id={id} d='M1170 532V549' tone='purple' />
     <Box x={1032} y={549} w={276} h={39} tone='purple'>
@@ -436,25 +445,25 @@ function Geometry({ id }: { id: string }) {
     </Box>
     <Wire id={id} d='M1584 297V313' tone='gold' />
     <Text x={1439} y={320} size={18} tone='gold'>评分示意</Text>
-    <path d='M1444 362H1725' stroke='#a6b5c0' />
+    <path d='M1444 352H1725' stroke='#a6b5c0' />
     {scores.map(({ label, x, height: barHeight }, i) => <g key={label}>
-      <g transform={`translate(${x} 362)`}><g {...cue(4, 880 + i * 65, 145)} data-arch-effect='grow'>
+      <g transform={`translate(${x} 352)`}><g {...cue(4, 880 + i * 65, 145)} data-arch-effect='grow'>
         <rect x='-19' y={-barHeight} width='38' height={barHeight} rx='2.5' fill={i === 1 ? colors.gold : '#9aabb8'} />
       </g></g>
-      <Eq x={x - 28} y={359} w={56} h={30} tex={`s_${label}`} size={20} tone={i === 1 ? 'gold' : 'muted'} />
+      <Eq x={x - 28} y={350} w={56} h={34} tex={`s_${label}`} size={26} tone={i === 1 ? 'gold' : 'ink'} />
     </g>)}
-    <Text x={1626} y={357} size={23} tone='muted' center>…</Text>
-    <path d='M1480 383V390H1691V383M1561 383V390' fill='none' stroke={colors.gold} strokeWidth='1.3' />
-    <Wire id={id} d='M1584 390V398' tone='gold' />
+    <Text x={1626} y={347} size={23} tone='muted' center>…</Text>
+    <path d='M1480 384V391H1691V384M1561 384V391' fill='none' stroke={colors.gold} strokeWidth='1.3' />
+    <Wire id={id} d='M1584 391V398' tone='gold' />
     <Box x={1460} y={398} w={248} h={40} tone='gold'>
-      <g {...cue(4, 1315)}><Eq x={1460} y={396} w={248} tex={String.raw`k^*=\arg\max_k s_k`} size={29} /></g>
+      <g {...cue(4, 1315)}><Eq x={1460} y={396} w={248} tex={String.raw`k^*=\arg\max_k s_k`} size={31} /></g>
     </Box>
     <Wire id={id} d={lines.winnerScore} tone='gold' />
-    <path d='M1584 454l100 29-100 31-100-31z' fill='#faf1e6' stroke={colors.gold} strokeWidth='1.5' />
-    <Eq x={1492} y={462} w={184} h={39} tex={String.raw`s_{k^*}\ge\tau_{k^*}\,?`} size={25} />
+    <path d='M1500 454H1666L1682 483L1666 514H1500L1484 483Z' fill='#faf1e6' stroke={colors.gold} strokeWidth='1.5' />
+    <Eq x={1492} y={454} w={184} h={60} tex={String.raw`s_{k^*}\ge\tau_{k^*}\,?`} size={32} />
     <g {...cue(4, 1340)}>
-      <Box x={1697} y={467} w={44} h={32} tone='gold'>
-        <Eq x={1697} y={464} w={44} h={36} tex={String.raw`\tau_{k^*}`} size={20} tone='gold' />
+      <Box x={1698} y={464} w={47} h={38} tone='gold'>
+        <Eq x={1698} y={464} w={47} h={38} tex={String.raw`\tau_{k^*}`} size={26} tone='gold' />
       </Box>
       <Wire id={id} d={lines.threshold} tone='gold' />
     </g>
@@ -540,13 +549,13 @@ function World({ id, focus }: { id: string; focus: number }) {
     <Wire id={id} d={lines.target} tone='blue' /><Wire id={id} d={lines.context} tone='blue' />
     {lines.hierarchy.map(d => <Wire key={d} id={id} d={d} tone='teal' />)}
     <circle cx='214' cy='260' r='3.7' fill={colors.teal} />
-    <Wire id={id} d={lines.fineFeature} tone='purple' />
+    <Wire id={id} d={lines.fineFeature} tone='purple' arrow={false} />
     <path d='M956 150h10m-10 24h10' stroke='#f7f9fb' strokeWidth='8' />
     <Wire id={id} d={lines.targetToResidual} tone='blue' />
     <Wire id={id} d={lines.predictionsToResidual} tone='blue' />
     <Wire id={id} d={lines.joint} tone='purple' />
     <g className='arch-region' data-muted={focus > 2}><Input id={id} /></g>
-    <g className='arch-region' data-muted={focus !== 0 && focus !== 1}><Hierarchical id={id} /></g>
+    <g className='arch-region' data-muted={focus !== 0 && focus !== 1}><Hierarchical id={id} overview={focus === 0} /></g>
     <g className='arch-region' data-muted={focus !== 0 && focus !== 2}><Predictive id={id} /></g>
     <g className='arch-region' data-muted={focus !== 0 && focus !== 3}><Residuals id={id} /></g>
     <g className='arch-region' data-muted={focus !== 0 && focus !== 4}><Geometry id={id} /></g>
