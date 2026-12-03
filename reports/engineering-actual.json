@@ -1,0 +1,1323 @@
+{
+  "task": "foundation",
+  "startedAt": "2026-12-03T08:25:11.745Z",
+  "reportPath": "reports/engineering-actual.json",
+  "scope": "Engineering foundation with 10 explicitly marked chapter stubs; no scientific or final visual acceptance is claimed.",
+  "offlineScope": {
+    "warm": "Production dist via temporary Vite preview. Every dist file is fetched over HTTP, fonts awaited, then Playwright context.setOffline(true). All 10 chapters × steps 0–4 are traversed in the same loaded document, including keyboard, replay, reentry, navigation and fullscreen. No offline reload or service-worker capability is claimed.",
+    "cold": "Separate fresh context, HTTP cache disabled by routing. Every direct chapter/step URL is loaded from loopback, with every non-loopback request aborted and recorded. This verifies offline internet independence while the local static server remains running.",
+    "launcher": "Already-built dist served by scripts/serve.py on 127.0.0.1; startup uses Python only, with no npm or internet operation."
+  },
+  "checks": [
+    {
+      "name": "production warm-up: every built file loads over HTTP",
+      "status": "passed",
+      "durationMs": 857,
+      "detail": {
+        "resources": [
+          {
+            "url": "/assets/index-3BTv5jNi.css",
+            "status": 200,
+            "bytes": 44603
+          },
+          {
+            "url": "/assets/index-B6msyFs1.js",
+            "status": 200,
+            "bytes": 229893
+          },
+          {
+            "url": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
+            "status": 200,
+            "bytes": 23664
+          },
+          {
+            "url": "/assets/inter-latin-400-normal-CyCys3Eg.woff",
+            "status": 200,
+            "bytes": 30696
+          },
+          {
+            "url": "/assets/inter-latin-500-normal-BL9OpVg8.woff",
+            "status": 200,
+            "bytes": 31284
+          },
+          {
+            "url": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+            "status": 200,
+            "bytes": 24272
+          },
+          {
+            "url": "/assets/inter-latin-600-normal-CiBQ2DWP.woff",
+            "status": 200,
+            "bytes": 31260
+          },
+          {
+            "url": "/assets/inter-latin-600-normal-LgqL8muc.woff2",
+            "status": 200,
+            "bytes": 24452
+          },
+          {
+            "url": "/assets/inter-latin-700-normal-BLAVimhd.woff",
+            "status": 200,
+            "bytes": 31320
+          },
+          {
+            "url": "/assets/inter-latin-700-normal-Yt3aPRUw.woff2",
+            "status": 200,
+            "bytes": 24356
+          },
+          {
+            "url": "/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2",
+            "status": 200,
+            "bytes": 28076
+          },
+          {
+            "url": "/assets/KaTeX_AMS-Regular-DMm9YOAa.woff",
+            "status": 200,
+            "bytes": 33516
+          },
+          {
+            "url": "/assets/KaTeX_AMS-Regular-DRggAlZN.ttf",
+            "status": 200,
+            "bytes": 63632
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf",
+            "status": 200,
+            "bytes": 12368
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff",
+            "status": 200,
+            "bytes": 7716
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2",
+            "status": 200,
+            "bytes": 6912
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff",
+            "status": 200,
+            "bytes": 7656
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2",
+            "status": 200,
+            "bytes": 6908
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf",
+            "status": 200,
+            "bytes": 12344
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf",
+            "status": 200,
+            "bytes": 19584
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff",
+            "status": 200,
+            "bytes": 13296
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2",
+            "status": 200,
+            "bytes": 11348
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Regular-CB_wures.ttf",
+            "status": 200,
+            "bytes": 19572
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2",
+            "status": 200,
+            "bytes": 11316
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff",
+            "status": 200,
+            "bytes": 13208
+          },
+          {
+            "url": "/assets/KaTeX_Main-Bold-Cx986IdX.woff2",
+            "status": 200,
+            "bytes": 25324
+          },
+          {
+            "url": "/assets/KaTeX_Main-Bold-Jm3AIy58.woff",
+            "status": 200,
+            "bytes": 29912
+          },
+          {
+            "url": "/assets/KaTeX_Main-Bold-waoOVXN0.ttf",
+            "status": 200,
+            "bytes": 51336
+          },
+          {
+            "url": "/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2",
+            "status": 200,
+            "bytes": 16780
+          },
+          {
+            "url": "/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf",
+            "status": 200,
+            "bytes": 32968
+          },
+          {
+            "url": "/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff",
+            "status": 200,
+            "bytes": 19412
+          },
+          {
+            "url": "/assets/KaTeX_Main-Italic-3WenGoN9.ttf",
+            "status": 200,
+            "bytes": 33580
+          },
+          {
+            "url": "/assets/KaTeX_Main-Italic-BMLOBm91.woff",
+            "status": 200,
+            "bytes": 19676
+          },
+          {
+            "url": "/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2",
+            "status": 200,
+            "bytes": 16988
+          },
+          {
+            "url": "/assets/KaTeX_Main-Regular-B22Nviop.woff2",
+            "status": 200,
+            "bytes": 26272
+          },
+          {
+            "url": "/assets/KaTeX_Main-Regular-Dr94JaBh.woff",
+            "status": 200,
+            "bytes": 30772
+          },
+          {
+            "url": "/assets/KaTeX_Main-Regular-ypZvNtVU.ttf",
+            "status": 200,
+            "bytes": 53580
+          },
+          {
+            "url": "/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf",
+            "status": 200,
+            "bytes": 31196
+          },
+          {
+            "url": "/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2",
+            "status": 200,
+            "bytes": 16400
+          },
+          {
+            "url": "/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff",
+            "status": 200,
+            "bytes": 18668
+          },
+          {
+            "url": "/assets/KaTeX_Math-Italic-DA0__PXp.woff",
+            "status": 200,
+            "bytes": 18748
+          },
+          {
+            "url": "/assets/KaTeX_Math-Italic-flOr_0UB.ttf",
+            "status": 200,
+            "bytes": 31308
+          },
+          {
+            "url": "/assets/KaTeX_Math-Italic-t53AETM-.woff2",
+            "status": 200,
+            "bytes": 16440
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf",
+            "status": 200,
+            "bytes": 24504
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2",
+            "status": 200,
+            "bytes": 12216
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff",
+            "status": 200,
+            "bytes": 14408
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2",
+            "status": 200,
+            "bytes": 12028
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff",
+            "status": 200,
+            "bytes": 14112
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf",
+            "status": 200,
+            "bytes": 22364
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf",
+            "status": 200,
+            "bytes": 19436
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff",
+            "status": 200,
+            "bytes": 12316
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2",
+            "status": 200,
+            "bytes": 10344
+          },
+          {
+            "url": "/assets/KaTeX_Script-Regular-C5JkGWo-.ttf",
+            "status": 200,
+            "bytes": 16648
+          },
+          {
+            "url": "/assets/KaTeX_Script-Regular-D3wIWfF6.woff2",
+            "status": 200,
+            "bytes": 9644
+          },
+          {
+            "url": "/assets/KaTeX_Script-Regular-D5yQViql.woff",
+            "status": 200,
+            "bytes": 10588
+          },
+          {
+            "url": "/assets/KaTeX_Size1-Regular-C195tn64.woff",
+            "status": 200,
+            "bytes": 6496
+          },
+          {
+            "url": "/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf",
+            "status": 200,
+            "bytes": 12228
+          },
+          {
+            "url": "/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2",
+            "status": 200,
+            "bytes": 5468
+          },
+          {
+            "url": "/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf",
+            "status": 200,
+            "bytes": 11508
+          },
+          {
+            "url": "/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2",
+            "status": 200,
+            "bytes": 5208
+          },
+          {
+            "url": "/assets/KaTeX_Size2-Regular-oD1tc_U0.woff",
+            "status": 200,
+            "bytes": 6188
+          },
+          {
+            "url": "/assets/KaTeX_Size3-Regular-CTq5MqoE.woff",
+            "status": 200,
+            "bytes": 4420
+          },
+          {
+            "url": "/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf",
+            "status": 200,
+            "bytes": 7588
+          },
+          {
+            "url": "/assets/KaTeX_Size3-Regular-gV2CO0n9.woff2",
+            "status": 200,
+            "bytes": 3624
+          },
+          {
+            "url": "/assets/KaTeX_Size4-Regular-BF-4gkZK.woff",
+            "status": 200,
+            "bytes": 5980
+          },
+          {
+            "url": "/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2",
+            "status": 200,
+            "bytes": 4928
+          },
+          {
+            "url": "/assets/KaTeX_Size4-Regular-DWFBv043.ttf",
+            "status": 200,
+            "bytes": 10364
+          },
+          {
+            "url": "/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff",
+            "status": 200,
+            "bytes": 16028
+          },
+          {
+            "url": "/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2",
+            "status": 200,
+            "bytes": 13568
+          },
+          {
+            "url": "/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf",
+            "status": 200,
+            "bytes": 27556
+          },
+          {
+            "url": "/index.html",
+            "status": 200,
+            "bytes": 615
+          },
+          {
+            "url": "/Inter-LICENSE.txt",
+            "status": 200,
+            "bytes": 4477
+          },
+          {
+            "url": "/KaTeX-LICENSE.txt",
+            "status": 200,
+            "bytes": 1107
+          }
+        ],
+        "interWeights": [
+          {
+            "weight": 400,
+            "loaded": true
+          },
+          {
+            "weight": 500,
+            "loaded": true
+          },
+          {
+            "weight": 600,
+            "loaded": true
+          },
+          {
+            "weight": 700,
+            "loaded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "network offline: all 50 sequential chapter states",
+      "status": "passed",
+      "durationMs": 7799,
+      "detail": {
+        "count": 50,
+        "states": [
+          {
+            "chapter": 1,
+            "step": 0
+          },
+          {
+            "chapter": 1,
+            "step": 1
+          },
+          {
+            "chapter": 1,
+            "step": 2
+          },
+          {
+            "chapter": 1,
+            "step": 3
+          },
+          {
+            "chapter": 1,
+            "step": 4
+          },
+          {
+            "chapter": 2,
+            "step": 0
+          },
+          {
+            "chapter": 2,
+            "step": 1
+          },
+          {
+            "chapter": 2,
+            "step": 2
+          },
+          {
+            "chapter": 2,
+            "step": 3
+          },
+          {
+            "chapter": 2,
+            "step": 4
+          },
+          {
+            "chapter": 3,
+            "step": 0
+          },
+          {
+            "chapter": 3,
+            "step": 1
+          },
+          {
+            "chapter": 3,
+            "step": 2
+          },
+          {
+            "chapter": 3,
+            "step": 3
+          },
+          {
+            "chapter": 3,
+            "step": 4
+          },
+          {
+            "chapter": 4,
+            "step": 0
+          },
+          {
+            "chapter": 4,
+            "step": 1
+          },
+          {
+            "chapter": 4,
+            "step": 2
+          },
+          {
+            "chapter": 4,
+            "step": 3
+          },
+          {
+            "chapter": 4,
+            "step": 4
+          },
+          {
+            "chapter": 5,
+            "step": 0
+          },
+          {
+            "chapter": 5,
+            "step": 1
+          },
+          {
+            "chapter": 5,
+            "step": 2
+          },
+          {
+            "chapter": 5,
+            "step": 3
+          },
+          {
+            "chapter": 5,
+            "step": 4
+          },
+          {
+            "chapter": 6,
+            "step": 0
+          },
+          {
+            "chapter": 6,
+            "step": 1
+          },
+          {
+            "chapter": 6,
+            "step": 2
+          },
+          {
+            "chapter": 6,
+            "step": 3
+          },
+          {
+            "chapter": 6,
+            "step": 4
+          },
+          {
+            "chapter": 7,
+            "step": 0
+          },
+          {
+            "chapter": 7,
+            "step": 1
+          },
+          {
+            "chapter": 7,
+            "step": 2
+          },
+          {
+            "chapter": 7,
+            "step": 3
+          },
+          {
+            "chapter": 7,
+            "step": 4
+          },
+          {
+            "chapter": 8,
+            "step": 0
+          },
+          {
+            "chapter": 8,
+            "step": 1
+          },
+          {
+            "chapter": 8,
+            "step": 2
+          },
+          {
+            "chapter": 8,
+            "step": 3
+          },
+          {
+            "chapter": 8,
+            "step": 4
+          },
+          {
+            "chapter": 9,
+            "step": 0
+          },
+          {
+            "chapter": 9,
+            "step": 1
+          },
+          {
+            "chapter": 9,
+            "step": 2
+          },
+          {
+            "chapter": 9,
+            "step": 3
+          },
+          {
+            "chapter": 9,
+            "step": 4
+          },
+          {
+            "chapter": 10,
+            "step": 0
+          },
+          {
+            "chapter": 10,
+            "step": 1
+          },
+          {
+            "chapter": 10,
+            "step": 2
+          },
+          {
+            "chapter": 10,
+            "step": 3
+          },
+          {
+            "chapter": 10,
+            "step": 4
+          }
+        ],
+        "terminalBoundary": "Chapter 10 step4 remains stable"
+      }
+    },
+    {
+      "name": "keyboard: chapter changes, reentry, Space boundary, Home/End, replay",
+      "status": "passed",
+      "durationMs": 650,
+      "detail": {
+        "replayIncremented": true,
+        "rapidSpaceResult": "chapter1 step4",
+        "checkedKeys": [
+          "←",
+          "→",
+          "↑",
+          "↓",
+          "Space",
+          "Home",
+          "End",
+          "R"
+        ]
+      }
+    },
+    {
+      "name": "keyboard: editable controls, modifiers and key repeat are ignored",
+      "status": "passed",
+      "durationMs": 418,
+      "detail": {
+        "editableKinds": 4,
+        "repeatKeys": 6,
+        "modifierKeys": 2
+      }
+    },
+    {
+      "name": "navigation buttons: all ten chapters and reentry reset",
+      "status": "passed",
+      "durationMs": 1101,
+      "detail": {
+        "chapterButtons": 10,
+        "arrowButtons": 2
+      }
+    },
+    {
+      "name": "fullscreen: F enters/exits, button enters/exits, resize recovers",
+      "status": "passed",
+      "durationMs": 148,
+      "detail": {
+        "realFullscreenAPI": true,
+        "keyboardAndButton": "passed",
+        "environment": "headless system browser; physical projector/fullscreen UI still requires rehearsal"
+      }
+    },
+    {
+      "name": "uniform stage scaling: three resolutions and letterboxing",
+      "status": "passed",
+      "durationMs": 449,
+      "detail": [
+        {
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "scale": 0.7111111111111111,
+          "rect": {
+            "x": 0.33331298828125,
+            "y": 0,
+            "width": 1365.3334350585938,
+            "height": 768
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              1366,
+              768
+            ]
+          },
+          "screenshot": "screenshots/verification/stage-1366x768.png"
+        },
+        {
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "scale": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              1920,
+              1080
+            ]
+          },
+          "screenshot": "screenshots/verification/stage-1920x1080.png"
+        },
+        {
+          "viewport": {
+            "width": 2560,
+            "height": 1440
+          },
+          "scale": 1.3333333333333333,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 2560,
+            "height": 1440
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              2560,
+              1440
+            ]
+          },
+          "screenshot": "screenshots/verification/stage-2560x1440.png"
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 1024
+          },
+          "scale": 0.6666666666666666,
+          "rect": {
+            "x": 0,
+            "y": 152,
+            "width": 1280,
+            "height": 720
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              1280,
+              1024
+            ]
+          },
+          "screenshot": "screenshots/verification/stage-1280x1024.png"
+        },
+        {
+          "viewport": {
+            "width": 2560,
+            "height": 1080
+          },
+          "scale": 1,
+          "rect": {
+            "x": 320,
+            "y": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              2560,
+              1080
+            ]
+          },
+          "screenshot": "screenshots/verification/stage-2560x1080.png"
+        }
+      ]
+    },
+    {
+      "name": "cold direct URLs: all 50 states, no remote dependencies, matches sequential rendering",
+      "status": "passed",
+      "durationMs": 34659,
+      "detail": {
+        "count": 50,
+        "cacheDisabledByRouting": true,
+        "states": [
+          {
+            "chapter": 1,
+            "step": 0,
+            "renderingSha256": "78ef8154a2bcd1a29a09bc023e09ab5fe3ea17f48a6e0bdfe7f4367e246747f0"
+          },
+          {
+            "chapter": 1,
+            "step": 1,
+            "renderingSha256": "fdaaddc638b753ee9279791eea1f4fbef5a5dd42b1dfd8db6a53166d407aeabb"
+          },
+          {
+            "chapter": 1,
+            "step": 2,
+            "renderingSha256": "25cdddbdbbc2afc54d35e113b257e869e62aafab40f915c638254ebdd4cb0f11"
+          },
+          {
+            "chapter": 1,
+            "step": 3,
+            "renderingSha256": "a3fdb7e0b620aa5c8054c5aff07fa37929f34ab1d5bf1d8b29b6250bc8247118"
+          },
+          {
+            "chapter": 1,
+            "step": 4,
+            "renderingSha256": "cc809f815cfd13a6a934dbef7ac108204b40f6570f1c38e00761de46b9b621da"
+          },
+          {
+            "chapter": 2,
+            "step": 0,
+            "renderingSha256": "a4bdf6469ba18186e6d20c43d65f1c90dcd47ed31efd3394bfda754bc19b60cc"
+          },
+          {
+            "chapter": 2,
+            "step": 1,
+            "renderingSha256": "b9d7d5dfa08dbabef8f627d66d8d25e5a6009fc7dafb8d190559d888060b108f"
+          },
+          {
+            "chapter": 2,
+            "step": 2,
+            "renderingSha256": "f5bf5bbba7365214989853d2f08389532ca31b1086f2670609ba332a572dc7f5"
+          },
+          {
+            "chapter": 2,
+            "step": 3,
+            "renderingSha256": "1b37aa1ed1d14bc398ee7f2e0f531b97104f676d311f0da16306804b9e7b01bf"
+          },
+          {
+            "chapter": 2,
+            "step": 4,
+            "renderingSha256": "c9e2a8fdc6f99f1b1bc767fd62e98a1157933402455e9934d39bced1adcb39c2"
+          },
+          {
+            "chapter": 3,
+            "step": 0,
+            "renderingSha256": "a22b419c9cde43a1fe881ba508900ab1e794b8e452df6a867915a0b01787cd6f"
+          },
+          {
+            "chapter": 3,
+            "step": 1,
+            "renderingSha256": "772c215881015a8e6312c63a6abf5d8692d6ee13d2d3cf4265d68f3f1bc28b91"
+          },
+          {
+            "chapter": 3,
+            "step": 2,
+            "renderingSha256": "caab8a04764ba87a2a9eede32a3eb3e70f030d8d62c18e36db658529cbd8cdaa"
+          },
+          {
+            "chapter": 3,
+            "step": 3,
+            "renderingSha256": "483e29af264892e73cc68520e5a91a8cfa65fce375e5209792e3bffde63b779f"
+          },
+          {
+            "chapter": 3,
+            "step": 4,
+            "renderingSha256": "f4c6f38ded14eff5f85016f304dd8d86176ddde952aced1d8b995a92cf0631ab"
+          },
+          {
+            "chapter": 4,
+            "step": 0,
+            "renderingSha256": "4d6ab99572047965a7ae933b6f0fcec3b7b1b5858a44028d4d3d2a364869348d"
+          },
+          {
+            "chapter": 4,
+            "step": 1,
+            "renderingSha256": "ce90e9663820f84cab2ad3dd2ff5e242efe60da8942527e33ae7b6cac9f7e1f4"
+          },
+          {
+            "chapter": 4,
+            "step": 2,
+            "renderingSha256": "ecc17f5b0e7c3cda92dd6e522990d4267ca2e109a0bd7d9d8f049754d4b13006"
+          },
+          {
+            "chapter": 4,
+            "step": 3,
+            "renderingSha256": "46a24578e2c0655315f4634cddeed18e002bb6b57b6cc03105864e47b08ca359"
+          },
+          {
+            "chapter": 4,
+            "step": 4,
+            "renderingSha256": "c348eaddc4aa3afebbbbdc2112098a45e9cd8a9aae84874e8aa5aa889960a276"
+          },
+          {
+            "chapter": 5,
+            "step": 0,
+            "renderingSha256": "20d52df9eaca4df0e322319a98c3a24ee8ab82e91ed7c0fcc8d95fe8623f69cd"
+          },
+          {
+            "chapter": 5,
+            "step": 1,
+            "renderingSha256": "7be1a17857d2135da0208acedacee301cb9cd008aae7fd53f2c0326886ad8141"
+          },
+          {
+            "chapter": 5,
+            "step": 2,
+            "renderingSha256": "498349b06372c1caded1e2107ce9494b61280d9ce41169486bf531431c3100dc"
+          },
+          {
+            "chapter": 5,
+            "step": 3,
+            "renderingSha256": "1ee1dfc09262af3b815c38de6cddc96719acea561b7b8e2f55de53e4d9c098d6"
+          },
+          {
+            "chapter": 5,
+            "step": 4,
+            "renderingSha256": "8890a0e3c097fc1affb63e1792363f021690b5d20b33d4e44c03287ca514ad5a"
+          },
+          {
+            "chapter": 6,
+            "step": 0,
+            "renderingSha256": "0783c2621f0a0bb0cb075095ed1665f9a16f77964dcb2883f289045bf3916112"
+          },
+          {
+            "chapter": 6,
+            "step": 1,
+            "renderingSha256": "e2dc8548ae6c2847c3de902a83eab5ec3462b61c90c46098438ba6a22c3c8fe4"
+          },
+          {
+            "chapter": 6,
+            "step": 2,
+            "renderingSha256": "6d4bbba4f53863ffb780d4e2f8874b0cb4548bb648bf35df15f0f48ad7e500fe"
+          },
+          {
+            "chapter": 6,
+            "step": 3,
+            "renderingSha256": "83e0451f910cf955410ad480206b5bc4d48a949099aa9d0f182647eeb26ccd6c"
+          },
+          {
+            "chapter": 6,
+            "step": 4,
+            "renderingSha256": "98f19443065355df2faa2d408b44bf3dac744041a89611a6fd22043f8f02dbfe"
+          },
+          {
+            "chapter": 7,
+            "step": 0,
+            "renderingSha256": "0e34cef68e57e25790b4b9a674f03ed40b8eb020554121e48751321b9e867b53"
+          },
+          {
+            "chapter": 7,
+            "step": 1,
+            "renderingSha256": "78b1c635ee9458d453e2763c3a3ed7c7d0730b53c85e994a3fe968e9db3000f1"
+          },
+          {
+            "chapter": 7,
+            "step": 2,
+            "renderingSha256": "22ddd5924b260ce9fcf0ed98e26c0716662bb729ddfdc57bd483cdd7e45b7dfa"
+          },
+          {
+            "chapter": 7,
+            "step": 3,
+            "renderingSha256": "18379d1b14d29a87d8714e579a2ab50c5d992247d9a6adc66d5b6ab2f0e95e2f"
+          },
+          {
+            "chapter": 7,
+            "step": 4,
+            "renderingSha256": "76ff3579443b5b218ba6bca0decdf0ea9c4240bec965ee6111f5687056c1a13f"
+          },
+          {
+            "chapter": 8,
+            "step": 0,
+            "renderingSha256": "ba6a9468ce77c6ca157466d985bef47d7aaa56f11a19bd82a3b3a2712da0d1b1"
+          },
+          {
+            "chapter": 8,
+            "step": 1,
+            "renderingSha256": "353f5db399b7e78fcfc2a6c2291bdaf1d9126ed0c7ecae56bd4f4a9f5557e97f"
+          },
+          {
+            "chapter": 8,
+            "step": 2,
+            "renderingSha256": "fbca35e39c185a02fe5db0364b7c3bb1c2c7203c5c3a62e3a086c6d1e13a3abc"
+          },
+          {
+            "chapter": 8,
+            "step": 3,
+            "renderingSha256": "875e137117bcfb6d5feef0145d6984f88d01ddd6ef76a5288713579f5f2c2857"
+          },
+          {
+            "chapter": 8,
+            "step": 4,
+            "renderingSha256": "83f6b3394ae79593af4dd9faa64b577d23dc2d4271ba6657e8fa3f951d974bd2"
+          },
+          {
+            "chapter": 9,
+            "step": 0,
+            "renderingSha256": "d3ec4ab866348c645f3d5506a87fda758c5998f475d9ccc835dfcd2d30aff8ad"
+          },
+          {
+            "chapter": 9,
+            "step": 1,
+            "renderingSha256": "c745e6c36fe72cfbead41166864ad697166f96e833dcf2c5586909db1d91bfeb"
+          },
+          {
+            "chapter": 9,
+            "step": 2,
+            "renderingSha256": "58e6d4cfdffd52ffe89d69c67e55a8750dc28228173b0b3c62f3da097305e059"
+          },
+          {
+            "chapter": 9,
+            "step": 3,
+            "renderingSha256": "9126d5c75d79c3370bf6bcfe332297cda847275b0ab6526f276c3761f2b3fe0c"
+          },
+          {
+            "chapter": 9,
+            "step": 4,
+            "renderingSha256": "3730d6e5901a71fb43e35299e0cdef12497292ca5b5eac120655aa30c3c63476"
+          },
+          {
+            "chapter": 10,
+            "step": 0,
+            "renderingSha256": "6e43229017f8d76c724e57810612b68dd872098549df4a22b6b13fdace594e2b"
+          },
+          {
+            "chapter": 10,
+            "step": 1,
+            "renderingSha256": "fa0a471661c6b42d835de0060753d630c566c87074e4025f8fab6c5bfa595652"
+          },
+          {
+            "chapter": 10,
+            "step": 2,
+            "renderingSha256": "e708c8720fb2af0a7baefb69f98480d3875bcc9d7c3afbbe2feaaaa90c1d9a8a"
+          },
+          {
+            "chapter": 10,
+            "step": 3,
+            "renderingSha256": "2ffbdcedf9f1ea3116396ac5ee215d881b088b08f4045300987651cef041c4ff"
+          },
+          {
+            "chapter": 10,
+            "step": 4,
+            "renderingSha256": "9fe92d0c997532324175d01ee85c63a121ce5285c7ac8ffae72b65188a5df77d"
+          }
+        ]
+      }
+    },
+    {
+      "name": "URL normalization and browser back/forward",
+      "status": "passed",
+      "durationMs": 5410,
+      "detail": {
+        "cases": [
+          [
+            "",
+            1,
+            0
+          ],
+          [
+            "?chapter=8&step=2",
+            8,
+            2
+          ],
+          [
+            "?chapter=0&step=-8",
+            1,
+            0
+          ],
+          [
+            "?chapter=99&step=88",
+            10,
+            4
+          ],
+          [
+            "?chapter=foo&step=2.5",
+            1,
+            0
+          ],
+          [
+            "?chapter=3.5&step=NaN",
+            1,
+            0
+          ]
+        ],
+        "history": "Back/forward restores URL state"
+      }
+    },
+    {
+      "name": "offline launcher: Python serves dist and rejects traversal/listing/foreign Host",
+      "status": "passed",
+      "durationMs": 939,
+      "detail": {
+        "bind": "127.0.0.1",
+        "productionPage": "chapter8 step3",
+        "negativeHttpChecks": 4,
+        "screenshot": "screenshots/verification/python-launcher-chapter-08-step3.png"
+      }
+    },
+    {
+      "name": "console and resource health",
+      "status": "passed",
+      "durationMs": 0,
+      "detail": {
+        "consoleErrors": [],
+        "resourceErrors": [],
+        "remoteRequests": []
+      }
+    },
+    {
+      "name": "final screenshot coverage: 10 chapters × 5 steps × 3 resolutions",
+      "status": "passed",
+      "durationMs": 104709,
+      "detail": {
+        "count": 150,
+        "screenshots": [
+          "screenshots/final/chapter-01-1366-step0.png",
+          "screenshots/final/chapter-01-1366-step1.png",
+          "screenshots/final/chapter-01-1366-step2.png",
+          "screenshots/final/chapter-01-1366-step3.png",
+          "screenshots/final/chapter-01-1366-step4.png",
+          "screenshots/final/chapter-01-1920-step0.png",
+          "screenshots/final/chapter-01-1920-step1.png",
+          "screenshots/final/chapter-01-1920-step2.png",
+          "screenshots/final/chapter-01-1920-step3.png",
+          "screenshots/final/chapter-01-1920-step4.png",
+          "screenshots/final/chapter-01-2560-step0.png",
+          "screenshots/final/chapter-01-2560-step1.png",
+          "screenshots/final/chapter-01-2560-step2.png",
+          "screenshots/final/chapter-01-2560-step3.png",
+          "screenshots/final/chapter-01-2560-step4.png",
+          "screenshots/final/chapter-02-1366-step0.png",
+          "screenshots/final/chapter-02-1366-step1.png",
+          "screenshots/final/chapter-02-1366-step2.png",
+          "screenshots/final/chapter-02-1366-step3.png",
+          "screenshots/final/chapter-02-1366-step4.png",
+          "screenshots/final/chapter-02-1920-step0.png",
+          "screenshots/final/chapter-02-1920-step1.png",
+          "screenshots/final/chapter-02-1920-step2.png",
+          "screenshots/final/chapter-02-1920-step3.png",
+          "screenshots/final/chapter-02-1920-step4.png",
+          "screenshots/final/chapter-02-2560-step0.png",
+          "screenshots/final/chapter-02-2560-step1.png",
+          "screenshots/final/chapter-02-2560-step2.png",
+          "screenshots/final/chapter-02-2560-step3.png",
+          "screenshots/final/chapter-02-2560-step4.png",
+          "screenshots/final/chapter-03-1366-step0.png",
+          "screenshots/final/chapter-03-1366-step1.png",
+          "screenshots/final/chapter-03-1366-step2.png",
+          "screenshots/final/chapter-03-1366-step3.png",
+          "screenshots/final/chapter-03-1366-step4.png",
+          "screenshots/final/chapter-03-1920-step0.png",
+          "screenshots/final/chapter-03-1920-step1.png",
+          "screenshots/final/chapter-03-1920-step2.png",
+          "screenshots/final/chapter-03-1920-step3.png",
+          "screenshots/final/chapter-03-1920-step4.png",
+          "screenshots/final/chapter-03-2560-step0.png",
+          "screenshots/final/chapter-03-2560-step1.png",
+          "screenshots/final/chapter-03-2560-step2.png",
+          "screenshots/final/chapter-03-2560-step3.png",
+          "screenshots/final/chapter-03-2560-step4.png",
+          "screenshots/final/chapter-04-1366-step0.png",
+          "screenshots/final/chapter-04-1366-step1.png",
+          "screenshots/final/chapter-04-1366-step2.png",
+          "screenshots/final/chapter-04-1366-step3.png",
+          "screenshots/final/chapter-04-1366-step4.png",
+          "screenshots/final/chapter-04-1920-step0.png",
+          "screenshots/final/chapter-04-1920-step1.png",
+          "screenshots/final/chapter-04-1920-step2.png",
+          "screenshots/final/chapter-04-1920-step3.png",
+          "screenshots/final/chapter-04-1920-step4.png",
+          "screenshots/final/chapter-04-2560-step0.png",
+          "screenshots/final/chapter-04-2560-step1.png",
+          "screenshots/final/chapter-04-2560-step2.png",
+          "screenshots/final/chapter-04-2560-step3.png",
+          "screenshots/final/chapter-04-2560-step4.png",
+          "screenshots/final/chapter-05-1366-step0.png",
+          "screenshots/final/chapter-05-1366-step1.png",
+          "screenshots/final/chapter-05-1366-step2.png",
+          "screenshots/final/chapter-05-1366-step3.png",
+          "screenshots/final/chapter-05-1366-step4.png",
+          "screenshots/final/chapter-05-1920-step0.png",
+          "screenshots/final/chapter-05-1920-step1.png",
+          "screenshots/final/chapter-05-1920-step2.png",
+          "screenshots/final/chapter-05-1920-step3.png",
+          "screenshots/final/chapter-05-1920-step4.png",
+          "screenshots/final/chapter-05-2560-step0.png",
+          "screenshots/final/chapter-05-2560-step1.png",
+          "screenshots/final/chapter-05-2560-step2.png",
+          "screenshots/final/chapter-05-2560-step3.png",
+          "screenshots/final/chapter-05-2560-step4.png",
+          "screenshots/final/chapter-06-1366-step0.png",
+          "screenshots/final/chapter-06-1366-step1.png",
+          "screenshots/final/chapter-06-1366-step2.png",
+          "screenshots/final/chapter-06-1366-step3.png",
+          "screenshots/final/chapter-06-1366-step4.png",
+          "screenshots/final/chapter-06-1920-step0.png",
+          "screenshots/final/chapter-06-1920-step1.png",
+          "screenshots/final/chapter-06-1920-step2.png",
+          "screenshots/final/chapter-06-1920-step3.png",
+          "screenshots/final/chapter-06-1920-step4.png",
+          "screenshots/final/chapter-06-2560-step0.png",
+          "screenshots/final/chapter-06-2560-step1.png",
+          "screenshots/final/chapter-06-2560-step2.png",
+          "screenshots/final/chapter-06-2560-step3.png",
+          "screenshots/final/chapter-06-2560-step4.png",
+          "screenshots/final/chapter-07-1366-step0.png",
+          "screenshots/final/chapter-07-1366-step1.png",
+          "screenshots/final/chapter-07-1366-step2.png",
+          "screenshots/final/chapter-07-1366-step3.png",
+          "screenshots/final/chapter-07-1366-step4.png",
+          "screenshots/final/chapter-07-1920-step0.png",
+          "screenshots/final/chapter-07-1920-step1.png",
+          "screenshots/final/chapter-07-1920-step2.png",
+          "screenshots/final/chapter-07-1920-step3.png",
+          "screenshots/final/chapter-07-1920-step4.png",
+          "screenshots/final/chapter-07-2560-step0.png",
+          "screenshots/final/chapter-07-2560-step1.png",
+          "screenshots/final/chapter-07-2560-step2.png",
+          "screenshots/final/chapter-07-2560-step3.png",
+          "screenshots/final/chapter-07-2560-step4.png",
+          "screenshots/final/chapter-08-1366-step0.png",
+          "screenshots/final/chapter-08-1366-step1.png",
+          "screenshots/final/chapter-08-1366-step2.png",
+          "screenshots/final/chapter-08-1366-step3.png",
+          "screenshots/final/chapter-08-1366-step4.png",
+          "screenshots/final/chapter-08-1920-step0.png",
+          "screenshots/final/chapter-08-1920-step1.png",
+          "screenshots/final/chapter-08-1920-step2.png",
+          "screenshots/final/chapter-08-1920-step3.png",
+          "screenshots/final/chapter-08-1920-step4.png",
+          "screenshots/final/chapter-08-2560-step0.png",
+          "screenshots/final/chapter-08-2560-step1.png",
+          "screenshots/final/chapter-08-2560-step2.png",
+          "screenshots/final/chapter-08-2560-step3.png",
+          "screenshots/final/chapter-08-2560-step4.png",
+          "screenshots/final/chapter-09-1366-step0.png",
+          "screenshots/final/chapter-09-1366-step1.png",
+          "screenshots/final/chapter-09-1366-step2.png",
+          "screenshots/final/chapter-09-1366-step3.png",
+          "screenshots/final/chapter-09-1366-step4.png",
+          "screenshots/final/chapter-09-1920-step0.png",
+          "screenshots/final/chapter-09-1920-step1.png",
+          "screenshots/final/chapter-09-1920-step2.png",
+          "screenshots/final/chapter-09-1920-step3.png",
+          "screenshots/final/chapter-09-1920-step4.png",
+          "screenshots/final/chapter-09-2560-step0.png",
+          "screenshots/final/chapter-09-2560-step1.png",
+          "screenshots/final/chapter-09-2560-step2.png",
+          "screenshots/final/chapter-09-2560-step3.png",
+          "screenshots/final/chapter-09-2560-step4.png",
+          "screenshots/final/chapter-10-1366-step0.png",
+          "screenshots/final/chapter-10-1366-step1.png",
+          "screenshots/final/chapter-10-1366-step2.png",
+          "screenshots/final/chapter-10-1366-step3.png",
+          "screenshots/final/chapter-10-1366-step4.png",
+          "screenshots/final/chapter-10-1920-step0.png",
+          "screenshots/final/chapter-10-1920-step1.png",
+          "screenshots/final/chapter-10-1920-step2.png",
+          "screenshots/final/chapter-10-1920-step3.png",
+          "screenshots/final/chapter-10-1920-step4.png",
+          "screenshots/final/chapter-10-2560-step0.png",
+          "screenshots/final/chapter-10-2560-step1.png",
+          "screenshots/final/chapter-10-2560-step2.png",
+          "screenshots/final/chapter-10-2560-step3.png",
+          "screenshots/final/chapter-10-2560-step4.png"
+        ],
+        "contactSheets": [
+          "screenshots/final/contact-sheet-1366.jpg",
+          "screenshots/final/contact-sheet-1920.jpg",
+          "screenshots/final/contact-sheet-2560.jpg"
+        ],
+        "requiredFlagship": "screenshots/final/chapter-08-1920-step3.png"
+      }
+    }
+  ],
+  "build": {
+    "sha256": "6a41bb39bf966493f5f733c17051c17bd76003f5dac067a7a115bc9dc0c19f10",
+    "fileCount": 73
+  },
+  "browser": {
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "version": "158.0.8127.90"
+  },
+  "finishedAt": "2026-12-03T08:27:50.379Z",
+  "status": "passed",
+  "summary": {
+    "passed": 12,
+    "failed": 0
+  }
+}
