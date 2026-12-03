@@ -1,0 +1,1 @@
+外部独立会话并行隔离测试。只创建 smoke/parallel.txt 内容 independent-worktree-B。不要读取另一个任务的未提交产物。立即完成。

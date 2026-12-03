@@ -1,0 +1,24 @@
+import importlib.util, json, tempfile, unittest
+from pathlib import Path
+
+spec=importlib.util.spec_from_file_location('workflow_runner',Path(__file__).resolve().parents[1]/'orchestrator/run.py')
+mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+
+class Tests(unittest.TestCase):
+    def test_atomic_and_resume_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'state.json'; mod.atomic(p,{'status':'RUNNING','sessions':2}); mod.atomic(p,{'status':'PAUSED','sessions':3})
+            self.assertEqual(json.loads(p.read_text())['sessions'],3); self.assertFalse(p.with_suffix('.json.tmp').exists())
+    def test_ownership(self):
+        self.assertTrue(mod.owns('src/opening.tsx',['src/opening.tsx']))
+        self.assertFalse(mod.owns('src/App.tsx',['src/opening.tsx']))
+        self.assertFalse(mod.owns('src-other/x',['src']))
+    def test_budget_boundary(self):
+        s=mod.Scheduler.__new__(mod.Scheduler); s.state={'sessions':60,'elapsed_seconds':1}; s.config={'max_sessions':60,'max_hours':4}
+        self.assertFalse(s.budget_ok()); s.state={'sessions':2,'elapsed_seconds':14400}; self.assertFalse(s.budget_ok())
+    def test_reject_fake_review(self):
+        with self.assertRaises(ValueError): mod.validate_report({'passed':True},Path('.'))
+    def test_path_guard(self):
+        self.assertFalse(mod.within(mod.ROOT.parent)); self.assertTrue(mod.within(mod.ROOT/'src'))
+
+if __name__=='__main__': unittest.main()

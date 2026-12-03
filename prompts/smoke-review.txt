@@ -1,0 +1,1 @@
+你是全新独立审查会话。实际读取 smoke/artifact.txt，检查算术是否正确。查看本次附加的真实 PNG 图像，报告其中的几何图形、颜色及中央文字；不能只依据文件名描述。若算术错误必须 passed=false，提供 major issue，要求改为2+2=4；修复后应 passed=true。将指定严格 JSON 写到任务 report。scores 可使用 {academic:25,narrative:25,visual:25,interaction:15,engineering:10}（这是调度测试，不代表网页验收评分）。evidence 至少引用 smoke/artifact.txt 与实际图像路径。visual_review=true，images_viewed记录图像观察。仅修改指定报告文件。

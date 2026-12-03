@@ -1,0 +1,7 @@
+{
+  "tasks": [
+    {"id":"smoke-generate","role":"Smoke Development","deps":[],"prompt":"prompts/smoke-generate.txt","allowed":["smoke/artifact.txt"],"outputs":["smoke/artifact.txt"],"timeout":300},
+    {"id":"smoke-parallel","role":"Parallel Isolation","deps":[],"prompt":"prompts/smoke-parallel.txt","allowed":["smoke/parallel.txt"],"outputs":["smoke/parallel.txt"],"timeout":300,"inject_fail_once":true},
+    {"id":"smoke-review","role":"Independent Smoke Reviewer","deps":["smoke-generate","smoke-parallel"],"prompt":"prompts/smoke-review.txt","allowed":["reports/smoke-review.json"],"outputs":["reports/smoke-review.json"],"report":"reports/smoke-review.json","images":["workflow/materials/smoke.png"],"repair_allowed":["smoke/artifact.txt"],"repair_outputs":["smoke/artifact.txt"],"repair_prompt":"prompts/smoke-repair.txt","timeout":300}
+  ]
+}

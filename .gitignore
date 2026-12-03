@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.worktrees/
+logs/
+workflow/state*.json
+workflow/*.lock
+workflow/PAUSE
+workflow/STOP
+__pycache__/
+tmp/

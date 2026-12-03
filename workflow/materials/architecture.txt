@@ -1,0 +1,78 @@
+Hierarchical Predictive Reciprocal Learning
+UAV RF / OPEN-SET RECOGNITION
+RF observations
+01 Hierarchical discriminative learning
+02 Class-conditional prediction
+03 All-class residuals
+04 Reciprocal geometry
+UAV communication RF
+I
+Q
+STFT
+Full spectrogram
+Block masking
+Masked context
+Same RF sample
+Training label hierarchy
+Brand
+Model A
+Model B
+Same-brand negatives
+Open-RFNet feature extractor
+ResNet-18
+Spatial texture
+Conv + BN + ReLU
+Residual block
+Time Transformer
+Temporal tokens
+Self-Attention
+FFN (MLP)
+Frequency
+Transformer
+Spectral tokens
+Self-Attention
+FFN (MLP)
+Fusion
+MLP
+brand
+Linear head
+MLP
+model
+Linear head
+Target Encoder
+EMA / stop-grad
+Context Encoder
+Masked sparse CNN
+EMA
+Select masked target positions
+RF Predictor
+Conditional fusion
+DW Conv + BN + ReLU
+MLP projection
+Latent alignment
+Same-brand conditions
+Hard-negative prediction
+Class + mask-position embeddings
+Fine discriminative representation
+All-class signed residuals
+Monotonic decreasing transform
+Element-wise transform of signed residuals
+Shared residual projection
+Same projector for every class
+All-class residual concatenation
+···
+Joint feature for reciprocal learning
+Learned reciprocal points
+Conceptual reciprocal space
+Reciprocal compatibility
+Direct class-wise score
+Class-wise compatibility scores
+Yes
+No
+Known
+Unknown
+Reject
+Feature / inference flow
+Training supervision
+EMA update
+Illustrative features • Layer / projection details schematic • Reciprocal score and loss TBD

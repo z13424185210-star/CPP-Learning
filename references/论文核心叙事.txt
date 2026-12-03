@@ -1,0 +1,728 @@
+# **一、确定整篇论文的核心叙事**
+
+我认为，我们整篇论文应该围绕 **Open-Set-Oriented Representation Shaping（面向开集识别的表征塑造）** 展开。
+
+我们研究的不是如何设计一个更复杂的无人机射频特征提取网络，也不是如何简单组合 JEPA、Hierarchical Learning 和 ARPL，而是一个更加基础的问题：
+
+**现有的射频表征是否真正适合开集识别？我们应该如何塑造一个既能够区分已知类别，又能够有效拒识未知类别的表征空间？**
+
+这个问题可以从三个维度展开，分别对应我们的三个 Motivation 和 Contribution。
+
+**Core Research Question**
+
+如何学习适合开集识别的射频表征？
+
+Open-Set-Oriented Representation Shaping
+
+Dimension I — Representation Content
+
+**What to represent?**
+
+应当学习什么特征？
+
+Class-Conditional JEPA：通过潜在预测学习补充判别监督可能忽略的结构信息。
+
+Dimension II — Semantic Granularity
+
+**At what granularity to represent?**
+
+应当以什么粒度学习特征？
+
+Hierarchical Learning：利用品牌—型号层级关系，引导模型学习细粒度差异。
+
+Dimension III — Representation Geometry
+
+**How to organize representations?**
+
+应当形成怎样的特征空间？
+
+Prediction-Aware Reciprocal Learning：利用向量级预测残差调制特征，并学习类别外几何。
+
+**Open-Set-Friendly RF Representation**
+
+已知类别可分，未知类别可拒
+
+这三个维度并不是并列的模块，而是一个逐渐深入的研究过程：
+
+**学习什么信息 → 如何组织不同粒度的信息 → 如何使这些信息形成有利于开集识别的几何结构。**
+
+我建议这条主线贯穿 Introduction、Related Work、Method、Experiments 和 Conclusion。
+
+# **二、Introduction 的完整叙事逻辑**
+
+## **2.1 研究背景：从闭集识别走向开集识别**
+
+Introduction 的第一段，首先介绍无人机射频识别的研究背景。
+
+无人机射频识别通过分析无人机及其通信系统发射的射频信号，实现对目标类型的非合作式识别。相比依赖视觉等信息的方法，射频识别能够从通信信号本身提取具有类别判别能力的特征。
+
+然而，在实际应用中，无法提前收集所有可能出现的无人机型号。
+
+传统 Closed-Set Recognition 假设：
+
+Ytest⊆Ytrain\mathcal Y_{\mathrm{test}} \subseteq \mathcal Y_{\mathrm{train}}Ytest⊆Ytrain
+
+而 Open-Set Recognition 允许：
+
+Ytest=YK∪YU\mathcal Y_{\mathrm{test}} = \mathcal Y_K\cup\mathcal Y_UYtest=YK∪YU
+
+其中：
+
+YK∩YU=∅\mathcal Y_K\cap\mathcal Y_U=\varnothingYK∩YU=∅
+
+因此，模型不仅需要准确识别已知无人机型号，还需要拒识训练过程中没有出现的型号。
+
+这是整个课题的应用背景。
+
+## **2.2 研究现状：现有方法已经具备较强的 RF 特征提取能力**
+
+接下来介绍 S3R、Open-RFNet、GE-OSR 等代表性工作。
+
+| 代表方法       | 主要研究方向             |
+| ---------- | ------------------ |
+| S3R        | 时频信号语义与离群分析        |
+| Open-RFNet | 多域特征融合、监督对比学习与开集评分 |
+| GE-OSR     | 类别原型、特征几何与能量建模     |
+| TASE-Net   | 循环谱特征与少样本开集识别      |
+
+我们承认这些工作已经在 RF 特征提取、判别式学习和开集决策方面取得了进展。
+
+**因此，我们不再将设计新的时频特征提取 Backbone 作为研究重点，而是将研究重心转向表征本身的开集适用性。**
+
+这是一个很重要的叙事转折。
+
+我们不是说现有方法的特征提取能力不够强，而是提出：
+
+> 即使现有模型能够提取具有高度判别性的射频特征，这些特征也未必充分满足开集识别对于未知类别拒识的需求。
+
+接下来，自然引出三个 Motivation。
+
+# **三、Motivation 1：判别式监督可能限制表征的信息内容**
+
+## **3.1 核心问题：Discriminative Bias**
+
+现有很多 RF 识别方法采用 STFT 等信号处理方式，将原始 I/Q 信号转换为时频表示，再通过神经网络学习类别相关特征。
+
+X=STFT⁡(x)X=\operatorname{STFT}(x)X=STFT(x)
+
+z=Eθ(X)z=E_\theta(X)z=Eθ(X)
+
+y^=Cϕ(z)\hat y=C_\phi(z)y^=Cϕ(z)
+
+其中，表征通常受到已知类别判别目标的监督：
+
+LCE=−log⁡pθ(y∣X)\mathcal L_{\mathrm{CE}} = -\log p_\theta(y\mid X)LCE=−logpθ(y∣X)
+
+Cross-Entropy 主要要求模型学习足以区分已知类别的信息。
+
+但对于能够完成已知类别分类的表征，并没有充分理由认为它也一定保留了识别未知类别所需的信息。
+
+这里可以引入一个我们自己的概念：
+
+**Closed-Set Discriminative Bias（闭集判别偏置）。**
+
+假设射频信号中存在以下信息：
+
+RF Signal 中可能包含的信息
+
+## **A**
+
+已知类别判别信息
+
+## **B**
+
+潜在的新颖性相关信息
+
+## **C**
+
+噪声与无关信息
+
+仅依赖已知类别判别监督
+
+A
+
+B
+
+可能过度关注足以完成已知类别分类的信息。
+
+判别监督 + 潜在预测学习
+
+A
+
+B
+
+希望补充具有预测价值、且可能有利于未知类别识别的信息。示意图不代表实际信息量。
+
+如果信息 A 已经能够使模型获得很高的闭集分类准确率，那么模型可能缺少进一步学习信息 B 的动力。
+
+但是，当未知型号具有与已知型号相似的信息 A 时，信息 B 可能恰好成为识别 Unknown 的重要证据。
+
+因此：
+
+Closed-Set Discriminability⇏Open-Set Reliability\boxed{ \text{Closed-Set Discriminability} \not\Rightarrow \text{Open-Set Reliability} }Closed-Set Discriminability⇒Open-Set Reliability
+
+这里我们需要结合 ICLR 2022 的 *Open-Set Recognition: A Good Closed-Set Classifier Is All You Need?* 展开讨论。
+
+这篇论文发现闭集分类与开集识别性能具有很强的相关性，但相关性不等于充分性。
+
+我们的工作并不是否定闭集分类的重要性，而是进一步研究：
+
+**在具有较强闭集分类能力的基础上，是否能够通过额外的表征学习机制提高开集识别能力？**
+
+## **3.2 我们的解决思路：JEPA**
+
+传统分类监督从类别标签出发塑造特征。
+
+我们希望增加一条从信号内部结构出发的学习路径。
+
+Z^T=Pψ(Eθ(XC))\hat Z_T=P_\psi(E_\theta(X_C))Z^T=Pψ(Eθ(XC))
+
+Lpred=∥Z^T−sg⁡(ZT)∥2\mathcal L_{\mathrm{pred}} = \|\hat Z_T-\operatorname{sg}(Z_T)\|^2Lpred=∥Z^T−sg(ZT)∥2
+
+通过 JEPA 式潜在预测，模型不需要显式规定应当提取哪些人工射频特征，也不需要重建每个原始采样点，而是学习能够支持上下文预测的潜在表示。
+
+参考 WirelessJEPA 和 LatentWave，我们利用这种预测机制学习 RF 信号内部的潜在时频依赖关系。
+
+但是，我们与它们的研究目标不同。
+
+| 方法           | 主要目标                 |
+| ------------ | -------------------- |
+| WirelessJEPA | 通用无线信号表征预训练          |
+| LatentWave   | 多种无线任务的潜在表征学习        |
+| **Ours**     | **面向未知类别拒识的预测式表征塑造** |
+
+我们的 JEPA 不仅用于改善 Encoder，还在推理时保留类别条件预测残差：
+
+Δk=Z^T(k)−ZT\Delta_k=\hat Z_T^{(k)}-Z_TΔk=Z^T(k)−ZT
+
+使预测信息能够继续参与后续的特征塑造和开集决策。
+
+### **第一个 Motivation 总结**
+
+**现有判别式 RF 表征可能受到已知类别监督的限制，未能充分保留未知类别识别所需的信息。因此，我们引入潜在预测学习，从信号内部的结构关系出发，为开集识别提供互补的表征证据。**
+
+关键词：
+
+`Discriminative Bias` · `Predictive Representation` · `Complementary Novelty Evidence`
+
+# **四、Motivation 2：单一语义粒度难以揭示细粒度新颖性**
+
+## **4.1 核心问题：Granularity Ambiguity**
+
+第一个 Motivation 解决了应该学习什么信息的问题。
+
+但紧接着，我们需要讨论：
+
+**这些信息应当以怎样的语义粒度进行组织？**
+
+无人机型号具有明确的品牌—型号标签层级。
+
+例如：
+
+**UAV RF Categories**
+
+**Brand A**
+
+Coarse
+
+**Brand B**
+
+Coarse
+
+Model A1 — Known
+
+Model A2 — Known
+
+Model A3 — Unknown
+
+Model B1 — Known
+
+Model B2 — Known
+
+Model B3 — Unknown
+
+在普通分类任务中，所有型号都作为相互独立的类别：
+
+Y={A1,A2,B1,B2}\mathcal Y=\{A_1,A_2,B_1,B_2\}Y={A1,A2,B1,B2}
+
+但是这种 Flat Classification 没有显式考虑：
+
+SemanticRelation⁡(A1,A2)\operatorname{SemanticRelation}(A_1,A_2)SemanticRelation(A1,A2)
+
+与：
+
+SemanticRelation⁡(A1,B1)\operatorname{SemanticRelation}(A_1,B_1)SemanticRelation(A1,B1)
+
+之间的差异。
+
+同品牌下的不同型号可能具有某些共享的通信特征，而不同品牌之间可能存在较为明显的区别。这个射频相似性假设需要在实际数据上验证，不能仅凭品牌标签认定成立。
+
+问题在于，当未知型号 A3A_3A3 与已知型号 A1A_1A1 共享粗粒度语义时，模型可能由于这种熟悉性而产生错误接受。
+
+我们将这种困难未知类别描述为：
+
+Coarse-Familiar but Fine-Novel\boxed{ \text{Coarse-Familiar but Fine-Novel} }Coarse-Familiar but Fine-Novel
+
+即粗粒度熟悉，但细粒度未知。
+
+## **4.2 为什么层级学习适合这个问题？**
+
+![](data\:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(13%2C%2013%2C%2013\)%22%20viewBox%3D%220%200%20340%20235%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22112%22%20rx%3D%2285%22%20ry%3D%2292%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.055%22%20stroke%3D%22%232563eb%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Cellipse%20cx%3D%22253%22%20cy%3D%22112%22%20rx%3D%2272%22%20ry%3D%2292%22%20fill%3D%22%230d9488%22%20fill-opacity%3D%22.055%22%20stroke%3D%22%230d9488%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%2212%22%20fill%3D%22%232563eb%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%3ECoarse%20A%3C%2Ftext%3E%3Ctext%20x%3D%22253%22%20y%3D%2212%22%20fill%3D%22%230d9488%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%3ECoarse%20B%3C%2Ftext%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2270%22%20r%3D%2223%22%20stroke%3D%22%232563eb%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.09%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2263%22%20r%3D%223%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2267%22%20cy%3D%2259%22%20r%3D%223%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2278%22%20r%3D%223%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2269%22%20cy%3D%2278%22%20r%3D%223%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2270%22%20r%3D%223%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2283%22%20r%3D%223%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2271%22%20r%3D%223%22%20fill%3D%22%232563eb%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%2241%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EA1%3C%2Ftext%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%2265%22%20r%3D%2223%22%20stroke%3D%22%236366f1%22%20fill%3D%22%236366f1%22%20fill-opacity%3D%22.09%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2258%22%20r%3D%223%22%20fill%3D%22%236366f1%22%2F%3E%3Ccircle%20cx%3D%22143%22%20cy%3D%2254%22%20r%3D%223%22%20fill%3D%22%236366f1%22%2F%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%2273%22%20r%3D%223%22%20fill%3D%22%236366f1%22%2F%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%2273%22%20r%3D%223%22%20fill%3D%22%236366f1%22%2F%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%2265%22%20r%3D%223%22%20fill%3D%22%236366f1%22%2F%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%2278%22%20r%3D%223%22%20fill%3D%22%236366f1%22%2F%3E%3Ccircle%20cx%3D%22123%22%20cy%3D%2266%22%20r%3D%223%22%20fill%3D%22%236366f1%22%2F%3E%3Ctext%20x%3D%22136%22%20y%3D%2236%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EA2%3C%2Ftext%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%2272%22%20r%3D%2223%22%20stroke%3D%22%230d9488%22%20fill%3D%22%230d9488%22%20fill-opacity%3D%22.09%22%2F%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2265%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22237%22%20cy%3D%2261%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%2280%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22239%22%20cy%3D%2280%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%2272%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22233%22%20cy%3D%2285%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22217%22%20cy%3D%2273%22%20r%3D%223%22%20fill%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22230%22%20y%3D%2243%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EB1%3C%2Ftext%3E%3Ccircle%20cx%3D%22275%22%20cy%3D%22155%22%20r%3D%2223%22%20stroke%3D%22%2316a34a%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.09%22%2F%3E%3Ccircle%20cx%3D%22267%22%20cy%3D%22148%22%20r%3D%223%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%22144%22%20r%3D%223%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%22265%22%20cy%3D%22163%22%20r%3D%223%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%22163%22%20r%3D%223%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%22275%22%20cy%3D%22155%22%20r%3D%223%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%22278%22%20cy%3D%22168%22%20r%3D%223%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%22262%22%20cy%3D%22156%22%20r%3D%223%22%20fill%3D%22%2316a34a%22%2F%3E%3Ctext%20x%3D%22275%22%20y%3D%22126%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EB2%3C%2Ftext%3E%3Ccircle%20cx%3D%2299%22%20cy%3D%22153%22%20r%3D%2224%22%20fill%3D%22%23d97706%22%20fill-opacity%3D%22.06%22%20stroke%3D%22%23d97706%22%20stroke-dasharray%3D%223%203%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22147%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22141%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%22157%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%22163%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%2299%22%20cy%3D%22153%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%2283%22%20cy%3D%22155%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ctext%20x%3D%2299%22%20y%3D%22189%22%20fill%3D%22%23d97706%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3EUnknown%20A3%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22227%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%20font-size%3D%2211%22%3E%E5%85%B1%E4%BA%AB%E4%B8%8A%E5%B1%82%E8%AF%AD%E4%B9%89%EF%BC%8C%E4%BD%86%E5%85%B7%E4%BD%93%E5%9E%8B%E5%8F%B7%E4%B8%8D%E5%90%8C%3C%2Ftext%3E%3C%2Fsvg%3E)理想的层级特征空间示意。Unknown A3 属于熟悉的上层类别，却不属于任何已知细粒度类别。
+
+我们希望模型能够分别学习：
+
+zcoarsez_{\mathrm{coarse}}zcoarse
+
+和：
+
+zfinez_{\mathrm{fine}}zfine
+
+并通过层级监督塑造它们。
+
+Lhier=Lcoarse+λfLfine+λiLintra\mathcal L_{\mathrm{hier}} = \mathcal L_{\mathrm{coarse}} + \lambda_f\mathcal L_{\mathrm{fine}} + \lambda_i\mathcal L_{\mathrm{intra}}Lhier=Lcoarse+λfLfine+λiLintra
+
+这里真正重要的不是增加一个 Coarse Classification Head，而是利用层级关系强调：
+
+**在排除容易区分的粗粒度差异之后，模型能否进一步学习同一品牌内部的型号特异性特征？**
+
+## **4.3 与 JEPA 的联系**
+
+为了让前两个 Contribution 不成为相互独立的模块，我们进一步利用层级关系组织 JEPA 的训练。
+
+对于一个真实类别为 A1A_1A1 的样本：
+
+正确预测条件为：
+
+cA1c_{A_1}cA1
+
+困难负条件为：
+
+cA2c_{A_2}cA2
+
+因为 A1A_1A1 与 A2A_2A2 属于同一个品牌，所以这种错误类别条件具有更明确的细粒度判别意义。
+
+我们希望：
+
+eA1(x)+m<eA2(x)e_{A_1}(x)+m<e_{A_2}(x)eA1(x)+m<eA2(x)
+
+其中，eke_kek 仅作为预测训练损失中的误差度量；传递给后续特征调制模块的仍然是多维残差信息，而非单一标量。
+
+这样，我们不仅在分类过程中进行 Hierarchical Learning，也在预测过程中进行 Hierarchical Learning。
+
+### **第二个 Motivation 总结**
+
+**未知类别的新颖性具有语义粒度依赖性。未知型号可能共享已知类别的粗粒度特征，使单一粒度的判别表征难以揭示细粒度差异。因此，我们利用品牌—型号层级关系组织表征学习和类别条件预测，强化同一粗粒度类别内部的细粒度判别能力。**
+
+关键词：
+
+`Semantic Granularity` · `Fine-Grained Novelty` · `Intra-Coarse Discrimination`
+
+# **五、Motivation 3：已知类别可分性不等于类别外空间可拒性**
+
+## **5.1 核心问题：Open-Space Geometry**
+
+前两个 Motivation 解决了表征的信息内容和语义粒度。
+
+但是，即使我们已经学到了丰富且具有层级结构的表征，仍然存在一个问题：
+
+**这些特征在潜在空间中应该如何分布，才能更有利于未知类别拒识？**
+
+普通分类器主要通过正向类别监督学习决策边界。
+
+传统 Prototype Learning 则主要描述一个样本与已知类别典型特征的接近程度。
+
+pk=Positive Prototypep_k=\text{Positive Prototype}pk=Positive Prototype
+
+但一个样本接近某个已知类别，并不能充分证明它不属于其他未知类别。
+
+因此，我们参考 ARPL，引入描述类别外空间的 Reciprocal Points：
+
+rk=Reciprocal Pointr_k=\text{Reciprocal Point}rk=Reciprocal Point
+
+ARPL 的一个重要出发点是：许多 Unknown 样本在已知类别训练的神经网络中具有较低的特征响应或特征模长。
+
+不过，这并不是普遍成立的规律。与 Known 高度相似的困难 Unknown 也可能产生较强的特征响应。
+
+**这恰好提供了我们改进 ARPL 的切入点：能否利用额外的预测证据，主动塑造有利于类别外空间建模的特征响应？**
+
+## **5.2 JEPA 与 ARPL 的直接组合存在几何不一致**
+
+这是我们目前发现的一个很有价值的技术问题。
+
+如果 JEPA 的预测一致性假设成立，那么：
+
+∥ΔK∥<∥ΔU∥\|\Delta_K\|<\|\Delta_U\|∥ΔK∥<∥ΔU∥
+
+即 Unknown 具有较大的预测误差。
+
+而 ARPL 的原始几何直觉则是：
+
+∥zK∥&gt;∥zU∥\|z_K\|>\|z_U\|∥zK∥&gt;∥zU∥
+
+即 Unknown 往往具有较小的判别特征模长。
+
+二者对应的信息方向恰好相反。
+
+**判别特征响应**
+
+Known
+
+Unknown
+
+Unknown 倾向于低响应
+
+**预测残差响应**
+
+Known
+
+Unknown
+
+Unknown 可能具有高残差
+
+预期响应关系示意，并非实验测量结果。
+
+如果直接进行特征拼接：
+
+uk=\(zf;Δk\)u_k=\(z\_f;\\Delta\_k\)uk=\(zf​;Δk​\)
+
+就可能使预测残差改变原有的模长关系，破坏 ARPL 所希望利用的特征几何。
+
+如果将预测残差压缩为标量，再用于整体特征缩放：
+
+uk=qkzfu_k=q_kz_fuk=qkzf
+
+则只能改变特征模长，无法充分利用不同预测残差通道的信息来调整特征方向。
+
+因此，简单拼接和标量调制都存在局限。
+
+## **5.3 我们的解决方案：Vector-wise Predictive Reciprocal Shaping**
+
+我们保留 JEPA 的多维预测残差：
+
+Δk∈RM×D\Delta_k\in\mathbb R^{M\times D}Δk∈RM×D
+
+通过通道级聚合得到：
+
+vk,j=1M∑i=1MΔk,ij2v_{k,j} = \frac1M\sum_{i=1}^{M}\Delta_{k,ij}^2vk,j=M1i=1∑MΔk,ij2
+
+构建向量级预测兼容性：
+
+qk=exp⁡(−Avk)q_k=\exp(-Av_k)qk=exp(−Avk)
+
+其中：
+
+A∈R≥0d×DA\in\mathbb R_{\geq0}^{d\times D}A∈R≥0d×D
+
+最终实现逐维特征调制：
+
+uk=zf⊙qk\boxed{ u_k=z_f\odot q_k }uk=zf⊙qk
+
+![](data\:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(13%2C%2013%2C%2013\)%22%20viewBox%3D%220%200%20340%20200%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M30%2012%20V168%20H325%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.35%22%2F%3E%3Cellipse%20cx%3D%22169%22%20cy%3D%22104%22%20rx%3D%22114%22%20ry%3D%2258%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.035%22%20stroke%3D%22%2394a3b8%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Ccircle%20cx%3D%22113%22%20cy%3D%22130%22%20r%3D%2228%22%20fill%3D%22%23d97706%22%20fill-opacity%3D%22.08%22%20stroke%3D%22%23d97706%22%20stroke-dasharray%3D%223%203%22%2F%3E%3Ccircle%20cx%3D%22254%22%20cy%3D%2241%22%20r%3D%224.2%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22239%22%20cy%3D%2250%22%20r%3D%224.2%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%2257%22%20r%3D%224.2%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%2237%22%20r%3D%224.2%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22246%22%20cy%3D%2265%22%20r%3D%224.2%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22269%22%20cy%3D%2245%22%20r%3D%224.2%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22124%22%20r%3D%224%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22119%22%20r%3D%224%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%22135%22%20r%3D%224%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%22140%22%20r%3D%224%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%22147%22%20r%3D%224%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22117%22%20cy%3D%22130%22%20r%3D%224%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22218%22%20cy%3D%2269%22%20r%3D%225%22%20stroke%3D%22%23d97706%22%20fill%3D%22none%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22237%22%20cy%3D%2279%22%20r%3D%225%22%20stroke%3D%22%23d97706%22%20fill%3D%22none%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%2285%22%20r%3D%225%22%20stroke%3D%22%23d97706%22%20fill%3D%22none%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M214%2073%20Q187%20107%20133%20122%20M232%2081%20Q189%20137%20133%20137%20M206%2088%20Q169%20104%20123%20121%22%20fill%3D%22none%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.6%22%20stroke-dasharray%3D%224%203%22%2F%3E%3Cpath%20d%3D%22M128%20125%20l7%20-8%20l2%207%20Z%20M128%20137%20l8%20-4%20v8%20Z%20M119%20123%20l5%20-8%20l4%207%20Z%22%20fill%3D%22%23d97706%22%2F%3E%3Cpath%20d%3D%22M110%20113%20l7%2012%20h-14%20Z%22%20fill%3D%22%2364748b%22%20stroke%3D%22currentColor%22%20stroke-width%3D%22.5%22%2F%3E%3Ctext%20x%3D%22245%22%20y%3D%2224%22%20fill%3D%22%232563eb%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%3EKnown%20Feature%20Cluster%3C%2Ftext%3E%3Ctext%20x%3D%22223%22%20y%3D%22100%22%20fill%3D%22%23d97706%22%20font-size%3D%2210%22%3E%E5%8E%9F%E5%A7%8B%E5%9B%B0%E9%9A%BE%20Unknown%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%22169%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d97706%22%20font-size%3D%2211%22%3E%E9%A2%84%E6%B5%8B%E8%B0%83%E5%88%B6%E5%90%8E%E7%9A%84%20Unknown%3C%2Ftext%3E%3Ctext%20x%3D%22110%22%20y%3D%22100%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%20font-size%3D%2210%22%3EReciprocal%20Point%3C%2Ftext%3E%3C%2Fsvg%3E)期望的预测感知互反空间。通过多维预测不兼容信息选择性抑制特征，使难拒识 Unknown 更容易被类别外几何识别。实际空间分布仍需实验验证。
+
+这种调制方式具有两个特点：
+
+* **Magnitude Shaping：** 调整特征的响应强度。
+
+* **Directional Shaping：** 调整特征各维度的相对关系，从而改变特征方向。
+
+最后，我们在经过预测一致性调制的空间中学习 Reciprocal Points，并直接输出类别兼容性评分。
+
+sk(x)=S(uk,rk)s_k(x)=\mathcal S(u_k,r_k)sk(x)=S(uk,rk)
+
+Sknown(x)=max⁡ksk(x)S_{\mathrm{known}}(x)=\max_k s_k(x)Sknown(x)=kmaxsk(x)
+
+**JEPA 不仅学习特征，还参与塑造 Reciprocal Geometry。**
+
+这使得我们的方法不再是：
+
+JEPA+ARPL\text{JEPA}+\text{ARPL}JEPA+ARPL
+
+而是：
+
+Prediction-Guided Reciprocal Representation Shaping\boxed{ \text{Prediction-Guided Reciprocal Representation Shaping} }Prediction-Guided Reciprocal Representation Shaping
+
+### **第三个 Motivation 总结**
+
+**现有类别外几何学习主要依赖判别特征的空间分布，难以显式利用预测结构中的新颖性证据。同时，直接引入高幅值预测残差可能与互反学习的几何性质产生冲突。因此，我们提出向量级预测一致性调制机制，选择性地塑造判别特征的模长与方向，并在预测感知的空间中学习互反几何，实现直接的开集识别。**
+
+关键词：
+
+`Open-Space Geometry` · `Vector-wise Modulation` · `Prediction-Aware Reciprocal Learning`
+
+# **六、我们的三个 Contribution**
+
+我建议最终按照以下三个方面组织。它们分别对应表征的内容、粒度和几何。
+
+| Contribution | 塑造维度                    | 核心创新设计           |
+| ------------ | ----------------------- | ---------------- |
+| C1           | Representation Content  | 类别条件潜在预测学习       |
+| C2           | Semantic Granularity    | 粗细粒度监督与层级内困难预测条件 |
+| C3           | Representation Geometry | 向量级预测调制与互反几何直接评分 |
+
+## **Contribution 1：Open-Set-Oriented Predictive Representation Learning**
+
+**面向开集识别的预测式射频表征学习。**
+
+引入类别条件 JEPA，通过潜在时频预测扩展传统判别监督下的表征学习方式，并保留多维预测残差，为未知类别拒识提供额外的结构性证据。
+
+## **Contribution 2：Granularity-Aware Hierarchical Representation Learning**
+
+**语义粒度感知的层级表征学习。**
+
+利用无人机品牌—型号层级构建粗细粒度表征，并通过层级内判别监督和困难类别条件预测，强化具有相似粗粒度语义的不同型号之间的差异。
+
+## **Contribution 3：Vector-wise Predictive Reciprocal Learning**
+
+**向量级预测引导的互反学习。**
+
+设计多维预测残差驱动的特征调制机制，将预测一致性直接融入类别外几何建模，选择性调整判别特征的响应强度和方向，并通过学习得到的 Reciprocal Points 直接完成未知类别拒识。
+
+其中，**C3 是我们目前最核心的方法创新，C1 和 C2 则为 C3 提供必要的预测信息和细粒度语义基础。**
+
+# **七、完整模型与论文叙事的对应关系**
+
+**RF Signal**
+
+I/Q → STFT Spectrogram
+
+**Shared RF Encoder**
+
+Contribution 2
+
+**Hierarchical Learning**
+
+zcz_czcCoarse Semantic
+
+zfz_fzfFine Semantic
+
+Lhier\mathcal L_{\rm hier}Lhier
+
+Contribution 1
+
+**Class-Conditional JEPA**
+
+Z^T(k),ZT\hat Z_T^{(k)},Z_TZ^T(k),ZTLatent Prediction
+
+Δk=Z^T(k)−ZT\Delta_k=\hat Z_T^{(k)}-Z_TΔk=Z^T(k)−ZTMulti-dimensional ResidualLpred+λmLmismatch\mathcal L_{\rm pred}+\lambda_m\mathcal L_{\rm mismatch}Lpred+λmLmismatch
+
+层级关系指导困难类别条件选择
+
+Contribution 3
+
+**Vector-wise Predictive Modulation**
+
+qk=exp⁡(−Avk)q_k=\exp(-Av_k)qk=exp(−Avk)uk=zf⊙qk\boxed{u_k=z_f\odot q_k}uk=zf⊙qk
+
+**Prediction-Aware Reciprocal Geometry**
+
+sk=S(uk,rk)s_k=\mathcal S(u_k,r_k)sk=S(uk,rk)直接产生类别兼容性评分
+
+**Known**
+
+Model Classification
+
+**Unknown**
+
+Open-Set Rejection
+
+这里必须注意，Shared RF Encoder 会分别处理完整输入和 Masked Context，Teacher 分支需要使用冻结权重或 EMA 更新。示意图省略了这些训练细节。
+
+# **八、正式论文应该怎样组织？**
+
+## **Abstract**
+
+按照六个部分组织摘要：
+
+研究背景 → 现有方法局限 → 统一研究问题 → 三个核心技术 → 实验结果 → 研究结论。
+
+其中实验结果必须等实际实验完成之后再填写，不能现在就声称方法优于 SOTA。
+
+## **1. Introduction**
+
+| 段落          | 叙事内容                     |
+| ----------- | ------------------------ |
+| Paragraph 1 | 无人机 RF 识别背景与开放环境需求       |
+| Paragraph 2 | 现有 UAV RF OSR 研究进展       |
+| Paragraph 3 | 从特征提取转向开集表征塑造            |
+| Paragraph 4 | Motivation 1：判别式表征的信息局限  |
+| Paragraph 5 | Motivation 2：细粒度新颖性与层级语义 |
+| Paragraph 6 | Motivation 3：预测证据与类别外几何  |
+| Paragraph 7 | 提出整体模型及三个 Contributions  |
+
+## **2. Related Work**
+
+| 小节                                     | 主要内容             | 代表工作                                  |
+| -------------------------------------- | ---------------- | ------------------------------------- |
+| 2.1 UAV RF Recognition                 | 射频时频表征与识别        | S3R、Open-RFNet、TASE-Net               |
+| 2.2 Open-Set Recognition               | 分类置信度、原型与开集几何    | OpenMax、MLS、ARPL、COSTARR、GE-OSR       |
+| 2.3 Predictive Representation Learning | 自监督潜在预测与无线表征     | I-JEPA、WirelessJEPA、LatentWave        |
+| 2.4 Hierarchical and Fine-Grained OSR  | 语义层级与细粒度 Unknown | From Coarse to Fine-Grained OSR、GIANT |
+
+Related Work 应围绕三个 Motivation 说明已有研究解决了什么问题，以及我们试图进一步解决什么问题，而不是简单罗列文献。
+
+## **3. Method**
+
+建议将 Method 划分为六节：
+
+| 小节  | 标题                                         | 主要内容                |
+| --- | ------------------------------------------ | ------------------- |
+| 3.1 | Problem Formulation                        | 开集任务、品牌—型号层级定义      |
+| 3.2 | Framework Overview                         | 整体模型与数据流            |
+| 3.3 | Hierarchical RF Representation Learning    | Coarse/Fine 分支与层级监督 |
+| 3.4 | Class-Conditional Latent Prediction        | JEPA、Masking、困难类别条件 |
+| 3.5 | Vector-wise Predictive Reciprocal Learning | 残差聚合、向量调制、互反几何      |
+| 3.6 | Training and Open-Set Inference            | 联合损失、训练流程、阈值校准      |
+
+虽然 Introduction 中 JEPA 是第一个 Motivation，但 Method 中先介绍 Hierarchical Learning 更合理，因为后面的类别条件预测需要使用已经定义的类别层级。
+
+## **4. Experiments**
+
+建议按照研究问题组织实验，而不是只按数据集分类。
+
+| Research Question              | 对应实验                                          |
+| ------------------------------ | --------------------------------------------- |
+| RQ1：完整模型的 OSR 性能如何？            | S3R、Open-RFNet、MLS、ARPL、COSTARR 等主结果对比        |
+| RQ2：预测学习提供了额外表征信息吗？            | CE、AE/VAE、Vanilla JEPA、Class-Conditional JEPA |
+| RQ3：层级学习能够改善 Fine-Unknown 拒识吗？ | Flat、Hierarchical、Hierarchy-Adversarial、Ours  |
+| RQ4：向量调制优于简单融合吗？               | Loss 相加、Score 融合、特征拼接、标量调制、向量调制               |
+| RQ5：互反几何是否得到改善？                | Positive Prototype、原始 ARPL、Ours               |
+| RQ6：模型是否具有鲁棒性？                 | SNR、独立采集条件、推理效率                               |
+
+## **5. Conclusion**
+
+重新回到整篇论文的核心问题：
+
+**如何从信息内容、语义粒度和特征几何三个层面，塑造适合无人机射频开集识别的表征空间。**
+
+最终结论应该回答这三个层面的实际作用，而不是单纯重复模型架构。
+
+# **九、如何通过实验支撑我们的叙事？**
+
+我认为除了性能对比和消融实验，我们应该专门设计三张 Motivation Analysis Figure。
+
+这是让论文更有说服力的关键。
+
+**Figure 1 — Closed-Set Discriminability vs. Open-Set Reliability**
+
+![](data\:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(13%2C%2013%2C%2013\)%22%20viewBox%3D%220%200%20330%20155%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M40%2012%20V125%20H315%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M63%20111%20Q170%2082%20285%2028%22%20fill%3D%22none%22%20stroke%3D%22%2394a3b8%22%20stroke-dasharray%3D%224%204%22%2F%3E%3Ccircle%20cx%3D%2267%22%20cy%3D%22109%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2293%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%22106%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22143%22%20cy%3D%2277%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22175%22%20cy%3D%2282%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22204%22%20cy%3D%2265%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22244%22%20cy%3D%2272%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22265%22%20cy%3D%2233%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%2261%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22284%22%20cy%3D%2222%22%20r%3D%224.5%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M294%2022%20V61%20M290%2022%20H298%20M290%2061%20H298%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%2F%3E%3Ctext%20x%3D%22177%22%20y%3D%22146%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3EClosed-Set%20Accuracy%3C%2Ftext%3E%3Ctext%20transform%3D%22translate\(15%2070\)%20rotate\(-90\)%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3EOSR%20AUROC%3C%2Ftext%3E%3C%2Fsvg%3E)
+
+比较不同模型或训练 Checkpoint 在相近闭集准确率下的开集性能，调查预测学习是否提供额外收益。
+
+**Figure 2 — Granularity-Dependent Novelty**
+
+![](data\:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(13%2C%2013%2C%2013\)%22%20viewBox%3D%220%200%20330%20150%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M25%20120%20H315%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M28%20120%20C70%20120%2083%20117%20101%2090%20C125%2031%20150%2028%20173%2090%20C193%20120%20220%20120%20310%20120%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%222%22%20fill%3D%22%23d97706%22%20fill-opacity%3D%22.09%22%2F%3E%3Cpath%20d%3D%22M28%20120%20C115%20120%20135%20118%20162%2092%20C183%2046%20207%2028%20231%2072%20C248%20113%20270%20120%20310%20120%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.08%22%2F%3E%3Cpath%20d%3D%22M28%20120%20C38%20108%2051%2046%2073%2038%20C94%2040%20110%2095%20126%20114%20C141%20120%20250%20120%20310%20120%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%20fill%3D%22%2394a3b8%22%20fill-opacity%3D%22.08%22%2F%3E%3Ctext%20x%3D%2273%22%20y%3D%2228%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%2394a3b8%22%3EFar%20Unknown%3C%2Ftext%3E%3Ctext%20x%3D%22136%22%20y%3D%2219%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d97706%22%3ENear%20Unknown%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%2222%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22%232563eb%22%3EKnown%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22144%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EKnown%20Compatibility%20Score%3C%2Ftext%3E%3C%2Fsvg%3E)
+
+比较 Intra-Coarse Unknown 和 Inter-Coarse Unknown 的得分分布，验证细粒度未知类别是否更加难以拒识。
+
+**Figure 3 — Predictive Reciprocal Representation Shaping**
+
+![](data\:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(13%2C%2013%2C%2013\)%22%20viewBox%3D%220%200%20330%20155%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%22150%22%20height%3D%22122%22%20rx%3D%226%22%20stroke%3D%22%2394a3b8%22%20stroke-opacity%3D%22.4%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.035%22%2F%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2235%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2239%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%2248%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2253%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2227%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%2244%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22119%22%20cy%3D%2257%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22101%22%20cy%3D%2263%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%2237%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22109%22%20cy%3D%2252%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2256%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2245%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%2267%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2274%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2267%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2254%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Cpath%20d%3D%22M80%2081%20l6%2010%20h-12%20Z%22%20fill%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%2280%22%20y%3D%22145%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EBefore%20Modulation%3C%2Ftext%3E%3Crect%20x%3D%22175%22%20y%3D%225%22%20width%3D%22150%22%20height%3D%22122%22%20rx%3D%226%22%20stroke%3D%22%2394a3b8%22%20stroke-opacity%3D%22.4%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.035%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%2235%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22216%22%20cy%3D%2239%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22223%22%20cy%3D%2248%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%2253%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22215%22%20cy%3D%2227%22%20r%3D%223.5%22%20fill%3D%22%232563eb%22%2F%3E%3Ccircle%20cx%3D%22281%22%20cy%3D%2244%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22289%22%20cy%3D%2257%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22271%22%20cy%3D%2263%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22295%22%20cy%3D%2237%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22279%22%20cy%3D%2252%22%20r%3D%223.5%22%20fill%3D%22%230d9488%22%2F%3E%3Ccircle%20cx%3D%22238%22%20cy%3D%2294%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22251%22%20cy%3D%2290%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22103%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22269%22%20cy%3D%2293%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22243%22%20cy%3D%22110%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Ccircle%20cx%3D%22260%22%20cy%3D%22114%22%20r%3D%223.5%22%20fill%3D%22%23d97706%22%2F%3E%3Cpath%20d%3D%22M250%2081%20l6%2010%20h-12%20Z%22%20fill%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%22250%22%20y%3D%22145%22%20font-size%3D%2210.5%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EAfter%20Modulation%3C%2Ftext%3E%3C%2Fsvg%3E)
+
+比较原始判别空间与预测调制空间中的 Known、Unknown 及 Reciprocal Points 分布，同时量化模长、类间距离和拒识效果。
+
+以上三张均为拟开展的实验与预期现象示意，不是已获得的实验结果。
+
+这三张图与三个 Motivation 一一对应。
+
+如果我们的实验结果能够支持这些现象，那么论文的贡献就不仅仅体现在 AUROC 提升几个百分点，还体现在对开集友好型 RF 表征的分析与解释。
+
+# **十、汇报 PPT 的叙事主线**
+
+PPT 不建议按照论文目录机械展开，而是按照问题驱动的顺序进行汇报。
+
+| 页码 | 标题                     | 主要内容                    |
+| -- | ---------------------- | ----------------------- |
+| 1  | Title                  | 论文题目                    |
+| 2  | Background             | 无人机 RF 识别的应用背景          |
+| 3  | Problem Definition     | Closed-Set vs. Open-Set |
+| 4  | Related Work           | UAV RF OSR 研究现状         |
+| 5  | Core Research Question | 什么是适合开集识别的表征？           |
+| 6  | Motivation 1           | 判别式表征的信息局限              |
+| 7  | Motivation 2           | 层级语义与细粒度新颖性             |
+| 8  | Motivation 3           | 类别外空间与几何不一致             |
+| 9  | Framework Overview     | 完整模型架构                  |
+| 10 | Predictive Learning    | 类别条件 JEPA               |
+| 11 | Hierarchical Learning  | Coarse/Fine 监督          |
+| 12 | Reciprocal Learning    | 向量调制与互反几何               |
+| 13 | Training & Inference   | 训练目标与推理流程               |
+| 14 | Experimental Setup     | 数据集、Baseline、指标         |
+| 15 | Main Results           | 主结果比较                   |
+| 16 | Ablation & Analysis    | 三个 Motivation 的验证       |
+| 17 | Conclusion             | 研究贡献与总结                 |
+
+其中第 5—8 页是整个汇报最重要的部分。
+
+必须先让听众理解为什么现有表征可能不够适合开集识别，后面的三个模块才具有充分的存在理由。
+
+# **十一、论文题目建议**
+
+我比较推荐下面这个题目：
+
+**Beyond Closed-Set Discriminability: Hierarchical Predictive Reciprocal Learning for UAV RF Open-Set Recognition**
+
+超越闭集判别性：面向无人机射频开集识别的层级预测式互反学习。
+
+这个题目突出的是研究问题，而不是简单罗列技术组件。
+
+也可以选择更加突出表征塑造的版本：
+
+| 英文题目                                                                                                                | 侧重点      |
+| ------------------------------------------------------------------------------------------------------------------- | -------- |
+| **Beyond Closed-Set Discriminability: Hierarchical Predictive Reciprocal Learning for UAV RF Open-Set Recognition** | 核心科学问题   |
+| Shaping Open-Set-Friendly RF Representations via Hierarchical Predictive Reciprocal Learning                        | 表征塑造主线   |
+| Learning What, at What Granularity, and How to Represent for UAV RF Open-Set Recognition                            | 三维表征学习思想 |
+| Hierarchical Predictive Representation Shaping for Fine-Grained UAV RF Open-Set Recognition                         | 细粒度开集识别  |
+
+第一个最适合作为当前的暂定论文题目。
+
+# **十二、最终凝练的论文叙事主线**
+
+Research Narrative
+
+## Research Narrative
+
+现有无人机射频开集识别方法已经在时频特征提取、判别式表征学习及未知类别拒识方面取得了显著进展。然而，具有较强闭集判别能力的射频表征，并不必然满足开放环境下可靠未知类别识别的需求。因此，本研究从特征提取进一步转向面向开集识别的表征塑造，围绕表征内容、语义粒度和空间几何三个层面展开研究。
+
+首先，传统判别式学习主要受到已知类别监督的驱动，可能忽略有利于未知类别识别的潜在信号结构。为此，我们引入类别条件潜在预测学习，通过 JEPA 建模射频信号内部的预测关系，补充传统判别式表征，并保留多维预测残差作为潜在的新颖性证据。
+
+其次，无人机品牌与型号之间具有明确的层级标签关系，未知型号可能共享已知类别的粗粒度语义，却具有不同的细粒度特征。为此，我们引入层级语义表征学习，并利用同一粗粒度类别下的困难类别条件指导潜在预测，强化模型对细粒度型号差异的感知能力。
+
+最后，已知类别的判别性并不能充分保证类别外空间的可拒性。直接融合预测残差与判别特征还可能引入几何不一致。为此，我们提出向量级预测一致性调制机制，利用多维预测残差选择性地调整细粒度特征的响应强度与方向，并在经过预测塑造的表征空间中学习互反几何，直接完成类别兼容性评分与未知类别拒识。
+
+通过上述设计，本研究旨在建立一种同时具备丰富预测信息、明确语义粒度和有利于开集拒识的几何结构的射频表征学习框架，为细粒度无人机射频开集识别提供新的方法思路。
+
+## **十三、目前已经确定和仍需完善的部分**
+
+| 研究内容                            | 当前状态 |
+| ------------------------------- | ---- |
+| 统一研究主线：Representation Shaping   | 已确定  |
+| 三个 Motivation 与 Contributions   | 已确定  |
+| JEPA 潜在预测分支                     | 已确定  |
+| Coarse/Fine 层级学习                | 已确定  |
+| 多维预测残差                          | 已确定  |
+| 向量级特征调制                         | 已确定  |
+| 互反点直接输出拒识评分                     | 已确定  |
+| JEPA Teacher 的具体任务相关监督          | 待完善  |
+| 向量门控的具体实现与正则化                   | 待完善  |
+| Reciprocal Geometry 的评分函数与 Loss | 待完善  |
+| 数据集层级划分与实验结果                    | 待验证  |
+
+Language Conditioning 目前也不必强行纳入论文主线。类别 Embedding 已经能够提供基本的类别条件；只有语言能够提供额外且可靠的任务语义时，才值得进一步引入。
+
+此外，三个 Contribution 都是目前确定的候选研究贡献，尚不能宣称具有经过验证的原创性或性能优势。尤其是层级监督和 JEPA 已有相关工作，我们真正需要证明的是三者在统一表征塑造框架中的协同作用。
+
+**我建议从现在开始，后续的论文写作和 PPT 都采用同一句核心思想：**
+
+> **Predictive learning determines what to represent, hierarchical learning determines at what granularity to represent, and reciprocal learning determines how to organize representations for open-set recognition.**
+
+预测学习决定表征什么，层级学习决定以什么粒度表征，互反学习决定如何组织适合开集识别的表征空间。
+
+这就是我们整篇论文的叙事主线。
+
+如果你愿意，我可以：
+
+* 继续展开动机3细节
+
+* 列出论文后续章节框架
+
+* 生成介绍部分段落草稿

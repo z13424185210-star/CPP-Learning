@@ -1,0 +1,239 @@
+"""Bounded, resumable external Codex CLI workflow. No API keys or simulated agents."""
+from __future__ import annotations
+import argparse, concurrent.futures, contextlib, datetime as dt, hashlib, json, os
+from pathlib import Path
+import shutil, signal, subprocess, sys, threading, time
+
+ROOT = Path(__file__).resolve().parents[1]
+STATES = {'PENDING','READY','RUNNING','REVIEWING','REPAIRING','ACCEPTED','BLOCKED'}
+
+def stamp():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+def atomic(path, obj):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix+'.tmp')
+    with tmp.open('w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2); f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+def command(args, cwd=ROOT, timeout=90):
+    r = subprocess.run(args, cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout)
+    if r.returncode: raise RuntimeError(f'{args[0]} failed: {r.stderr[-2000:]} {r.stdout[-1000:]}')
+    return r.stdout.strip()
+
+def within(path, base=ROOT):
+    return Path(path).resolve().is_relative_to(base.resolve())
+
+def owns(path, allowed):
+    return any(path == p.rstrip('/') or path.startswith(p.rstrip('/')+'/') for p in allowed)
+
+def validate_report(report, tree):
+    required = ['task_id','reviewer_role','git_version','passed','scores','evidence','issues','unverified']
+    if any(k not in report for k in required): raise ValueError('Review schema missing fields')
+    if type(report['passed']) is not bool or not isinstance(report['issues'],list): raise ValueError('Invalid report types')
+    if not report['evidence']: raise ValueError('Review has no evidence')
+    for e in report['evidence']:
+        if not isinstance(e, dict) or not e.get('path') or not e.get('observation'): raise ValueError('Evidence requires path and observation')
+        p = Path(e['path']); p = p if p.is_absolute() else tree / p
+        if not p.exists(): raise ValueError(f'Missing evidence {p}')
+    for issue in report['issues']:
+        if issue.get('severity') not in ['blocker','major','minor']: raise ValueError('Invalid severity')
+    if report['passed'] and any(i['severity'] in ['blocker','major'] for i in report['issues']): raise ValueError('Passed review with major defects')
+    if report.get('visual_review') and not report.get('images_viewed'): raise ValueError('No image observation')
+
+class Scheduler:
+    def __init__(self, plan, state_path, max_completions=None):
+        self.config = json.loads((ROOT/'workflow/config.json').read_text(encoding='utf-8'))
+        self.plan_path = Path(plan).resolve(); self.path = Path(state_path).resolve()
+        self.tasks = json.loads(self.plan_path.read_text(encoding='utf-8'))['tasks']
+        self.state = json.loads(self.path.read_text(encoding='utf-8')) if self.path.exists() else {
+            'started':stamp(), 'elapsed_seconds':0, 'sessions':0, 'tasks':{}, 'events':[], 'status':'RUNNING'}
+        for t in self.tasks: self.state['tasks'].setdefault(t['id'], dict(t, status='PENDING', attempts=0, sessions=[], review_results=[]))
+        for t in self.state['tasks'].values():
+            if t['status'] in ['RUNNING','READY']: t['status']='PENDING'; t['interrupted_at']=stamp()
+        self.max_completions=max_completions; self.completed=0
+        self.started=time.monotonic(); self.previous_elapsed=self.state['elapsed_seconds']
+        self.active={}; self.stop=threading.Event(); self.run_pids={}
+        self.save()
+
+    def save(self):
+        self.state['elapsed_seconds']=self.previous_elapsed+time.monotonic()-self.started
+        atomic(self.path,self.state)
+
+    def event(self, kind, **data):
+        self.state['events'].append(dict(time=stamp(),kind=kind,**data)); self.save()
+        print(json.dumps(dict(kind=kind,**data),ensure_ascii=False),flush=True)
+
+    def budget_ok(self):
+        return self.state['sessions'] < self.config['max_sessions'] and self.state['elapsed_seconds'] < self.config['max_hours']*3600
+
+    def prepare(self,t):
+        idx=t['attempts']; branch=f"hprl/{t['id']}-a{idx}"
+        tree=ROOT/'.worktrees'/f"{t['id']}-a{idx}"
+        tree.parent.mkdir(exist_ok=True)
+        if not within(tree): raise RuntimeError('Worktree escapes workspace')
+        if not tree.exists(): command(['git','worktree','add','-b',branch,str(tree),'HEAD'])
+        t['worktree']=str(tree); t['branch']=branch
+        # CLI tasks receive only bounded files and explicit source context, never chat history.
+        prompt=(ROOT/t['prompt']).read_text(encoding='utf-8')
+        report=t.get('report','')
+        prompt += f"\n\nTASK_ID={t['id']}\nREPOSITORY={tree}\nAUTHORITATIVE_PROJECT={ROOT}\n"
+        prompt += f"Allowed modifications ONLY: {t['allowed']}\nRequired outputs: {t.get('outputs',[])}\n"
+        prompt += 'Read AGENTS.md and your necessary documents. Do not modify workflow/orchestrator/config, start Codex/subagents, commit, push, or access auth. Use local tools. Finish actual artifacts.\n'
+        if report:
+            prompt += f"Write strict JSON review to {report}. Fields: task_id, reviewer_role, git_version (actual git rev-parse HEAD), passed boolean, scores, evidence array of {{path, observation}}, issues array of {{severity: blocker|major|minor, page, defect, recommendation, recheck}}, unverified array. Reference real existing evidence. A visual review additionally needs visual_review:true and images_viewed array with detailed observations of actual attached images. Do not claim unseen images.\n"
+        if t.get('repair_report'):
+            prompt += f"Repair ONLY evidence-backed defects in {t['repair_report']}; then run relevant checks.\n"
+        logdir=ROOT/'logs'; logdir.mkdir(exist_ok=True)
+        (logdir/f"{t['id']}-a{idx}.prompt.txt").write_text(prompt,encoding='utf-8')
+        return tree,prompt
+
+    def worker(self,t,tree,prompt):
+        log=ROOT/'logs'/f"{t['id']}-a{t['attempts']}.jsonl"
+        err=log.with_suffix('.stderr.txt')
+        args=[shutil.which(self.config['codex']) or self.config['codex'],'-a','never','exec','-s','danger-full-access','--json','--color','never','-C',str(tree)]
+        if self.config.get('model'): args+=['-m',self.config['model']]
+        for img in t.get('images',[]): args+=['-i',str((ROOT/img).resolve())]
+        args+=['-o',str(log.with_suffix('.last.txt')),'-']
+        env=os.environ.copy(); env.pop('OPENAI_API_KEY',None); env.pop('AZURE_OPENAI_API_KEY',None)
+        env['PYTHONIOENCODING']='utf-8'; env['HPRL_MANAGED_SESSION']='1'
+        flags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
+        with log.open('w',encoding='utf-8') as out,err.open('w',encoding='utf-8') as er:
+            p=subprocess.Popen(args,cwd=tree,env=env,stdin=subprocess.PIPE,stdout=out,stderr=er,text=True,encoding='utf-8',creationflags=flags)
+            self.run_pids[t['id']]=p.pid
+            p.stdin.write(prompt); p.stdin.close()
+            deadline=time.monotonic()+t.get('timeout',self.config['default_timeout'])
+            timed_out=False
+            while p.poll() is None:
+                if self.stop.is_set() or time.monotonic()>deadline or (ROOT/'workflow/STOP').exists():
+                    timed_out=True
+                    if os.name=='nt': subprocess.run(['taskkill','/PID',str(p.pid),'/T','/F'],capture_output=True,creationflags=flags)
+                    else: p.terminate()
+                    break
+                time.sleep(.5)
+            rc=p.wait(); self.run_pids.pop(t['id'],None)
+        ids=[]; usage=[]
+        for line in log.read_text(encoding='utf-8',errors='replace').splitlines():
+            with contextlib.suppress(ValueError):
+                e=json.loads(line)
+                if e.get('type')=='thread.started': ids.append(e.get('thread_id'))
+                if e.get('usage'): usage.append(e['usage'])
+        return dict(exit_code=rc,timeout=timed_out,session_ids=ids,usage=usage,log=str(log.relative_to(ROOT)),stderr=str(err.relative_to(ROOT)))
+
+    def integrate(self,t,tree):
+        # Report-only reviewers are also constrained by the changed-file ownership gate.
+        changed=command(['git','ls-files','--modified','--others','--exclude-standard'],tree).splitlines()
+        deleted=command(['git','ls-files','--deleted'],tree).splitlines()
+        changed=list(dict.fromkeys(changed+deleted))
+        for p in changed:
+            if not owns(p,t['allowed']): raise RuntimeError(f'Unauthorized modification: {p}')
+        for p in t.get('outputs',[]):
+            if not (tree/p).exists(): raise RuntimeError(f'Missing artifact: {p}')
+        if t.get('report'):
+            report=json.loads((tree/t['report']).read_text(encoding='utf-8-sig'))
+            validate_report(report,tree)
+            t['review_results'].append(report)
+        if changed:
+            command(['git','add','--']+changed,tree)
+            command(['git','-c','user.name=HPRL Session','-c','user.email=hprl-session@example.invalid','commit','-m',f"{t['id']}: isolated delivery"],tree)
+            t['commit']=command(['git','rev-parse','HEAD'],tree)
+            try: command(['git','merge','--no-edit',t['commit']])
+            except Exception:
+                with contextlib.suppress(Exception): command(['git','merge','--abort'])
+                raise
+        t['actual_outputs']=t.get('outputs',[])
+
+    def repair(self,t):
+        n=t.get('round',0)+1
+        limit=self.config['repair_rounds']+self.config['special_repair_rounds']
+        if n>limit: t['status']='BLOCKED'; t['remaining_issues']='Finite repair limit reached'; return
+        repair_id=f"{t.get('base_id',t['id'])}-fix{n}"
+        review_id=f"{t.get('base_id',t['id'])}-review{n}"
+        repair=dict(id=repair_id,role='Repair Session',kind='development',deps=[],prompt=t.get('repair_prompt','prompts/repair.txt'),allowed=t.get('repair_allowed',['src']),outputs=t.get('repair_outputs',[]),repair_report=t['report'],status='PENDING',attempts=0,sessions=[],review_results=[])
+        review=dict(t,id=review_id,deps=[repair_id],status='PENDING',attempts=0,sessions=[],review_results=[],round=n,base_id=t.get('base_id',t['id']),parent_review=t['id'])
+        # Review result gets its own report so previous evidence is never overwritten.
+        review['report']=f"reports/{review_id}.json"; review['allowed']=[review['report']]; review['outputs']=[review['report']]
+        t['status']='REVIEWING'; t['waiting_for']=review_id
+        self.state['tasks'][repair_id]=repair; self.state['tasks'][review_id]=review
+        self.event('repair_scheduled',task=t['id'],repair=repair_id,recheck=review_id)
+
+    def done(self,t,future):
+        try:
+            result=future.result(); t['runs'].append(result); t['sessions']+=result['session_ids']
+            if result['exit_code'] or not result['session_ids']: raise RuntimeError(f"CLI failed or missing real session ID: {result}")
+            self.integrate(t,Path(t['worktree']))
+            if t.get('report') and not t['review_results'][-1]['passed']:
+                self.repair(t)
+            else:
+                t['status']='ACCEPTED'; t['completed_at']=stamp()
+                parent=t.get('parent_review')
+                while parent:
+                    pt=self.state['tasks'][parent]; pt['status']='ACCEPTED'; pt['completed_at']=stamp(); pt['accepted_after']=t['id']; parent=pt.get('parent_review')
+            self.completed+=1
+            self.event('task_completed',task=t['id'],status=t['status'],sessions=t['sessions'])
+        except Exception as e:
+            t['error']=str(e)
+            t['status']='PENDING' if t['attempts']<=self.config['retries'] else 'BLOCKED'
+            self.event('task_failed',task=t['id'],status=t['status'],error=str(e))
+
+    def run(self):
+        self.state['status']='RUNNING'; self.save()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=self.config['max_parallel']) as pool:
+            try:
+                while True:
+                    self.save()
+                    stopping=(ROOT/'workflow/STOP').exists() or self.stop.is_set()
+                    paused=(ROOT/'workflow/PAUSE').exists() or (self.max_completions is not None and self.completed>=self.max_completions)
+                    for tid,fut in list(self.active.items()):
+                        if fut.done(): self.active.pop(tid); self.done(self.state['tasks'][tid],fut)
+                    # Recompute after completion: max-completion pauses are deterministic batch boundaries.
+                    paused=paused or (self.max_completions is not None and self.completed>=self.max_completions)
+                    if not stopping and not paused and self.budget_ok():
+                        for t in list(self.state['tasks'].values()):
+                            if len(self.active)>=self.config['max_parallel'] or not self.budget_ok(): break
+                            if t['status']!='PENDING': continue
+                            if not all(self.state['tasks'][d]['status']=='ACCEPTED' for d in t.get('deps',[])): continue
+                            if any(set(t['allowed']) & set(self.state['tasks'][a]['allowed']) for a in self.active): continue
+                            t['status']='READY'; t['attempts']+=1; t.setdefault('runs',[])
+                            if t.get('inject_fail_once') and t['attempts']==1:
+                                # Deterministic preflight failure; no fake Codex execution or fake session.
+                                t['status']='PENDING'; t['error']='Injected preflight exit 9'; self.event('preflight_failed',task=t['id'],exit_code=9); continue
+                            tree,prompt=self.prepare(t)
+                            t['status']='RUNNING'; t['started_at']=stamp(); self.state['sessions']+=1
+                            self.save(); self.active[t['id']]=pool.submit(self.worker,t,tree,prompt)
+                            self.event('task_started',task=t['id'],attempt=t['attempts'],worktree=str(tree))
+                    if not self.active:
+                        statuses=[t['status'] for t in self.state['tasks'].values()]
+                        if all(s=='ACCEPTED' for s in statuses): self.state['status']='COMPLETE'; break
+                        if stopping: self.state['status']='STOPPED'; break
+                        if paused: self.state['status']='PAUSED'; break
+                        if not self.budget_ok(): self.state['status']='BUDGET_LIMIT'; break
+                        runnable=any(t['status']=='PENDING' and all(self.state['tasks'][d]['status']=='ACCEPTED' for d in t.get('deps',[])) for t in self.state['tasks'].values())
+                        if not runnable: self.state['status']='BLOCKED'; break
+                    time.sleep(.5)
+            except KeyboardInterrupt:
+                self.stop.set(); self.state['status']='STOPPED'
+            finally: self.save()
+        self.event('scheduler_stopped',status=self.state['status'],sessions=self.state['sessions'])
+        return 0 if self.state['status'] in ['COMPLETE','PAUSED'] else 2
+
+def main():
+    ap=argparse.ArgumentParser(); ap.add_argument('--plan',default='workflow/plan.json'); ap.add_argument('--state',default='workflow/state.json'); ap.add_argument('--max-completions',type=int)
+    ap.add_argument('--pause',action='store_true'); ap.add_argument('--resume',action='store_true'); ap.add_argument('--stop',action='store_true')
+    a=ap.parse_args()
+    if a.pause or a.stop:
+        (ROOT/'workflow'/('STOP' if a.stop else 'PAUSE')).write_text(stamp()); return 0
+    if a.resume:
+        for name in ['PAUSE','STOP']: (ROOT/'workflow'/name).unlink(missing_ok=True)
+    lock=ROOT/'workflow/scheduler.lock'
+    if lock.exists():
+        old=int(lock.read_text())
+        try: os.kill(old,0)
+        except OSError: lock.unlink()
+        else: raise SystemExit('Another scheduler owns the state lock')
+    fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY); os.write(fd,str(os.getpid()).encode()); os.close(fd)
+    try: return Scheduler(ROOT/a.plan,ROOT/a.state,a.max_completions).run()
+    finally: lock.unlink(missing_ok=True)
+
+if __name__=='__main__': sys.exit(main())
