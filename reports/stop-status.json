@@ -1,0 +1,303 @@
+{
+  "status": "BUDGET_LIMIT",
+  "final_acceptance_passed": false,
+  "saved_at": "2026-12-03T11:09:49.830429+00:00",
+  "candidate_source_commit": "85cb7077ca351d3f1c470df21215bd17d5e2c4c3",
+  "budget": {
+    "started": "2026-12-03T03:50:17.472641+00:00",
+    "sessions": 27,
+    "limit": 60,
+    "active_seconds": 14401.094402299961,
+    "accounting": "cumulative scheduler active runtime; quota/offline downtime excluded"
+  },
+  "tasks": [
+    {
+      "id": "research",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23a0b-502c-7c23-84a2-a163bd1d37a6"
+      ],
+      "commit": "9656ae90b73ca1147f0a35b429fe773cf31f94cc",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\research-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "research-review",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23a18-66fe-7d80-ba00-f2c35e0f8a87"
+      ],
+      "commit": "68a04992f63a73eb8717dddc9d5117eacd5d6b9c",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\research-review-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "narrative",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23a1d-f2d1-7f80-8374-3cde983b5997"
+      ],
+      "commit": "73bf3bf65339ead9540ca805e0c1ad9ec04db923",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\narrative-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "creative",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23a1d-f3f2-7a80-96b7-6c79280ab0d2"
+      ],
+      "commit": "843f67ed4eea6b637320f181f32ccd86f8e81e2d",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\creative-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "design-review",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23a28-d1d4-7fd1-bcdd-d2a92e878953"
+      ],
+      "commit": "14b90f9828ccd9f17e482ae06d65ec00f32ccc5e",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\design-review-a1",
+      "accepted_after": "design-review-review1"
+    },
+    {
+      "id": "foundation",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23af3-210d-7d40-802e-a630ce404520"
+      ],
+      "commit": "555cbf3d17a119f6f32f5e98b4b81f7d4ffcd61c",
+      "error": "Unauthorized modification: reports/engineering-actual.json",
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\foundation-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "opening",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23b07-b448-7d22-9638-c39590bf11e3"
+      ],
+      "commit": "da30cd0a6ce1d3e444228954bf66252889158500",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\opening-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "predictive",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23b07-b784-72c0-84ca-89e1aa9e8c7c"
+      ],
+      "commit": "7ea1e48f027599b7f4e24b03c82fb3b3f0a6e9e9",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\predictive-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "architecture",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23b07-babd-7683-856e-bde79c6f3e06"
+      ],
+      "commit": "c3f302511d0302785d5ec70db93804e79e40146b",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\architecture-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "prototype-capture",
+      "status": "ACCEPTED",
+      "attempts": 2,
+      "sessions": [
+        "01a23b20-64be-7a32-8684-23635598cb25",
+        "01a23b27-b5d5-7ea3-9b6f-0f51784178a5"
+      ],
+      "commit": "0dd2ed442034e49b1acc137bd6788e30bb880e35",
+      "error": "git failed: warning: in the working copy of 'screenshots/prototypes/manifest.json', LF will be replaced by CRLF the next time Git touches it\nerror: open(\"screenshots/prototypes/.capture-runtime/npm-cache/_cacache/content-v2/sha512/05/f8/3d95f527aa49c5ce35abbf3d8631c925eb9e93598c031e247e4fc3102b557e4a9d43f8e0eec6972c9cc437d41607f8b0622acea45d13089deb2a3bc178d7\"): Filename too long\nerror: unable to index file 'screenshots/prototypes/.capture-runtime/npm-cache/_cacache/content-v2/sha512/05/f8/3d95f527aa49c5ce35abbf3d8631c925eb9e93598c031e247e4fc3102b557e4a9d43f8e0eec6972c9cc437d41607f8b0622acea45d13089deb2a3bc178d7'\nfatal: adding files failed\n ",
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\prototype-capture-a2",
+      "accepted_after": null
+    },
+    {
+      "id": "prototype-review",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23b2f-c16d-78b1-8a5f-4cabb6404579"
+      ],
+      "commit": "85873623cbd52dda031e72474b80525eb4b59db1",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\prototype-review-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "context-pages",
+      "status": "BLOCKED",
+      "attempts": 3,
+      "sessions": [
+        "01a23b38-1598-7cd1-b347-4d19acf03641",
+        "01a23b73-b95b-7c51-bccb-ae23ac27b90a",
+        "01a23b91-0c54-7853-b495-7c28b65da5d9"
+      ],
+      "commit": null,
+      "error": "CLI failed or missing real session ID: {'exit_code': 1, 'timeout': True, 'session_ids': ['01a23b91-0c54-7853-b495-7c28b65da5d9'], 'usage': [], 'log': 'logs\\\\context-pages-a3.jsonl', 'stderr': 'logs\\\\context-pages-a3.stderr.txt', 'resource_error': None}",
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\context-pages-a3",
+      "accepted_after": null
+    },
+    {
+      "id": "granularity-pages",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23b38-192e-7502-87be-aa075ab49edd"
+      ],
+      "commit": "45ec27c24f7c1e3cc4b9d5793c4073d4adc4b541",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\granularity-pages-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "geometry-ending",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23b38-1ca9-7a43-b116-9cdb30ea9d2f"
+      ],
+      "commit": "c7ce50552438cb3ebf426ee1d53b870a35df48be",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\geometry-ending-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "integration",
+      "status": "PENDING",
+      "attempts": 0,
+      "sessions": [],
+      "commit": null,
+      "error": null,
+      "worktree": null,
+      "accepted_after": null
+    },
+    {
+      "id": "final-capture",
+      "status": "PENDING",
+      "attempts": 0,
+      "sessions": [],
+      "commit": null,
+      "error": null,
+      "worktree": null,
+      "accepted_after": null
+    },
+    {
+      "id": "final-academic",
+      "status": "PENDING",
+      "attempts": 0,
+      "sessions": [],
+      "commit": null,
+      "error": null,
+      "worktree": null,
+      "accepted_after": null
+    },
+    {
+      "id": "final-visual",
+      "status": "PENDING",
+      "attempts": 0,
+      "sessions": [],
+      "commit": null,
+      "error": null,
+      "worktree": null,
+      "accepted_after": null
+    },
+    {
+      "id": "final-engineering",
+      "status": "PENDING",
+      "attempts": 0,
+      "sessions": [],
+      "commit": null,
+      "error": null,
+      "worktree": null,
+      "accepted_after": null
+    },
+    {
+      "id": "delivery",
+      "status": "PENDING",
+      "attempts": 0,
+      "sessions": [],
+      "commit": null,
+      "error": null,
+      "worktree": null,
+      "accepted_after": null
+    },
+    {
+      "id": "design-review-fix1",
+      "status": "ACCEPTED",
+      "attempts": 1,
+      "sessions": [
+        "01a23a2e-9056-7cd3-ad25-91c0a15c555a"
+      ],
+      "commit": "9b036ec103a4a4a8082dca915cff5b459b37e7f1",
+      "error": null,
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\design-review-fix1-a1",
+      "accepted_after": null
+    },
+    {
+      "id": "design-review-review1",
+      "status": "ACCEPTED",
+      "attempts": 4,
+      "sessions": [
+        "01a23a3b-26bc-7322-8200-518b8e68a277",
+        "01a23a3c-f6fd-7551-ae83-911bfc8f387e",
+        "01a23a3d-2182-7c90-8030-e9bd12288912",
+        "01a23a3b-26bc-7322-8200-518b8e68a277"
+      ],
+      "commit": "d4fdba5ac67b15537af551fa639a6c94460befbc",
+      "error": "CLI failed or missing real session ID: {'exit_code': 1, 'timeout': False, 'session_ids': ['01a23a3d-2182-7c90-8030-e9bd12288912'], 'usage': [], 'log': 'logs\\\\design-review-review1-a3.jsonl', 'stderr': 'logs\\\\design-review-review1-a3.stderr.txt'}",
+      "worktree": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\.worktrees\\design-review-review1-a1",
+      "accepted_after": null
+    }
+  ],
+  "verified": {
+    "candidate_typescript_and_build": "passed",
+    "prototype_independent_review": {
+      "academic": 24,
+      "narrative": 23.5,
+      "visual": 23,
+      "interaction": 14,
+      "engineering": 9.5
+    },
+    "candidate_30_viewport_loads": 30,
+    "external_network_blocked_50_states": true
+  },
+  "failed_or_unverified": [
+    "Warm browser-offline smoke without full resource prewarm captured six ERR_INTERNET_DISCONNECTED errors; full official ten-chapter offline gate not completed.",
+    "Context-pages playback versus direct SVG rendering consistency remains unaccepted; two task attempts timed out, third stopped at the project runtime boundary.",
+    "Flagship overview small-label minor issue remains for integration.",
+    "Integration, complete final screenshot set, final independent academic/visual/engineering audits, repair/recheck and final delivery acceptance remain pending.",
+    "Ten-minute human rehearsal not performed."
+  ],
+  "evidence": [
+    "workflow/state.json",
+    "workflow/budget.json",
+    "logs/",
+    "reports/prototype-review.json",
+    "reports/budget-preservation.json",
+    "reports/budget-candidate-smoke.json",
+    "reports/budget-candidate-local-smoke.json"
+  ],
+  "original_research": "All seven original file hashes verified unchanged.",
+  "source_preservation": "OpenWorld and Beyond are preserved verbatim from the first real CLI attempt as an unreviewed candidate; no task was marked accepted for this salvage."
+}

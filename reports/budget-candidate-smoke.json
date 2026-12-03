@@ -1,0 +1,171 @@
+{
+  "scope": "Budget-boundary candidate smoke; not final academic, visual or full engineering acceptance",
+  "checks": [
+    {
+      "chapter": 1,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 2,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 3,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 4,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 5,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 6,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 7,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 8,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 9,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 10,
+      "width": 1366,
+      "loaded": true
+    },
+    {
+      "chapter": 1,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 2,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 3,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 4,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 5,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 6,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 7,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 8,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 9,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 10,
+      "width": 1920,
+      "loaded": true
+    },
+    {
+      "chapter": 1,
+      "width": 2560,
+      "loaded": true
+    },
+    {
+      "chapter": 2,
+      "width": 2560,
+      "loaded": true
+    },
+    {
+      "chapter": 3,
+      "width": 2560,
+      "loaded": true
+    },
+    {
+      "chapter": 4,
+      "width": 2560,
+      "loaded": true
+    },
+    {
+      "chapter": 5,
+      "width": 2560,
+      "loaded": true
+    },
+    {
+      "chapter": 6,
+      "width": 2560,
+      "loaded": true
+    },
+    {
+      "chapter": 7,
+      "width": 2560,
+      "loaded": true
+    },
+    {
+      "chapter": 8,
+      "width": 2560,
+      "loaded": true
+    },
+    {
+      "chapter": 9,
+      "width": 2560,
+      "loaded": true
+    },
+    {
+      "chapter": 10,
+      "width": 2560,
+      "loaded": true
+    }
+  ],
+  "errors": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "screenshots": [],
+  "unverified": [
+    "Direct versus sequential pixel equivalence",
+    "Final independent academic/visual/engineering audits",
+    "Full ten-minute human rehearsal"
+  ],
+  "passed": false,
+  "offlineKeyboardTraversal": "10 chapters, Space to step4 and R to step0, in already-loaded production document"
+}
