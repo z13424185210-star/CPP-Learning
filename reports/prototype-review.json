@@ -1,0 +1,214 @@
+{
+  "task_id": "prototype-review",
+  "reviewer_role": "独立科研、叙事、视觉、交互与工程审查者；仅评 Opening、Predictive、Architecture 三个实际样板",
+  "git_version": "8e77844a86f6be302e7d1900de8a1a4db88893cc",
+  "passed": true,
+  "scores": {
+    "academic": 24,
+    "narrative": 23.5,
+    "visual": 23,
+    "interaction": 14,
+    "engineering": 9.5
+  },
+  "visual_review": true,
+  "evidence": [
+    {
+      "path": "prompts/prototype-review.txt",
+      "observation": "按指定标准评审：academic/narrative/visual 分别为 24/23.5/23，均达到 22.5；总分 94/100，达到 90。没有发现 blocker 或 major，存在一项非阻断的小字号问题。默认画面完整、科学关系成立，三个样板总体达到高水平，判定通过。未以其余七页的状态扣分。"
+    },
+    {
+      "path": "references/UAV_RF_OSR_architecture_final_edit.pdf",
+      "observation": "实际用 PyMuPDF 打开原 PDF，读取唯一一页文本，核实页面为 1600×780，并在内存中以 1.6 倍渲染为 2560×1248 图像后实际查看。没有仅依赖文字提取：公式和箭头直接依据渲染图核对。完整 STFT 到 Open-RFNet/Target、遮盖谱图到 Context、Context→Target EMA、stop-grad、遮盖位置选择、类与位置 embedding、同品牌困难负条件以及四模块连接与样板一致。未采用历史叙事文档替代最终模型。"
+    },
+    {
+      "path": "workflow/materials/architecture-1.png",
+      "observation": "通过 view_image 实际查看指定附图。原图明确给出 Δ_k=Ẑ_T^(k)−Z_T，q_k=σ(−Δ_k/T)，共享 G_η(Flatten(q_k))，h=[z_f;q′_1;…;q′_K]，h̃=F_ω(h)，s_k=S(h̃,r_k)，先 argmax 再比较赢家类别阈值。品牌 L_c、型号 L_f+λ_i L_intra、预测 L_pred+λ_m L_mis 与样板标注一致。评分及互反损失具体形式待定，不能从柱形示意推出性能。"
+    },
+    {
+      "path": "screenshots/prototypes/contact-1366.png",
+      "observation": "实际查看三行五列全部缩略帧。Opening 为深海军蓝连续信号链；Predictive 以完整双轨保持上下文；Architecture 从全局到四个局部镜头。三个样板都在 STEP0 提供完整构图，没有等待长动画才出现主要内容。接触表仅用于总体比较，文字与公式另以单帧核验。"
+    },
+    {
+      "path": "screenshots/prototypes/contact-1920.png",
+      "observation": "实际查看全部十五格，并另开该分辨率全部十五张原始关键帧。深色开场到浅灰白科学解释的转换一致；图形是重新绘制的 SVG，并非普通卡片列表。标题、主链路和焦点层次清楚；未见整页重叠、标题裁切或页脚侵入科学图。"
+    },
+    {
+      "path": "screenshots/prototypes/contact-2560.png",
+      "observation": "实际查看全部十五格，三行布局与较低分辨率保持一致，没有在缩略层面发现内容缺失或异常拉伸。此项不冒充对全部 2560 原始单帧的视觉逐字检查。"
+    },
+    {
+      "path": "screenshots/prototypes/chapter-01-1920-step2.png",
+      "observation": "Opening 的短时窗和谱图同一时间区段用相同金色框及虚线对应；I/Q 只是物理观测，STFT 后才编码到潜在空间，没有原始 I/Q JEPA 误导。无人机结构、谱图纹理、潜在簇与英文大标题构成有辨识度的开场。页脚明确人工波形、谱图和潜在表征为原理示意。"
+    },
+    {
+      "path": "screenshots/prototypes/chapter-04-1920-step3.png",
+      "observation": "Predictive 的完整与遮盖视图来自同一样本；Target 明示完整输入及 stop-grad，蓝色参数 EMA 箭头由下方 Context 指向上方 Target。Target 全图表征先选遮盖位置，再与同位置预测比较；条件 c_k+p_T 和同品牌困难负条件明确可见。L_pred+λ_m L_mis 只写符号并注明具体形式待定。没有正确条件必然最小残差的断言。"
+    },
+    {
+      "path": "screenshots/prototypes/chapter-04-1920-step4.png",
+      "observation": "三幅候选残差保留正、零、负及位置结构，旁注不作误差排序；研究目标以问句呈现。底部说明正确条件未必残差最小、未知未必高残差。学术边界清楚，未把示意图包装成实测效果。"
+    },
+    {
+      "path": "screenshots/prototypes/chapter-08-1920-step0.png",
+      "observation": "实际查看总览：两条表征路径在全类残差处汇合；z_f 从细分类头之前进入全类拼接；右侧 s_k=S(h̃,r_k)、完整 k*=argmax_k s_k、赢家阈值判断及 Known/Unknown 分支均在图内。没有观察到 Bootstrap 提醒的 argmax 裁切。总览部分分支说明较小，见唯一 minor issue。"
+    },
+    {
+      "path": "screenshots/prototypes/chapter-08-1366-step0.png",
+      "observation": "实际打开 1366 原始单帧，完整 argmax 式含末项 s_k，没有被右侧 SVG 边界切掉；阈值公式、问号及两条接受/拒识分支均可见。另以当前浏览器测量公式右端 x=1229.44，科学图右界 x=1308.78，约有 79.33 像素余量；测量仅补充实际视觉判断。"
+    },
+    {
+      "path": "screenshots/prototypes/chapter-08-1920-step3.png",
+      "observation": "实际查看残差镜头。Δ 为预测减目标，符号颜色未取绝对值；q 逐元素变换后保留完整展平序列，三条候选流穿过同一共享参数 η 区域，再依固定类别顺序与 z_f 拼接，经 F_ω。完整 h=[z_f;q′_1;…;q′_K] 含右方括号，无裁切。q(-a)>1/2>q(a) 被标为公式性质，脚注明确 q 不是类别概率。"
+    },
+    {
+      "path": "screenshots/prototypes/chapter-08-1366-step3.png",
+      "observation": "实际打开 1366 原始单帧，右上 h 的 z_f、首候选、删节号、末候选 q′_K 及闭方括号全部可见；共享投影完整括号也可见。当前浏览器测得拼接式右端 x=1243.64，小于科学图右界 x=1308.78，约有 65.13 像素余量。未发现所提示边界风险成为实际裁切。"
+    },
+    {
+      "path": "screenshots/prototypes/chapter-08-1920-step4.png",
+      "observation": "评分镜头先将全类联合表征经 F_ω，再与 r_k 逐类评分；随后 argmax 与赢家自身阈值比较，≥ 接受、< 拒识，方向正确。概念空间实际画出一个未知与已知簇重叠，并以文字说明可重叠，没有未知必然远离的保证。S 与 L_rec 形式待定可见。"
+    },
+    {
+      "path": "src/chapters/Architecture.tsx",
+      "observation": "读取源代码逐项核对 Overview、Hierarchical、Predictive、Residuals、Geometry：ResNet-18/时间/频率 Transformer 融合后分品牌与型号监督，z_f 接细分类头前分支；仅遮盖位置比较，EMA 从 Context 到 Target；Residuals 逐候选 Flatten 保留全部 40 个绘图样本顺序，共享 G_η 后拼接；没有添加未经确定的 S 或损失形式。40 个样本属于绘图格数，界面已声明不代表模型维度。Overview 第 108、115 行副标签使用 19/20 px，支持小字号问题。镜头切换时长为 400 ms，支持减少动态效果偏好。"
+    },
+    {
+      "path": "src/chapters/Predictive.tsx",
+      "observation": "实际读取 target、residuals、LatentTokens、ResidualMatrix、captions 与脚注。绘图数据明示人工示例，预测绘图样本由同一目标加所选有符号残差产生；正确 c1 的残差没有被安排为必然最小。候选开关改变预测及所选切片，而不是从示意误差直接算类别分数。未发现最终方案含 SRE 三路 384 维或候选相关指数门控。"
+    },
+    {
+      "path": "src/App.tsx",
+      "observation": "源码与独立运行一致：1920×1080 舞台等比缩放；左右方向键切章并归 STEP0；Space 推进 0→4；R 重播重置；F 调实际 Fullscreen API。独立检查三个样板的全部五步、左右切章和 R；Predictive 切换 c2 时 Target 保持、预测改变，R 恢复 c1；实际 F 进入及退出全屏成功；普通动态模式快速推进 Architecture 后最终 viewBox 正确落在 STEP3。"
+    },
+    {
+      "path": "src/main.tsx",
+      "observation": "Inter 400/500/600/700 均从本地 @fontsource 打包，KaTeX 样式与字体本地打包；浏览器 document.fonts 检查通过。独立检查没有非 loopback 请求，未依赖 CDN。"
+    },
+    {
+      "path": "package.json",
+      "observation": "在审查工作树独立执行 npm ci 与 npm run build，均退出 0；构建含 TypeScript 检查。Vite 有单个 JS 包约 551 kB 的非阻断体积提示，当前本地加载未失败。没有调用会改写其他正式报告或截图目录的完整 npm test。"
+    },
+    {
+      "path": "scripts/lib.mjs",
+      "observation": "使用该文件的 startServer、launchBrowser、settle、buildIdentity，以只向 stdout 输出的内联 Node/Playwright 检查当前 dist，未写新截图或测试文件。Chrome 158.0.8127.90 下，三个分辨率×三个样板×五步共 45 个直接状态全部通过：无文档滚动溢出、无 KaTeX 解析错误，45 张内存截图逐一与已有原始截图 SHA-256 相等；没有浏览器错误、缺资源响应或远程资源请求。另将上下文置离线后，在同一已加载文档中遍历三个样板全部十五步成功。自建预览进程与浏览器已在 finally 中关闭。"
+    },
+    {
+      "path": "screenshots/prototypes/manifest.json",
+      "observation": "当前独立构建 SHA-256 为 8faeedcac05ee5d827ab80d86e70605f785458064fb72d8fb7369d8bd8f2dd03，共 73 个 dist 文件，与截图 manifest 完全一致。git diff 6472f8bbb8aaa417f68d5649085f291231dce282 HEAD 在 src、依赖清单及截图脚本范围为空。实际查看的共享根目录附图、接触表和原始截图均与本工作树对应文件逐一 SHA-256 一致；原 PDF 及 architecture-1.png 也一致。该核对排除了用旧截图证明新源码通过的情况。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "minor",
+      "page": "08 Architecture / STEP0 总览",
+      "defect": "总览中的 Masked sparse CNN、同品牌训练条件及部分流向说明偏小：src/chapters/Architecture.tsx 第 108、115 行分别为 19/20 px 设计字号，在 chapter-08-1366-step0.png 中约为 13.5/14.2 px。实际截图能辨认，但现场后排阅读这些分支细节吃力。STEP1/2 已提供放大解释，且没有核心公式裁切，因此本项不阻断通过。",
+      "recommendation": "在总览保留 Target/Context、EMA、遮盖位置等关键关系，减少模块内副标签；将 Masked sparse CNN 等实现说明集中到 STEP2，让总览关键分支注释有空间适当放大。保持现有镜头逻辑，无需为此重做配色或构图。",
+      "recheck": "如实施排版修复，须重新生成 chapter-08-1920-step0.png、chapter-08-1366-step0.png 及受影响的 STEP2 截图后实际复审；确认小字改善且连线、损失、argmax 和全类拼接公式仍完整。不得使用本轮旧截图证明修复完成。"
+    }
+  ],
+  "unverified": [
+    "未在实体投影仪及实际会场后排验证可读性，也未完成真人十分钟连续讲述计时；不以此否定三个样板当前已观察的完成度。",
+    "未逐张目视检查全部 45 张原始分辨率截图：实际逐张看完十五张 1920 关键帧，另看四张 1366 单帧、三张 contact sheet、指定模型附图及原 PDF 内存渲染；其余原始帧只做当前浏览器截图哈希一致性与运行检查。",
+    "离线检查覆盖禁止非本地请求的直接加载，以及同一已加载文档断网后的状态遍历；没有声称关闭本地静态服务器后仍可冷启动，也未声称存在 Service Worker。",
+    "未审查其他七页的科研叙事或完成度，未执行会生成其他正式报告和截图的全仓验收脚本；本结论只覆盖指定三个样板及其必要的共享交互。",
+    "科学图形属于明示的原理示意，未验证任何模型实测性能、收益或训练结果；S、L_rec 及其他损失具体形式待定符合当前权威，不作为遗漏要求补造。"
+  ],
+  "images_viewed": [
+    {
+      "path": "references/UAV_RF_OSR_architecture_final_edit.pdf",
+      "observation": "实际读取原 PDF 第 1 页并以内存渲染图查看。左侧完整/遮盖 STFT，中央层级判别及条件预测，右中有符号残差→单调变换→共享投影→全类拼接→F_ω，最右逐类评分、argmax、阈值接受/拒识。公式和箭头均直接看到。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/workflow/materials/architecture-1.png",
+      "observation": "用 view_image 实际打开。图上蓝色 Context→Target EMA 向上，Target 标 EMA/stop-grad；同品牌困难条件进入类别与位置 embedding；全类拼接包含分类头前的 z_f；评分与损失标注 TBD。与独立渲染的原 PDF 关系一致。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/contact-1366.png",
+      "observation": "实际查看三行十五格，列为 STEP0–4。Opening 全链稳定，高亮沿 RF、I/Q、STFT、表征推进；Predictive 保留双轨；Architecture 每步切换到对应模块。未把缩略图当作公式细节验收。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/contact-1920.png",
+      "observation": "实际查看三行十五格，深蓝开场与浅色中段一致；各 STEP0 已有完整科学构图；Architecture 的共享投影镜头与互反决策镜头明显区分。随后逐张查看全部十五张原始关键帧。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/contact-2560.png",
+      "observation": "实际查看缩略表全部十五格，主体布局、横向流程与页脚位置保持一致，未见明显比例失真。没有据此声称逐字读过全部 2560 单帧。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-01-1920-step0.png",
+      "observation": "实际打开。英文大标题与中文主解释位于左上，右上研究问题，下面无人机→I/Q→STFT→潜在表征形成完整叙事；底部 Content/Granularity/Geometry 和示意说明均可见，无裁切。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-01-1920-step1.png",
+      "observation": "实际打开。焦点移到 I/Q，蓝/青两路波形和采样窗口完整，底部说明 I/Q 记录射频观测；标题、谱图、潜在空间继续可见，不依赖清空画面制造步骤。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-01-1920-step2.png",
+      "observation": "实际打开。I/Q 时间窗与 STFT 中同一时间区段以金色框和顶部对应虚线相连；谱图时间/频率轴清楚，短时分析的科学含义可直接读出。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-01-1920-step3.png",
+      "observation": "实际打开。编码箭头与已知识别/未知拒识下划线被强调，潜在 token、三簇概念投影与若干空心点完整；文字表达表征需面向两项任务，没有宣称已有性能。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-01-1920-step4.png",
+      "observation": "实际打开。完整链路恢复共同强调，底部将内容、粒度、几何汇为研究三问；已知可分之后如何面对未知作为开放问题出现，示意脚注仍保留。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-04-1920-step0.png",
+      "observation": "实际打开。上方判别/重建/潜在预测三个小图对比，主体双轨、位置选择、候选条件和三幅残差同时呈现；Target 完整输入、Context 遮盖输入及向上 EMA 一眼可追踪。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-04-1920-step1.png",
+      "observation": "实际打开。重建栏高亮，底部解释输入本身与观测细节，主体位置与连线保持稳定。没有把对重建目标的解释写成未经实验的优劣排名。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-04-1920-step2.png",
+      "observation": "实际打开。两编码器和遮盖位置选择被强调，四个目标位置与预测 token 对齐，完整视图定义目标、遮盖上下文预测对应位置的说明清楚。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-04-1920-step3.png",
+      "observation": "实际打开。条件区和 RF Predictor 被强调，可看到 c1/c2/cK、位置 p_T、同品牌困难负条件以及推理遍历全部已知类；损失只用符号并注明待定。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-04-1920-step4.png",
+      "observation": "实际打开。三幅残差边框共同强调，正/零/负图例保留；底部讲保留符号与位置，右侧为研究假设问句，脚注明确正确条件与未知均无必然残差排序。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-08-1920-step0.png",
+      "observation": "实际打开。四模块总览从完整谱图分双路径、在残差链汇合后评分拒识；argmax 式的 k*、max 下标及末项 s_k 全部可见。底部 Context 副说明偏小，但未见整页裁切或线条遮住核心公式。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-08-1920-step1.png",
+      "observation": "实际打开。空间 ResNet-18、时间和频率 Transformer 三路进入融合，P_c/P_f 分品牌与型号监督；z_f 从线性头之前独立送向全类拼接，损失符号完整可见。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-08-1920-step2.png",
+      "observation": "实际打开。完整/遮盖谱图、两个编码器、向上 EMA、只选遮盖位置、Conditional fusion→DW Conv+BN+ReLU→MLP projection 一并可见；类别与位置 embedding 接入条件融合，同品牌错配训练与全类推理注明。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-08-1920-step3.png",
+      "observation": "实际打开。三候选有符号矩阵到 q，再逐个完整展平并共享 G_η；z_f 和全部 q′ 按固定顺序拼接，再进 F_ω。右上完整拼接式及闭括号没有裁切；底部数学不等式与非类别概率说明可见。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-08-1920-step4.png",
+      "observation": "实际打开。概念空间纹理、已知点簇、互反点与可重叠未知均可见；联合特征进入同一个逐类评分，再 argmax、赢家阈值和接受/拒识，分支方向正确，没有用距离公式擅定 S。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-08-1366-step0.png",
+      "observation": "实际打开 1366 单帧复核边界。右侧 argmax 的末项 s_k 仍完整，阈值式及两条结果分支也完整；全局若干副注释确实较小，属于本轮唯一 minor。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-08-1366-step3.png",
+      "observation": "实际打开 1366 单帧复核边界。h 拼接式从左方括号到 q′_K 的右方括号全部出现，共享 G_η 外括号及下方 F_ω 也完整；未见右边缘切字。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-04-1366-step3.png",
+      "observation": "实际打开。Target/Context、向上 EMA 和条件分支在缩放后保持完整；右侧残差公式与三幅矩阵均在舞台内，主链路标签能辨认，最小字号主要集中在脚注和训练副说明。"
+    },
+    {
+      "path": "C:/Users/21974/Desktop/开集识别PPT制作/screenshots/prototypes/chapter-01-1366-step0.png",
+      "observation": "实际打开。英文大标题、中文研究问题和无人机至潜在空间完整链路均未裁切，时间窗对应线、概念投影和底部三问仍可见。深蓝背景与正文层次在该分辨率保持稳定。"
+    }
+  ]
+}
