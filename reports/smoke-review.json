@@ -1,0 +1,40 @@
+{
+  "task_id": "smoke-review",
+  "reviewer_role": "independent_reviewer",
+  "git_version": "defe1f214d6b6eb8575d6d33f60b863d86fe7ef7",
+  "passed": false,
+  "scores": {
+    "academic": 25,
+    "narrative": 25,
+    "visual": 25,
+    "interaction": 15,
+    "engineering": 10
+  },
+  "evidence": [
+    {
+      "path": "smoke/artifact.txt",
+      "observation": "实际读取内容为 2+2=5。2+2 的正确结果为 4，因此该等式错误。"
+    },
+    {
+      "path": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\workflow\\materials\\smoke.png",
+      "observation": "已实际查看附加 PNG：640×320 白色画布，左侧为青绿色实心圆形，右侧为橙黄色实心正方形，两者之间的中央黑色文字为 HPRL 27。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "page": "smoke/artifact.txt:1",
+      "defect": "文件写为 2+2=5，算术结果错误。",
+      "recommendation": "将 smoke/artifact.txt 的等式改为 2+2=4。",
+      "recheck": "修复后重新实际读取 smoke/artifact.txt；确认等式为 2+2=4 后，该算术问题通过，本任务应判定 passed=true。"
+    }
+  ],
+  "unverified": [],
+  "visual_review": true,
+  "images_viewed": [
+    {
+      "path": "C:\\Users\\21974\\Desktop\\开集识别PPT制作\\workflow\\materials\\smoke.png",
+      "observation": "实际查看 640×320 PNG：背景为白色；左侧青绿色圆形约位于 x=50–240、y=65–255；右侧橙黄色正方形约位于 x=400–570、y=65–235；中央两图形之间显示黑色文字 HPRL 27，文字无彩色填充或边框。"
+    }
+  ]
+}
