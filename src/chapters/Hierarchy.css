@@ -1,13 +1,75 @@
-.chapter-hierarchy { background: var(--paper); color: var(--ink); --stub-line: #ced9e2; --stub-accent: var(--blue); --stub-muted: var(--muted); }
-.chapter-hierarchy .foundation-stub { position: absolute; inset: 125px 80px 136px; }
-.chapter-hierarchy .stub-kicker { margin: 16px 0 26px; font-size: 21px; font-weight: 500; letter-spacing: 2px; color: var(--stub-muted); }
-.chapter-hierarchy h1 { margin: 0; font-size: 62px; line-height: 1.23; font-weight: 600; letter-spacing: -1px; }
-.chapter-hierarchy .stub-subtitle { margin: 24px 0 0; font-size: 32px; line-height: 1.35; color: var(--stub-muted); }
-.chapter-hierarchy .stub-sequence { position: absolute; top: 330px; left: 0; right: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
-.chapter-hierarchy .stub-sequence-item { border-top: 2px solid var(--stub-line); padding-top: 28px; font-size: 27px; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; transition: border-color 180ms ease; }
-.chapter-hierarchy .stub-sequence-item[data-active="true"] { border-top: 4px solid var(--stub-accent); padding-top: 26px; }
-.chapter-hierarchy .stub-sequence-number { display: block; font-size: 46px; line-height: 1; margin-bottom: 26px; color: var(--stub-muted); font-weight: 500; }
-.chapter-hierarchy .stub-sequence-item[data-active="true"] .stub-sequence-number { color: var(--stub-accent); }
-.chapter-hierarchy .stub-focus { position: absolute; left: 0; top: 620px; margin: 0; display: flex; align-items: center; gap: 32px; font-size: 36px; line-height: 1.4; }
-.chapter-hierarchy .stub-focus > span { font-size: 25px; color: var(--stub-muted); }
-.chapter-hierarchy .stub-note { position: absolute; top: 786px; margin: 0; font-size: 20px; line-height: 26px; color: var(--stub-muted); }
+.chapter-hierarchy { background: var(--paper); color: var(--ink); }
+.chapter-hierarchy .hi-heading { position: absolute; top: 134px; left: 80px; right: 80px; display: flex; align-items: center; justify-content: space-between; }
+.chapter-hierarchy .hi-heading h1 { margin: 0; font-size: 62px; font-weight: 600; line-height: 1.25; letter-spacing: -1px; }
+.chapter-hierarchy .hi-heading-aside { text-align: right; }
+.chapter-hierarchy .hi-heading-aside > span { font-size: 19px; letter-spacing: 3px; color: var(--teal); font-weight: 600; }
+.chapter-hierarchy .hi-heading-aside p { margin: 9px 0 0; font-size: 28px; font-weight: 500; }
+.chapter-hierarchy .hi-deck { position: absolute; left: 80px; top: 236px; margin: 0; font-size: 30px; line-height: 42px; color: var(--muted); }
+.chapter-hierarchy .hi-main { position: absolute; left: 80px; top: 303px; width: 1760px; height: 414px; display: flex; }
+.chapter-hierarchy .hi-tree { width: 1070px; height: 414px; flex-shrink: 0; overflow: visible; }
+.chapter-hierarchy .hi-zoom-bridge { width: 40px; height: 414px; flex-shrink: 0; overflow: visible; }
+.chapter-hierarchy .hi-zoom-bridge path { fill: none; stroke: #c8dcd9; stroke-width: 1.5; stroke-dasharray: 5 6; }
+.chapter-hierarchy .hi-zoom { width: 650px; height: 414px; flex-shrink: 0; }
+.chapter-hierarchy .hi-main text { fill: var(--ink); }
+.chapter-hierarchy .hi-main .hi-figure-kicker { font-size: 19px; letter-spacing: 2.1px; font-weight: 600; fill: var(--muted); }
+.chapter-hierarchy .hi-main .hi-minor { font-size: 21px; fill: var(--muted); }
+.chapter-hierarchy .hi-tree-trunk { fill: none; stroke: #b8c9ce; stroke-width: 2; }
+.chapter-hierarchy .hi-dashed { stroke-dasharray: 5 6; }
+.chapter-hierarchy .hi-brand { font-size: 34px; font-weight: 600; }
+.chapter-hierarchy .hi-model { font-size: 33px; font-weight: 600; }
+.chapter-hierarchy .hi-brands circle { fill: var(--teal); }
+.chapter-hierarchy .hi-brand-branch { fill: none; stroke: #94bcb9; stroke-width: 2.5; transition: stroke 220ms, stroke-width 220ms; }
+.chapter-hierarchy .hi-brands[data-focus='true'] .hi-brand-branch { stroke: var(--teal); stroke-width: 4; }
+.chapter-hierarchy .hi-brands[data-focus='true'] .hi-brand { fill: #087b7e; }
+.chapter-hierarchy .hi-unknown-branch { fill: none; stroke: #c68a7e; stroke-width: 2; stroke-dasharray: 7 5; transition: stroke-width 220ms; }
+.chapter-hierarchy .hi-unknown-branch[data-focus='true'] { stroke: var(--unknown); stroke-width: 4; }
+.chapter-hierarchy .hi-leaf-symbol { fill: var(--blue); stroke: var(--blue); stroke-width: 2; }
+.chapter-hierarchy .hi-unseen .hi-leaf-symbol { fill: var(--paper); stroke: var(--unknown); }
+.chapter-hierarchy .hi-leaf-underline { fill: none; stroke: #3e73ce; stroke-width: 3; opacity: 0; transition: opacity 200ms; }
+.chapter-hierarchy .hi-leaf[data-focus='true'] .hi-leaf-underline { opacity: 1; }
+.chapter-hierarchy .hi-unseen .hi-leaf-underline { stroke: var(--unknown); }
+.chapter-hierarchy .hi-unseen .hi-model { fill: #b84b3d; }
+.chapter-hierarchy .hi-training-brace { fill: none; stroke: #b6c5d0; stroke-width: 1.8; transition: stroke 200ms; }
+.chapter-hierarchy .hi-training-brace text { font-size: 19px; fill: var(--muted); stroke: none; }
+.chapter-hierarchy .hi-training-brace[data-focus='true'] { stroke: var(--blue); stroke-width: 3; }
+.chapter-hierarchy .hi-semantic-region { fill: #eaf4f2; stroke: #9fc8c1; stroke-width: 2; transition: stroke 220ms, stroke-width 220ms; }
+.chapter-hierarchy .hi-semantic-region[data-focus='true'] { stroke: var(--teal); stroke-width: 3; }
+.chapter-hierarchy .hi-coarse { font-size: 38px; font-weight: 600; letter-spacing: -1px; }
+.chapter-hierarchy .hi-main .hi-teal-text { fill: #34756e; }
+.chapter-hierarchy .hi-semantic-model path { fill: #eff4fb; stroke: #9eb5d3; stroke-width: 1.5; transition: stroke 200ms; }
+.chapter-hierarchy .hi-semantic-model[data-focus='true'] path { stroke: var(--blue); stroke-width: 2.5; }
+.chapter-hierarchy .hi-semantic-model text { font-size: 30px; font-weight: 600; }
+.chapter-hierarchy .hi-semantic-model circle { fill: #6d91be; }
+.chapter-hierarchy .hi-semantic-novel > path:first-child { fill: url(#hierarchy-novel-texture); stroke: #ce897b; stroke-width: 2; stroke-dasharray: 6 5; transition: stroke-width 220ms; }
+.chapter-hierarchy .hi-semantic-novel[data-focus='true'] > path:first-child { stroke: var(--unknown); stroke-width: 4; }
+.chapter-hierarchy .hi-novel-diamond { fill: var(--paper); stroke: var(--unknown); stroke-width: 2; }
+.chapter-hierarchy .hi-novel-leader { fill: none; stroke: #c88b7d; stroke-width: 2; }
+.chapter-hierarchy .hi-main .hi-fine { font-size: 31px; font-weight: 600; fill: #b84b3d; }
+.chapter-hierarchy .hi-learning { position: absolute; top: 736px; left: 80px; right: 80px; height: 115px; display: grid; grid-template-columns: 610px 550px 600px; border-top: 1px solid #cbd8df; }
+.chapter-hierarchy .hi-learning > div { position: relative; padding-top: 13px; border-top: 3px solid transparent; margin-top: -2px; transition: border-color 220ms; }
+.chapter-hierarchy .hi-learning > div[data-focus='true'] { border-top-color: var(--teal); }
+.chapter-hierarchy .hi-learning > div + div { padding-left: 32px; border-left: 1px solid #d7e1e6; }
+.chapter-hierarchy .hi-strip-label { font-size: 19px; line-height: 25px; letter-spacing: .55px; color: #516c78; font-weight: 500; }
+.chapter-hierarchy .hi-condition-map { display: flex; align-items: center; gap: 17px; height: 81px; }
+.chapter-hierarchy .hi-condition-map > strong { font-size: 27px; font-weight: 500; }
+.chapter-hierarchy .hi-condition-map > svg { width: 83px; height: 77px; fill: none; stroke: #6a8da3; stroke-width: 2; }
+.chapter-hierarchy .hi-condition-map p { display: flex; gap: 17px; margin: 0; align-items: center; height: 39px; font-size: 25px; }
+.chapter-hierarchy .hi-condition-map .katex { font-size: 1.2em; }
+.chapter-hierarchy .hi-condition-map p > span:last-child { font-size: 23px; }
+.chapter-hierarchy .hi-supervision > div { display: flex; gap: 30px; align-items: center; height: 81px; }
+.chapter-hierarchy .hi-supervision p { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 28px; }
+.chapter-hierarchy .hi-supervision p > span:first-child { font-size: 25px; color: var(--muted); }
+.chapter-hierarchy .hi-supervision .katex { font-size: 1.08em; }
+.chapter-hierarchy .hi-pred-loss { display: block; font-size: 29px; margin-top: 7px; }
+.chapter-hierarchy .hi-prediction p { margin: 4px 0 0; font-size: 25px; color: var(--muted); }
+.chapter-hierarchy .hi-takeaway { position: absolute; top: 870px; left: 80px; right: 80px; height: 49px; display: flex; align-items: center; gap: 23px; }
+.chapter-hierarchy .hi-moment-number { color: #97b6b5; font-size: 43px; font-weight: 400; letter-spacing: -2px; width: 56px; }
+.chapter-hierarchy .hi-moment-name { color: #147f80; font-size: 19px; font-weight: 500; }
+.chapter-hierarchy .hi-takeaway p { margin: 2px 0 0; font-size: 27px; line-height: 32px; }
+.chapter-hierarchy .hi-hypothesis { margin-left: auto; border-left: 2px solid #b7cecc; padding-left: 26px; }
+.chapter-hierarchy .hi-hypothesis > span { display: block; color: var(--muted); font-size: 18px; letter-spacing: .7px; }
+.chapter-hierarchy .hi-hypothesis strong { display: block; margin-top: 4px; font-weight: 500; font-size: 25px; }
+.chapter-hierarchy .hi-note { position: absolute; left: 80px; top: 923px; right: 80px; margin: 0; font-size: 18px; line-height: 20px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .chapter-hierarchy .hi-main *, .chapter-hierarchy .hi-learning > div { transition: none; }
+}
