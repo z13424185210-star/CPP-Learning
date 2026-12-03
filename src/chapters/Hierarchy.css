@@ -1,75 +1,130 @@
-.chapter-hierarchy { background: var(--paper); color: var(--ink); }
-.chapter-hierarchy .hi-heading { position: absolute; top: 134px; left: 80px; right: 80px; display: flex; align-items: center; justify-content: space-between; }
-.chapter-hierarchy .hi-heading h1 { margin: 0; font-size: 62px; font-weight: 600; line-height: 1.25; letter-spacing: -1px; }
-.chapter-hierarchy .hi-heading-aside { text-align: right; }
-.chapter-hierarchy .hi-heading-aside > span { font-size: 19px; letter-spacing: 3px; color: var(--teal); font-weight: 600; }
-.chapter-hierarchy .hi-heading-aside p { margin: 9px 0 0; font-size: 28px; font-weight: 500; }
-.chapter-hierarchy .hi-deck { position: absolute; left: 80px; top: 236px; margin: 0; font-size: 30px; line-height: 42px; color: var(--muted); }
-.chapter-hierarchy .hi-main { position: absolute; left: 80px; top: 303px; width: 1760px; height: 414px; display: flex; }
-.chapter-hierarchy .hi-tree { width: 1070px; height: 414px; flex-shrink: 0; overflow: visible; }
-.chapter-hierarchy .hi-zoom-bridge { width: 40px; height: 414px; flex-shrink: 0; overflow: visible; }
-.chapter-hierarchy .hi-zoom-bridge path { fill: none; stroke: #c8dcd9; stroke-width: 1.5; stroke-dasharray: 5 6; }
-.chapter-hierarchy .hi-zoom { width: 650px; height: 414px; flex-shrink: 0; }
-.chapter-hierarchy .hi-main text { fill: var(--ink); }
-.chapter-hierarchy .hi-main .hi-figure-kicker { font-size: 19px; letter-spacing: 2.1px; font-weight: 600; fill: var(--muted); }
-.chapter-hierarchy .hi-main .hi-minor { font-size: 21px; fill: var(--muted); }
-.chapter-hierarchy .hi-tree-trunk { fill: none; stroke: #b8c9ce; stroke-width: 2; }
-.chapter-hierarchy .hi-dashed { stroke-dasharray: 5 6; }
-.chapter-hierarchy .hi-brand { font-size: 34px; font-weight: 600; }
-.chapter-hierarchy .hi-model { font-size: 33px; font-weight: 600; }
-.chapter-hierarchy .hi-brands circle { fill: var(--teal); }
-.chapter-hierarchy .hi-brand-branch { fill: none; stroke: #94bcb9; stroke-width: 2.5; transition: stroke 220ms, stroke-width 220ms; }
-.chapter-hierarchy .hi-brands[data-focus='true'] .hi-brand-branch { stroke: var(--teal); stroke-width: 4; }
-.chapter-hierarchy .hi-brands[data-focus='true'] .hi-brand { fill: #087b7e; }
-.chapter-hierarchy .hi-unknown-branch { fill: none; stroke: #c68a7e; stroke-width: 2; stroke-dasharray: 7 5; transition: stroke-width 220ms; }
-.chapter-hierarchy .hi-unknown-branch[data-focus='true'] { stroke: var(--unknown); stroke-width: 4; }
-.chapter-hierarchy .hi-leaf-symbol { fill: var(--blue); stroke: var(--blue); stroke-width: 2; }
-.chapter-hierarchy .hi-unseen .hi-leaf-symbol { fill: var(--paper); stroke: var(--unknown); }
-.chapter-hierarchy .hi-leaf-underline { fill: none; stroke: #3e73ce; stroke-width: 3; opacity: 0; transition: opacity 200ms; }
-.chapter-hierarchy .hi-leaf[data-focus='true'] .hi-leaf-underline { opacity: 1; }
-.chapter-hierarchy .hi-unseen .hi-leaf-underline { stroke: var(--unknown); }
-.chapter-hierarchy .hi-unseen .hi-model { fill: #b84b3d; }
-.chapter-hierarchy .hi-training-brace { fill: none; stroke: #b6c5d0; stroke-width: 1.8; transition: stroke 200ms; }
-.chapter-hierarchy .hi-training-brace text { font-size: 19px; fill: var(--muted); stroke: none; }
-.chapter-hierarchy .hi-training-brace[data-focus='true'] { stroke: var(--blue); stroke-width: 3; }
-.chapter-hierarchy .hi-semantic-region { fill: #eaf4f2; stroke: #9fc8c1; stroke-width: 2; transition: stroke 220ms, stroke-width 220ms; }
-.chapter-hierarchy .hi-semantic-region[data-focus='true'] { stroke: var(--teal); stroke-width: 3; }
-.chapter-hierarchy .hi-coarse { font-size: 38px; font-weight: 600; letter-spacing: -1px; }
-.chapter-hierarchy .hi-main .hi-teal-text { fill: #34756e; }
-.chapter-hierarchy .hi-semantic-model path { fill: #eff4fb; stroke: #9eb5d3; stroke-width: 1.5; transition: stroke 200ms; }
-.chapter-hierarchy .hi-semantic-model[data-focus='true'] path { stroke: var(--blue); stroke-width: 2.5; }
-.chapter-hierarchy .hi-semantic-model text { font-size: 30px; font-weight: 600; }
-.chapter-hierarchy .hi-semantic-model circle { fill: #6d91be; }
-.chapter-hierarchy .hi-semantic-novel > path:first-child { fill: url(#hierarchy-novel-texture); stroke: #ce897b; stroke-width: 2; stroke-dasharray: 6 5; transition: stroke-width 220ms; }
-.chapter-hierarchy .hi-semantic-novel[data-focus='true'] > path:first-child { stroke: var(--unknown); stroke-width: 4; }
-.chapter-hierarchy .hi-novel-diamond { fill: var(--paper); stroke: var(--unknown); stroke-width: 2; }
-.chapter-hierarchy .hi-novel-leader { fill: none; stroke: #c88b7d; stroke-width: 2; }
-.chapter-hierarchy .hi-main .hi-fine { font-size: 31px; font-weight: 600; fill: #b84b3d; }
-.chapter-hierarchy .hi-learning { position: absolute; top: 736px; left: 80px; right: 80px; height: 115px; display: grid; grid-template-columns: 610px 550px 600px; border-top: 1px solid #cbd8df; }
-.chapter-hierarchy .hi-learning > div { position: relative; padding-top: 13px; border-top: 3px solid transparent; margin-top: -2px; transition: border-color 220ms; }
-.chapter-hierarchy .hi-learning > div[data-focus='true'] { border-top-color: var(--teal); }
-.chapter-hierarchy .hi-learning > div + div { padding-left: 32px; border-left: 1px solid #d7e1e6; }
-.chapter-hierarchy .hi-strip-label { font-size: 19px; line-height: 25px; letter-spacing: .55px; color: #516c78; font-weight: 500; }
-.chapter-hierarchy .hi-condition-map { display: flex; align-items: center; gap: 17px; height: 81px; }
-.chapter-hierarchy .hi-condition-map > strong { font-size: 27px; font-weight: 500; }
-.chapter-hierarchy .hi-condition-map > svg { width: 83px; height: 77px; fill: none; stroke: #6a8da3; stroke-width: 2; }
-.chapter-hierarchy .hi-condition-map p { display: flex; gap: 17px; margin: 0; align-items: center; height: 39px; font-size: 25px; }
-.chapter-hierarchy .hi-condition-map .katex { font-size: 1.2em; }
-.chapter-hierarchy .hi-condition-map p > span:last-child { font-size: 23px; }
-.chapter-hierarchy .hi-supervision > div { display: flex; gap: 30px; align-items: center; height: 81px; }
-.chapter-hierarchy .hi-supervision p { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 28px; }
-.chapter-hierarchy .hi-supervision p > span:first-child { font-size: 25px; color: var(--muted); }
-.chapter-hierarchy .hi-supervision .katex { font-size: 1.08em; }
-.chapter-hierarchy .hi-pred-loss { display: block; font-size: 29px; margin-top: 7px; }
-.chapter-hierarchy .hi-prediction p { margin: 4px 0 0; font-size: 25px; color: var(--muted); }
-.chapter-hierarchy .hi-takeaway { position: absolute; top: 870px; left: 80px; right: 80px; height: 49px; display: flex; align-items: center; gap: 23px; }
-.chapter-hierarchy .hi-moment-number { color: #97b6b5; font-size: 43px; font-weight: 400; letter-spacing: -2px; width: 56px; }
-.chapter-hierarchy .hi-moment-name { color: #147f80; font-size: 19px; font-weight: 500; }
-.chapter-hierarchy .hi-takeaway p { margin: 2px 0 0; font-size: 27px; line-height: 32px; }
-.chapter-hierarchy .hi-hypothesis { margin-left: auto; border-left: 2px solid #b7cecc; padding-left: 26px; }
-.chapter-hierarchy .hi-hypothesis > span { display: block; color: var(--muted); font-size: 18px; letter-spacing: .7px; }
-.chapter-hierarchy .hi-hypothesis strong { display: block; margin-top: 4px; font-weight: 500; font-size: 25px; }
-.chapter-hierarchy .hi-note { position: absolute; left: 80px; top: 923px; right: 80px; margin: 0; font-size: 18px; line-height: 20px; color: var(--muted); }
+.chapter-hierarchy {
+  --hi-teal: #116c68;
+  --hi-muted: #4c6670;
+  --hi-novel: #a33f37;
+  --hi-supervision: #a14d62;
+  background: var(--paper);
+  color: var(--ink);
+}
+.chapter-hierarchy .hi-heading {
+  position: absolute;
+  inset: 132px 80px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chapter-hierarchy .hi-heading h1 {
+  margin: 0;
+  font-size: 62px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -1.4px;
+}
+.chapter-hierarchy .hi-heading > div { text-align: right; }
+.chapter-hierarchy .hi-heading > div > span { color: var(--hi-teal); font-size: 19px; font-weight: 650; letter-spacing: 2.5px; }
+.chapter-hierarchy .hi-heading p { margin: 7px 0 0; font-size: 28px; }
+.chapter-hierarchy .hi-deck {
+  position: absolute;
+  inset: 233px 80px auto;
+  height: 52px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid #cbdad9;
+}
+.chapter-hierarchy .hi-deck strong { color: var(--hi-teal); font-size: 27px; font-weight: 650; }
+.chapter-hierarchy .hi-deck span { color: var(--hi-muted); font-size: 22px; }
+
+.chapter-hierarchy .hi-figure { position: absolute; left: 80px; top: 298px; width: 1760px; height: 535px; }
+.chapter-hierarchy .hi-tree { display: block; width: 100%; height: 100%; overflow: visible; }
+.chapter-hierarchy .hi-tree text { fill: var(--ink); }
+.chapter-hierarchy .hi-tree .hi-small { fill: var(--hi-muted); font-size: 22px; }
+.chapter-hierarchy .hi-tree .hi-label { font-size: 27px; font-weight: 600; }
+.chapter-hierarchy .hi-tree .hi-teal-text { fill: var(--hi-teal); }
+.chapter-hierarchy .hi-tree .hi-novel-text { fill: var(--hi-novel); }
+.chapter-hierarchy .hi-model-position,
+.chapter-hierarchy .hi-world {
+  transform-origin: 0 0;
+  transition: transform 510ms cubic-bezier(.22,.7,.24,1);
+}
+.chapter-hierarchy .hi-world { transform: translate(0, 0) scale(1); }
+.chapter-hierarchy .hi-world[data-focused='true'] { transform: translate(10px, 10px) scale(1.21); }
+.chapter-hierarchy .hi-field-clip { transition: width 510ms cubic-bezier(.22,.7,.24,1); }
+.chapter-hierarchy .hi-focus-frame { fill: #eef6f4; stroke: #a8c9c4; stroke-width: 1.6; }
+.chapter-hierarchy .hi-tag { fill: #f9fbfd; stroke: #95aebd; stroke-width: 2; }
+.chapter-hierarchy .hi-model-name { font-size: 33px; font-weight: 700; }
+.chapter-hierarchy .hi-known-mark { fill: #356a97; }
+.chapter-hierarchy .hi-model[data-anchor='true'] .hi-tag { fill: #e1edf8; stroke: #3a6f9e; stroke-width: 3; }
+.chapter-hierarchy .hi-model[data-unseen='true'] .hi-tag { fill: #fff5f0; stroke: #b25c50; stroke-width: 2; stroke-dasharray: 7 5; }
+.chapter-hierarchy .hi-model[data-unseen='true'] .hi-model-name { fill: var(--hi-novel); }
+.chapter-hierarchy .hi-novel-mark { fill: #fff5f0; stroke: var(--hi-novel); stroke-width: 2.5; }
+.chapter-hierarchy .hi-brand { animation: hprl-hi-brand 390ms ease-out both; }
+.chapter-hierarchy .hi-brand rect { fill: #dcefeb; stroke: #70a69f; stroke-width: 2; }
+.chapter-hierarchy .hi-brand path { fill: none; stroke: var(--hi-teal); stroke-width: 2.5; }
+.chapter-hierarchy .hi-tree .hi-brand-name { font-size: 33px; font-weight: 650; fill: var(--hi-teal); }
+.chapter-hierarchy .hi-branch,
+.chapter-hierarchy .hi-novel-branch,
+.chapter-hierarchy .hi-set-bracket,
+.chapter-hierarchy .hi-divider,
+.chapter-hierarchy .hi-condition-link,
+.chapter-hierarchy .hi-comparison-link,
+.chapter-hierarchy .hi-supervision-link,
+.chapter-hierarchy .hi-intent-bracket { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.chapter-hierarchy .hi-branch { stroke: #4c8881; }
+.chapter-hierarchy .hi-grow { animation: hprl-hi-draw 385ms 170ms ease-out both; }
+.chapter-hierarchy .hi-novel-branch { stroke: #b2685c; stroke-dasharray: 8 6; animation: hprl-hi-stem 325ms 190ms ease-out both; }
+.chapter-hierarchy .hi-novel-entry { animation: hprl-hi-leaf 340ms 235ms cubic-bezier(.18,.7,.28,1) both; }
+.chapter-hierarchy .hi-set-bracket { stroke: #8ca4ad; }
+.chapter-hierarchy .hi-divider { stroke: #c3d6d4; stroke-width: 1.5; }
+.chapter-hierarchy .hi-readout { animation: hprl-hi-readout 350ms ease-out both; }
+.chapter-hierarchy .hi-mini-focus { fill: #deefeb; stroke: #56958d; stroke-width: 2; }
+.chapter-hierarchy .hi-mini-other { fill: #f4f7f8; stroke: #a9bdc5; stroke-width: 1.6; }
+.chapter-hierarchy .hi-readout-title { font-size: 43px; font-weight: 650; }
+.chapter-hierarchy .hi-readout-en { font-size: 30px; font-weight: 550; }
+.chapter-hierarchy .hi-training-source { fill: #e3efed; stroke: #82ada8; stroke-width: 1.6; }
+.chapter-hierarchy .hi-condition-tag { fill: #edf4f9; stroke: #8ca9bf; stroke-width: 1.6; }
+.chapter-hierarchy .hi-condition-end { animation: hprl-hi-condition 365ms cubic-bezier(.2,.7,.25,1) both; }
+.chapter-hierarchy .hi-condition-link { stroke: #557d9c; }
+.chapter-hierarchy .hi-comparison-link { stroke: #6e8493; stroke-dasharray: 5 6; }
+.chapter-hierarchy .hi-supervision-link { stroke: var(--hi-supervision); stroke-dasharray: 7 6; }
+.chapter-hierarchy .hi-supervision-port { fill: var(--hi-supervision); }
+.chapter-hierarchy .hi-intent-bracket { stroke: #679991; }
+.chapter-hierarchy .hi-objectives {
+  position: absolute;
+  left: 1265px;
+  top: 132px;
+  width: 430px;
+  color: var(--hi-supervision);
+}
+.chapter-hierarchy .hi-objective { animation: hprl-hi-condition 415ms 75ms ease-out both; }
+.chapter-hierarchy .hi-objective + .hi-objective { margin-top: 62px; animation-delay: 130ms; }
+.chapter-hierarchy .hi-objective h2 { margin: 0 0 10px; font-size: 28px; line-height: 1.2; font-weight: 650; color: var(--ink); }
+.chapter-hierarchy .hi-objective p { margin: 0 0 9px; color: var(--hi-muted); font-size: 22px; }
+.chapter-hierarchy .hi-objective .katex { font-size: 30px; }
+.chapter-hierarchy .hi-loss-row { display: flex; align-items: baseline; gap: 11px; white-space: nowrap; font-size: 22px; }
+.chapter-hierarchy .hi-loss-row > span:nth-child(3) { margin-left: 9px; }
+.chapter-hierarchy .hi-intent { position: absolute; top: 273px; margin: 0; font-size: 26px; font-weight: 650; color: var(--hi-teal); }
+.chapter-hierarchy .hi-takeaway {
+  position: absolute;
+  inset: 865px 80px auto;
+  margin: 0;
+  padding-top: 17px;
+  border-top: 1px solid #cbdad9;
+  font-size: 28px;
+  line-height: 1.35;
+}
+.chapter-hierarchy .hi-note { position: absolute; inset: 928px 80px auto; margin: 0; color: var(--hi-muted); font-size: 21px; line-height: 1.35; }
+
+@keyframes hprl-hi-draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes hprl-hi-brand { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes hprl-hi-leaf { from { transform: translate(-32px, -29px) scale(.82); opacity: 0; } to { transform: translate(0, 0) scale(1); opacity: 1; } }
+@keyframes hprl-hi-stem { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hprl-hi-readout { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes hprl-hi-condition { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .chapter-hierarchy .hi-main *, .chapter-hierarchy .hi-learning > div { transition: none; }
+  .chapter-hierarchy *, .chapter-hierarchy *::before, .chapter-hierarchy *::after { animation: none !important; transition: none !important; }
 }
