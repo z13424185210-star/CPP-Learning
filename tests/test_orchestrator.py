@@ -9,6 +9,16 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'state.json'; mod.atomic(p,{'status':'RUNNING','sessions':2}); mod.atomic(p,{'status':'PAUSED','sessions':3})
             self.assertEqual(json.loads(p.read_text())['sessions'],3); self.assertFalse(p.with_suffix('.json.tmp').exists())
+    def test_windows_transient_replace_lock(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'state.json'; original=mod.os.replace; calls=[]
+            def replace_once(source,destination):
+                calls.append(1)
+                if len(calls)<3: raise PermissionError('temporary Windows sharing violation')
+                return original(source,destination)
+            with patch.object(mod.os,'replace',side_effect=replace_once): mod.atomic(p,{'preserved':True})
+            self.assertTrue(json.loads(p.read_text())['preserved']); self.assertEqual(len(calls),3)
     def test_ownership(self):
         self.assertTrue(mod.owns('src/opening.tsx',['src/opening.tsx']))
         self.assertFalse(mod.owns('src/App.tsx',['src/opening.tsx']))

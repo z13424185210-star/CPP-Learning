@@ -15,7 +15,13 @@ def atomic(path, obj):
     tmp = path.with_suffix(path.suffix+'.tmp')
     with tmp.open('w', encoding='utf-8') as f:
         json.dump(obj, f, ensure_ascii=False, indent=2); f.flush(); os.fsync(f.fileno())
-    os.replace(tmp, path)
+    for attempt in range(20):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt==19: raise
+            time.sleep(min(.05*(attempt+1),.5))
 
 def command(args, cwd=ROOT, timeout=90):
     r = subprocess.run(args, cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout)
@@ -110,6 +116,14 @@ class Scheduler:
                 oldlog=ROOT/'logs'/f"{t['id']}-a{t['attempts']}.jsonl"
                 ids,usage=collect_log(oldlog); t['sessions']+=list(set(ids)-set(t['sessions']))
                 t.setdefault('recovered_usage',[]).extend(usage)
+                events=[]
+                if oldlog.exists():
+                    for line in oldlog.read_text(encoding='utf-8',errors='replace').splitlines():
+                        with contextlib.suppress(ValueError): events.append(json.loads(line))
+                if events and events[-1].get('type')=='turn.completed':
+                    recovered=dict(exit_code=None,turn_completed=True,recovered_after_coordinator_crash=True,session_ids=ids,usage=usage,log=str(oldlog.relative_to(ROOT)),stderr=str(oldlog.with_suffix('.stderr.txt').relative_to(ROOT)))
+                    if not any(r.get('log')==recovered['log'] for r in t.get('runs',[])): t.setdefault('runs',[]).append(recovered)
+                    t['completed_artifacts_to_validate']=True
                 t['status']='PENDING'; t['interrupted_at']=stamp()
         bp=ROOT/'workflow/budget.json'
         self.budget=json.loads(bp.read_text()) if bp.exists() else {
@@ -298,7 +312,7 @@ class Scheduler:
         if t['status']=='ACCEPTED': return
         if t['status'] not in ['PENDING','BLOCKED']: raise RuntimeError('Cannot adopt an active task')
         latest=t.get('runs',[])[-1]
-        if latest.get('exit_code')!=0 or not latest.get('session_ids'): raise RuntimeError('No successful real CLI run to adopt')
+        if (latest.get('exit_code')!=0 and not latest.get('turn_completed')) or not latest.get('session_ids'): raise RuntimeError('No completed real CLI turn to adopt')
         if task_id=='foundation':
             report=json.loads((Path(t['worktree'])/'reports/engineering-actual.json').read_text(encoding='utf-8-sig'))
             if report.get('status')!='passed': raise RuntimeError('Foundation actual checks did not pass')
@@ -306,6 +320,10 @@ class Scheduler:
         if t.get('report') and not t['review_results'][-1]['passed']: self.repair(t)
         else:
             t['status']='ACCEPTED'; t['completed_at']=stamp(); t['adopted_existing_artifacts']=True
+            parent=t.get('parent_review')
+            while parent:
+                pt=self.state['tasks'][parent]; pt['status']='ACCEPTED'; pt['completed_at']=stamp(); pt['accepted_after']=t['id']; pt['source_hash']=t['source_hash']; parent=pt.get('parent_review')
+        t.pop('completed_artifacts_to_validate',None)
         self.event('existing_artifacts_validated',task=task_id,commit=t.get('commit'),new_sessions=0)
 
     def refresh_final_gate(self):
@@ -319,6 +337,8 @@ class Scheduler:
 
     def run(self):
         self.state['status']='RUNNING'; self.save()
+        for t in list(self.state['tasks'].values()):
+            if t.get('completed_artifacts_to_validate'): self.adopt_completed(t['id'])
         with concurrent.futures.ThreadPoolExecutor(max_workers=self.config['max_parallel']) as pool:
             try:
                 while True:
