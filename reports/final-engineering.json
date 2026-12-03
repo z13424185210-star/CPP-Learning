@@ -1,0 +1,97 @@
+{
+  "task_id": "final-engineering",
+  "reviewer_role": "独立工程审查",
+  "git_version": "9c0fcddfeba6da0f3094df60e5e4f9f95ddbef22",
+  "passed": false,
+  "scores": {
+    "engineering": 8
+  },
+  "decision": "工程得分 8/10，低于 9/10 的验收门槛。附件支持浏览器功能、部署行为和产物一致性共 8 分。本轮缺少独立命令复跑与原始资料核验，各扣 1 分。两份机器报告各记录 17 项通过、0 项失败。最终结论反映必需复核项的证据缺口，未观察到这些项目在运行中失败。",
+  "review_scope": "本轮审查了任务附带的两份机器报告及 App.tsx、Windows 启动入口和 Python 服务源码。当前仅可使用附件，未运行本地命令，未生成 tmp/engineering-review.json。git_version 采用任务给定的 GIT_HEAD。随交付附上原独立机器报告的完整数据，保留其原始运行时间和结果。",
+  "evidence": [
+    {
+      "path": "reports/phase2-engineering-actual.json",
+      "observation": "集成基线在 2026-12-03 13:02:37.820 UTC 完成，记录 17 项通过、0 项失败。生产构建清单有 73 个文件，汇总 SHA-256 为 d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "所附独立机器报告在 2026-12-03 14:46:35.216 UTC 完成，记录 17 项通过、0 项失败。Chrome 版本为 158.0.8127.90，生产构建文件数和 SHA-256 均与集成基线一致。报告中的哈希来自生产构建清单。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "报告记录所有生产资源经本地 HTTP 预热，Inter 的四个字重均已就绪。随后用 Playwright 将浏览器上下文设为离线，在原文档内顺序遍历 10 章各 5 步，共 50 个状态。第 10 章第 4 步保持稳定。该运行覆盖预热后断网的顺序演示。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "冷启动使用新浏览器上下文，经路由禁用 HTTP 缓存并拦截非回环请求。50 个章节步骤直达 URL 均成功。报告在所测场景中记录到 0 条控制台错误、0 条资源错误及 0 条远程请求。冷启动期间本地静态服务器继续运行。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "键盘及导航检查记录了四个方向键、Space 跨章边界、Home/End、R、十个章节按钮及返章复位。全屏检查使用无头 Chrome 的 Fullscreen API，记录 F 和按钮皆可进入、退出全屏，尺寸能恢复。报告还记录了 URL 参数归一与浏览器前进后退恢复 URL 状态。"
+    },
+    {
+      "path": "src/App.tsx",
+      "observation": "源码定义 10 章与第 0 至 4 步。Space 在非末章第 4 步进入下一章第 0 步，末章末步保持原状态。R 与返章共用 firstStep，并递增 replayKey 以重新挂载章节。新导航会跳过仍运行的 View Transition，过期回调仅在仍拥有请求时提交状态。F 和全屏按钮共用全屏切换逻辑。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "普通动效模式下，10 章打断推进后的第 4 步和重播后的状态均与直达参照匹配。10 个重播画面均逐像素相同。第 8 章第 4 步在打断场景中有 683 个像素变化，其中没有测试判为实质性的边缘邻域外变化。此结果支持已测播放路径能收敛。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "固定 1920×1080 舞台在 1366×768、1920×1080、2560×1440 下的缩放分别为 0.711111、1、1.333333，内部舞台和章节尺寸及页眉页脚坐标一致。1280×1024 和 2560×1080 的居中留边也有测量记录。源码按宽高两个缩放比例的较小值缩放。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "50 个直达与顺序到达的状态在可见内容、焦点和几何上均匹配。最新记录的像素比较有 47 组完全一致，其余 3 组被测试归类为局部边缘变化或单位舍入。基线有 48 组完全一致，两次记录均无测试判为实质性的边缘邻域外变化。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "报告清单覆盖 150 张最终截图、3 张总览图，并列出 9 段代表性动效的帧数与时长。这些是机器覆盖记录。本轮未查看截图、录像或权威 PDF 的渲染图。"
+    },
+    {
+      "path": "scripts/serve.py",
+      "observation": "所附源码将静态服务限定到已构建的 dist，并绑定 127.0.0.1。GET 和 HEAD 均检查 Host 与解析后路径，目录列表被拒绝。机器报告记录了该 Python 服务成功打开第 8 章第 3 步，以及 4 项负向 HTTP 检查。"
+    },
+    {
+      "path": "Start-HPRL.cmd",
+      "observation": "批处理通过带引号的脚本自身路径调用 PowerShell，使用 -NoProfile，并以进程级参数传入 -ExecutionPolicy Bypass。所附批处理未包含安装、下载或提权命令。"
+    },
+    {
+      "path": "Start-HPRL.ps1",
+      "observation": "启动入口先检查 dist/index.html，再调用本机 Python 运行 scripts/serve.py --open。Python 服务提供的打开地址是回环 URL。所附启动代码未调用 npm 或下载资源。机器报告运行的是 Python 服务入口。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "blocker",
+      "page": "全站工程验收",
+      "defect": "本轮独立命令复跑缺少证据。两份附件支持相同构建上的浏览器结果，但没有本轮 typecheck、build、指定 final scope 命令的退出码，也未提供 scripts/verify.mjs 和 capture.mjs 的正文供审读。",
+      "recommendation": "由有工作树权限的审查者读取 scripts/verify.mjs 和捕获脚本，执行 npm run typecheck、npm run build 及 node scripts/verify.mjs --scope final --no-capture --report tmp/engineering-review.json。将退出码、当前提交和产物哈希记录到 reports/final-engineering.json，验收输出仅写入临时报告路径。",
+      "recheck": "确认实际 HEAD 为任务版本，三个命令均以 0 退出，临时报告含最终范围的实测结果，并确认集成截图和 reports/phase2-engineering-actual.json 的运行前后哈希一致。"
+    },
+    {
+      "severity": "major",
+      "page": "原始资料完整性",
+      "defect": "所附材料缺少原始资料的哈希索引与逐文件哈希核验记录，也未提供权威架构 PDF 的可见渲染页。两份已附报告中的 SHA-256 仅覆盖生产构建。",
+      "recommendation": "依原始资料索引逐项读取并计算 references/ 中资料的哈希。实际打开 references/UAV_RF_OSR_architecture_final_edit.pdf 的渲染页。将索引路径、逐文件匹配情况及所见页码补入 reports/final-engineering.json。",
+      "recheck": "确认索引条目对应文件均可读、哈希逐项一致，并有实际查看权威架构渲染页的记录。"
+    },
+    {
+      "severity": "minor",
+      "page": "Windows 一键启动",
+      "defect": "Start-HPRL.ps1 的提示只写需要 Python 3，但 scripts/serve.py 使用 Python 3.9 起才提供的 Path.is_relative_to。脚本找到 python 命令就选用它，只有找不到该命令才尝试 py -3。较旧的 python 排在前面时，服务可能启动后在首个 HTTP 请求上失败。此项来自源码检查。",
+      "recommendation": "在 Start-HPRL.ps1 中明确最低受支持版本，并在首选解释器版本不足时尝试符合版本要求的 py -3。缺少可用解释器时给出明确错误。",
+      "recheck": "从 Start-HPRL.cmd 运行受支持的 python、仅有可用 py -3、旧版 python 与受支持 py -3 并存三种情形。检查回环页面可打开，以及无可用解释器时能显示版本要求。"
+    }
+  ],
+  "unverified": [
+    "本轮未从工作树执行 git rev-parse HEAD、npm run typecheck、npm run build 或指定的 final scope 验证命令。",
+    "未读到 scripts/verify.mjs 和捕获脚本正文，无法从源码确认 --no-capture 的写入边界或本轮运行前后的截图完整性。",
+    "未逐项核对 references/ 文件哈希和索引，也未查看权威 PDF 渲染图、截图或录像。",
+    "Windows 的 .cmd → .ps1 → Python → 默认浏览器整个双击链路、解释器分支和实体投影全屏未经本轮运行。附带机器报告验证了 Python 服务和无头浏览器全屏。",
+    "机器报告支持返章位置复位以及普通动效下推进打断和重播收敛。逐章返场动效的完整播放过程，以及各章节在未覆盖输入时序下的动画等待上限，缺少直接证据。"
+  ],
+  "visual_review": false,
+  "images_viewed": []
+}
