@@ -1,0 +1,422 @@
+{
+  "scope": "prototypes",
+  "createdAt": "2026-12-03T08:25:53.872Z",
+  "build": {
+    "sha256": "6a41bb39bf966493f5f733c17051c17bd76003f5dac067a7a115bc9dc0c19f10",
+    "fileCount": 73
+  },
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "pageStatus": "Foundation stubs until chapter owners replace them; screenshots are engineering evidence, not scientific results.",
+  "screenshots": [
+    {
+      "chapter": 1,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step0.png"
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step1.png"
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step2.png"
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step3.png"
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-01-1366-step4.png"
+    },
+    {
+      "chapter": 4,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step0.png"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step1.png"
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step2.png"
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step3.png"
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-04-1366-step4.png"
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step0.png"
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step1.png"
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step2.png"
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step3.png"
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/prototypes/chapter-08-1366-step4.png"
+    },
+    {
+      "chapter": 1,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step0.png"
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step1.png"
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step2.png"
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step3.png"
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-01-1920-step4.png"
+    },
+    {
+      "chapter": 4,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step0.png"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step1.png"
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step2.png"
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step3.png"
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-04-1920-step4.png"
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step0.png"
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step1.png"
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step2.png"
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step3.png"
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/prototypes/chapter-08-1920-step4.png"
+    },
+    {
+      "chapter": 1,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step0.png"
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step1.png"
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step2.png"
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step3.png"
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-01-2560-step4.png"
+    },
+    {
+      "chapter": 4,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step0.png"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step1.png"
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step2.png"
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step3.png"
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-04-2560-step4.png"
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step0.png"
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step1.png"
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step2.png"
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step3.png"
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/prototypes/chapter-08-2560-step4.png"
+    }
+  ],
+  "contactSheets": [
+    "screenshots/prototypes/contact-sheet-1366.jpg",
+    "screenshots/prototypes/contact-sheet-1920.jpg",
+    "screenshots/prototypes/contact-sheet-2560.jpg"
+  ]
+}
