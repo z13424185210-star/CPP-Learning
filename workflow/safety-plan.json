@@ -1,0 +1,1 @@
+{"tasks":[{"id":"safety-never-launched","role":"Stop gate","deps":[],"prompt":"prompts/smoke-parallel.txt","allowed":["smoke/never.txt"],"outputs":["smoke/never.txt"]}]}

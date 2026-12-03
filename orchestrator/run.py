@@ -173,7 +173,8 @@ class Scheduler:
             if report['git_version']!=command(['git','rev-parse','HEAD'],tree): raise ValueError('Review Git evidence mismatch')
             if report['passed'] and t.get('minimum_scores'):
                 for key,minimum in t['minimum_scores'].items():
-                    if report['scores'].get(key,0)<minimum: raise ValueError(f'Below quality threshold: {key}')
+                    value=sum(report['scores'].get(k,0) for k in ['academic','narrative','visual','interaction','engineering']) if key=='total' else report['scores'].get(key,0)
+                    if value<minimum: raise ValueError(f'Below quality threshold: {key}')
             t['review_results'].append(report)
         if changed:
             command(['git','add','--']+changed,tree)

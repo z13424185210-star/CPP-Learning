@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "actual_sessions": [
+    "01a23a06-4055-7a52-903a-1acb3fee89c9",
+    "01a23a06-42fd-7833-8e01-80aa08f6f174",
+    "01a23a07-8c70-7183-8d1b-9dc3baecc87e",
+    "01a23a08-5242-7081-b5c2-851d94403df3",
+    "01a23a08-bd41-7450-a970-56908f9a8da4"
+  ],
+  "checks": {
+    "real_independent_contexts": true,
+    "review_detected_seeded_defect": true,
+    "new_repair_and_rereview": true,
+    "parallel_worktree_isolation": true,
+    "preflight_failure_retry": true,
+    "pause_resume_preserved_prior_sessions": true,
+    "real_image_observation": true,
+    "safe_stop_no_session_started": true,
+    "budget_and_atomic_persistence_unit_tests": "python -m unittest discover -s tests, 5 passed"
+  },
+  "evidence": [
+    "workflow/state-smoke.json",
+    "workflow/state-safety.json",
+    "reports/smoke-review.json",
+    "reports/smoke-review-review1.json"
+  ],
+  "limits": [
+    "Failure injection is deterministic preflight exit 9; not a fabricated Codex session.",
+    "Budget boundary and atomic persistence tested with local unit tests; not by exhausting account quota."
+  ]
+}
