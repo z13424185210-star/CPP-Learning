@@ -40,8 +40,8 @@ try {
   await run(process.platform === 'win32' ? 'python' : 'python3', ['scripts/contact_sheets.py', '--scope', scope]);
   await writeFile(path.join(directory, 'manifest.json'), JSON.stringify({
     scope, createdAt: new Date().toISOString(), build: await buildIdentity(), browser: launched.executable,
-    pageStatus: 'Foundation stubs until chapter owners replace them; screenshots are engineering evidence, not scientific results.',
-    screenshots, contactSheets: viewports.map(v => `screenshots/${scope}/contact-sheet-${v.width}.jpg`),
+    pageStatus: 'Actual browser captures; independent content and visual review is required. Scientific diagrams are schematic unless explicitly sourced.',
+    screenshots, contactSheets: viewports.map(v => `screenshots/${scope}/contact-${v.width}.png`),
   }, null, 2));
   console.log(`${screenshots.length} screenshots and 3 contact sheets written to screenshots/${scope}`);
 } finally { await browser?.close(); await server.stop(); }

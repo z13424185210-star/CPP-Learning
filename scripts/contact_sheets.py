@@ -24,5 +24,5 @@ for width in [1366, 1920, 2560]:
             x, y = gap + step * (thumb_w + gap), 50 + row * (thumb_h + label_h + gap)
             sheet.paste(thumb, (x, y))
             draw.text((x, y + thumb_h + 5), f'{chapter:02d} {names[chapter - 1]} / step {step}', font=font, fill='#152735')
-    sheet.save(directory / f'contact-sheet-{width}.jpg', quality=93)
+    sheet.save(directory / f'contact-{width}.png', optimize=True)
     print(f'Contact sheet {width}: {len(chapters) * 5} real captures')

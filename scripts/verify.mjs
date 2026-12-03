@@ -7,12 +7,14 @@ import { root, argument, viewports, ensureBuild, startServer, launchBrowser, set
 
 const reportPath = path.resolve(root, argument('--report', 'reports/engineering-actual.json'));
 assert.ok(reportPath.startsWith(root + path.sep), '--report must stay inside this worktree');
-const evidenceDirectory = path.join(root, 'screenshots/verification');
+const evidenceDirectory = path.resolve(root, argument('--evidence-dir', 'tmp/verification'));
+assert.ok(evidenceDirectory.startsWith(root + path.sep), '--evidence-dir must stay inside this worktree');
+const evidencePrefix = path.relative(root, evidenceDirectory).replaceAll('\\', '/');
 const startedAt = new Date().toISOString();
 const checks = [];
 const report = {
-  task: 'foundation', startedAt, reportPath: path.relative(root, reportPath).replaceAll('\\', '/'),
-  scope: 'Engineering foundation with 10 explicitly marked chapter stubs; no scientific or final visual acceptance is claimed.',
+  task: 'production-engineering-verification', startedAt, reportPath: path.relative(root, reportPath).replaceAll('\\', '/'),
+  scope: 'Actual production-build engineering checks across ten chapters; scientific and visual acceptance is evaluated separately.',
   offlineScope: {
     warm: 'Production dist via temporary Vite preview. Every dist file is fetched over HTTP, fonts awaited, then Playwright context.setOffline(true). All 10 chapters × steps 0–4 are traversed in the same loaded document, including keyboard, replay, reentry, navigation and fullscreen. No offline reload or service-worker capability is claimed.',
     cold: 'Separate fresh context, HTTP cache disabled by routing. Every direct chapter/step URL is loaded from loopback, with every non-loopback request aborted and recorded. This verifies offline internet independence while the local static server remains running.',
@@ -30,7 +32,7 @@ async function check(name, fn) {
     checks.push({ name, status: 'passed', durationMs: Date.now() - start, detail });
     console.log(`PASS ${name}`);
   } catch (error) {
-    const screenshot = `screenshots/verification/failure-${checks.length + 1}.png`;
+    const screenshot = `${evidencePrefix}/failure-${checks.length + 1}.png`;
     if (page && !page.isClosed()) await page.screenshot({ path: path.join(root, screenshot), fullPage: true }).catch(() => {});
     checks.push({ name, status: 'failed', durationMs: Date.now() - start, error: error.stack ?? String(error), screenshot });
     console.error(`FAIL ${name}: ${error.message}`);
@@ -229,7 +231,7 @@ try {
       assert.deepEqual(layout.chapter, layout.stage);
       assert.equal(layout.headerTop, 38); assert.equal(layout.footerTop, 1000);
       assert.ok(layout.scroll[0] <= viewport.width && layout.scroll[1] <= viewport.height);
-      const screenshot = `screenshots/verification/stage-${viewport.width}x${viewport.height}.png`;
+      const screenshot = `${evidencePrefix}/stage-${viewport.width}x${viewport.height}.png`;
       await page.screenshot({ path: path.join(root, screenshot), fullPage: true, animations: 'disabled' });
       measurements.push({ viewport, scale, rect, layout, screenshot });
     }
@@ -299,7 +301,7 @@ try {
     assert.equal(foreignHost, 403);
     await page.goto(`${pythonServer.url}/?chapter=8&step=3`, { waitUntil: 'networkidle' });
     await state(8, 3);
-    const screenshot = 'screenshots/verification/python-launcher-chapter-08-step3.png';
+    const screenshot = `${evidencePrefix}/python-launcher-chapter-08-step3.png`;
     await page.screenshot({ path: path.join(root, screenshot), fullPage: true });
     await pythonServer.stop(); pythonServer = undefined;
     return { bind: '127.0.0.1', productionPage: 'chapter8 step3', negativeHttpChecks: 4, screenshot };
