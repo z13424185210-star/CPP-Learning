@@ -20,6 +20,13 @@ class Tests(unittest.TestCase):
         self.assertFalse(s.budget_ok()); s.state={'sessions':2,'elapsed_seconds':14400}; self.assertFalse(s.budget_ok())
     def test_reject_fake_review(self):
         with self.assertRaises(ValueError): mod.validate_report({'passed':True},Path('.'))
+    def test_resource_limit_classification(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'run.jsonl'
+            p.write_text(json.dumps({'type':'turn.failed','error':{'message':'You have hit your usage limit.'}}))
+            self.assertIn('usage limit',mod.resource_failure(p))
+            p.write_text(json.dumps({'type':'turn.failed','error':{'message':'TypeScript build failed'}}))
+            self.assertIsNone(mod.resource_failure(p))
     def test_path_guard(self):
         self.assertFalse(mod.within(mod.ROOT.parent)); self.assertTrue(mod.within(mod.ROOT/'src'))
 

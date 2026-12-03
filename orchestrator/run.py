@@ -51,12 +51,23 @@ def collect_log(log):
                 if e.get('usage'): usage.append(e['usage'])
     return ids,usage
 
+def resource_failure(log):
+    path=Path(log)
+    if not path.exists(): return None
+    for line in reversed(path.read_text(encoding='utf-8',errors='replace').splitlines()):
+        with contextlib.suppress(ValueError):
+            event=json.loads(line)
+            if event.get('type') in ['error','turn.failed']:
+                message=event.get('message') or event.get('error',{}).get('message','')
+                if any(s in message.lower() for s in ['usage limit','insufficient_quota','quota exceeded','usage_limit','not authenticated','authentication required']): return message
+    return None
+
 def source_hash(tree):
     digest=hashlib.sha256()
     files=[]
     for directory in ['src','scripts']:
         if (tree/directory).exists(): files.extend(p for p in (tree/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
-    files.extend(tree/p for p in ['package.json','package-lock.json','index.html','Start-HPRL.ps1','Start-HPRL.cmd'] if (tree/p).exists())
+    files.extend(tree/p for p in ['package.json','package-lock.json','index.html','Start-HPRL.ps1','Start-HPRL.cmd','RESEARCH.md','STORYBOARD.md','TALK_SCRIPT.md','DESIGN.md'] if (tree/p).exists())
     for p in sorted(files): digest.update(str(p.relative_to(tree)).encode()); digest.update(p.read_bytes())
     return digest.hexdigest()
 
@@ -83,7 +94,7 @@ def validate_report(report, tree):
     if report.get('visual_review') and not report.get('images_viewed'): raise ValueError('No image observation')
 
 class Scheduler:
-    def __init__(self, plan, state_path, max_completions=None):
+    def __init__(self, plan, state_path, max_completions=None, recover_resources=False):
         self.config = json.loads((ROOT/'workflow/config.json').read_text(encoding='utf-8'))
         self.plan_path = Path(plan).resolve(); self.path = Path(state_path).resolve()
         self.tasks = json.loads(self.plan_path.read_text(encoding='utf-8'))['tasks']
@@ -105,17 +116,41 @@ class Scheduler:
             'started':self.state['started'], 'sessions':sum(json.loads(p.read_text(encoding='utf-8'))['sessions'] for p in (ROOT/'workflow').glob('state*.json')),
             'limit':self.config['max_sessions']}
         self.budget_path=bp
-        self.deadline=dt.datetime.fromisoformat(self.budget['started']).timestamp()+self.config['max_hours']*3600
+        # Keep the finite active-runtime budget; account quota downtime is excluded.
+        if 'active_seconds' not in self.budget:
+            self.budget['active_seconds']=sum(json.loads(p.read_text(encoding='utf-8')).get('elapsed_seconds',0) for p in (ROOT/'workflow').glob('state*.json'))
+            self.budget['accounting']='cumulative scheduler active runtime; quota/offline downtime excluded'
+        self.budget_base=self.budget['active_seconds']; self.budget_clock=time.monotonic()
+        self.deadline=time.time()+max(0,self.config['max_hours']*3600-self.budget_base)
         atomic(bp,self.budget)
         self.max_completions=max_completions; self.completed=0
         self.started=time.monotonic(); self.previous_elapsed=self.state['elapsed_seconds']
         self.active={}; self.stop=threading.Event(); self.run_pids={}
+        self.resource_stop=False
+        if recover_resources:
+            for t in self.state['tasks'].values():
+                if t['status']!='BLOCKED': continue
+                interrupted=[]
+                for run in t.get('runs',[]):
+                    message=resource_failure(ROOT/run.get('log','__missing__'))
+                    if message: interrupted.append(dict(run=run,message=message))
+                if not interrupted: continue
+                first=interrupted[0]['run']; ids=first.get('session_ids',[])
+                first_attempt=Path(first['log']).name.rsplit('-a',1)[-1].split('.')[0]
+                t['resource_interruptions']=interrupted; t['failure_count']=0; t['status']='PENDING'
+                if ids:
+                    t['resume_session']=ids[0]
+                    t['resume_worktree']=str(ROOT/'.worktrees'/f"{t['id']}-a{first_attempt}")
+                t['recovered_at']=stamp()
+                self.state['events'].append(dict(time=stamp(),kind='resource_interruption_recovered',task=t['id'],resume_session=t.get('resume_session'),preserved_launches=len(interrupted)))
         self.save()
 
     def save(self):
         self.state['elapsed_seconds']=self.previous_elapsed+time.monotonic()-self.started
         for tid,pid in list(self.run_pids.items()): self.state['tasks'][tid]['pid']=pid
         atomic(self.path,self.state)
+        self.budget['active_seconds']=self.budget_base+time.monotonic()-self.budget_clock
+        atomic(self.budget_path,self.budget)
 
     def event(self, kind, **data):
         self.state['events'].append(dict(time=stamp(),kind=kind,**data)); self.save()
@@ -128,7 +163,8 @@ class Scheduler:
 
     def prepare(self,t):
         idx=t['attempts']; branch=f"hprl/{t['id']}-a{idx}"
-        tree=ROOT/'.worktrees'/f"{t['id']}-a{idx}"
+        tree=Path(t['resume_worktree']) if t.get('resume_session') else ROOT/'.worktrees'/f"{t['id']}-a{idx}"
+        if t.get('resume_session'): branch=command(['git','branch','--show-current'],tree)
         tree.parent.mkdir(exist_ok=True)
         if not within(tree): raise RuntimeError('Worktree escapes workspace')
         if not tree.exists(): command(['git','worktree','add','-b',branch,str(tree),'HEAD'])
@@ -145,6 +181,8 @@ class Scheduler:
         if t.get('repair_report'):
             prompt += f"Repair ONLY evidence-backed defects in {t['repair_report']}; then run relevant checks.\n"
         prompt += 'NEVER WRITE TO AUTHORITATIVE_PROJECT; only your worktree. Shared root contains source evidence only. Your own worktree is the sole write destination.\n'
+        if t.get('resume_session'):
+            prompt='恢复同一任务：上次因使用额度耗尽中断，现已获用户恢复授权。复用已经核查过的资料和中间结论，不重复整份资料理解或规划。完成尚未写出的指定审查报告。\n'+prompt
         logdir=ROOT/'logs'; logdir.mkdir(exist_ok=True)
         (logdir/f"{t['id']}-a{idx}.prompt.txt").write_text(prompt,encoding='utf-8')
         return tree,prompt
@@ -152,10 +190,14 @@ class Scheduler:
     def worker(self,t,tree,prompt):
         log=ROOT/'logs'/f"{t['id']}-a{t['attempts']}.jsonl"
         err=log.with_suffix('.stderr.txt')
-        args=[shutil.which(self.config['codex']) or self.config['codex'],'--no-daemon','-a','never','exec','-s','danger-full-access','--json','--color','never','-C',str(tree)]
+        args=[shutil.which(self.config['codex']) or self.config['codex'],'--no-daemon','-a','never','-s','danger-full-access','-C',str(tree),'exec']
+        if t.get('resume_session'): args+=['resume']
+        args+=['--json']
         if self.config.get('model'): args+=['-m',self.config['model']]
         for img in t.get('images',[]): args+=['-i',str((ROOT/img).resolve())]
-        args+=['-o',str(log.with_suffix('.last.txt')),'-']
+        args+=['-o',str(log.with_suffix('.last.txt'))]
+        if t.get('resume_session'): args+=[t['resume_session']]
+        args+=['-']
         env=os.environ.copy(); env.pop('OPENAI_API_KEY',None); env.pop('AZURE_OPENAI_API_KEY',None)
         env.pop('CODEX_API_KEY',None)
         env['PYTHONIOENCODING']='utf-8'; env['HPRL_MANAGED_SESSION']='1'
@@ -175,7 +217,7 @@ class Scheduler:
                 time.sleep(.5)
             rc=p.wait(); self.run_pids.pop(t['id'],None)
         ids,usage=collect_log(log)
-        return dict(exit_code=rc,timeout=timed_out,session_ids=ids,usage=usage,log=str(log.relative_to(ROOT)),stderr=str(err.relative_to(ROOT)))
+        return dict(exit_code=rc,timeout=timed_out,session_ids=ids,usage=usage,log=str(log.relative_to(ROOT)),stderr=str(err.relative_to(ROOT)),resource_error=resource_failure(log))
 
     def integrate(self,t,tree):
         # Report-only reviewers are also constrained by the changed-file ownership gate.
@@ -217,6 +259,8 @@ class Scheduler:
         review_id=f"{base_id}-review{n}"
         repair=dict(id=repair_id,role='Repair Session',kind='development',deps=[],prompt=t.get('repair_prompt','prompts/repair.txt'),allowed=t.get('repair_allowed',['src']),outputs=t.get('repair_outputs',[]),repair_report=t['report'],status='PENDING',attempts=0,sessions=[],review_results=[])
         review=dict(t,id=review_id,deps=[repair_id],status='PENDING',attempts=0,sessions=[],review_results=[],round=n,base_id=t.get('base_id',t['id']),parent_review=t['id'])
+        for key in ['runs','pid','commit','actual_outputs','completed_at','error','resume_session','resume_worktree','resource_interruptions','waiting_for']:
+            review.pop(key,None)
         # Review result gets its own report so previous evidence is never overwritten.
         review['report']=f"reports/{review_id}.json"; review['allowed']=[review['report']]; review['outputs']=[review['report']]
         if t.get('base_id',t['id']).startswith('final-'): review['deps'].append('final-capture')
@@ -227,6 +271,11 @@ class Scheduler:
     def done(self,t,future):
         try:
             result=future.result(); t['runs'].append(result); t['sessions']+=result['session_ids']
+            if result.get('resource_error'):
+                t['status']='BLOCKED'; t['error']=result['resource_error']; t['block_reason']='RESOURCE_LIMIT'
+                self.resource_stop=True
+                self.event('resource_limit',task=t['id'],sessions=result['session_ids'],message=result['resource_error'])
+                return
             if result['exit_code'] or not result['session_ids']: raise RuntimeError(f"CLI failed or missing real session ID: {result}")
             self.integrate(t,Path(t['worktree']))
             if t.get('report') and not t['review_results'][-1]['passed']:
@@ -240,7 +289,8 @@ class Scheduler:
             self.event('task_completed',task=t['id'],status=t['status'],sessions=t['sessions'])
         except Exception as e:
             t['error']=str(e)
-            t['status']='PENDING' if t['attempts']<=self.config['retries'] else 'BLOCKED'
+            t['failure_count']=t.get('failure_count',0)+1
+            t['status']='PENDING' if t['failure_count']<=self.config['retries'] else 'BLOCKED' 
             self.event('task_failed',task=t['id'],status=t['status'],error=str(e))
 
     def refresh_final_gate(self):
@@ -265,7 +315,7 @@ class Scheduler:
                     self.refresh_final_gate()
                     # Recompute after completion: max-completion pauses are deterministic batch boundaries.
                     paused=paused or (self.max_completions is not None and self.completed>=self.max_completions)
-                    if not stopping and not paused and self.budget_ok():
+                    if not stopping and not paused and not self.resource_stop and self.budget_ok():
                         for t in list(self.state['tasks'].values()):
                             if len(self.active)>=self.config['max_parallel'] or not self.budget_ok(): break
                             if t['status']!='PENDING': continue
@@ -309,6 +359,7 @@ class Scheduler:
                             self.state['status']='COMPLETE'; break
                         if stopping: self.state['status']='STOPPED'; break
                         if paused: self.state['status']='PAUSED'; break
+                        if self.resource_stop: self.state['status']='RESOURCE_LIMIT'; break
                         if not self.budget_ok(): self.state['status']='BUDGET_LIMIT'; break
                         runnable=any(t['status']=='PENDING' and all(self.state['tasks'][d]['status']=='ACCEPTED' for d in t.get('deps',[])) for t in self.state['tasks'].values())
                         if not runnable: self.state['status']='BLOCKED'; break
@@ -321,7 +372,7 @@ class Scheduler:
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--plan',default='workflow/plan.json'); ap.add_argument('--state',default='workflow/state.json'); ap.add_argument('--max-completions',type=int)
-    ap.add_argument('--pause',action='store_true'); ap.add_argument('--resume',action='store_true'); ap.add_argument('--stop',action='store_true')
+    ap.add_argument('--pause',action='store_true'); ap.add_argument('--resume',action='store_true'); ap.add_argument('--stop',action='store_true'); ap.add_argument('--recover-resources',action='store_true')
     a=ap.parse_args()
     if a.pause or a.stop:
         (ROOT/'workflow'/('STOP' if a.stop else 'PAUSE')).write_text(stamp()); return 0
@@ -334,7 +385,7 @@ def main():
         except OSError: lock.unlink()
         else: raise SystemExit('Another scheduler owns the state lock')
     fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY); os.write(fd,str(os.getpid()).encode()); os.close(fd)
-    try: return Scheduler(ROOT/a.plan,ROOT/a.state,a.max_completions).run()
+    try: return Scheduler(ROOT/a.plan,ROOT/a.state,a.max_completions,a.recover_resources).run()
     finally: lock.unlink(missing_ok=True)
 
 if __name__=='__main__': sys.exit(main())
