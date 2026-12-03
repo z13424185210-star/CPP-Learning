@@ -34,7 +34,7 @@ def overlaps(left, right):
 def stop_owned_pid(pid, tree):
     # Never kill an arbitrary reused PID: verify it is our CLI with the exact worktree.
     if os.name=='nt':
-        ps=f"$p=Get-CimInstance Win32_Process -Filter 'ProcessId = {int(pid)}'; if($p){{$p | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress}}"
+        ps=f"[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; $p=Get-CimInstance Win32_Process -Filter 'ProcessId = {int(pid)}'; if($p){{$p | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress}}"
         r=subprocess.run(['powershell','-NoProfile','-Command',ps],capture_output=True,text=True,encoding='utf-8',errors='replace')
         if r.stdout.strip():
             data=json.loads(r.stdout)
@@ -114,7 +114,7 @@ class Scheduler:
 
     def save(self):
         self.state['elapsed_seconds']=self.previous_elapsed+time.monotonic()-self.started
-        for tid,pid in self.run_pids.items(): self.state['tasks'][tid]['pid']=pid
+        for tid,pid in list(self.run_pids.items()): self.state['tasks'][tid]['pid']=pid
         atomic(self.path,self.state)
 
     def event(self, kind, **data):
