@@ -1,12 +1,12 @@
 {
   "scope": "final",
-  "createdAt": "2026-12-03T08:27:49.874Z",
+  "createdAt": "2026-12-03T08:34:36.164Z",
   "build": {
-    "sha256": "6a41bb39bf966493f5f733c17051c17bd76003f5dac067a7a115bc9dc0c19f10",
+    "sha256": "5303e6dc8b9a20512bb2595788b1ff9fd04366409fddd7fb96ed5d4158f160dc",
     "fileCount": 73
   },
   "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "pageStatus": "Foundation stubs until chapter owners replace them; screenshots are engineering evidence, not scientific results.",
+  "pageStatus": "Actual browser captures; independent content and visual review is required. Scientific diagrams are schematic unless explicitly sourced.",
   "screenshots": [
     {
       "chapter": 1,
@@ -1360,8 +1360,8 @@
     }
   ],
   "contactSheets": [
-    "screenshots/final/contact-sheet-1366.jpg",
-    "screenshots/final/contact-sheet-1920.jpg",
-    "screenshots/final/contact-sheet-2560.jpg"
+    "screenshots/final/contact-1366.png",
+    "screenshots/final/contact-1920.png",
+    "screenshots/final/contact-2560.png"
   ]
 }
