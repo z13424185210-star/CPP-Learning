@@ -97,12 +97,15 @@ add('delivery','Final Delivery Integration',['final-academic','final-visual','fi
 for task in tasks:
     if task['id']=='foundation':
         pp=ROOT/task['prompt']
-        pp.write_text(pp.read_text(encoding='utf-8').replace('还要step0/2/4关键帧','还要step0/1/2/3/4关键帧').replace('每章3分辨率','每章3分辨率'),encoding='utf-8')
+        pp.write_text(pp.read_text(encoding='utf-8').replace('还要step0/2/4关键帧','还要step0/1/2/3/4关键帧')+'\nverify.mjs必须支持 --report <path>，默认reports/engineering-actual.json；工程审查可传 --report tmp/engineering-review.json 避免覆盖非授权报告。所有10章最终截图均含step0/1/2/3/4，尤其chapter-08-1920-step3.png必须存在。\n',encoding='utf-8')
     if task['id'] in ['prototype-capture','final-capture']:
         pp=ROOT/task['prompt']; pp.write_text(pp.read_text(encoding='utf-8').replace('step0/2/4','step0/1/2/3/4'),encoding='utf-8')
     if task['id']=='delivery':
         task['report']='reports/final-acceptance.json'
         task['minimum_scores']={'academic':22.5,'narrative':22.5,'visual':22.5,'interaction':13.5,'engineering':9,'total':90}
         task['repair_allowed']=['README.md','DELIVERY.md','reports/final-acceptance.json']
+    if task['id']=='prototype-review': task['repair_allowed']=['src','screenshots/prototypes','reports/prototype-capture.json']
+    if task['id']=='final-engineering':
+        pp=ROOT/task['prompt']; pp.write_text(pp.read_text(encoding='utf-8').replace('亲自npm run typecheck/build/test','亲自npm run typecheck/build及node scripts/verify.mjs --report tmp/engineering-review.json（不要覆盖reports/engineering-actual.json）'),encoding='utf-8')
 (ROOT/'workflow/plan.json').write_text(json.dumps({'tasks':tasks},ensure_ascii=False,indent=2),encoding='utf-8')
 print(f'Created {len(tasks)} bounded project tasks')

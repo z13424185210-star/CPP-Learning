@@ -51,6 +51,15 @@ def collect_log(log):
                 if e.get('usage'): usage.append(e['usage'])
     return ids,usage
 
+def source_hash(tree):
+    digest=hashlib.sha256()
+    files=[]
+    for directory in ['src','scripts']:
+        if (tree/directory).exists(): files.extend(p for p in (tree/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
+    files.extend(tree/p for p in ['package.json','package-lock.json','index.html','Start-HPRL.ps1','Start-HPRL.cmd'] if (tree/p).exists())
+    for p in sorted(files): digest.update(str(p.relative_to(tree)).encode()); digest.update(p.read_bytes())
+    return digest.hexdigest()
+
 def validate_report(report, tree):
     required = ['task_id','reviewer_role','git_version','passed','scores','evidence','issues','unverified']
     if any(k not in report for k in required): raise ValueError('Review schema missing fields')
@@ -117,6 +126,7 @@ class Scheduler:
         if not within(tree): raise RuntimeError('Worktree escapes workspace')
         if not tree.exists(): command(['git','worktree','add','-b',branch,str(tree),'HEAD'])
         t['worktree']=str(tree); t['branch']=branch
+        t['source_hash']=source_hash(tree)
         # CLI tasks receive only bounded files and explicit source context, never chat history.
         prompt=(ROOT/t['prompt']).read_text(encoding='utf-8')
         report=t.get('report','')
@@ -199,6 +209,7 @@ class Scheduler:
         review=dict(t,id=review_id,deps=[repair_id],status='PENDING',attempts=0,sessions=[],review_results=[],round=n,base_id=t.get('base_id',t['id']),parent_review=t['id'])
         # Review result gets its own report so previous evidence is never overwritten.
         review['report']=f"reports/{review_id}.json"; review['allowed']=[review['report']]; review['outputs']=[review['report']]
+        if t.get('base_id',t['id']).startswith('final-'): review['deps'].append('final-capture')
         t['status']='REVIEWING'; t['waiting_for']=review_id
         self.state['tasks'][repair_id]=repair; self.state['tasks'][review_id]=review
         self.event('repair_scheduled',task=t['id'],repair=repair_id,recheck=review_id)
@@ -214,13 +225,22 @@ class Scheduler:
                 t['status']='ACCEPTED'; t['completed_at']=stamp()
                 parent=t.get('parent_review')
                 while parent:
-                    pt=self.state['tasks'][parent]; pt['status']='ACCEPTED'; pt['completed_at']=stamp(); pt['accepted_after']=t['id']; parent=pt.get('parent_review')
+                    pt=self.state['tasks'][parent]; pt['status']='ACCEPTED'; pt['completed_at']=stamp(); pt['accepted_after']=t['id']; pt['source_hash']=t['source_hash']; parent=pt.get('parent_review')
             self.completed+=1
             self.event('task_completed',task=t['id'],status=t['status'],sessions=t['sessions'])
         except Exception as e:
             t['error']=str(e)
             t['status']='PENDING' if t['attempts']<=self.config['retries'] else 'BLOCKED'
             self.event('task_failed',task=t['id'],status=t['status'],error=str(e))
+
+    def refresh_final_gate(self):
+        current=source_hash(ROOT)
+        for tid in ['final-capture','final-academic','final-visual','final-engineering']:
+            t=self.state['tasks'].get(tid)
+            if t and t['status']=='ACCEPTED' and t.get('source_hash')!=current:
+                t['status']='PENDING'; t.setdefault('stale_reviews',[]).append(dict(hash=t.get('source_hash'),time=stamp()))
+                t.pop('accepted_after',None)
+                self.event('source_changed_recheck_required',task=tid)
 
     def run(self):
         self.state['status']='RUNNING'; self.save()
@@ -232,6 +252,7 @@ class Scheduler:
                     paused=(ROOT/'workflow/PAUSE').exists() or (self.max_completions is not None and self.completed>=self.max_completions)
                     for tid,fut in list(self.active.items()):
                         if fut.done(): self.active.pop(tid); self.done(self.state['tasks'][tid],fut)
+                    self.refresh_final_gate()
                     # Recompute after completion: max-completion pauses are deterministic batch boundaries.
                     paused=paused or (self.max_completions is not None and self.completed>=self.max_completions)
                     if not stopping and not paused and self.budget_ok():

@@ -236,12 +236,7 @@
         "workflow/materials/architecture-1.png"
       ],
       "repair_allowed": [
-        "src/chapters/Opening.tsx",
-        "src/chapters/Opening.css",
-        "src/chapters/Predictive.tsx",
-        "src/chapters/Predictive.css",
-        "src/chapters/Architecture.tsx",
-        "src/chapters/Architecture.css",
+        "src",
         "screenshots/prototypes",
         "reports/prototype-capture.json"
       ],
