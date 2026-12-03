@@ -1,8 +1,8 @@
 {
   "scope": "final",
-  "createdAt": "2026-12-03T08:34:36.164Z",
+  "createdAt": "2026-12-03T12:59:40.495Z",
   "build": {
-    "sha256": "5303e6dc8b9a20512bb2595788b1ff9fd04366409fddd7fb96ed5d4158f160dc",
+    "sha256": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
     "fileCount": 73
   },
   "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -1363,5 +1363,16 @@
     "screenshots/final/contact-1366.png",
     "screenshots/final/contact-1920.png",
     "screenshots/final/contact-2560.png"
+  ],
+  "baselineComparison": "screenshots/final/phase1-comparison-1920.png",
+  "conditionFrames": [
+    {
+      "name": "A2",
+      "path": "screenshots/final/chapter-04-1920-step4-condition-a2.png"
+    },
+    {
+      "name": "B1",
+      "path": "screenshots/final/chapter-04-1920-step4-condition-b1.png"
+    }
   ]
 }

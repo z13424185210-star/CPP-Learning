@@ -1,0 +1,6143 @@
+{
+  "version": 2,
+  "scope": "final",
+  "browser": "158.0.8127.90",
+  "build": {
+    "sha256": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
+    "fileCount": 73
+  },
+  "input": "Real keyboard input with normal motion, keyframe timestamps relative to input",
+  "recordingMethod": "Chromium Page.startScreencast: each emitted compositor frame, with actual recording timestamps",
+  "clips": [
+    {
+      "chapter": 1,
+      "step": 0,
+      "nextChapter": 1,
+      "nextStep": 1,
+      "key": "Space",
+      "id": "rf-observation",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-rf-observation-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-rf-observation-early.jpg",
+          "label": "early",
+          "elapsedMs": 79,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 6,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-rf-observation-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 220,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 3,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-rf-observation-late.jpg",
+          "label": "late",
+          "elapsedMs": 376,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-rf-observation-end.jpg",
+          "label": "end",
+          "elapsedMs": 475,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "nextChapter": 1,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "stft-window",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-stft-window-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-stft-window-early.jpg",
+          "label": "early",
+          "elapsedMs": 116,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 4,
+          "scanState": "scanning"
+        },
+        {
+          "filename": "1366-stft-window-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 349,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 2,
+          "scanState": "scanning"
+        },
+        {
+          "filename": "1366-stft-window-late.jpg",
+          "label": "late",
+          "elapsedMs": 579,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "scanning"
+        },
+        {
+          "filename": "1366-stft-window-end.jpg",
+          "label": "end",
+          "elapsedMs": 778,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "nextChapter": 1,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "latent-representation",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-latent-representation-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-latent-representation-early.jpg",
+          "label": "early",
+          "elapsedMs": 77,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 27,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-latent-representation-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 217,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 25,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-latent-representation-late.jpg",
+          "label": "late",
+          "elapsedMs": 373,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 13,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-latent-representation-end.jpg",
+          "label": "end",
+          "elapsedMs": 533,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "nextChapter": 2,
+      "nextStep": 0,
+      "key": "ArrowRight",
+      "id": "opening-to-open-world",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-opening-to-open-world-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1366-opening-to-open-world-early.jpg",
+          "label": "early",
+          "elapsedMs": 75,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 10
+        },
+        {
+          "filename": "1366-opening-to-open-world-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 216,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 10
+        },
+        {
+          "filename": "1366-opening-to-open-world-late.jpg",
+          "label": "late",
+          "elapsedMs": 371,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "1366-opening-to-open-world-end.jpg",
+          "label": "end",
+          "elapsedMs": 598,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "step": 1,
+      "nextChapter": 2,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "forced-closed-choice",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-forced-closed-choice-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1366-forced-closed-choice-early.jpg",
+          "label": "early",
+          "elapsedMs": 73,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1366-forced-closed-choice-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 213,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "1366-forced-closed-choice-late.jpg",
+          "label": "late",
+          "elapsedMs": 369,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "1366-forced-closed-choice-end.jpg",
+          "label": "end",
+          "elapsedMs": 608,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "step": 2,
+      "nextChapter": 2,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "acceptance-and-rejection",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-acceptance-and-rejection-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1366-acceptance-and-rejection-early.jpg",
+          "label": "early",
+          "elapsedMs": 69,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "1366-acceptance-and-rejection-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 211,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "1366-acceptance-and-rejection-late.jpg",
+          "label": "late",
+          "elapsedMs": 364,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "1366-acceptance-and-rejection-end.jpg",
+          "label": "end",
+          "elapsedMs": 482,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "step": 1,
+      "nextChapter": 3,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "representation-axes",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-representation-axes-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1366-representation-axes-early.jpg",
+          "label": "early",
+          "elapsedMs": 77,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "1366-representation-axes-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 216,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "1366-representation-axes-late.jpg",
+          "label": "late",
+          "elapsedMs": 373,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 1
+        },
+        {
+          "filename": "1366-representation-axes-end.jpg",
+          "label": "end",
+          "elapsedMs": 505,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "nextChapter": 4,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "prediction-target",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-prediction-target-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1366-prediction-target-early.jpg",
+          "label": "early",
+          "elapsedMs": 94,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 9
+        },
+        {
+          "filename": "1366-prediction-target-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 225,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 8
+        },
+        {
+          "filename": "1366-prediction-target-late.jpg",
+          "label": "late",
+          "elapsedMs": 366,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 8
+        },
+        {
+          "filename": "1366-prediction-target-end.jpg",
+          "label": "end",
+          "elapsedMs": 654,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "nextChapter": 4,
+      "nextStep": 4,
+      "key": "Space",
+      "id": "signed-difference",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-signed-difference-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1366-signed-difference-early.jpg",
+          "label": "early",
+          "elapsedMs": 65,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 50
+        },
+        {
+          "filename": "1366-signed-difference-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 221,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 49
+        },
+        {
+          "filename": "1366-signed-difference-late.jpg",
+          "label": "late",
+          "elapsedMs": 361,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 49
+        },
+        {
+          "filename": "1366-signed-difference-end.jpg",
+          "label": "end",
+          "elapsedMs": 641,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "step": 1,
+      "nextChapter": 5,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "semantic-zoom",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-semantic-zoom-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1366-semantic-zoom-early.jpg",
+          "label": "early",
+          "elapsedMs": 65,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 6
+        },
+        {
+          "filename": "1366-semantic-zoom-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 222,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1366-semantic-zoom-late.jpg",
+          "label": "late",
+          "elapsedMs": 362,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "1366-semantic-zoom-end.jpg",
+          "label": "end",
+          "elapsedMs": 626,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "step": 2,
+      "nextChapter": 5,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "same-brand-negative",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-same-brand-negative-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1366-same-brand-negative-early.jpg",
+          "label": "early",
+          "elapsedMs": 75,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 6
+        },
+        {
+          "filename": "1366-same-brand-negative-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 218,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1366-same-brand-negative-late.jpg",
+          "label": "late",
+          "elapsedMs": 373,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "1366-same-brand-negative-end.jpg",
+          "label": "end",
+          "elapsedMs": 622,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "step": 1,
+      "nextChapter": 6,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "reciprocal-geometry",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-reciprocal-geometry-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 0,
+          "chapterMotion": "false"
+        },
+        {
+          "filename": "1366-reciprocal-geometry-early.jpg",
+          "label": "early",
+          "elapsedMs": 76,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 3,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1366-reciprocal-geometry-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 218,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 2,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1366-reciprocal-geometry-late.jpg",
+          "label": "late",
+          "elapsedMs": 374,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 2,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1366-reciprocal-geometry-end.jpg",
+          "label": "end",
+          "elapsedMs": 489,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 0,
+          "chapterMotion": "true"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "step": 2,
+      "nextChapter": 7,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "residual-transform",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-residual-transform-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 394"
+          ],
+          "animations": 0,
+          "chapterMotion": "false"
+        },
+        {
+          "filename": "1366-residual-transform-early.jpg",
+          "label": "early",
+          "elapsedMs": 68,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 17,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1366-residual-transform-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 212,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 17,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1366-residual-transform-late.jpg",
+          "label": "late",
+          "elapsedMs": 369,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 12,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1366-residual-transform-end.jpg",
+          "label": "end",
+          "elapsedMs": 716,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 0,
+          "chapterMotion": "true"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "nextChapter": 8,
+      "nextStep": 1,
+      "key": "Space",
+      "id": "overview-to-hierarchy",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-overview-to-hierarchy-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1366-overview-to-hierarchy-early.jpg",
+          "label": "early",
+          "elapsedMs": 140,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "5.450782639163663 1.295508645446489 1695.3031821701318 616.4738844255024"
+          ],
+          "animations": 4,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-overview-to-hierarchy-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 482,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-3.2588627254879157 -9.3121561245149 1129.7511256984985 410.8185911630904"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-overview-to-hierarchy-late.jpg",
+          "label": "late",
+          "elapsedMs": 812,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-26 -19.818181818181813 1000 363.6363636363636"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-overview-to-hierarchy-end.jpg",
+          "label": "end",
+          "elapsedMs": 1107,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-26 -19.818181818181813 1000 363.6363636363636"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "nextChapter": 8,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "target-and-context-paths",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-target-and-context-paths-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-26 -19.818181818181813 1000 363.6363636363636"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1366-target-and-context-paths-early.jpg",
+          "label": "early",
+          "elapsedMs": 130,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-32.69334371108084 -2.02902114486389 1014.335319158839 368.84920696685055"
+          ],
+          "animations": 3,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-target-and-context-paths-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 670,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.63919171032893 202.31235750464458 1197.278352288003 435.37394628654647"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-target-and-context-paths-late.jpg",
+          "label": "late",
+          "elapsedMs": 1086,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-target-and-context-paths-end.jpg",
+          "label": "end",
+          "elapsedMs": 1397,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "nextChapter": 8,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "all-class-shared-projection",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-all-class-shared-projection-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1366-all-class-shared-projection-early.jpg",
+          "label": "early",
+          "elapsedMs": 173,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-53.64003987115177 189.0417138472944 1221.0057371686144 444.0020862431325"
+          ],
+          "animations": 4,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-all-class-shared-projection-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 1140,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-all-class-shared-projection-late.jpg",
+          "label": "late",
+          "elapsedMs": 2015,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-all-class-shared-projection-end.jpg",
+          "label": "end",
+          "elapsedMs": 2547,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "nextChapter": 8,
+      "nextStep": 4,
+      "key": "Space",
+      "id": "matching-and-rejection",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-matching-and-rejection-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1366-matching-and-rejection-early.jpg",
+          "label": "early",
+          "elapsedMs": 161,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "429.3378942863742 91.21235416877013 1403.1423971197878 510.2335989526501"
+          ],
+          "animations": 3,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-matching-and-rejection-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 837,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-matching-and-rejection-late.jpg",
+          "label": "late",
+          "elapsedMs": 1436,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1366-matching-and-rejection-end.jpg",
+          "label": "end",
+          "elapsedMs": 1947,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "nextChapter": 9,
+      "nextStep": 0,
+      "key": "ArrowRight",
+      "id": "architecture-to-evidence",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-architecture-to-evidence-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1366-architecture-to-evidence-early.jpg",
+          "label": "early",
+          "elapsedMs": 67,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 8
+        },
+        {
+          "filename": "1366-architecture-to-evidence-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 224,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 3
+        },
+        {
+          "filename": "1366-architecture-to-evidence-late.jpg",
+          "label": "late",
+          "elapsedMs": 363,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 0
+        },
+        {
+          "filename": "1366-architecture-to-evidence-end.jpg",
+          "label": "end",
+          "elapsedMs": 464,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "nextChapter": 8,
+      "nextStep": 0,
+      "key": "r",
+      "id": "replay-full-architecture",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-replay-full-architecture-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1366-replay-full-architecture-early.jpg",
+          "label": "early",
+          "elapsedMs": 79,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 1,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1366-replay-full-architecture-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 221,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1366-replay-full-architecture-late.jpg",
+          "label": "late",
+          "elapsedMs": 363,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1366-replay-full-architecture-end.jpg",
+          "label": "end",
+          "elapsedMs": 478,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "step": 3,
+      "nextChapter": 10,
+      "nextStep": 4,
+      "key": "Space",
+      "id": "closing-thesis",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "frames": [
+        {
+          "filename": "1366-closing-thesis-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1366-closing-thesis-early.jpg",
+          "label": "early",
+          "elapsedMs": 71,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1366-closing-thesis-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 211,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "1366-closing-thesis-late.jpg",
+          "label": "late",
+          "elapsedMs": 367,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 1
+        },
+        {
+          "filename": "1366-closing-thesis-end.jpg",
+          "label": "end",
+          "elapsedMs": 491,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 0,
+      "nextChapter": 1,
+      "nextStep": 1,
+      "key": "Space",
+      "id": "rf-observation",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-rf-observation-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-rf-observation-early.jpg",
+          "label": "early",
+          "elapsedMs": 66,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 6,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-rf-observation-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 223,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 3,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-rf-observation-late.jpg",
+          "label": "late",
+          "elapsedMs": 364,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-rf-observation-end.jpg",
+          "label": "end",
+          "elapsedMs": 510,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "nextChapter": 1,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "stft-window",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-stft-window-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-stft-window-early.jpg",
+          "label": "early",
+          "elapsedMs": 114,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 4,
+          "scanState": "scanning"
+        },
+        {
+          "filename": "1920-stft-window-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 340,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 2,
+          "scanState": "scanning"
+        },
+        {
+          "filename": "1920-stft-window-late.jpg",
+          "label": "late",
+          "elapsedMs": 572,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "scanning"
+        },
+        {
+          "filename": "1920-stft-window-end.jpg",
+          "label": "end",
+          "elapsedMs": 774,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "nextChapter": 1,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "latent-representation",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-latent-representation-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-latent-representation-early.jpg",
+          "label": "early",
+          "elapsedMs": 73,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 27,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-latent-representation-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 211,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 25,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-latent-representation-late.jpg",
+          "label": "late",
+          "elapsedMs": 369,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 13,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-latent-representation-end.jpg",
+          "label": "end",
+          "elapsedMs": 522,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "nextChapter": 2,
+      "nextStep": 0,
+      "key": "ArrowRight",
+      "id": "opening-to-open-world",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-opening-to-open-world-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "1920-opening-to-open-world-early.jpg",
+          "label": "early",
+          "elapsedMs": 69,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 10
+        },
+        {
+          "filename": "1920-opening-to-open-world-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 212,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1920-opening-to-open-world-late.jpg",
+          "label": "late",
+          "elapsedMs": 363,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "1920-opening-to-open-world-end.jpg",
+          "label": "end",
+          "elapsedMs": 561,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "step": 1,
+      "nextChapter": 2,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "forced-closed-choice",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-forced-closed-choice-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1920-forced-closed-choice-early.jpg",
+          "label": "early",
+          "elapsedMs": 76,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1920-forced-closed-choice-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 215,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "1920-forced-closed-choice-late.jpg",
+          "label": "late",
+          "elapsedMs": 370,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "1920-forced-closed-choice-end.jpg",
+          "label": "end",
+          "elapsedMs": 596,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "step": 2,
+      "nextChapter": 2,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "acceptance-and-rejection",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-acceptance-and-rejection-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1920-acceptance-and-rejection-early.jpg",
+          "label": "early",
+          "elapsedMs": 77,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "1920-acceptance-and-rejection-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 217,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "1920-acceptance-and-rejection-late.jpg",
+          "label": "late",
+          "elapsedMs": 374,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "1920-acceptance-and-rejection-end.jpg",
+          "label": "end",
+          "elapsedMs": 506,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "step": 1,
+      "nextChapter": 3,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "representation-axes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-representation-axes-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1920-representation-axes-early.jpg",
+          "label": "early",
+          "elapsedMs": 70,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "1920-representation-axes-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 211,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "1920-representation-axes-late.jpg",
+          "label": "late",
+          "elapsedMs": 368,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 1
+        },
+        {
+          "filename": "1920-representation-axes-end.jpg",
+          "label": "end",
+          "elapsedMs": 503,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "nextChapter": 4,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "prediction-target",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-prediction-target-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1920-prediction-target-early.jpg",
+          "label": "early",
+          "elapsedMs": 71,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 9
+        },
+        {
+          "filename": "1920-prediction-target-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 214,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 8
+        },
+        {
+          "filename": "1920-prediction-target-late.jpg",
+          "label": "late",
+          "elapsedMs": 370,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 8
+        },
+        {
+          "filename": "1920-prediction-target-end.jpg",
+          "label": "end",
+          "elapsedMs": 631,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "nextChapter": 4,
+      "nextStep": 4,
+      "key": "Space",
+      "id": "signed-difference",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-signed-difference-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1920-signed-difference-early.jpg",
+          "label": "early",
+          "elapsedMs": 74,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 50
+        },
+        {
+          "filename": "1920-signed-difference-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 226,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 49
+        },
+        {
+          "filename": "1920-signed-difference-late.jpg",
+          "label": "late",
+          "elapsedMs": 367,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 49
+        },
+        {
+          "filename": "1920-signed-difference-end.jpg",
+          "label": "end",
+          "elapsedMs": 653,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "step": 1,
+      "nextChapter": 5,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "semantic-zoom",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-semantic-zoom-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1920-semantic-zoom-early.jpg",
+          "label": "early",
+          "elapsedMs": 69,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 6
+        },
+        {
+          "filename": "1920-semantic-zoom-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 217,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1920-semantic-zoom-late.jpg",
+          "label": "late",
+          "elapsedMs": 363,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "1920-semantic-zoom-end.jpg",
+          "label": "end",
+          "elapsedMs": 630,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "step": 2,
+      "nextChapter": 5,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "same-brand-negative",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-same-brand-negative-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1920-same-brand-negative-early.jpg",
+          "label": "early",
+          "elapsedMs": 69,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 6
+        },
+        {
+          "filename": "1920-same-brand-negative-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 226,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1920-same-brand-negative-late.jpg",
+          "label": "late",
+          "elapsedMs": 368,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1920-same-brand-negative-end.jpg",
+          "label": "end",
+          "elapsedMs": 624,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "step": 1,
+      "nextChapter": 6,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "reciprocal-geometry",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-reciprocal-geometry-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 0,
+          "chapterMotion": "false"
+        },
+        {
+          "filename": "1920-reciprocal-geometry-early.jpg",
+          "label": "early",
+          "elapsedMs": 69,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 3,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1920-reciprocal-geometry-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 211,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 2,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1920-reciprocal-geometry-late.jpg",
+          "label": "late",
+          "elapsedMs": 366,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 2,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1920-reciprocal-geometry-end.jpg",
+          "label": "end",
+          "elapsedMs": 493,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 0,
+          "chapterMotion": "true"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "step": 2,
+      "nextChapter": 7,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "residual-transform",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-residual-transform-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 394"
+          ],
+          "animations": 0,
+          "chapterMotion": "false"
+        },
+        {
+          "filename": "1920-residual-transform-early.jpg",
+          "label": "early",
+          "elapsedMs": 66,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 17,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1920-residual-transform-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 209,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 17,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1920-residual-transform-late.jpg",
+          "label": "late",
+          "elapsedMs": 390,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 8,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "1920-residual-transform-end.jpg",
+          "label": "end",
+          "elapsedMs": 715,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 0,
+          "chapterMotion": "true"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "nextChapter": 8,
+      "nextStep": 1,
+      "key": "Space",
+      "id": "overview-to-hierarchy",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-overview-to-hierarchy-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1920-overview-to-hierarchy-early.jpg",
+          "label": "early",
+          "elapsedMs": 138,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "5.405755173707689 1.2855036995800901 1695.892228603874 616.6880831286815"
+          ],
+          "animations": 4,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-overview-to-hierarchy-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 503,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-8.830179737709386 -11.965223177820747 1091.7572924910805 397.0026518149384"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-overview-to-hierarchy-late.jpg",
+          "label": "late",
+          "elapsedMs": 860,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-26 -19.818181818181813 1000 363.6363636363636"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-overview-to-hierarchy-end.jpg",
+          "label": "end",
+          "elapsedMs": 1103,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-26 -19.818181818181813 1000 363.6363636363636"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "nextChapter": 8,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "target-and-context-paths",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-target-and-context-paths-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-26 -19.818181818181813 1000 363.6363636363636"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1920-target-and-context-paths-early.jpg",
+          "label": "early",
+          "elapsedMs": 139,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-33.16492457168192 -0.7872368089650479 1015.3447749147417 369.21628178717884"
+          ],
+          "animations": 3,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-target-and-context-paths-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 652,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.51895490493956 202.05385494143428 1197.0237018097748 435.28134611264534"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-target-and-context-paths-late.jpg",
+          "label": "late",
+          "elapsedMs": 1089,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-target-and-context-paths-end.jpg",
+          "label": "end",
+          "elapsedMs": 1401,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "nextChapter": 8,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "all-class-shared-projection",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-all-class-shared-projection-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1920-all-class-shared-projection-early.jpg",
+          "label": "early",
+          "elapsedMs": 165,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-56.2473299508473 189.57661222679465 1220.0433453642393 443.6521255869961"
+          ],
+          "animations": 4,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-all-class-shared-projection-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 1135,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-all-class-shared-projection-late.jpg",
+          "label": "late",
+          "elapsedMs": 2000,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-all-class-shared-projection-end.jpg",
+          "label": "end",
+          "elapsedMs": 2560,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "nextChapter": 8,
+      "nextStep": 4,
+      "key": "Space",
+      "id": "matching-and-rejection",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-matching-and-rejection-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1920-matching-and-rejection-early.jpg",
+          "label": "early",
+          "elapsedMs": 173,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "432.1098963977762 91.39539947749054 1402.4093762871269 509.9670459225916"
+          ],
+          "animations": 3,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-matching-and-rejection-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 832,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-matching-and-rejection-late.jpg",
+          "label": "late",
+          "elapsedMs": 1435,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "1920-matching-and-rejection-end.jpg",
+          "label": "end",
+          "elapsedMs": 1943,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "nextChapter": 9,
+      "nextStep": 0,
+      "key": "ArrowRight",
+      "id": "architecture-to-evidence",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-architecture-to-evidence-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1920-architecture-to-evidence-early.jpg",
+          "label": "early",
+          "elapsedMs": 68,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 8
+        },
+        {
+          "filename": "1920-architecture-to-evidence-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 224,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 3
+        },
+        {
+          "filename": "1920-architecture-to-evidence-late.jpg",
+          "label": "late",
+          "elapsedMs": 365,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 0
+        },
+        {
+          "filename": "1920-architecture-to-evidence-end.jpg",
+          "label": "end",
+          "elapsedMs": 457,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "nextChapter": 8,
+      "nextStep": 0,
+      "key": "r",
+      "id": "replay-full-architecture",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-replay-full-architecture-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1920-replay-full-architecture-early.jpg",
+          "label": "early",
+          "elapsedMs": 106,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 1,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1920-replay-full-architecture-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 224,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1920-replay-full-architecture-late.jpg",
+          "label": "late",
+          "elapsedMs": 365,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "1920-replay-full-architecture-end.jpg",
+          "label": "end",
+          "elapsedMs": 491,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "step": 3,
+      "nextChapter": 10,
+      "nextStep": 4,
+      "key": "Space",
+      "id": "closing-thesis",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "frames": [
+        {
+          "filename": "1920-closing-thesis-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "1920-closing-thesis-early.jpg",
+          "label": "early",
+          "elapsedMs": 67,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "1920-closing-thesis-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 221,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "1920-closing-thesis-late.jpg",
+          "label": "late",
+          "elapsedMs": 376,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 1
+        },
+        {
+          "filename": "1920-closing-thesis-end.jpg",
+          "label": "end",
+          "elapsedMs": 479,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 0,
+      "nextChapter": 1,
+      "nextStep": 1,
+      "key": "Space",
+      "id": "rf-observation",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-rf-observation-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-rf-observation-early.jpg",
+          "label": "early",
+          "elapsedMs": 68,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 6,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-rf-observation-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 229,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 3,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-rf-observation-late.jpg",
+          "label": "late",
+          "elapsedMs": 363,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-rf-observation-end.jpg",
+          "label": "end",
+          "elapsedMs": 560,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "nextChapter": 1,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "stft-window",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-stft-window-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-stft-window-early.jpg",
+          "label": "early",
+          "elapsedMs": 111,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 4,
+          "scanState": "scanning"
+        },
+        {
+          "filename": "2560-stft-window-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 342,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 2,
+          "scanState": "scanning"
+        },
+        {
+          "filename": "2560-stft-window-late.jpg",
+          "label": "late",
+          "elapsedMs": 578,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "scanning"
+        },
+        {
+          "filename": "2560-stft-window-end.jpg",
+          "label": "end",
+          "elapsedMs": 774,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "nextChapter": 1,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "latent-representation",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-latent-representation-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-latent-representation-early.jpg",
+          "label": "early",
+          "elapsedMs": 69,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 27,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-latent-representation-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 211,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 24,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-latent-representation-late.jpg",
+          "label": "late",
+          "elapsedMs": 365,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 13,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-latent-representation-end.jpg",
+          "label": "end",
+          "elapsedMs": 526,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "nextChapter": 2,
+      "nextStep": 0,
+      "key": "ArrowRight",
+      "id": "opening-to-open-world",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-opening-to-open-world-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "无人机射频开集识别",
+          "viewBoxes": [
+            "0 0 1920 1080"
+          ],
+          "animations": 0,
+          "scanState": "settled"
+        },
+        {
+          "filename": "2560-opening-to-open-world-early.jpg",
+          "label": "early",
+          "elapsedMs": 77,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 10
+        },
+        {
+          "filename": "2560-opening-to-open-world-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 214,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 10
+        },
+        {
+          "filename": "2560-opening-to-open-world-late.jpg",
+          "label": "late",
+          "elapsedMs": 370,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "2560-opening-to-open-world-end.jpg",
+          "label": "end",
+          "elapsedMs": 592,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "step": 1,
+      "nextChapter": 2,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "forced-closed-choice",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-forced-closed-choice-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "2560-forced-closed-choice-early.jpg",
+          "label": "early",
+          "elapsedMs": 77,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "2560-forced-closed-choice-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 218,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "2560-forced-closed-choice-late.jpg",
+          "label": "late",
+          "elapsedMs": 374,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "2560-forced-closed-choice-end.jpg",
+          "label": "end",
+          "elapsedMs": 607,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "step": 2,
+      "nextChapter": 2,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "acceptance-and-rejection",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-acceptance-and-rejection-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "2560-acceptance-and-rejection-early.jpg",
+          "label": "early",
+          "elapsedMs": 71,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "2560-acceptance-and-rejection-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 225,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "2560-acceptance-and-rejection-late.jpg",
+          "label": "late",
+          "elapsedMs": 366,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "2560-acceptance-and-rejection-end.jpg",
+          "label": "end",
+          "elapsedMs": 503,
+          "heading": "分类之后，还有一道问题",
+          "viewBoxes": [
+            "0 0 1120 550"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "step": 1,
+      "nextChapter": 3,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "representation-axes",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-representation-axes-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "2560-representation-axes-early.jpg",
+          "label": "early",
+          "elapsedMs": 66,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "2560-representation-axes-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 220,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 2
+        },
+        {
+          "filename": "2560-representation-axes-late.jpg",
+          "label": "late",
+          "elapsedMs": 377,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 1
+        },
+        {
+          "filename": "2560-representation-axes-end.jpg",
+          "label": "end",
+          "elapsedMs": 525,
+          "heading": "从判别能力，走向表征塑造",
+          "viewBoxes": [
+            "0 0 600 212"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "nextChapter": 4,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "prediction-target",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-prediction-target-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "2560-prediction-target-early.jpg",
+          "label": "early",
+          "elapsedMs": 72,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 9
+        },
+        {
+          "filename": "2560-prediction-target-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 212,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 9
+        },
+        {
+          "filename": "2560-prediction-target-late.jpg",
+          "label": "late",
+          "elapsedMs": 368,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 8
+        },
+        {
+          "filename": "2560-prediction-target-end.jpg",
+          "label": "end",
+          "elapsedMs": 660,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "nextChapter": 4,
+      "nextStep": 4,
+      "key": "Space",
+      "id": "signed-difference",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-signed-difference-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "2560-signed-difference-early.jpg",
+          "label": "early",
+          "elapsedMs": 75,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 50
+        },
+        {
+          "filename": "2560-signed-difference-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 215,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 49
+        },
+        {
+          "filename": "2560-signed-difference-late.jpg",
+          "label": "late",
+          "elapsedMs": 372,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 49
+        },
+        {
+          "filename": "2560-signed-difference-end.jpg",
+          "label": "end",
+          "elapsedMs": 658,
+          "heading": "同一个谱图，三种学习目标",
+          "viewBoxes": [
+            "0 0 1760 553"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "step": 1,
+      "nextChapter": 5,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "semantic-zoom",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-semantic-zoom-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "2560-semantic-zoom-early.jpg",
+          "label": "early",
+          "elapsedMs": 71,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 6
+        },
+        {
+          "filename": "2560-semantic-zoom-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 226,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "2560-semantic-zoom-late.jpg",
+          "label": "late",
+          "elapsedMs": 367,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "2560-semantic-zoom-end.jpg",
+          "label": "end",
+          "elapsedMs": 632,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "step": 2,
+      "nextChapter": 5,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "same-brand-negative",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-same-brand-negative-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "2560-same-brand-negative-early.jpg",
+          "label": "early",
+          "elapsedMs": 67,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 6
+        },
+        {
+          "filename": "2560-same-brand-negative-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 225,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "2560-same-brand-negative-late.jpg",
+          "label": "late",
+          "elapsedMs": 366,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 4
+        },
+        {
+          "filename": "2560-same-brand-negative-end.jpg",
+          "label": "end",
+          "elapsedMs": 621,
+          "heading": "熟悉的品牌，未见的型号",
+          "viewBoxes": [
+            "0 0 1760 535"
+          ],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "step": 1,
+      "nextChapter": 6,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "reciprocal-geometry",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-reciprocal-geometry-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 0,
+          "chapterMotion": "false"
+        },
+        {
+          "filename": "2560-reciprocal-geometry-early.jpg",
+          "label": "early",
+          "elapsedMs": 80,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 3,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "2560-reciprocal-geometry-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 220,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 2,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "2560-reciprocal-geometry-late.jpg",
+          "label": "late",
+          "elapsedMs": 362,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 2,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "2560-reciprocal-geometry-end.jpg",
+          "label": "end",
+          "elapsedMs": 494,
+          "heading": "分开已知，也要描述类别之外",
+          "viewBoxes": [
+            "0 0 1760 583"
+          ],
+          "animations": 0,
+          "chapterMotion": "true"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "step": 2,
+      "nextChapter": 7,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "residual-transform",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-residual-transform-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 394"
+          ],
+          "animations": 0,
+          "chapterMotion": "false"
+        },
+        {
+          "filename": "2560-residual-transform-early.jpg",
+          "label": "early",
+          "elapsedMs": 70,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 17,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "2560-residual-transform-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 211,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 17,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "2560-residual-transform-late.jpg",
+          "label": "late",
+          "elapsedMs": 367,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 12,
+          "chapterMotion": "true"
+        },
+        {
+          "filename": "2560-residual-transform-end.jpg",
+          "label": "end",
+          "elapsedMs": 722,
+          "heading": "预测差异，应该怎样使用？",
+          "viewBoxes": [
+            "0 0 1760 282"
+          ],
+          "animations": 0,
+          "chapterMotion": "true"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "nextChapter": 8,
+      "nextStep": 1,
+      "key": "Space",
+      "id": "overview-to-hierarchy",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-overview-to-hierarchy-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "2560-overview-to-hierarchy-early.jpg",
+          "label": "early",
+          "elapsedMs": 139,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "6.49547161093642 1.5233500794828387 1681.3009086870668 611.3821486134789"
+          ],
+          "animations": 4,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-overview-to-hierarchy-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 485,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-2.331102298504902 -8.86258063547507 1136.6872048556133 413.3408017656776"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-overview-to-hierarchy-late.jpg",
+          "label": "late",
+          "elapsedMs": 810,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-26 -19.818181818181813 1000 363.6363636363636"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-overview-to-hierarchy-end.jpg",
+          "label": "end",
+          "elapsedMs": 1096,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-26 -19.818181818181813 1000 363.6363636363636"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "nextChapter": 8,
+      "nextStep": 2,
+      "key": "Space",
+      "id": "target-and-context-paths",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-target-and-context-paths-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构层级判别",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-26 -19.818181818181813 1000 363.6363636363636"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "2560-target-and-context-paths-early.jpg",
+          "label": "early",
+          "elapsedMs": 138,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-32.513106757243406 -2.504025494845024 1013.9494891928906 368.7089051610511"
+          ],
+          "animations": 3,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-target-and-context-paths-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 653,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.39046492082377 201.7775332294487 1196.751568328672 435.18238848315343"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-target-and-context-paths-late.jpg",
+          "label": "late",
+          "elapsedMs": 1087,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-target-and-context-paths-end.jpg",
+          "label": "end",
+          "elapsedMs": 1393,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "nextChapter": 8,
+      "nextStep": 3,
+      "key": "Space",
+      "id": "all-class-shared-projection",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-all-class-shared-projection-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构类别条件预测",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-118.6394557823129 202.312925170068 1197.2789115646258 435.374149659864"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "2560-all-class-shared-projection-early.jpg",
+          "label": "early",
+          "elapsedMs": 164,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "-60.363050024014456 190.42053358961329 1218.525996181335 443.1003622477582"
+          ],
+          "animations": 4,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-all-class-shared-projection-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 1144,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-all-class-shared-projection-late.jpg",
+          "label": "late",
+          "elapsedMs": 2014,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-all-class-shared-projection-end.jpg",
+          "label": "end",
+          "elapsedMs": 2552,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "nextChapter": 8,
+      "nextStep": 4,
+      "key": "Space",
+      "id": "matching-and-rejection",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-matching-and-rejection-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构全类别有符号残差",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "411 90 1408 512"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "2560-matching-and-rejection-early.jpg",
+          "label": "early",
+          "elapsedMs": 166,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "429.84900722851694 91.24610908782259 1403.0072147841465 510.1844417396896"
+          ],
+          "animations": 3,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-matching-and-rejection-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 836,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-matching-and-rejection-late.jpg",
+          "label": "late",
+          "elapsedMs": 1443,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "moving"
+        },
+        {
+          "filename": "2560-matching-and-rejection-end.jpg",
+          "label": "end",
+          "elapsedMs": 1951,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "nextChapter": 9,
+      "nextStep": 0,
+      "key": "ArrowRight",
+      "id": "architecture-to-evidence",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-architecture-to-evidence-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "2560-architecture-to-evidence-early.jpg",
+          "label": "early",
+          "elapsedMs": 76,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 8
+        },
+        {
+          "filename": "2560-architecture-to-evidence-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 217,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 3
+        },
+        {
+          "filename": "2560-architecture-to-evidence-late.jpg",
+          "label": "late",
+          "elapsedMs": 372,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 0
+        },
+        {
+          "filename": "2560-architecture-to-evidence-end.jpg",
+          "label": "end",
+          "elapsedMs": 474,
+          "heading": "这些设计，是否真的帮助拒识？",
+          "viewBoxes": [],
+          "animations": 0
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "nextChapter": 8,
+      "nextStep": 0,
+      "key": "r",
+      "id": "replay-full-architecture",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-replay-full-architecture-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "HPRL 模型架构互反评分与拒识",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "2560-replay-full-architecture-early.jpg",
+          "label": "early",
+          "elapsedMs": 84,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 1,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "2560-replay-full-architecture-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 211,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "2560-replay-full-architecture-late.jpg",
+          "label": "late",
+          "elapsedMs": 367,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        },
+        {
+          "filename": "2560-replay-full-architecture-end.jpg",
+          "label": "end",
+          "elapsedMs": 458,
+          "heading": "HPRL 模型架构双流总览",
+          "viewBoxes": [
+            "0 0 1760 640",
+            "0 0 1760 640"
+          ],
+          "animations": 0,
+          "chapterMotion": "settled"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "step": 3,
+      "nextChapter": 10,
+      "nextStep": 4,
+      "key": "Space",
+      "id": "closing-thesis",
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "frames": [
+        {
+          "filename": "2560-closing-thesis-start.jpg",
+          "label": "start",
+          "elapsedMs": null,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 0
+        },
+        {
+          "filename": "2560-closing-thesis-early.jpg",
+          "label": "early",
+          "elapsedMs": 67,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 5
+        },
+        {
+          "filename": "2560-closing-thesis-middle.jpg",
+          "label": "middle",
+          "elapsedMs": 224,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 3
+        },
+        {
+          "filename": "2560-closing-thesis-late.jpg",
+          "label": "late",
+          "elapsedMs": 364,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 1
+        },
+        {
+          "filename": "2560-closing-thesis-end.jpg",
+          "label": "end",
+          "elapsedMs": 473,
+          "heading": "面向开集识别的表征塑造",
+          "viewBoxes": [
+            "0 0 1728 550",
+            "0 0 1728 176"
+          ],
+          "animations": 0
+        }
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "id": "stft-window",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureWidth": 960,
+      "frames": [
+        {
+          "filename": "recordings/stft-window/000.jpg",
+          "elapsedMs": 0
+        },
+        {
+          "filename": "recordings/stft-window/001.jpg",
+          "elapsedMs": 17
+        },
+        {
+          "filename": "recordings/stft-window/002.jpg",
+          "elapsedMs": 33
+        },
+        {
+          "filename": "recordings/stft-window/003.jpg",
+          "elapsedMs": 50
+        },
+        {
+          "filename": "recordings/stft-window/004.jpg",
+          "elapsedMs": 67
+        },
+        {
+          "filename": "recordings/stft-window/005.jpg",
+          "elapsedMs": 83
+        },
+        {
+          "filename": "recordings/stft-window/006.jpg",
+          "elapsedMs": 100
+        },
+        {
+          "filename": "recordings/stft-window/007.jpg",
+          "elapsedMs": 117
+        },
+        {
+          "filename": "recordings/stft-window/008.jpg",
+          "elapsedMs": 134
+        },
+        {
+          "filename": "recordings/stft-window/009.jpg",
+          "elapsedMs": 150
+        },
+        {
+          "filename": "recordings/stft-window/010.jpg",
+          "elapsedMs": 167
+        },
+        {
+          "filename": "recordings/stft-window/011.jpg",
+          "elapsedMs": 183
+        },
+        {
+          "filename": "recordings/stft-window/012.jpg",
+          "elapsedMs": 200
+        },
+        {
+          "filename": "recordings/stft-window/013.jpg",
+          "elapsedMs": 217
+        },
+        {
+          "filename": "recordings/stft-window/014.jpg",
+          "elapsedMs": 233
+        },
+        {
+          "filename": "recordings/stft-window/015.jpg",
+          "elapsedMs": 250
+        },
+        {
+          "filename": "recordings/stft-window/016.jpg",
+          "elapsedMs": 267
+        },
+        {
+          "filename": "recordings/stft-window/017.jpg",
+          "elapsedMs": 284
+        },
+        {
+          "filename": "recordings/stft-window/018.jpg",
+          "elapsedMs": 300
+        },
+        {
+          "filename": "recordings/stft-window/019.jpg",
+          "elapsedMs": 317
+        },
+        {
+          "filename": "recordings/stft-window/020.jpg",
+          "elapsedMs": 334
+        },
+        {
+          "filename": "recordings/stft-window/021.jpg",
+          "elapsedMs": 350
+        },
+        {
+          "filename": "recordings/stft-window/022.jpg",
+          "elapsedMs": 367
+        },
+        {
+          "filename": "recordings/stft-window/023.jpg",
+          "elapsedMs": 383
+        },
+        {
+          "filename": "recordings/stft-window/024.jpg",
+          "elapsedMs": 400
+        },
+        {
+          "filename": "recordings/stft-window/025.jpg",
+          "elapsedMs": 417
+        },
+        {
+          "filename": "recordings/stft-window/026.jpg",
+          "elapsedMs": 433
+        },
+        {
+          "filename": "recordings/stft-window/027.jpg",
+          "elapsedMs": 450
+        },
+        {
+          "filename": "recordings/stft-window/028.jpg",
+          "elapsedMs": 467
+        },
+        {
+          "filename": "recordings/stft-window/029.jpg",
+          "elapsedMs": 484
+        },
+        {
+          "filename": "recordings/stft-window/030.jpg",
+          "elapsedMs": 500
+        },
+        {
+          "filename": "recordings/stft-window/031.jpg",
+          "elapsedMs": 517
+        },
+        {
+          "filename": "recordings/stft-window/032.jpg",
+          "elapsedMs": 533
+        },
+        {
+          "filename": "recordings/stft-window/033.jpg",
+          "elapsedMs": 550
+        },
+        {
+          "filename": "recordings/stft-window/034.jpg",
+          "elapsedMs": 567
+        },
+        {
+          "filename": "recordings/stft-window/035.jpg",
+          "elapsedMs": 584
+        },
+        {
+          "filename": "recordings/stft-window/036.jpg",
+          "elapsedMs": 600
+        },
+        {
+          "filename": "recordings/stft-window/037.jpg",
+          "elapsedMs": 617
+        },
+        {
+          "filename": "recordings/stft-window/038.jpg",
+          "elapsedMs": 633
+        },
+        {
+          "filename": "recordings/stft-window/039.jpg",
+          "elapsedMs": 650
+        },
+        {
+          "filename": "recordings/stft-window/040.jpg",
+          "elapsedMs": 667
+        },
+        {
+          "filename": "recordings/stft-window/041.jpg",
+          "elapsedMs": 684
+        },
+        {
+          "filename": "recordings/stft-window/042.jpg",
+          "elapsedMs": 700
+        },
+        {
+          "filename": "recordings/stft-window/043.jpg",
+          "elapsedMs": 717
+        },
+        {
+          "filename": "recordings/stft-window/044.jpg",
+          "elapsedMs": 733
+        },
+        {
+          "filename": "recordings/stft-window/045.jpg",
+          "elapsedMs": 750
+        },
+        {
+          "filename": "recordings/stft-window/046.jpg",
+          "elapsedMs": 783
+        }
+      ]
+    },
+    {
+      "id": "opening-to-open-world",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureWidth": 960,
+      "frames": [
+        {
+          "filename": "recordings/opening-to-open-world/000.jpg",
+          "elapsedMs": 0
+        },
+        {
+          "filename": "recordings/opening-to-open-world/001.jpg",
+          "elapsedMs": 27
+        },
+        {
+          "filename": "recordings/opening-to-open-world/002.jpg",
+          "elapsedMs": 44
+        },
+        {
+          "filename": "recordings/opening-to-open-world/003.jpg",
+          "elapsedMs": 61
+        },
+        {
+          "filename": "recordings/opening-to-open-world/004.jpg",
+          "elapsedMs": 77
+        },
+        {
+          "filename": "recordings/opening-to-open-world/005.jpg",
+          "elapsedMs": 94
+        },
+        {
+          "filename": "recordings/opening-to-open-world/006.jpg",
+          "elapsedMs": 111
+        },
+        {
+          "filename": "recordings/opening-to-open-world/007.jpg",
+          "elapsedMs": 127
+        },
+        {
+          "filename": "recordings/opening-to-open-world/008.jpg",
+          "elapsedMs": 144
+        },
+        {
+          "filename": "recordings/opening-to-open-world/009.jpg",
+          "elapsedMs": 161
+        },
+        {
+          "filename": "recordings/opening-to-open-world/010.jpg",
+          "elapsedMs": 177
+        },
+        {
+          "filename": "recordings/opening-to-open-world/011.jpg",
+          "elapsedMs": 194
+        },
+        {
+          "filename": "recordings/opening-to-open-world/012.jpg",
+          "elapsedMs": 211
+        },
+        {
+          "filename": "recordings/opening-to-open-world/013.jpg",
+          "elapsedMs": 227
+        },
+        {
+          "filename": "recordings/opening-to-open-world/014.jpg",
+          "elapsedMs": 244
+        },
+        {
+          "filename": "recordings/opening-to-open-world/015.jpg",
+          "elapsedMs": 261
+        },
+        {
+          "filename": "recordings/opening-to-open-world/016.jpg",
+          "elapsedMs": 277
+        },
+        {
+          "filename": "recordings/opening-to-open-world/017.jpg",
+          "elapsedMs": 294
+        },
+        {
+          "filename": "recordings/opening-to-open-world/018.jpg",
+          "elapsedMs": 311
+        },
+        {
+          "filename": "recordings/opening-to-open-world/019.jpg",
+          "elapsedMs": 327
+        },
+        {
+          "filename": "recordings/opening-to-open-world/020.jpg",
+          "elapsedMs": 344
+        },
+        {
+          "filename": "recordings/opening-to-open-world/021.jpg",
+          "elapsedMs": 361
+        },
+        {
+          "filename": "recordings/opening-to-open-world/022.jpg",
+          "elapsedMs": 377
+        },
+        {
+          "filename": "recordings/opening-to-open-world/023.jpg",
+          "elapsedMs": 394
+        },
+        {
+          "filename": "recordings/opening-to-open-world/024.jpg",
+          "elapsedMs": 411
+        },
+        {
+          "filename": "recordings/opening-to-open-world/025.jpg",
+          "elapsedMs": 427
+        },
+        {
+          "filename": "recordings/opening-to-open-world/026.jpg",
+          "elapsedMs": 444
+        },
+        {
+          "filename": "recordings/opening-to-open-world/027.jpg",
+          "elapsedMs": 461
+        },
+        {
+          "filename": "recordings/opening-to-open-world/028.jpg",
+          "elapsedMs": 477
+        },
+        {
+          "filename": "recordings/opening-to-open-world/029.jpg",
+          "elapsedMs": 494
+        },
+        {
+          "filename": "recordings/opening-to-open-world/030.jpg",
+          "elapsedMs": 511
+        },
+        {
+          "filename": "recordings/opening-to-open-world/031.jpg",
+          "elapsedMs": 527
+        },
+        {
+          "filename": "recordings/opening-to-open-world/032.jpg",
+          "elapsedMs": 544
+        },
+        {
+          "filename": "recordings/opening-to-open-world/033.jpg",
+          "elapsedMs": 594
+        }
+      ]
+    },
+    {
+      "id": "representation-axes",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureWidth": 960,
+      "frames": [
+        {
+          "filename": "recordings/representation-axes/000.jpg",
+          "elapsedMs": 0
+        },
+        {
+          "filename": "recordings/representation-axes/001.jpg",
+          "elapsedMs": 17
+        },
+        {
+          "filename": "recordings/representation-axes/002.jpg",
+          "elapsedMs": 33
+        },
+        {
+          "filename": "recordings/representation-axes/003.jpg",
+          "elapsedMs": 50
+        },
+        {
+          "filename": "recordings/representation-axes/004.jpg",
+          "elapsedMs": 67
+        },
+        {
+          "filename": "recordings/representation-axes/005.jpg",
+          "elapsedMs": 83
+        },
+        {
+          "filename": "recordings/representation-axes/006.jpg",
+          "elapsedMs": 100
+        },
+        {
+          "filename": "recordings/representation-axes/007.jpg",
+          "elapsedMs": 117
+        },
+        {
+          "filename": "recordings/representation-axes/008.jpg",
+          "elapsedMs": 133
+        },
+        {
+          "filename": "recordings/representation-axes/009.jpg",
+          "elapsedMs": 150
+        },
+        {
+          "filename": "recordings/representation-axes/010.jpg",
+          "elapsedMs": 167
+        },
+        {
+          "filename": "recordings/representation-axes/011.jpg",
+          "elapsedMs": 183
+        },
+        {
+          "filename": "recordings/representation-axes/012.jpg",
+          "elapsedMs": 200
+        },
+        {
+          "filename": "recordings/representation-axes/013.jpg",
+          "elapsedMs": 217
+        },
+        {
+          "filename": "recordings/representation-axes/014.jpg",
+          "elapsedMs": 233
+        },
+        {
+          "filename": "recordings/representation-axes/015.jpg",
+          "elapsedMs": 250
+        },
+        {
+          "filename": "recordings/representation-axes/016.jpg",
+          "elapsedMs": 267
+        },
+        {
+          "filename": "recordings/representation-axes/017.jpg",
+          "elapsedMs": 283
+        },
+        {
+          "filename": "recordings/representation-axes/018.jpg",
+          "elapsedMs": 300
+        },
+        {
+          "filename": "recordings/representation-axes/019.jpg",
+          "elapsedMs": 317
+        },
+        {
+          "filename": "recordings/representation-axes/020.jpg",
+          "elapsedMs": 333
+        },
+        {
+          "filename": "recordings/representation-axes/021.jpg",
+          "elapsedMs": 350
+        },
+        {
+          "filename": "recordings/representation-axes/022.jpg",
+          "elapsedMs": 367
+        },
+        {
+          "filename": "recordings/representation-axes/023.jpg",
+          "elapsedMs": 383
+        },
+        {
+          "filename": "recordings/representation-axes/024.jpg",
+          "elapsedMs": 400
+        },
+        {
+          "filename": "recordings/representation-axes/025.jpg",
+          "elapsedMs": 417
+        },
+        {
+          "filename": "recordings/representation-axes/026.jpg",
+          "elapsedMs": 433
+        },
+        {
+          "filename": "recordings/representation-axes/027.jpg",
+          "elapsedMs": 517
+        }
+      ]
+    },
+    {
+      "id": "prediction-target",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureWidth": 960,
+      "frames": [
+        {
+          "filename": "recordings/prediction-target/000.jpg",
+          "elapsedMs": 0
+        },
+        {
+          "filename": "recordings/prediction-target/001.jpg",
+          "elapsedMs": 45
+        },
+        {
+          "filename": "recordings/prediction-target/002.jpg",
+          "elapsedMs": 62
+        },
+        {
+          "filename": "recordings/prediction-target/003.jpg",
+          "elapsedMs": 78
+        },
+        {
+          "filename": "recordings/prediction-target/004.jpg",
+          "elapsedMs": 95
+        },
+        {
+          "filename": "recordings/prediction-target/005.jpg",
+          "elapsedMs": 112
+        },
+        {
+          "filename": "recordings/prediction-target/006.jpg",
+          "elapsedMs": 128
+        },
+        {
+          "filename": "recordings/prediction-target/007.jpg",
+          "elapsedMs": 145
+        },
+        {
+          "filename": "recordings/prediction-target/008.jpg",
+          "elapsedMs": 162
+        },
+        {
+          "filename": "recordings/prediction-target/009.jpg",
+          "elapsedMs": 178
+        },
+        {
+          "filename": "recordings/prediction-target/010.jpg",
+          "elapsedMs": 195
+        },
+        {
+          "filename": "recordings/prediction-target/011.jpg",
+          "elapsedMs": 212
+        },
+        {
+          "filename": "recordings/prediction-target/012.jpg",
+          "elapsedMs": 228
+        },
+        {
+          "filename": "recordings/prediction-target/013.jpg",
+          "elapsedMs": 245
+        },
+        {
+          "filename": "recordings/prediction-target/014.jpg",
+          "elapsedMs": 262
+        },
+        {
+          "filename": "recordings/prediction-target/015.jpg",
+          "elapsedMs": 278
+        },
+        {
+          "filename": "recordings/prediction-target/016.jpg",
+          "elapsedMs": 295
+        },
+        {
+          "filename": "recordings/prediction-target/017.jpg",
+          "elapsedMs": 312
+        },
+        {
+          "filename": "recordings/prediction-target/018.jpg",
+          "elapsedMs": 329
+        },
+        {
+          "filename": "recordings/prediction-target/019.jpg",
+          "elapsedMs": 345
+        },
+        {
+          "filename": "recordings/prediction-target/020.jpg",
+          "elapsedMs": 362
+        },
+        {
+          "filename": "recordings/prediction-target/021.jpg",
+          "elapsedMs": 378
+        },
+        {
+          "filename": "recordings/prediction-target/022.jpg",
+          "elapsedMs": 395
+        },
+        {
+          "filename": "recordings/prediction-target/023.jpg",
+          "elapsedMs": 412
+        },
+        {
+          "filename": "recordings/prediction-target/024.jpg",
+          "elapsedMs": 428
+        },
+        {
+          "filename": "recordings/prediction-target/025.jpg",
+          "elapsedMs": 445
+        },
+        {
+          "filename": "recordings/prediction-target/026.jpg",
+          "elapsedMs": 462
+        },
+        {
+          "filename": "recordings/prediction-target/027.jpg",
+          "elapsedMs": 478
+        },
+        {
+          "filename": "recordings/prediction-target/028.jpg",
+          "elapsedMs": 496
+        },
+        {
+          "filename": "recordings/prediction-target/029.jpg",
+          "elapsedMs": 512
+        },
+        {
+          "filename": "recordings/prediction-target/030.jpg",
+          "elapsedMs": 528
+        },
+        {
+          "filename": "recordings/prediction-target/031.jpg",
+          "elapsedMs": 545
+        },
+        {
+          "filename": "recordings/prediction-target/032.jpg",
+          "elapsedMs": 562
+        },
+        {
+          "filename": "recordings/prediction-target/033.jpg",
+          "elapsedMs": 578
+        },
+        {
+          "filename": "recordings/prediction-target/034.jpg",
+          "elapsedMs": 595
+        },
+        {
+          "filename": "recordings/prediction-target/035.jpg",
+          "elapsedMs": 612
+        },
+        {
+          "filename": "recordings/prediction-target/036.jpg",
+          "elapsedMs": 662
+        }
+      ]
+    },
+    {
+      "id": "semantic-zoom",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureWidth": 960,
+      "frames": [
+        {
+          "filename": "recordings/semantic-zoom/000.jpg",
+          "elapsedMs": 0
+        },
+        {
+          "filename": "recordings/semantic-zoom/001.jpg",
+          "elapsedMs": 29
+        },
+        {
+          "filename": "recordings/semantic-zoom/002.jpg",
+          "elapsedMs": 46
+        },
+        {
+          "filename": "recordings/semantic-zoom/003.jpg",
+          "elapsedMs": 62
+        },
+        {
+          "filename": "recordings/semantic-zoom/004.jpg",
+          "elapsedMs": 79
+        },
+        {
+          "filename": "recordings/semantic-zoom/005.jpg",
+          "elapsedMs": 96
+        },
+        {
+          "filename": "recordings/semantic-zoom/006.jpg",
+          "elapsedMs": 112
+        },
+        {
+          "filename": "recordings/semantic-zoom/007.jpg",
+          "elapsedMs": 129
+        },
+        {
+          "filename": "recordings/semantic-zoom/008.jpg",
+          "elapsedMs": 147
+        },
+        {
+          "filename": "recordings/semantic-zoom/009.jpg",
+          "elapsedMs": 162
+        },
+        {
+          "filename": "recordings/semantic-zoom/010.jpg",
+          "elapsedMs": 179
+        },
+        {
+          "filename": "recordings/semantic-zoom/011.jpg",
+          "elapsedMs": 196
+        },
+        {
+          "filename": "recordings/semantic-zoom/012.jpg",
+          "elapsedMs": 212
+        },
+        {
+          "filename": "recordings/semantic-zoom/013.jpg",
+          "elapsedMs": 229
+        },
+        {
+          "filename": "recordings/semantic-zoom/014.jpg",
+          "elapsedMs": 246
+        },
+        {
+          "filename": "recordings/semantic-zoom/015.jpg",
+          "elapsedMs": 262
+        },
+        {
+          "filename": "recordings/semantic-zoom/016.jpg",
+          "elapsedMs": 279
+        },
+        {
+          "filename": "recordings/semantic-zoom/017.jpg",
+          "elapsedMs": 296
+        },
+        {
+          "filename": "recordings/semantic-zoom/018.jpg",
+          "elapsedMs": 312
+        },
+        {
+          "filename": "recordings/semantic-zoom/019.jpg",
+          "elapsedMs": 329
+        },
+        {
+          "filename": "recordings/semantic-zoom/020.jpg",
+          "elapsedMs": 346
+        },
+        {
+          "filename": "recordings/semantic-zoom/021.jpg",
+          "elapsedMs": 362
+        },
+        {
+          "filename": "recordings/semantic-zoom/022.jpg",
+          "elapsedMs": 379
+        },
+        {
+          "filename": "recordings/semantic-zoom/023.jpg",
+          "elapsedMs": 396
+        },
+        {
+          "filename": "recordings/semantic-zoom/024.jpg",
+          "elapsedMs": 412
+        },
+        {
+          "filename": "recordings/semantic-zoom/025.jpg",
+          "elapsedMs": 429
+        },
+        {
+          "filename": "recordings/semantic-zoom/026.jpg",
+          "elapsedMs": 446
+        },
+        {
+          "filename": "recordings/semantic-zoom/027.jpg",
+          "elapsedMs": 462
+        },
+        {
+          "filename": "recordings/semantic-zoom/028.jpg",
+          "elapsedMs": 479
+        },
+        {
+          "filename": "recordings/semantic-zoom/029.jpg",
+          "elapsedMs": 496
+        },
+        {
+          "filename": "recordings/semantic-zoom/030.jpg",
+          "elapsedMs": 512
+        },
+        {
+          "filename": "recordings/semantic-zoom/031.jpg",
+          "elapsedMs": 529
+        },
+        {
+          "filename": "recordings/semantic-zoom/032.jpg",
+          "elapsedMs": 546
+        },
+        {
+          "filename": "recordings/semantic-zoom/033.jpg",
+          "elapsedMs": 562
+        },
+        {
+          "filename": "recordings/semantic-zoom/034.jpg",
+          "elapsedMs": 579
+        },
+        {
+          "filename": "recordings/semantic-zoom/035.jpg",
+          "elapsedMs": 596
+        },
+        {
+          "filename": "recordings/semantic-zoom/036.jpg",
+          "elapsedMs": 612
+        },
+        {
+          "filename": "recordings/semantic-zoom/037.jpg",
+          "elapsedMs": 629
+        },
+        {
+          "filename": "recordings/semantic-zoom/038.jpg",
+          "elapsedMs": 646
+        },
+        {
+          "filename": "recordings/semantic-zoom/039.jpg",
+          "elapsedMs": 662
+        }
+      ]
+    },
+    {
+      "id": "reciprocal-geometry",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureWidth": 960,
+      "frames": [
+        {
+          "filename": "recordings/reciprocal-geometry/000.jpg",
+          "elapsedMs": 0
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/001.jpg",
+          "elapsedMs": 33
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/002.jpg",
+          "elapsedMs": 50
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/003.jpg",
+          "elapsedMs": 67
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/004.jpg",
+          "elapsedMs": 83
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/005.jpg",
+          "elapsedMs": 100
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/006.jpg",
+          "elapsedMs": 117
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/007.jpg",
+          "elapsedMs": 133
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/008.jpg",
+          "elapsedMs": 150
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/009.jpg",
+          "elapsedMs": 167
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/010.jpg",
+          "elapsedMs": 184
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/011.jpg",
+          "elapsedMs": 200
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/012.jpg",
+          "elapsedMs": 217
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/013.jpg",
+          "elapsedMs": 234
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/014.jpg",
+          "elapsedMs": 250
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/015.jpg",
+          "elapsedMs": 267
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/016.jpg",
+          "elapsedMs": 284
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/017.jpg",
+          "elapsedMs": 300
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/018.jpg",
+          "elapsedMs": 317
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/019.jpg",
+          "elapsedMs": 333
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/020.jpg",
+          "elapsedMs": 350
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/021.jpg",
+          "elapsedMs": 367
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/022.jpg",
+          "elapsedMs": 383
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/023.jpg",
+          "elapsedMs": 400
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/024.jpg",
+          "elapsedMs": 417
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/025.jpg",
+          "elapsedMs": 433
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/026.jpg",
+          "elapsedMs": 450
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/027.jpg",
+          "elapsedMs": 467
+        },
+        {
+          "filename": "recordings/reciprocal-geometry/028.jpg",
+          "elapsedMs": 500
+        }
+      ]
+    },
+    {
+      "id": "residual-transform",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureWidth": 960,
+      "frames": [
+        {
+          "filename": "recordings/residual-transform/000.jpg",
+          "elapsedMs": 0
+        },
+        {
+          "filename": "recordings/residual-transform/001.jpg",
+          "elapsedMs": 48
+        },
+        {
+          "filename": "recordings/residual-transform/002.jpg",
+          "elapsedMs": 64
+        },
+        {
+          "filename": "recordings/residual-transform/003.jpg",
+          "elapsedMs": 81
+        },
+        {
+          "filename": "recordings/residual-transform/004.jpg",
+          "elapsedMs": 98
+        },
+        {
+          "filename": "recordings/residual-transform/005.jpg",
+          "elapsedMs": 114
+        },
+        {
+          "filename": "recordings/residual-transform/006.jpg",
+          "elapsedMs": 131
+        },
+        {
+          "filename": "recordings/residual-transform/007.jpg",
+          "elapsedMs": 148
+        },
+        {
+          "filename": "recordings/residual-transform/008.jpg",
+          "elapsedMs": 164
+        },
+        {
+          "filename": "recordings/residual-transform/009.jpg",
+          "elapsedMs": 181
+        },
+        {
+          "filename": "recordings/residual-transform/010.jpg",
+          "elapsedMs": 198
+        },
+        {
+          "filename": "recordings/residual-transform/011.jpg",
+          "elapsedMs": 214
+        },
+        {
+          "filename": "recordings/residual-transform/012.jpg",
+          "elapsedMs": 231
+        },
+        {
+          "filename": "recordings/residual-transform/013.jpg",
+          "elapsedMs": 248
+        },
+        {
+          "filename": "recordings/residual-transform/014.jpg",
+          "elapsedMs": 264
+        },
+        {
+          "filename": "recordings/residual-transform/015.jpg",
+          "elapsedMs": 281
+        },
+        {
+          "filename": "recordings/residual-transform/016.jpg",
+          "elapsedMs": 298
+        },
+        {
+          "filename": "recordings/residual-transform/017.jpg",
+          "elapsedMs": 315
+        },
+        {
+          "filename": "recordings/residual-transform/018.jpg",
+          "elapsedMs": 331
+        },
+        {
+          "filename": "recordings/residual-transform/019.jpg",
+          "elapsedMs": 431
+        },
+        {
+          "filename": "recordings/residual-transform/020.jpg",
+          "elapsedMs": 448
+        },
+        {
+          "filename": "recordings/residual-transform/021.jpg",
+          "elapsedMs": 465
+        },
+        {
+          "filename": "recordings/residual-transform/022.jpg",
+          "elapsedMs": 481
+        },
+        {
+          "filename": "recordings/residual-transform/023.jpg",
+          "elapsedMs": 498
+        },
+        {
+          "filename": "recordings/residual-transform/024.jpg",
+          "elapsedMs": 514
+        },
+        {
+          "filename": "recordings/residual-transform/025.jpg",
+          "elapsedMs": 531
+        },
+        {
+          "filename": "recordings/residual-transform/026.jpg",
+          "elapsedMs": 548
+        },
+        {
+          "filename": "recordings/residual-transform/027.jpg",
+          "elapsedMs": 564
+        },
+        {
+          "filename": "recordings/residual-transform/028.jpg",
+          "elapsedMs": 581
+        },
+        {
+          "filename": "recordings/residual-transform/029.jpg",
+          "elapsedMs": 614
+        },
+        {
+          "filename": "recordings/residual-transform/030.jpg",
+          "elapsedMs": 631
+        },
+        {
+          "filename": "recordings/residual-transform/031.jpg",
+          "elapsedMs": 648
+        },
+        {
+          "filename": "recordings/residual-transform/032.jpg",
+          "elapsedMs": 664
+        },
+        {
+          "filename": "recordings/residual-transform/033.jpg",
+          "elapsedMs": 681
+        },
+        {
+          "filename": "recordings/residual-transform/034.jpg",
+          "elapsedMs": 698
+        },
+        {
+          "filename": "recordings/residual-transform/035.jpg",
+          "elapsedMs": 748
+        }
+      ]
+    },
+    {
+      "id": "all-class-shared-projection",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureWidth": 960,
+      "frames": [
+        {
+          "filename": "recordings/all-class-shared-projection/000.jpg",
+          "elapsedMs": 0
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/001.jpg",
+          "elapsedMs": 42
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/002.jpg",
+          "elapsedMs": 59
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/003.jpg",
+          "elapsedMs": 75
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/004.jpg",
+          "elapsedMs": 92
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/005.jpg",
+          "elapsedMs": 109
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/006.jpg",
+          "elapsedMs": 125
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/007.jpg",
+          "elapsedMs": 142
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/008.jpg",
+          "elapsedMs": 159
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/009.jpg",
+          "elapsedMs": 175
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/010.jpg",
+          "elapsedMs": 192
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/011.jpg",
+          "elapsedMs": 209
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/012.jpg",
+          "elapsedMs": 225
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/013.jpg",
+          "elapsedMs": 242
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/014.jpg",
+          "elapsedMs": 259
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/015.jpg",
+          "elapsedMs": 275
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/016.jpg",
+          "elapsedMs": 292
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/017.jpg",
+          "elapsedMs": 309
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/018.jpg",
+          "elapsedMs": 342
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/019.jpg",
+          "elapsedMs": 359
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/020.jpg",
+          "elapsedMs": 375
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/021.jpg",
+          "elapsedMs": 392
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/022.jpg",
+          "elapsedMs": 409
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/023.jpg",
+          "elapsedMs": 427
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/024.jpg",
+          "elapsedMs": 459
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/025.jpg",
+          "elapsedMs": 475
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/026.jpg",
+          "elapsedMs": 492
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/027.jpg",
+          "elapsedMs": 509
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/028.jpg",
+          "elapsedMs": 525
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/029.jpg",
+          "elapsedMs": 542
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/030.jpg",
+          "elapsedMs": 559
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/031.jpg",
+          "elapsedMs": 575
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/032.jpg",
+          "elapsedMs": 592
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/033.jpg",
+          "elapsedMs": 609
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/034.jpg",
+          "elapsedMs": 625
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/035.jpg",
+          "elapsedMs": 642
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/036.jpg",
+          "elapsedMs": 659
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/037.jpg",
+          "elapsedMs": 675
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/038.jpg",
+          "elapsedMs": 692
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/039.jpg",
+          "elapsedMs": 709
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/040.jpg",
+          "elapsedMs": 725
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/041.jpg",
+          "elapsedMs": 742
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/042.jpg",
+          "elapsedMs": 759
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/043.jpg",
+          "elapsedMs": 775
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/044.jpg",
+          "elapsedMs": 792
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/045.jpg",
+          "elapsedMs": 809
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/046.jpg",
+          "elapsedMs": 825
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/047.jpg",
+          "elapsedMs": 842
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/048.jpg",
+          "elapsedMs": 859
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/049.jpg",
+          "elapsedMs": 875
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/050.jpg",
+          "elapsedMs": 892
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/051.jpg",
+          "elapsedMs": 909
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/052.jpg",
+          "elapsedMs": 925
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/053.jpg",
+          "elapsedMs": 942
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/054.jpg",
+          "elapsedMs": 959
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/055.jpg",
+          "elapsedMs": 975
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/056.jpg",
+          "elapsedMs": 992
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/057.jpg",
+          "elapsedMs": 1009
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/058.jpg",
+          "elapsedMs": 1025
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/059.jpg",
+          "elapsedMs": 1042
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/060.jpg",
+          "elapsedMs": 1059
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/061.jpg",
+          "elapsedMs": 1075
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/062.jpg",
+          "elapsedMs": 1092
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/063.jpg",
+          "elapsedMs": 1109
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/064.jpg",
+          "elapsedMs": 1125
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/065.jpg",
+          "elapsedMs": 1142
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/066.jpg",
+          "elapsedMs": 1159
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/067.jpg",
+          "elapsedMs": 1175
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/068.jpg",
+          "elapsedMs": 1192
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/069.jpg",
+          "elapsedMs": 1209
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/070.jpg",
+          "elapsedMs": 1225
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/071.jpg",
+          "elapsedMs": 1242
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/072.jpg",
+          "elapsedMs": 1259
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/073.jpg",
+          "elapsedMs": 1275
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/074.jpg",
+          "elapsedMs": 1292
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/075.jpg",
+          "elapsedMs": 1309
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/076.jpg",
+          "elapsedMs": 1325
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/077.jpg",
+          "elapsedMs": 1342
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/078.jpg",
+          "elapsedMs": 1359
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/079.jpg",
+          "elapsedMs": 1375
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/080.jpg",
+          "elapsedMs": 1392
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/081.jpg",
+          "elapsedMs": 1409
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/082.jpg",
+          "elapsedMs": 1425
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/083.jpg",
+          "elapsedMs": 1442
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/084.jpg",
+          "elapsedMs": 1459
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/085.jpg",
+          "elapsedMs": 1475
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/086.jpg",
+          "elapsedMs": 1492
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/087.jpg",
+          "elapsedMs": 1509
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/088.jpg",
+          "elapsedMs": 1525
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/089.jpg",
+          "elapsedMs": 1542
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/090.jpg",
+          "elapsedMs": 1559
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/091.jpg",
+          "elapsedMs": 1575
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/092.jpg",
+          "elapsedMs": 1592
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/093.jpg",
+          "elapsedMs": 1609
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/094.jpg",
+          "elapsedMs": 1625
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/095.jpg",
+          "elapsedMs": 1642
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/096.jpg",
+          "elapsedMs": 1659
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/097.jpg",
+          "elapsedMs": 1675
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/098.jpg",
+          "elapsedMs": 1692
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/099.jpg",
+          "elapsedMs": 1709
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/100.jpg",
+          "elapsedMs": 1725
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/101.jpg",
+          "elapsedMs": 1742
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/102.jpg",
+          "elapsedMs": 1759
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/103.jpg",
+          "elapsedMs": 1775
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/104.jpg",
+          "elapsedMs": 1792
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/105.jpg",
+          "elapsedMs": 1809
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/106.jpg",
+          "elapsedMs": 1825
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/107.jpg",
+          "elapsedMs": 1875
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/108.jpg",
+          "elapsedMs": 1892
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/109.jpg",
+          "elapsedMs": 1909
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/110.jpg",
+          "elapsedMs": 1925
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/111.jpg",
+          "elapsedMs": 1942
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/112.jpg",
+          "elapsedMs": 1958
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/113.jpg",
+          "elapsedMs": 1975
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/114.jpg",
+          "elapsedMs": 1992
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/115.jpg",
+          "elapsedMs": 2009
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/116.jpg",
+          "elapsedMs": 2025
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/117.jpg",
+          "elapsedMs": 2042
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/118.jpg",
+          "elapsedMs": 2059
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/119.jpg",
+          "elapsedMs": 2076
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/120.jpg",
+          "elapsedMs": 2092
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/121.jpg",
+          "elapsedMs": 2109
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/122.jpg",
+          "elapsedMs": 2125
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/123.jpg",
+          "elapsedMs": 2142
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/124.jpg",
+          "elapsedMs": 2159
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/125.jpg",
+          "elapsedMs": 2175
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/126.jpg",
+          "elapsedMs": 2192
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/127.jpg",
+          "elapsedMs": 2209
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/128.jpg",
+          "elapsedMs": 2225
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/129.jpg",
+          "elapsedMs": 2242
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/130.jpg",
+          "elapsedMs": 2259
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/131.jpg",
+          "elapsedMs": 2275
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/132.jpg",
+          "elapsedMs": 2359
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/133.jpg",
+          "elapsedMs": 2375
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/134.jpg",
+          "elapsedMs": 2392
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/135.jpg",
+          "elapsedMs": 2409
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/136.jpg",
+          "elapsedMs": 2442
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/137.jpg",
+          "elapsedMs": 2459
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/138.jpg",
+          "elapsedMs": 2475
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/139.jpg",
+          "elapsedMs": 2492
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/140.jpg",
+          "elapsedMs": 2542
+        },
+        {
+          "filename": "recordings/all-class-shared-projection/141.jpg",
+          "elapsedMs": 2575
+        }
+      ]
+    },
+    {
+      "id": "matching-and-rejection",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "captureWidth": 960,
+      "frames": [
+        {
+          "filename": "recordings/matching-and-rejection/000.jpg",
+          "elapsedMs": 0
+        },
+        {
+          "filename": "recordings/matching-and-rejection/001.jpg",
+          "elapsedMs": 42
+        },
+        {
+          "filename": "recordings/matching-and-rejection/002.jpg",
+          "elapsedMs": 58
+        },
+        {
+          "filename": "recordings/matching-and-rejection/003.jpg",
+          "elapsedMs": 75
+        },
+        {
+          "filename": "recordings/matching-and-rejection/004.jpg",
+          "elapsedMs": 92
+        },
+        {
+          "filename": "recordings/matching-and-rejection/005.jpg",
+          "elapsedMs": 108
+        },
+        {
+          "filename": "recordings/matching-and-rejection/006.jpg",
+          "elapsedMs": 125
+        },
+        {
+          "filename": "recordings/matching-and-rejection/007.jpg",
+          "elapsedMs": 142
+        },
+        {
+          "filename": "recordings/matching-and-rejection/008.jpg",
+          "elapsedMs": 158
+        },
+        {
+          "filename": "recordings/matching-and-rejection/009.jpg",
+          "elapsedMs": 175
+        },
+        {
+          "filename": "recordings/matching-and-rejection/010.jpg",
+          "elapsedMs": 192
+        },
+        {
+          "filename": "recordings/matching-and-rejection/011.jpg",
+          "elapsedMs": 208
+        },
+        {
+          "filename": "recordings/matching-and-rejection/012.jpg",
+          "elapsedMs": 225
+        },
+        {
+          "filename": "recordings/matching-and-rejection/013.jpg",
+          "elapsedMs": 258
+        },
+        {
+          "filename": "recordings/matching-and-rejection/014.jpg",
+          "elapsedMs": 292
+        },
+        {
+          "filename": "recordings/matching-and-rejection/015.jpg",
+          "elapsedMs": 358
+        },
+        {
+          "filename": "recordings/matching-and-rejection/016.jpg",
+          "elapsedMs": 408
+        },
+        {
+          "filename": "recordings/matching-and-rejection/017.jpg",
+          "elapsedMs": 442
+        },
+        {
+          "filename": "recordings/matching-and-rejection/018.jpg",
+          "elapsedMs": 475
+        },
+        {
+          "filename": "recordings/matching-and-rejection/019.jpg",
+          "elapsedMs": 508
+        },
+        {
+          "filename": "recordings/matching-and-rejection/020.jpg",
+          "elapsedMs": 525
+        },
+        {
+          "filename": "recordings/matching-and-rejection/021.jpg",
+          "elapsedMs": 542
+        },
+        {
+          "filename": "recordings/matching-and-rejection/022.jpg",
+          "elapsedMs": 609
+        },
+        {
+          "filename": "recordings/matching-and-rejection/023.jpg",
+          "elapsedMs": 642
+        },
+        {
+          "filename": "recordings/matching-and-rejection/024.jpg",
+          "elapsedMs": 675
+        },
+        {
+          "filename": "recordings/matching-and-rejection/025.jpg",
+          "elapsedMs": 708
+        },
+        {
+          "filename": "recordings/matching-and-rejection/026.jpg",
+          "elapsedMs": 742
+        },
+        {
+          "filename": "recordings/matching-and-rejection/027.jpg",
+          "elapsedMs": 758
+        },
+        {
+          "filename": "recordings/matching-and-rejection/028.jpg",
+          "elapsedMs": 775
+        },
+        {
+          "filename": "recordings/matching-and-rejection/029.jpg",
+          "elapsedMs": 792
+        },
+        {
+          "filename": "recordings/matching-and-rejection/030.jpg",
+          "elapsedMs": 809
+        },
+        {
+          "filename": "recordings/matching-and-rejection/031.jpg",
+          "elapsedMs": 825
+        },
+        {
+          "filename": "recordings/matching-and-rejection/032.jpg",
+          "elapsedMs": 842
+        },
+        {
+          "filename": "recordings/matching-and-rejection/033.jpg",
+          "elapsedMs": 858
+        },
+        {
+          "filename": "recordings/matching-and-rejection/034.jpg",
+          "elapsedMs": 875
+        },
+        {
+          "filename": "recordings/matching-and-rejection/035.jpg",
+          "elapsedMs": 892
+        },
+        {
+          "filename": "recordings/matching-and-rejection/036.jpg",
+          "elapsedMs": 908
+        },
+        {
+          "filename": "recordings/matching-and-rejection/037.jpg",
+          "elapsedMs": 925
+        },
+        {
+          "filename": "recordings/matching-and-rejection/038.jpg",
+          "elapsedMs": 942
+        },
+        {
+          "filename": "recordings/matching-and-rejection/039.jpg",
+          "elapsedMs": 958
+        },
+        {
+          "filename": "recordings/matching-and-rejection/040.jpg",
+          "elapsedMs": 975
+        },
+        {
+          "filename": "recordings/matching-and-rejection/041.jpg",
+          "elapsedMs": 992
+        },
+        {
+          "filename": "recordings/matching-and-rejection/042.jpg",
+          "elapsedMs": 1008
+        },
+        {
+          "filename": "recordings/matching-and-rejection/043.jpg",
+          "elapsedMs": 1025
+        },
+        {
+          "filename": "recordings/matching-and-rejection/044.jpg",
+          "elapsedMs": 1042
+        },
+        {
+          "filename": "recordings/matching-and-rejection/045.jpg",
+          "elapsedMs": 1058
+        },
+        {
+          "filename": "recordings/matching-and-rejection/046.jpg",
+          "elapsedMs": 1075
+        },
+        {
+          "filename": "recordings/matching-and-rejection/047.jpg",
+          "elapsedMs": 1092
+        },
+        {
+          "filename": "recordings/matching-and-rejection/048.jpg",
+          "elapsedMs": 1108
+        },
+        {
+          "filename": "recordings/matching-and-rejection/049.jpg",
+          "elapsedMs": 1125
+        },
+        {
+          "filename": "recordings/matching-and-rejection/050.jpg",
+          "elapsedMs": 1142
+        },
+        {
+          "filename": "recordings/matching-and-rejection/051.jpg",
+          "elapsedMs": 1158
+        },
+        {
+          "filename": "recordings/matching-and-rejection/052.jpg",
+          "elapsedMs": 1175
+        },
+        {
+          "filename": "recordings/matching-and-rejection/053.jpg",
+          "elapsedMs": 1192
+        },
+        {
+          "filename": "recordings/matching-and-rejection/054.jpg",
+          "elapsedMs": 1208
+        },
+        {
+          "filename": "recordings/matching-and-rejection/055.jpg",
+          "elapsedMs": 1225
+        },
+        {
+          "filename": "recordings/matching-and-rejection/056.jpg",
+          "elapsedMs": 1242
+        },
+        {
+          "filename": "recordings/matching-and-rejection/057.jpg",
+          "elapsedMs": 1258
+        },
+        {
+          "filename": "recordings/matching-and-rejection/058.jpg",
+          "elapsedMs": 1275
+        },
+        {
+          "filename": "recordings/matching-and-rejection/059.jpg",
+          "elapsedMs": 1292
+        },
+        {
+          "filename": "recordings/matching-and-rejection/060.jpg",
+          "elapsedMs": 1308
+        },
+        {
+          "filename": "recordings/matching-and-rejection/061.jpg",
+          "elapsedMs": 1325
+        },
+        {
+          "filename": "recordings/matching-and-rejection/062.jpg",
+          "elapsedMs": 1342
+        },
+        {
+          "filename": "recordings/matching-and-rejection/063.jpg",
+          "elapsedMs": 1358
+        },
+        {
+          "filename": "recordings/matching-and-rejection/064.jpg",
+          "elapsedMs": 1375
+        },
+        {
+          "filename": "recordings/matching-and-rejection/065.jpg",
+          "elapsedMs": 1392
+        },
+        {
+          "filename": "recordings/matching-and-rejection/066.jpg",
+          "elapsedMs": 1408
+        },
+        {
+          "filename": "recordings/matching-and-rejection/067.jpg",
+          "elapsedMs": 1425
+        },
+        {
+          "filename": "recordings/matching-and-rejection/068.jpg",
+          "elapsedMs": 1442
+        },
+        {
+          "filename": "recordings/matching-and-rejection/069.jpg",
+          "elapsedMs": 1458
+        },
+        {
+          "filename": "recordings/matching-and-rejection/070.jpg",
+          "elapsedMs": 1475
+        },
+        {
+          "filename": "recordings/matching-and-rejection/071.jpg",
+          "elapsedMs": 1492
+        },
+        {
+          "filename": "recordings/matching-and-rejection/072.jpg",
+          "elapsedMs": 1508
+        },
+        {
+          "filename": "recordings/matching-and-rejection/073.jpg",
+          "elapsedMs": 1525
+        },
+        {
+          "filename": "recordings/matching-and-rejection/074.jpg",
+          "elapsedMs": 1542
+        },
+        {
+          "filename": "recordings/matching-and-rejection/075.jpg",
+          "elapsedMs": 1558
+        },
+        {
+          "filename": "recordings/matching-and-rejection/076.jpg",
+          "elapsedMs": 1575
+        },
+        {
+          "filename": "recordings/matching-and-rejection/077.jpg",
+          "elapsedMs": 1592
+        },
+        {
+          "filename": "recordings/matching-and-rejection/078.jpg",
+          "elapsedMs": 1608
+        },
+        {
+          "filename": "recordings/matching-and-rejection/079.jpg",
+          "elapsedMs": 1625
+        },
+        {
+          "filename": "recordings/matching-and-rejection/080.jpg",
+          "elapsedMs": 1642
+        },
+        {
+          "filename": "recordings/matching-and-rejection/081.jpg",
+          "elapsedMs": 1658
+        },
+        {
+          "filename": "recordings/matching-and-rejection/082.jpg",
+          "elapsedMs": 1675
+        },
+        {
+          "filename": "recordings/matching-and-rejection/083.jpg",
+          "elapsedMs": 1692
+        },
+        {
+          "filename": "recordings/matching-and-rejection/084.jpg",
+          "elapsedMs": 1708
+        },
+        {
+          "filename": "recordings/matching-and-rejection/085.jpg",
+          "elapsedMs": 1725
+        },
+        {
+          "filename": "recordings/matching-and-rejection/086.jpg",
+          "elapsedMs": 1742
+        },
+        {
+          "filename": "recordings/matching-and-rejection/087.jpg",
+          "elapsedMs": 1758
+        },
+        {
+          "filename": "recordings/matching-and-rejection/088.jpg",
+          "elapsedMs": 1775
+        },
+        {
+          "filename": "recordings/matching-and-rejection/089.jpg",
+          "elapsedMs": 1792
+        },
+        {
+          "filename": "recordings/matching-and-rejection/090.jpg",
+          "elapsedMs": 1808
+        },
+        {
+          "filename": "recordings/matching-and-rejection/091.jpg",
+          "elapsedMs": 1825
+        },
+        {
+          "filename": "recordings/matching-and-rejection/092.jpg",
+          "elapsedMs": 1842
+        },
+        {
+          "filename": "recordings/matching-and-rejection/093.jpg",
+          "elapsedMs": 1858
+        },
+        {
+          "filename": "recordings/matching-and-rejection/094.jpg",
+          "elapsedMs": 1875
+        },
+        {
+          "filename": "recordings/matching-and-rejection/095.jpg",
+          "elapsedMs": 1892
+        },
+        {
+          "filename": "recordings/matching-and-rejection/096.jpg",
+          "elapsedMs": 1908
+        },
+        {
+          "filename": "recordings/matching-and-rejection/097.jpg",
+          "elapsedMs": 1925
+        },
+        {
+          "filename": "recordings/matching-and-rejection/098.jpg",
+          "elapsedMs": 1942
+        },
+        {
+          "filename": "recordings/matching-and-rejection/099.jpg",
+          "elapsedMs": 1975
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
