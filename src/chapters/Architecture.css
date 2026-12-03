@@ -1,13 +1,24 @@
-.chapter-architecture { background: var(--paper); color: var(--ink); --stub-line: #ced9e2; --stub-accent: var(--blue); --stub-muted: var(--muted); }
-.chapter-architecture .foundation-stub { position: absolute; inset: 125px 80px 136px; }
-.chapter-architecture .stub-kicker { margin: 16px 0 26px; font-size: 21px; font-weight: 500; letter-spacing: 2px; color: var(--stub-muted); }
-.chapter-architecture h1 { margin: 0; font-size: 62px; line-height: 1.23; font-weight: 600; letter-spacing: -1px; }
-.chapter-architecture .stub-subtitle { margin: 24px 0 0; font-size: 32px; line-height: 1.35; color: var(--stub-muted); }
-.chapter-architecture .stub-sequence { position: absolute; top: 330px; left: 0; right: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; }
-.chapter-architecture .stub-sequence-item { border-top: 2px solid var(--stub-line); padding-top: 28px; font-size: 27px; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; transition: border-color 180ms ease; }
-.chapter-architecture .stub-sequence-item[data-active="true"] { border-top: 4px solid var(--stub-accent); padding-top: 26px; }
-.chapter-architecture .stub-sequence-number { display: block; font-size: 46px; line-height: 1; margin-bottom: 26px; color: var(--stub-muted); font-weight: 500; }
-.chapter-architecture .stub-sequence-item[data-active="true"] .stub-sequence-number { color: var(--stub-accent); }
-.chapter-architecture .stub-focus { position: absolute; left: 0; top: 620px; margin: 0; display: flex; align-items: center; gap: 32px; font-size: 36px; line-height: 1.4; }
-.chapter-architecture .stub-focus > span { font-size: 25px; color: var(--stub-muted); }
-.chapter-architecture .stub-note { position: absolute; top: 786px; margin: 0; font-size: 20px; line-height: 26px; color: var(--stub-muted); }
+.chapter-architecture { background: var(--paper); color: var(--ink); }
+.chapter-architecture .arch-heading { position: absolute; left: 80px; top: 130px; }
+.chapter-architecture .arch-heading h1 { margin: 0; font-size: 54px; line-height: 1.3; font-weight: 600; letter-spacing: -1px; }
+.chapter-architecture .arch-heading p { margin: 11px 0 0; color: var(--muted); font-size: 25px; font-weight: 400; letter-spacing: .2px; }
+.chapter-architecture .arch-minimap { position: absolute; top: 135px; right: 80px; width: 300px; height: 102px; }
+.chapter-architecture .arch-explanation { position: absolute; left: 80px; right: 80px; top: 248px; margin: 0; font-size: 28px; line-height: 40px; letter-spacing: .1px; }
+.chapter-architecture .arch-route { position: absolute; left: 80px; top: 303px; width: 1760px; height: 40px; display: grid; grid-template-columns: 210px 380px 395px 445px 330px; border-bottom: 1px solid #d8e1e7; }
+.chapter-architecture .arch-route span { display: flex; align-items: flex-start; gap: 20px; color: var(--muted); font-size: 22px; line-height: 30px; transition: color 180ms ease; }
+.chapter-architecture .arch-route span[data-active='true'] { color: var(--route-color); }
+.chapter-architecture .arch-route b { font-size: 23px; color: #a8b7c2; font-weight: 400; margin-left: auto; margin-right: 28px; }
+.chapter-architecture .arch-scientific-map { position: absolute; left: 80px; top: 340px; width: 1760px; height: 540px; overflow: hidden; }
+.chapter-architecture .arch-scientific-map text, .chapter-architecture .arch-minimap text { font-family: 'Inter', 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+.chapter-architecture .arch-math { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; line-height: 1.3; white-space: nowrap; }
+.chapter-architecture .arch-math .katex { font-size: 1em; }
+.chapter-architecture .arch-legend { position: absolute; left: 80px; right: 80px; top: 887px; display: flex; align-items: center; gap: 34px; height: 27px; color: var(--muted); font-size: 20px; }
+.chapter-architecture .arch-legend span { display: inline-flex; align-items: center; gap: 13px; }
+.chapter-architecture .arch-line { position: relative; width: 48px; height: 0; border-top: 2px solid var(--ink); }
+.chapter-architecture .arch-line::after { position: absolute; content: ''; right: -1px; top: -5px; border-left: 8px solid var(--ink); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.chapter-architecture .arch-training { border-top: 2px dashed var(--unknown); }
+.chapter-architecture .arch-training::after { border-left-color: var(--unknown); }
+.chapter-architecture .arch-ema { border-top: 2px dashed var(--blue); }
+.chapter-architecture .arch-ema::after { border-left-color: var(--blue); }
+.chapter-architecture .arch-legend strong { margin-left: auto; font-size: 21px; font-weight: 500; color: var(--ink); }
+.chapter-architecture .arch-footnote { position: absolute; top: 920px; left: 80px; margin: 0; color: var(--muted); font-size: 18px; line-height: 24px; }
