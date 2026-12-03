@@ -1,0 +1,76 @@
+{
+  "task": "upgrade-motion-capture",
+  "git_version": "065e1c55c7832b767d37e6cc378d358397494189",
+  "overall_status": "failed",
+  "summary": "已逐行目视核对 1920px 静态总览的 50 个状态和动态总览的 20 组五帧样本。多组样本呈现可辨识的中间变化。STFT 动态总览标为 end 的帧与静态终态存在可见差异。工程报告可见部分记录 4 项通过和 2 项实测失败，完整验收仍有未验证项。",
+  "review_scope": "独立审查使用随任务提供的两张原图以及工程报告和动画清单的只读截断摘录。浏览器采集由 Bootstrap 执行。本次审查没有重新运行采集或测试。图像结论限于总览中可辨识的内容。",
+  "evidence_files": [
+    {"path":"screenshots/upgrade/contact-1920.png","status":"passed","summary":"附图可见 10 个章节，各含 Step 0–4，合计 50 个静态状态，章节与步序标注齐全。"},
+    {"path":"screenshots/upgrade/motion/contact-1920.png","status":"passed","summary":"附图可见 20 组序列，每组含 start、early、middle、late、end 共五个画面，键入后的采样时间标注见下表。此项通过限于总览覆盖。"},
+    {"path":"screenshots/upgrade/motion/manifest.json","status":"unverified","summary":"可读摘录包含 1366×768 下三个完整序列及第四个序列的开头。完整清单、全部帧文件及其与 1920px 总览的逐项映射未核验。"},
+    {"path":"reports/phase2-upgrade-engineering.json","status":"failed","summary":"可见摘录记录了导航按钮和全屏两项运行断言超时。后续条目及报告整体汇总未提供。"},
+    {"path":"screenshots/upgrade/contact-1366.png","status":"unverified","summary":"未提供该静态总览图。1366px 动画清单摘录只支持动画采样记录。"},
+    {"path":"screenshots/upgrade/contact-2560.png","status":"unverified","summary":"未提供该静态总览图。"}
+  ],
+  "engineering_checks": [
+    {"status":"passed","name":"生产构建预热","observed":"机器报告记录生产构建文件通过本地 HTTP 加载，Inter 400、500、600、700 均已加载。"},
+    {"status":"passed","name":"预热后的断网顺序遍历","observed":"机器报告记录同一已加载页面断网后遍历 10 章共 50 个状态，终点保持第 10 章 Step 4。"},
+    {"status":"passed","name":"键盘控制","observed":"机器报告记录方向键、Space、Home、End、R 检查通过。快速 Space 落在第 1 章 Step 4，重播计数递增。"},
+    {"status":"passed","name":"键盘输入过滤","observed":"机器报告记录 4 类可编辑控件、6 个重复键和 2 个修饰键检查通过。"},
+    {"status":"failed","name":"十章导航按钮及重入重置","observed":"机器报告记录断言等待 5000 ms 超时，定位于 verify.mjs:216 调用的 press/state。报告引用 tmp/verification/failure-5.png，该截图未提供。"},
+    {"status":"failed","name":"F 键和按钮切换全屏及尺寸恢复","observed":"机器报告记录 verify.mjs:240 的状态断言等待 5000 ms 超时。摘录在堆栈中截断，无法确定具体失败子项或根因。"},
+    {"status":"unverified","name":"冷启动外网独立性及 Python 本地启动器","observed":"摘录给出检查范围，未显示对应结果。离线刷新和 Service Worker 能力也未验证。"}
+  ],
+  "visual_checks": [
+    {"status":"passed","name":"1920px 静态叙事覆盖","observed":"可辨识开场 RF、开放空间判别、预测目标、品牌与型号层次、互反几何、残差演进、架构分步、实验待验证与结论。第 9 章展示证据类别和验证设计。"},
+    {"status":"passed","name":"1920px 样本中的动画过程","observed":"可见 STFT 扫窗、接受域描绘、有符号残差逐项填充、互反区域展开和架构视野移动。跨章早帧可见新旧画面短时叠加，中帧已切到目标页。"},
+    {"status":"failed","name":"01/1→01/2 的 end 样本与静态终态一致","observed":"1920px 动态总览 543 ms 的 end 帧中，STFT 揭示边缘仍位于谱图右边界左侧，右端仍有空白。静态 01/2 谱图已展开到右端。样本缺少完整终态画面，动画之后是否收敛未验证。"},
+    {"status":"unverified","name":"动效完整时长和跨视口表现","observed":"五帧样本不足以验证连续播放的流畅度、掉帧、每段实际结束时刻、全量转场或减弱动态模式。1920px 总览之外的画面未进行目视审查。"},
+    {"status":"unverified","name":"逐像素可读性及最终模型逐式核验","observed":"第 4、7、8、9 章的细字与公式在总览缩图中难以逐一判读。权威架构 PDF 的渲染图未随任务提供，无法逐式签核有符号 Δ_k、q_k、共享 G_η、全类拼接与 F_ω。"}
+  ],
+  "motion_evidence": {
+    "contact_file": "screenshots/upgrade/motion/contact-1920.png",
+    "manifest_file": "screenshots/upgrade/motion/manifest.json",
+    "manifest_excerpt": {
+      "browser": "158.0.8127.90",
+      "build_sha256": "aac57590240d7b70e00878edafb20d5af4e102fa8f41ef6960446cf7f9af4588",
+      "build_file_count": 73,
+      "input": "正常动效下的真实键盘输入，时间相对按键。",
+      "viewport": {"width":1366,"height":768},
+      "frame_directory": "screenshots/upgrade/motion/",
+      "frames_order": ["start","early","middle","late","end"],
+      "complete_clips_in_excerpt": [
+        {"id":"rf-observation","key":"Space","files":["1366-rf-observation-start.jpg","1366-rf-observation-early.jpg","1366-rf-observation-middle.jpg","1366-rf-observation-late.jpg","1366-rf-observation-end.jpg"],"elapsed_ms":[null,74,222,364,466],"animations":[0,6,3,0,0]},
+        {"id":"stft-window","key":"Space","files":["1366-stft-window-start.jpg","1366-stft-window-early.jpg","1366-stft-window-middle.jpg","1366-stft-window-late.jpg","1366-stft-window-end.jpg"],"elapsed_ms":[null,66,234,366,541],"animations":[0,4,2,0,0]},
+        {"id":"latent-representation","key":"Space","files":["1366-latent-representation-start.jpg","1366-latent-representation-early.jpg","1366-latent-representation-middle.jpg","1366-latent-representation-late.jpg","1366-latent-representation-end.jpg"],"elapsed_ms":[null,71,211,370,569],"animations":[0,27,25,14,0]}
+      ],
+      "note": "这些文件名和计数来自清单摘录。其 JPEG 未随任务提供。第四个序列 opening-to-open-world 的 ArrowRight 与头三帧可见，后续被截断。"
+    },
+    "contact_samples_1920": {
+      "elapsed_ms_order": ["early","middle","late","end"],
+      "note": "下列时间取自总览图标注，单位为 ms，表示按键后的采样时刻。start 为按键前。",
+      "clips": [
+        {"id":"rf-observation","from":"01/0","to":"01/1","elapsed_ms":[397,615,719,853],"summary":"由无人机封面切到接收端和 I/Q 波形，最早采样已见目标布局，细部过渡未验证。"},
+        {"id":"stft-window","from":"01/1","to":"01/2","elapsed_ms":[71,213,369,543],"summary":"窗口沿波形右移，谱图随之揭示，end 帧右端仍未展开。"},
+        {"id":"latent-representation","from":"01/2","to":"01/3","elapsed_ms":[77,327,591,750],"summary":"谱图进入编码 token 和潜在平面，后段可见平面上的聚类与未知标记。"},
+        {"id":"opening-to-open-world","from":"01/4","to":"02/0","elapsed_ms":[69,225,424,1103],"summary":"深色开场与浅色判别页在早帧叠加，中帧呈现开放世界页。"},
+        {"id":"forced-closed-choice","from":"02/1","to":"02/2","elapsed_ms":[71,215,369,688],"summary":"闭集分界逐步进入画面，随后出现把近邻未知样本归入 A 的箭头。"},
+        {"id":"acceptance-and-rejection","from":"02/2","to":"02/3","elapsed_ms":[91,218,370,545],"summary":"在分界两侧逐步描出 A、B 接受域，显示样本与接受域的关系。"},
+        {"id":"representation-axes","from":"03/1","to":"03/2","elapsed_ms":[101,215,370,526],"summary":"OpenMax 尾部重校准切换到含已知簇与互反点的 ARPL 图，早帧已显示目标布局。"},
+        {"id":"prediction-target","from":"04/1","to":"04/2","elapsed_ms":[149,570,762,1112],"summary":"重建布局切到完整谱图目标路径与遮盖谱图上下文路径，可辨识目标 token。"},
+        {"id":"signed-difference","from":"04/3","to":"04/4","elapsed_ms":[74,214,369,684],"summary":"右侧矩阵框和着色单元分批出现，终帧可见不同候选条件的有符号残差。"},
+        {"id":"semantic-zoom","from":"05/1","to":"05/2","elapsed_ms":[69,226,374,705],"summary":"两品牌视图收束至品牌 A，后段出现虚线框 A3 和型号未见标注。"},
+        {"id":"same-brand-negative","from":"05/2","to":"05/3","elapsed_ms":[67,228,362,639],"summary":"高亮 A1，右侧逐行显示 A1、同品牌 A2 和跨品牌 B1 的条件对照。"},
+        {"id":"reciprocal-geometry","from":"06/1","to":"06/2","elapsed_ms":[75,214,371,512],"summary":"相对 A 的类外斜线区域逐步铺开，形成含 A 簇留白和互反点的几何图。"},
+        {"id":"residual-transform","from":"07/2","to":"07/3","elapsed_ms":[73,212,366,1024],"summary":"历史逐维调制切到逐元素变换、展平、共享投影及各候选输出，残差变换图逐段出现。"},
+        {"id":"overview-to-hierarchy","from":"08/0","to":"08/1","elapsed_ms":[133,493,806,1096],"summary":"架构视野从全图逐步聚焦到 RF 观测和层级判别。"},
+        {"id":"target-and-context-paths","from":"08/1","to":"08/2","elapsed_ms":[134,664,1084,1395],"summary":"架构画面向目标与上下文双路径移动，两支结构在后续样本中可见。"},
+        {"id":"all-class-shared-projection","from":"08/2","to":"08/3","elapsed_ms":[174,1132,2010,2571],"summary":"镜头移向全类别残差模块，后续样本突出变换、共享投影与类别输出。"},
+        {"id":"matching-and-rejection","from":"08/3","to":"08/4","elapsed_ms":[161,832,1438,1952],"summary":"聚焦由全类别残差移向互反匹配与拒识，终帧可见接受和未知拒识两支。"},
+        {"id":"architecture-to-evidence","from":"08/4","to":"09/0","elapsed_ms":[76,217,373,525],"summary":"早帧保留架构叠影，中帧转为实验验证页。"},
+        {"id":"replay-full-architecture","from":"08/4","to":"08/0","elapsed_ms":[488,734,864,1042],"summary":"重播后回到 Step 0 的完整架构，早帧已见全图，初始运动过程未验证。"},
+        {"id":"closing-thesis","from":"10/3","to":"10/4","elapsed_ms":[79,218,375,528],"summary":"三路表示汇总图过渡到最终论断和浓缩流程，早帧底部短时可见旧图叠影。"}
+      ]
+    }
+  }
+}

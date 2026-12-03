@@ -1,0 +1,1182 @@
+{
+  "task": "production-engineering-verification",
+  "startedAt": "2026-12-03T12:24:52.396Z",
+  "reportPath": "reports/phase2-upgrade-engineering.json",
+  "scope": "Actual production-build engineering checks across ten chapters; scientific and visual acceptance is evaluated separately.",
+  "offlineScope": {
+    "warm": "Production dist via a temporary loopback Vite preview. Every dist file is fetched over HTTP, fonts awaited, then Playwright context.setOffline(true). All 10 chapters × steps 0–4 are traversed in the same loaded document, including keyboard, replay, reentry, navigation and fullscreen. No offline reload or service-worker capability is claimed.",
+    "cold": "Separate fresh context, HTTP cache disabled by routing. Every direct chapter/step URL is loaded from loopback, with every non-loopback request aborted and recorded. This verifies offline internet independence while the local static server remains running.",
+    "launcher": "Already-built dist served by scripts/serve.py on 127.0.0.1; startup uses Python only, with no npm or internet operation."
+  },
+  "checks": [
+    {
+      "name": "production warm-up: every built file loads over HTTP",
+      "status": "passed",
+      "durationMs": 984,
+      "detail": {
+        "resources": [
+          {
+            "url": "/assets/index-Bh1H4e1i.js",
+            "status": 200,
+            "bytes": 617392
+          },
+          {
+            "url": "/assets/index-CwBMO7Tu.css",
+            "status": 200,
+            "bytes": 87806
+          },
+          {
+            "url": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
+            "status": 200,
+            "bytes": 23664
+          },
+          {
+            "url": "/assets/inter-latin-400-normal-CyCys3Eg.woff",
+            "status": 200,
+            "bytes": 30696
+          },
+          {
+            "url": "/assets/inter-latin-500-normal-BL9OpVg8.woff",
+            "status": 200,
+            "bytes": 31284
+          },
+          {
+            "url": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+            "status": 200,
+            "bytes": 24272
+          },
+          {
+            "url": "/assets/inter-latin-600-normal-CiBQ2DWP.woff",
+            "status": 200,
+            "bytes": 31260
+          },
+          {
+            "url": "/assets/inter-latin-600-normal-LgqL8muc.woff2",
+            "status": 200,
+            "bytes": 24452
+          },
+          {
+            "url": "/assets/inter-latin-700-normal-BLAVimhd.woff",
+            "status": 200,
+            "bytes": 31320
+          },
+          {
+            "url": "/assets/inter-latin-700-normal-Yt3aPRUw.woff2",
+            "status": 200,
+            "bytes": 24356
+          },
+          {
+            "url": "/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2",
+            "status": 200,
+            "bytes": 28076
+          },
+          {
+            "url": "/assets/KaTeX_AMS-Regular-DMm9YOAa.woff",
+            "status": 200,
+            "bytes": 33516
+          },
+          {
+            "url": "/assets/KaTeX_AMS-Regular-DRggAlZN.ttf",
+            "status": 200,
+            "bytes": 63632
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf",
+            "status": 200,
+            "bytes": 12368
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff",
+            "status": 200,
+            "bytes": 7716
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2",
+            "status": 200,
+            "bytes": 6912
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff",
+            "status": 200,
+            "bytes": 7656
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2",
+            "status": 200,
+            "bytes": 6908
+          },
+          {
+            "url": "/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf",
+            "status": 200,
+            "bytes": 12344
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf",
+            "status": 200,
+            "bytes": 19584
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff",
+            "status": 200,
+            "bytes": 13296
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2",
+            "status": 200,
+            "bytes": 11348
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Regular-CB_wures.ttf",
+            "status": 200,
+            "bytes": 19572
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2",
+            "status": 200,
+            "bytes": 11316
+          },
+          {
+            "url": "/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff",
+            "status": 200,
+            "bytes": 13208
+          },
+          {
+            "url": "/assets/KaTeX_Main-Bold-Cx986IdX.woff2",
+            "status": 200,
+            "bytes": 25324
+          },
+          {
+            "url": "/assets/KaTeX_Main-Bold-Jm3AIy58.woff",
+            "status": 200,
+            "bytes": 29912
+          },
+          {
+            "url": "/assets/KaTeX_Main-Bold-waoOVXN0.ttf",
+            "status": 200,
+            "bytes": 51336
+          },
+          {
+            "url": "/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2",
+            "status": 200,
+            "bytes": 16780
+          },
+          {
+            "url": "/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf",
+            "status": 200,
+            "bytes": 32968
+          },
+          {
+            "url": "/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff",
+            "status": 200,
+            "bytes": 19412
+          },
+          {
+            "url": "/assets/KaTeX_Main-Italic-3WenGoN9.ttf",
+            "status": 200,
+            "bytes": 33580
+          },
+          {
+            "url": "/assets/KaTeX_Main-Italic-BMLOBm91.woff",
+            "status": 200,
+            "bytes": 19676
+          },
+          {
+            "url": "/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2",
+            "status": 200,
+            "bytes": 16988
+          },
+          {
+            "url": "/assets/KaTeX_Main-Regular-B22Nviop.woff2",
+            "status": 200,
+            "bytes": 26272
+          },
+          {
+            "url": "/assets/KaTeX_Main-Regular-Dr94JaBh.woff",
+            "status": 200,
+            "bytes": 30772
+          },
+          {
+            "url": "/assets/KaTeX_Main-Regular-ypZvNtVU.ttf",
+            "status": 200,
+            "bytes": 53580
+          },
+          {
+            "url": "/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf",
+            "status": 200,
+            "bytes": 31196
+          },
+          {
+            "url": "/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2",
+            "status": 200,
+            "bytes": 16400
+          },
+          {
+            "url": "/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff",
+            "status": 200,
+            "bytes": 18668
+          },
+          {
+            "url": "/assets/KaTeX_Math-Italic-DA0__PXp.woff",
+            "status": 200,
+            "bytes": 18748
+          },
+          {
+            "url": "/assets/KaTeX_Math-Italic-flOr_0UB.ttf",
+            "status": 200,
+            "bytes": 31308
+          },
+          {
+            "url": "/assets/KaTeX_Math-Italic-t53AETM-.woff2",
+            "status": 200,
+            "bytes": 16440
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf",
+            "status": 200,
+            "bytes": 24504
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2",
+            "status": 200,
+            "bytes": 12216
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff",
+            "status": 200,
+            "bytes": 14408
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2",
+            "status": 200,
+            "bytes": 12028
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff",
+            "status": 200,
+            "bytes": 14112
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf",
+            "status": 200,
+            "bytes": 22364
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf",
+            "status": 200,
+            "bytes": 19436
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff",
+            "status": 200,
+            "bytes": 12316
+          },
+          {
+            "url": "/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2",
+            "status": 200,
+            "bytes": 10344
+          },
+          {
+            "url": "/assets/KaTeX_Script-Regular-C5JkGWo-.ttf",
+            "status": 200,
+            "bytes": 16648
+          },
+          {
+            "url": "/assets/KaTeX_Script-Regular-D3wIWfF6.woff2",
+            "status": 200,
+            "bytes": 9644
+          },
+          {
+            "url": "/assets/KaTeX_Script-Regular-D5yQViql.woff",
+            "status": 200,
+            "bytes": 10588
+          },
+          {
+            "url": "/assets/KaTeX_Size1-Regular-C195tn64.woff",
+            "status": 200,
+            "bytes": 6496
+          },
+          {
+            "url": "/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf",
+            "status": 200,
+            "bytes": 12228
+          },
+          {
+            "url": "/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2",
+            "status": 200,
+            "bytes": 5468
+          },
+          {
+            "url": "/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf",
+            "status": 200,
+            "bytes": 11508
+          },
+          {
+            "url": "/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2",
+            "status": 200,
+            "bytes": 5208
+          },
+          {
+            "url": "/assets/KaTeX_Size2-Regular-oD1tc_U0.woff",
+            "status": 200,
+            "bytes": 6188
+          },
+          {
+            "url": "/assets/KaTeX_Size3-Regular-CTq5MqoE.woff",
+            "status": 200,
+            "bytes": 4420
+          },
+          {
+            "url": "/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf",
+            "status": 200,
+            "bytes": 7588
+          },
+          {
+            "url": "/assets/KaTeX_Size3-Regular-gV2CO0n9.woff2",
+            "status": 200,
+            "bytes": 3624
+          },
+          {
+            "url": "/assets/KaTeX_Size4-Regular-BF-4gkZK.woff",
+            "status": 200,
+            "bytes": 5980
+          },
+          {
+            "url": "/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2",
+            "status": 200,
+            "bytes": 4928
+          },
+          {
+            "url": "/assets/KaTeX_Size4-Regular-DWFBv043.ttf",
+            "status": 200,
+            "bytes": 10364
+          },
+          {
+            "url": "/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff",
+            "status": 200,
+            "bytes": 16028
+          },
+          {
+            "url": "/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2",
+            "status": 200,
+            "bytes": 13568
+          },
+          {
+            "url": "/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf",
+            "status": 200,
+            "bytes": 27556
+          },
+          {
+            "url": "/index.html",
+            "status": 200,
+            "bytes": 630
+          },
+          {
+            "url": "/Inter-LICENSE.txt",
+            "status": 200,
+            "bytes": 4570
+          },
+          {
+            "url": "/KaTeX-LICENSE.txt",
+            "status": 200,
+            "bytes": 1128
+          }
+        ],
+        "interWeights": [
+          {
+            "weight": 400,
+            "loaded": true
+          },
+          {
+            "weight": 500,
+            "loaded": true
+          },
+          {
+            "weight": 600,
+            "loaded": true
+          },
+          {
+            "weight": 700,
+            "loaded": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "network offline: all 50 sequential chapter states",
+      "status": "passed",
+      "durationMs": 23386,
+      "detail": {
+        "count": 50,
+        "states": [
+          {
+            "chapter": 1,
+            "step": 0
+          },
+          {
+            "chapter": 1,
+            "step": 1
+          },
+          {
+            "chapter": 1,
+            "step": 2
+          },
+          {
+            "chapter": 1,
+            "step": 3
+          },
+          {
+            "chapter": 1,
+            "step": 4
+          },
+          {
+            "chapter": 2,
+            "step": 0
+          },
+          {
+            "chapter": 2,
+            "step": 1
+          },
+          {
+            "chapter": 2,
+            "step": 2
+          },
+          {
+            "chapter": 2,
+            "step": 3
+          },
+          {
+            "chapter": 2,
+            "step": 4
+          },
+          {
+            "chapter": 3,
+            "step": 0
+          },
+          {
+            "chapter": 3,
+            "step": 1
+          },
+          {
+            "chapter": 3,
+            "step": 2
+          },
+          {
+            "chapter": 3,
+            "step": 3
+          },
+          {
+            "chapter": 3,
+            "step": 4
+          },
+          {
+            "chapter": 4,
+            "step": 0
+          },
+          {
+            "chapter": 4,
+            "step": 1
+          },
+          {
+            "chapter": 4,
+            "step": 2
+          },
+          {
+            "chapter": 4,
+            "step": 3
+          },
+          {
+            "chapter": 4,
+            "step": 4
+          },
+          {
+            "chapter": 5,
+            "step": 0
+          },
+          {
+            "chapter": 5,
+            "step": 1
+          },
+          {
+            "chapter": 5,
+            "step": 2
+          },
+          {
+            "chapter": 5,
+            "step": 3
+          },
+          {
+            "chapter": 5,
+            "step": 4
+          },
+          {
+            "chapter": 6,
+            "step": 0
+          },
+          {
+            "chapter": 6,
+            "step": 1
+          },
+          {
+            "chapter": 6,
+            "step": 2
+          },
+          {
+            "chapter": 6,
+            "step": 3
+          },
+          {
+            "chapter": 6,
+            "step": 4
+          },
+          {
+            "chapter": 7,
+            "step": 0
+          },
+          {
+            "chapter": 7,
+            "step": 1
+          },
+          {
+            "chapter": 7,
+            "step": 2
+          },
+          {
+            "chapter": 7,
+            "step": 3
+          },
+          {
+            "chapter": 7,
+            "step": 4
+          },
+          {
+            "chapter": 8,
+            "step": 0
+          },
+          {
+            "chapter": 8,
+            "step": 1
+          },
+          {
+            "chapter": 8,
+            "step": 2
+          },
+          {
+            "chapter": 8,
+            "step": 3
+          },
+          {
+            "chapter": 8,
+            "step": 4
+          },
+          {
+            "chapter": 9,
+            "step": 0
+          },
+          {
+            "chapter": 9,
+            "step": 1
+          },
+          {
+            "chapter": 9,
+            "step": 2
+          },
+          {
+            "chapter": 9,
+            "step": 3
+          },
+          {
+            "chapter": 9,
+            "step": 4
+          },
+          {
+            "chapter": 10,
+            "step": 0
+          },
+          {
+            "chapter": 10,
+            "step": 1
+          },
+          {
+            "chapter": 10,
+            "step": 2
+          },
+          {
+            "chapter": 10,
+            "step": 3
+          },
+          {
+            "chapter": 10,
+            "step": 4
+          }
+        ],
+        "terminalBoundary": "Chapter 10 step4 remains stable"
+      }
+    },
+    {
+      "name": "keyboard: chapter changes, reentry, Space boundary, Home/End, replay",
+      "status": "passed",
+      "durationMs": 1695,
+      "detail": {
+        "replayIncremented": true,
+        "rapidSpaceResult": "chapter1 step4",
+        "checkedKeys": [
+          "←",
+          "→",
+          "↑",
+          "↓",
+          "Space",
+          "Home",
+          "End",
+          "R"
+        ]
+      }
+    },
+    {
+      "name": "keyboard: editable controls, modifiers and key repeat are ignored",
+      "status": "passed",
+      "durationMs": 880,
+      "detail": {
+        "editableKinds": 4,
+        "repeatKeys": 6,
+        "modifierKeys": 2
+      }
+    },
+    {
+      "name": "navigation buttons: all ten chapters and reentry reset",
+      "status": "failed",
+      "durationMs": 5270,
+      "error": "page.waitForFunction: Timeout 5000ms exceeded.\n    at state (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:66:14)\n    at press (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:77:82)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:216:7\n    at async check (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:35:20)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:212:3",
+      "screenshot": "tmp/verification/failure-5.png"
+    },
+    {
+      "name": "fullscreen: F enters/exits, button enters/exits, resize recovers",
+      "status": "failed",
+      "durationMs": 5349,
+      "error": "page.waitForFunction: Timeout 5000ms exceeded.\n    at state (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:66:14)\n    at C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:240:11\n    at async check (C:\\Users\\21974\\Desktop\\开集识别PPT制作\\orchestrator\\phase2_qa\\verify.mjs:35:20)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:228:3",
+      "screenshot": "tmp/verification/failure-6.png"
+    },
+    {
+      "name": "uniform stage scaling: three resolutions and letterboxing",
+      "status": "passed",
+      "durationMs": 1222,
+      "detail": [
+        {
+          "viewport": {
+            "width": 1366,
+            "height": 768
+          },
+          "scale": 0.7111111111111111,
+          "rect": {
+            "x": 0.33331298828125,
+            "y": 0,
+            "width": 1365.3334350585938,
+            "height": 768
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              1366,
+              768
+            ]
+          },
+          "screenshot": "tmp/verification/stage-1366x768.png"
+        },
+        {
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "scale": 1,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              1920,
+              1080
+            ]
+          },
+          "screenshot": "tmp/verification/stage-1920x1080.png"
+        },
+        {
+          "viewport": {
+            "width": 2560,
+            "height": 1440
+          },
+          "scale": 1.3333333333333333,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 2560,
+            "height": 1440
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              2560,
+              1440
+            ]
+          },
+          "screenshot": "tmp/verification/stage-2560x1440.png"
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 1024
+          },
+          "scale": 0.6666666666666666,
+          "rect": {
+            "x": 0,
+            "y": 152,
+            "width": 1280,
+            "height": 720
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              1280,
+              1024
+            ]
+          },
+          "screenshot": "tmp/verification/stage-1280x1024.png"
+        },
+        {
+          "viewport": {
+            "width": 2560,
+            "height": 1080
+          },
+          "scale": 1,
+          "rect": {
+            "x": 320,
+            "y": 0,
+            "width": 1920,
+            "height": 1080
+          },
+          "layout": {
+            "stage": {
+              "width": 1920,
+              "height": 1080
+            },
+            "chapter": {
+              "width": 1920,
+              "height": 1080
+            },
+            "headerTop": 38,
+            "footerTop": 1000,
+            "scroll": [
+              2560,
+              1080
+            ]
+          },
+          "screenshot": "tmp/verification/stage-2560x1080.png"
+        }
+      ]
+    },
+    {
+      "name": "cold direct URLs: all 50 states, no remote dependencies",
+      "status": "passed",
+      "durationMs": 35477,
+      "detail": {
+        "count": 50,
+        "cacheDisabledByRouting": true
+      }
+    },
+    {
+      "name": "direct and sequential: same visible scientific content, focus and geometry",
+      "status": "passed",
+      "durationMs": 36,
+      "detail": {
+        "checked": 50,
+        "semanticMismatches": []
+      }
+    },
+    {
+      "name": "direct and sequential: exact raster match or narrowly localized edge difference",
+      "status": "passed",
+      "durationMs": 808,
+      "detail": {
+        "count": 50,
+        "edgeDifferences": 2,
+        "comparisons": [
+          {
+            "chapter": 6,
+            "step": 1,
+            "stem": "tmp/verification/chapter-6-step-1",
+            "classification": "strict-edge-only",
+            "changedPixels": 559,
+            "pixelsOutsideSharedEdgeNeighborhood": 0,
+            "fraction": 0.000269579475308642
+          },
+          {
+            "chapter": 8,
+            "step": 2,
+            "stem": "tmp/verification/chapter-8-step-2",
+            "classification": "strict-edge-only",
+            "changedPixels": 13,
+            "pixelsOutsideSharedEdgeNeighborhood": 0,
+            "fraction": 0.00000626929012345679
+          }
+        ]
+      }
+    },
+    {
+      "name": "URL normalization and browser back/forward",
+      "status": "passed",
+      "durationMs": 11566,
+      "detail": {
+        "cases": [
+          [
+            "",
+            1,
+            0
+          ],
+          [
+            "?chapter=8&step=2",
+            8,
+            2
+          ],
+          [
+            "?chapter=0&step=-8",
+            1,
+            0
+          ],
+          [
+            "?chapter=99&step=88",
+            10,
+            4
+          ],
+          [
+            "?chapter=foo&step=2.5",
+            1,
+            0
+          ],
+          [
+            "?chapter=3.5&step=NaN",
+            1,
+            0
+          ]
+        ],
+        "history": "Back/forward restores URL state"
+      }
+    },
+    {
+      "name": "offline launcher: Python serves dist and rejects traversal/listing/foreign Host",
+      "status": "passed",
+      "durationMs": 2046,
+      "detail": {
+        "bind": "127.0.0.1",
+        "productionPage": "chapter8 step3",
+        "negativeHttpChecks": 4,
+        "screenshot": "tmp/verification/python-launcher-chapter-08-step3.png"
+      }
+    },
+    {
+      "name": "normal motion: interrupted progression and replay settle to the direct-entry state",
+      "status": "failed",
+      "durationMs": 30186,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(outcomes.every(result => result.step4Matches && result.replayMatches))\n\n    at file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:401:14\n    at async check (file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:35:20)\n    at async file:///C:/Users/21974/Desktop/%E5%BC%80%E9%9B%86%E8%AF%86%E5%88%ABPPT%E5%88%B6%E4%BD%9C/orchestrator/phase2_qa/verify.mjs:376:3",
+      "screenshot": "tmp/verification/failure-13.png"
+    },
+    {
+      "name": "console and resource health",
+      "status": "passed",
+      "durationMs": 0,
+      "detail": {
+        "consoleErrors": [],
+        "resourceErrors": [],
+        "remoteRequests": []
+      }
+    },
+    {
+      "name": "final screenshot coverage: 10 chapters × 5 steps × 3 resolutions",
+      "status": "passed",
+      "durationMs": 395,
+      "detail": {
+        "count": 150,
+        "screenshots": [
+          "screenshots/upgrade/chapter-01-1366-step0.png",
+          "screenshots/upgrade/chapter-01-1366-step1.png",
+          "screenshots/upgrade/chapter-01-1366-step2.png",
+          "screenshots/upgrade/chapter-01-1366-step3.png",
+          "screenshots/upgrade/chapter-01-1366-step4.png",
+          "screenshots/upgrade/chapter-01-1920-step0.png",
+          "screenshots/upgrade/chapter-01-1920-step1.png",
+          "screenshots/upgrade/chapter-01-1920-step2.png",
+          "screenshots/upgrade/chapter-01-1920-step3.png",
+          "screenshots/upgrade/chapter-01-1920-step4.png",
+          "screenshots/upgrade/chapter-01-2560-step0.png",
+          "screenshots/upgrade/chapter-01-2560-step1.png",
+          "screenshots/upgrade/chapter-01-2560-step2.png",
+          "screenshots/upgrade/chapter-01-2560-step3.png",
+          "screenshots/upgrade/chapter-01-2560-step4.png",
+          "screenshots/upgrade/chapter-02-1366-step0.png",
+          "screenshots/upgrade/chapter-02-1366-step1.png",
+          "screenshots/upgrade/chapter-02-1366-step2.png",
+          "screenshots/upgrade/chapter-02-1366-step3.png",
+          "screenshots/upgrade/chapter-02-1366-step4.png",
+          "screenshots/upgrade/chapter-02-1920-step0.png",
+          "screenshots/upgrade/chapter-02-1920-step1.png",
+          "screenshots/upgrade/chapter-02-1920-step2.png",
+          "screenshots/upgrade/chapter-02-1920-step3.png",
+          "screenshots/upgrade/chapter-02-1920-step4.png",
+          "screenshots/upgrade/chapter-02-2560-step0.png",
+          "screenshots/upgrade/chapter-02-2560-step1.png",
+          "screenshots/upgrade/chapter-02-2560-step2.png",
+          "screenshots/upgrade/chapter-02-2560-step3.png",
+          "screenshots/upgrade/chapter-02-2560-step4.png",
+          "screenshots/upgrade/chapter-03-1366-step0.png",
+          "screenshots/upgrade/chapter-03-1366-step1.png",
+          "screenshots/upgrade/chapter-03-1366-step2.png",
+          "screenshots/upgrade/chapter-03-1366-step3.png",
+          "screenshots/upgrade/chapter-03-1366-step4.png",
+          "screenshots/upgrade/chapter-03-1920-step0.png",
+          "screenshots/upgrade/chapter-03-1920-step1.png",
+          "screenshots/upgrade/chapter-03-1920-step2.png",
+          "screenshots/upgrade/chapter-03-1920-step3.png",
+          "screenshots/upgrade/chapter-03-1920-step4.png",
+          "screenshots/upgrade/chapter-03-2560-step0.png",
+          "screenshots/upgrade/chapter-03-2560-step1.png",
+          "screenshots/upgrade/chapter-03-2560-step2.png",
+          "screenshots/upgrade/chapter-03-2560-step3.png",
+          "screenshots/upgrade/chapter-03-2560-step4.png",
+          "screenshots/upgrade/chapter-04-1366-step0.png",
+          "screenshots/upgrade/chapter-04-1366-step1.png",
+          "screenshots/upgrade/chapter-04-1366-step2.png",
+          "screenshots/upgrade/chapter-04-1366-step3.png",
+          "screenshots/upgrade/chapter-04-1366-step4.png",
+          "screenshots/upgrade/chapter-04-1920-step0.png",
+          "screenshots/upgrade/chapter-04-1920-step1.png",
+          "screenshots/upgrade/chapter-04-1920-step2.png",
+          "screenshots/upgrade/chapter-04-1920-step3.png",
+          "screenshots/upgrade/chapter-04-1920-step4.png",
+          "screenshots/upgrade/chapter-04-2560-step0.png",
+          "screenshots/upgrade/chapter-04-2560-step1.png",
+          "screenshots/upgrade/chapter-04-2560-step2.png",
+          "screenshots/upgrade/chapter-04-2560-step3.png",
+          "screenshots/upgrade/chapter-04-2560-step4.png",
+          "screenshots/upgrade/chapter-05-1366-step0.png",
+          "screenshots/upgrade/chapter-05-1366-step1.png",
+          "screenshots/upgrade/chapter-05-1366-step2.png",
+          "screenshots/upgrade/chapter-05-1366-step3.png",
+          "screenshots/upgrade/chapter-05-1366-step4.png",
+          "screenshots/upgrade/chapter-05-1920-step0.png",
+          "screenshots/upgrade/chapter-05-1920-step1.png",
+          "screenshots/upgrade/chapter-05-1920-step2.png",
+          "screenshots/upgrade/chapter-05-1920-step3.png",
+          "screenshots/upgrade/chapter-05-1920-step4.png",
+          "screenshots/upgrade/chapter-05-2560-step0.png",
+          "screenshots/upgrade/chapter-05-2560-step1.png",
+          "screenshots/upgrade/chapter-05-2560-step2.png",
+          "screenshots/upgrade/chapter-05-2560-step3.png",
+          "screenshots/upgrade/chapter-05-2560-step4.png",
+          "screenshots/upgrade/chapter-06-1366-step0.png",
+          "screenshots/upgrade/chapter-06-1366-step1.png",
+          "screenshots/upgrade/chapter-06-1366-step2.png",
+          "screenshots/upgrade/chapter-06-1366-step3.png",
+          "screenshots/upgrade/chapter-06-1366-step4.png",
+          "screenshots/upgrade/chapter-06-1920-step0.png",
+          "screenshots/upgrade/chapter-06-1920-step1.png",
+          "screenshots/upgrade/chapter-06-1920-step2.png",
+          "screenshots/upgrade/chapter-06-1920-step3.png",
+          "screenshots/upgrade/chapter-06-1920-step4.png",
+          "screenshots/upgrade/chapter-06-2560-step0.png",
+          "screenshots/upgrade/chapter-06-2560-step1.png",
+          "screenshots/upgrade/chapter-06-2560-step2.png",
+          "screenshots/upgrade/chapter-06-2560-step3.png",
+          "screenshots/upgrade/chapter-06-2560-step4.png",
+          "screenshots/upgrade/chapter-07-1366-step0.png",
+          "screenshots/upgrade/chapter-07-1366-step1.png",
+          "screenshots/upgrade/chapter-07-1366-step2.png",
+          "screenshots/upgrade/chapter-07-1366-step3.png",
+          "screenshots/upgrade/chapter-07-1366-step4.png",
+          "screenshots/upgrade/chapter-07-1920-step0.png",
+          "screenshots/upgrade/chapter-07-1920-step1.png",
+          "screenshots/upgrade/chapter-07-1920-step2.png",
+          "screenshots/upgrade/chapter-07-1920-step3.png",
+          "screenshots/upgrade/chapter-07-1920-step4.png",
+          "screenshots/upgrade/chapter-07-2560-step0.png",
+          "screenshots/upgrade/chapter-07-2560-step1.png",
+          "screenshots/upgrade/chapter-07-2560-step2.png",
+          "screenshots/upgrade/chapter-07-2560-step3.png",
+          "screenshots/upgrade/chapter-07-2560-step4.png",
+          "screenshots/upgrade/chapter-08-1366-step0.png",
+          "screenshots/upgrade/chapter-08-1366-step1.png",
+          "screenshots/upgrade/chapter-08-1366-step2.png",
+          "screenshots/upgrade/chapter-08-1366-step3.png",
+          "screenshots/upgrade/chapter-08-1366-step4.png",
+          "screenshots/upgrade/chapter-08-1920-step0.png",
+          "screenshots/upgrade/chapter-08-1920-step1.png",
+          "screenshots/upgrade/chapter-08-1920-step2.png",
+          "screenshots/upgrade/chapter-08-1920-step3.png",
+          "screenshots/upgrade/chapter-08-1920-step4.png",
+          "screenshots/upgrade/chapter-08-2560-step0.png",
+          "screenshots/upgrade/chapter-08-2560-step1.png",
+          "screenshots/upgrade/chapter-08-2560-step2.png",
+          "screenshots/upgrade/chapter-08-2560-step3.png",
+          "screenshots/upgrade/chapter-08-2560-step4.png",
+          "screenshots/upgrade/chapter-09-1366-step0.png",
+          "screenshots/upgrade/chapter-09-1366-step1.png",
+          "screenshots/upgrade/chapter-09-1366-step2.png",
+          "screenshots/upgrade/chapter-09-1366-step3.png",
+          "screenshots/upgrade/chapter-09-1366-step4.png",
+          "screenshots/upgrade/chapter-09-1920-step0.png",
+          "screenshots/upgrade/chapter-09-1920-step1.png",
+          "screenshots/upgrade/chapter-09-1920-step2.png",
+          "screenshots/upgrade/chapter-09-1920-step3.png",
+          "screenshots/upgrade/chapter-09-1920-step4.png",
+          "screenshots/upgrade/chapter-09-2560-step0.png",
+          "screenshots/upgrade/chapter-09-2560-step1.png",
+          "screenshots/upgrade/chapter-09-2560-step2.png",
+          "screenshots/upgrade/chapter-09-2560-step3.png",
+          "screenshots/upgrade/chapter-09-2560-step4.png",
+          "screenshots/upgrade/chapter-10-1366-step0.png",
+          "screenshots/upgrade/chapter-10-1366-step1.png",
+          "screenshots/upgrade/chapter-10-1366-step2.png",
+          "screenshots/upgrade/chapter-10-1366-step3.png",
+          "screenshots/upgrade/chapter-10-1366-step4.png",
+          "screenshots/upgrade/chapter-10-1920-step0.png",
+          "screenshots/upgrade/chapter-10-1920-step1.png",
+          "screenshots/upgrade/chapter-10-1920-step2.png",
+          "screenshots/upgrade/chapter-10-1920-step3.png",
+          "screenshots/upgrade/chapter-10-1920-step4.png",
+          "screenshots/upgrade/chapter-10-2560-step0.png",
+          "screenshots/upgrade/chapter-10-2560-step1.png",
+          "screenshots/upgrade/chapter-10-2560-step2.png",
+          "screenshots/upgrade/chapter-10-2560-step3.png",
+          "screenshots/upgrade/chapter-10-2560-step4.png"
+        ],
+        "contactSheets": [
+          "screenshots/upgrade/contact-1366.png",
+          "screenshots/upgrade/contact-1920.png",
+          "screenshots/upgrade/contact-2560.png"
+        ],
+        "requiredFlagship": "screenshots/upgrade/chapter-08-1920-step3.png"
+      }
+    }
+  ],
+  "build": {
+    "sha256": "aac57590240d7b70e00878edafb20d5af4e102fa8f41ef6960446cf7f9af4588",
+    "fileCount": 73
+  },
+  "browser": {
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "version": "158.0.8127.90"
+  },
+  "originConsistency": {
+    "checked": 50,
+    "semanticMismatches": []
+  },
+  "rasterComparisons": [
+    {
+      "chapter": 6,
+      "step": 1,
+      "stem": "tmp/verification/chapter-6-step-1",
+      "classification": "strict-edge-only",
+      "changedPixels": 559,
+      "pixelsOutsideSharedEdgeNeighborhood": 0,
+      "fraction": 0.000269579475308642
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "stem": "tmp/verification/chapter-8-step-2",
+      "classification": "strict-edge-only",
+      "changedPixels": 13,
+      "pixelsOutsideSharedEdgeNeighborhood": 0,
+      "fraction": 0.00000626929012345679
+    }
+  ],
+  "normalMotionConsistency": [
+    {
+      "chapter": 1,
+      "step4Matches": true,
+      "replayMatches": true
+    },
+    {
+      "chapter": 2,
+      "step4Matches": true,
+      "replayMatches": true
+    },
+    {
+      "chapter": 3,
+      "step4Matches": true,
+      "replayMatches": true
+    },
+    {
+      "chapter": 4,
+      "step4Matches": false,
+      "replayMatches": true
+    },
+    {
+      "chapter": 5,
+      "step4Matches": true,
+      "replayMatches": true
+    },
+    {
+      "chapter": 6,
+      "step4Matches": true,
+      "replayMatches": true
+    },
+    {
+      "chapter": 7,
+      "step4Matches": true,
+      "replayMatches": true
+    },
+    {
+      "chapter": 8,
+      "step4Matches": false,
+      "replayMatches": true
+    },
+    {
+      "chapter": 10,
+      "step4Matches": true,
+      "replayMatches": true
+    }
+  ],
+  "finishedAt": "2026-12-03T12:26:54.060Z",
+  "status": "failed",
+  "summary": {
+    "passed": 12,
+    "failed": 3
+  }
+}

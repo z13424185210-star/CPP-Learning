@@ -1,0 +1,1367 @@
+{
+  "scope": "upgrade",
+  "createdAt": "2026-12-03T12:22:32.354Z",
+  "build": {
+    "sha256": "aac57590240d7b70e00878edafb20d5af4e102fa8f41ef6960446cf7f9af4588",
+    "fileCount": 73
+  },
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "pageStatus": "Actual browser captures; independent content and visual review is required. Scientific diagrams are schematic unless explicitly sourced.",
+  "screenshots": [
+    {
+      "chapter": 1,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-01-1366-step0.png"
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-01-1366-step1.png"
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-01-1366-step2.png"
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-01-1366-step3.png"
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-01-1366-step4.png"
+    },
+    {
+      "chapter": 2,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-02-1366-step0.png"
+    },
+    {
+      "chapter": 2,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-02-1366-step1.png"
+    },
+    {
+      "chapter": 2,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-02-1366-step2.png"
+    },
+    {
+      "chapter": 2,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-02-1366-step3.png"
+    },
+    {
+      "chapter": 2,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-02-1366-step4.png"
+    },
+    {
+      "chapter": 3,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-03-1366-step0.png"
+    },
+    {
+      "chapter": 3,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-03-1366-step1.png"
+    },
+    {
+      "chapter": 3,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-03-1366-step2.png"
+    },
+    {
+      "chapter": 3,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-03-1366-step3.png"
+    },
+    {
+      "chapter": 3,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-03-1366-step4.png"
+    },
+    {
+      "chapter": 4,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-04-1366-step0.png"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-04-1366-step1.png"
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-04-1366-step2.png"
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-04-1366-step3.png"
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-04-1366-step4.png"
+    },
+    {
+      "chapter": 5,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-05-1366-step0.png"
+    },
+    {
+      "chapter": 5,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-05-1366-step1.png"
+    },
+    {
+      "chapter": 5,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-05-1366-step2.png"
+    },
+    {
+      "chapter": 5,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-05-1366-step3.png"
+    },
+    {
+      "chapter": 5,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-05-1366-step4.png"
+    },
+    {
+      "chapter": 6,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-06-1366-step0.png"
+    },
+    {
+      "chapter": 6,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-06-1366-step1.png"
+    },
+    {
+      "chapter": 6,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-06-1366-step2.png"
+    },
+    {
+      "chapter": 6,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-06-1366-step3.png"
+    },
+    {
+      "chapter": 6,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-06-1366-step4.png"
+    },
+    {
+      "chapter": 7,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-07-1366-step0.png"
+    },
+    {
+      "chapter": 7,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-07-1366-step1.png"
+    },
+    {
+      "chapter": 7,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-07-1366-step2.png"
+    },
+    {
+      "chapter": 7,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-07-1366-step3.png"
+    },
+    {
+      "chapter": 7,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-07-1366-step4.png"
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-08-1366-step0.png"
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-08-1366-step1.png"
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-08-1366-step2.png"
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-08-1366-step3.png"
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-08-1366-step4.png"
+    },
+    {
+      "chapter": 9,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-09-1366-step0.png"
+    },
+    {
+      "chapter": 9,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-09-1366-step1.png"
+    },
+    {
+      "chapter": 9,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-09-1366-step2.png"
+    },
+    {
+      "chapter": 9,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-09-1366-step3.png"
+    },
+    {
+      "chapter": 9,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-09-1366-step4.png"
+    },
+    {
+      "chapter": 10,
+      "step": 0,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-10-1366-step0.png"
+    },
+    {
+      "chapter": 10,
+      "step": 1,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-10-1366-step1.png"
+    },
+    {
+      "chapter": 10,
+      "step": 2,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-10-1366-step2.png"
+    },
+    {
+      "chapter": 10,
+      "step": 3,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-10-1366-step3.png"
+    },
+    {
+      "chapter": 10,
+      "step": 4,
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "path": "screenshots/upgrade/chapter-10-1366-step4.png"
+    },
+    {
+      "chapter": 1,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-01-1920-step0.png"
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-01-1920-step1.png"
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-01-1920-step2.png"
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-01-1920-step3.png"
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-01-1920-step4.png"
+    },
+    {
+      "chapter": 2,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-02-1920-step0.png"
+    },
+    {
+      "chapter": 2,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-02-1920-step1.png"
+    },
+    {
+      "chapter": 2,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-02-1920-step2.png"
+    },
+    {
+      "chapter": 2,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-02-1920-step3.png"
+    },
+    {
+      "chapter": 2,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-02-1920-step4.png"
+    },
+    {
+      "chapter": 3,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-03-1920-step0.png"
+    },
+    {
+      "chapter": 3,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-03-1920-step1.png"
+    },
+    {
+      "chapter": 3,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-03-1920-step2.png"
+    },
+    {
+      "chapter": 3,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-03-1920-step3.png"
+    },
+    {
+      "chapter": 3,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-03-1920-step4.png"
+    },
+    {
+      "chapter": 4,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-04-1920-step0.png"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-04-1920-step1.png"
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-04-1920-step2.png"
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-04-1920-step3.png"
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-04-1920-step4.png"
+    },
+    {
+      "chapter": 5,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-05-1920-step0.png"
+    },
+    {
+      "chapter": 5,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-05-1920-step1.png"
+    },
+    {
+      "chapter": 5,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-05-1920-step2.png"
+    },
+    {
+      "chapter": 5,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-05-1920-step3.png"
+    },
+    {
+      "chapter": 5,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-05-1920-step4.png"
+    },
+    {
+      "chapter": 6,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-06-1920-step0.png"
+    },
+    {
+      "chapter": 6,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-06-1920-step1.png"
+    },
+    {
+      "chapter": 6,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-06-1920-step2.png"
+    },
+    {
+      "chapter": 6,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-06-1920-step3.png"
+    },
+    {
+      "chapter": 6,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-06-1920-step4.png"
+    },
+    {
+      "chapter": 7,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-07-1920-step0.png"
+    },
+    {
+      "chapter": 7,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-07-1920-step1.png"
+    },
+    {
+      "chapter": 7,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-07-1920-step2.png"
+    },
+    {
+      "chapter": 7,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-07-1920-step3.png"
+    },
+    {
+      "chapter": 7,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-07-1920-step4.png"
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-08-1920-step0.png"
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-08-1920-step1.png"
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-08-1920-step2.png"
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-08-1920-step3.png"
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-08-1920-step4.png"
+    },
+    {
+      "chapter": 9,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-09-1920-step0.png"
+    },
+    {
+      "chapter": 9,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-09-1920-step1.png"
+    },
+    {
+      "chapter": 9,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-09-1920-step2.png"
+    },
+    {
+      "chapter": 9,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-09-1920-step3.png"
+    },
+    {
+      "chapter": 9,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-09-1920-step4.png"
+    },
+    {
+      "chapter": 10,
+      "step": 0,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-10-1920-step0.png"
+    },
+    {
+      "chapter": 10,
+      "step": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-10-1920-step1.png"
+    },
+    {
+      "chapter": 10,
+      "step": 2,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-10-1920-step2.png"
+    },
+    {
+      "chapter": 10,
+      "step": 3,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-10-1920-step3.png"
+    },
+    {
+      "chapter": 10,
+      "step": 4,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "path": "screenshots/upgrade/chapter-10-1920-step4.png"
+    },
+    {
+      "chapter": 1,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-01-2560-step0.png"
+    },
+    {
+      "chapter": 1,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-01-2560-step1.png"
+    },
+    {
+      "chapter": 1,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-01-2560-step2.png"
+    },
+    {
+      "chapter": 1,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-01-2560-step3.png"
+    },
+    {
+      "chapter": 1,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-01-2560-step4.png"
+    },
+    {
+      "chapter": 2,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-02-2560-step0.png"
+    },
+    {
+      "chapter": 2,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-02-2560-step1.png"
+    },
+    {
+      "chapter": 2,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-02-2560-step2.png"
+    },
+    {
+      "chapter": 2,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-02-2560-step3.png"
+    },
+    {
+      "chapter": 2,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-02-2560-step4.png"
+    },
+    {
+      "chapter": 3,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-03-2560-step0.png"
+    },
+    {
+      "chapter": 3,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-03-2560-step1.png"
+    },
+    {
+      "chapter": 3,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-03-2560-step2.png"
+    },
+    {
+      "chapter": 3,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-03-2560-step3.png"
+    },
+    {
+      "chapter": 3,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-03-2560-step4.png"
+    },
+    {
+      "chapter": 4,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-04-2560-step0.png"
+    },
+    {
+      "chapter": 4,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-04-2560-step1.png"
+    },
+    {
+      "chapter": 4,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-04-2560-step2.png"
+    },
+    {
+      "chapter": 4,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-04-2560-step3.png"
+    },
+    {
+      "chapter": 4,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-04-2560-step4.png"
+    },
+    {
+      "chapter": 5,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-05-2560-step0.png"
+    },
+    {
+      "chapter": 5,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-05-2560-step1.png"
+    },
+    {
+      "chapter": 5,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-05-2560-step2.png"
+    },
+    {
+      "chapter": 5,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-05-2560-step3.png"
+    },
+    {
+      "chapter": 5,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-05-2560-step4.png"
+    },
+    {
+      "chapter": 6,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-06-2560-step0.png"
+    },
+    {
+      "chapter": 6,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-06-2560-step1.png"
+    },
+    {
+      "chapter": 6,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-06-2560-step2.png"
+    },
+    {
+      "chapter": 6,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-06-2560-step3.png"
+    },
+    {
+      "chapter": 6,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-06-2560-step4.png"
+    },
+    {
+      "chapter": 7,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-07-2560-step0.png"
+    },
+    {
+      "chapter": 7,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-07-2560-step1.png"
+    },
+    {
+      "chapter": 7,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-07-2560-step2.png"
+    },
+    {
+      "chapter": 7,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-07-2560-step3.png"
+    },
+    {
+      "chapter": 7,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-07-2560-step4.png"
+    },
+    {
+      "chapter": 8,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-08-2560-step0.png"
+    },
+    {
+      "chapter": 8,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-08-2560-step1.png"
+    },
+    {
+      "chapter": 8,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-08-2560-step2.png"
+    },
+    {
+      "chapter": 8,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-08-2560-step3.png"
+    },
+    {
+      "chapter": 8,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-08-2560-step4.png"
+    },
+    {
+      "chapter": 9,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-09-2560-step0.png"
+    },
+    {
+      "chapter": 9,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-09-2560-step1.png"
+    },
+    {
+      "chapter": 9,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-09-2560-step2.png"
+    },
+    {
+      "chapter": 9,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-09-2560-step3.png"
+    },
+    {
+      "chapter": 9,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-09-2560-step4.png"
+    },
+    {
+      "chapter": 10,
+      "step": 0,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-10-2560-step0.png"
+    },
+    {
+      "chapter": 10,
+      "step": 1,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-10-2560-step1.png"
+    },
+    {
+      "chapter": 10,
+      "step": 2,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-10-2560-step2.png"
+    },
+    {
+      "chapter": 10,
+      "step": 3,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-10-2560-step3.png"
+    },
+    {
+      "chapter": 10,
+      "step": 4,
+      "viewport": {
+        "width": 2560,
+        "height": 1440
+      },
+      "path": "screenshots/upgrade/chapter-10-2560-step4.png"
+    }
+  ],
+  "contactSheets": [
+    "screenshots/upgrade/contact-1366.png",
+    "screenshots/upgrade/contact-1920.png",
+    "screenshots/upgrade/contact-2560.png"
+  ]
+}
