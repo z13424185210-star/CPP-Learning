@@ -35,7 +35,7 @@ const explanations = [
 const notes = [
   '推理保留完整 Target 前向与全部已知候选。真实标签、损失和参数 EMA 属于训练路径。',
   'ResNet-18 使用卷积与残差块。时频分支各有 Self-Attention 与 FFN。品牌粗特征用于辅助监督。',
-  '蓝色 EMA 从 Context 指向 stop-grad Target。红色训练分支含正确条件与同品牌困难错配。',
+  '共同目标 Z_T 与正确及同品牌困难错配两种条件下的预测接入损失。蓝色 EMA 从 Context 指向 stop-grad Target。',
   '公式性质  q(−a) ＞ q(0) ＝ ½ ＞ q(a)，其中 a＞0、T＞0。图中按行展示 Flatten 的保序重排。',
   '示意中 s₂ 最高且低于自身阈值，落到 Unknown。等于赢家阈值时接受。S 与 L_rec 的具体形式待定。',
 ];
@@ -67,7 +67,7 @@ const lines = {
   targetTokens: 'M639 397H660',
   contextFeature: 'M442 481H558',
   classCondition: 'M460 555V545H600V535',
-  positionCondition: 'M550 576H697V535',
+  positionCondition: 'M550 576H553V550H697V535',
   fineFeature: 'M815 207V65H961V488H985',
   fineFeaturePort: 'M985 488H996',
   targetToResidual: 'M756 397H937V150H985',
@@ -204,7 +204,7 @@ function Input({ id }: { id: string }) {
       <path d='M89 86h20l8 7-8 7H89l-8-7zM84 89L62 77m50 12 22-12m-50 20-22 12m50-12 22 12' />
       {[[62, 77], [134, 77], [62, 109], [134, 109]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r='9' />)}
     </g>
-    <path d='M29 130q6-13 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0' fill='none' stroke={colors.blue} strokeWidth='1.9' />
+    <path d='M29 130q6-13 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0' fill='none' stroke={colors.blue} strokeWidth='1.9' />
     <Text x={105} y={165} size={26} center>I/Q → STFT</Text>
     <Wire id={id} d='M105 173V215' tone='muted' />
     <Text x={30} y={209} size={18} tone='muted'>原理示意</Text>
@@ -276,7 +276,7 @@ function Hierarchical({ id, overview }: { id: string; overview: boolean }) {
 function Predictive({ id }: { id: string }) {
   return <g>
     <Heading x={252} y={362} index={2}>类别条件潜在预测</Heading>
-    <Text x={909} y={361} size={22} tone='blue' end>全部已知候选</Text>
+    <Text x={909} y={361} size={22} tone='blue' end>推理 · 全部已知候选</Text>
     <Wire id={id} d={lines.select} tone='blue' /><Wire id={id} d={lines.targetTokens} tone='blue' />
     <Wire id={id} d={lines.contextFeature} tone='blue' />
     <Wire id={id} d='M344 454V424' kind='ema' />
@@ -302,7 +302,7 @@ function Predictive({ id }: { id: string }) {
     <g className='arch-detail' data-detail='2'>
       <Text x={414} y={548} size={16} tone='teal'>类别与位置嵌入</Text>
       <Text x={253} y={556} size={20} bold>训练条件</Text>
-      <Text x={253} y={583} size={17} tone='red'>正确 / 同品牌困难错配</Text>
+      <Text x={253} y={583} size={17} tone='red'>已知型号与品牌标签</Text>
       <Wire id={id} d='M407 574H431' kind='training' />
     </g>
     <Box x={558} y={449} w={190} h={86} tone='blue'>
@@ -316,7 +316,7 @@ function Predictive({ id }: { id: string }) {
       </g>
     </Box>
     <Eq x={810} y={397} w={81} h={44} tex={String.raw`\hat Z_T^{(k)}`} size={32} tone='blue' />
-    <g className='arch-detail' data-detail='2'><Text x={657} y={427} size={18} tone='blue'>同位对齐 · 同序</Text></g>
+    <g className='arch-detail' data-detail='2'><Text x={642} y={433} size={16} tone='blue'>同位对齐 · 同序</Text></g>
     <Wire id={id} d='M885 452H915V528H885M885 485H915' tone='blue' arrow={false} />
     {candidates.map(({ label, predictionY }, i) => <g key={label}>
       <Wire id={id} d={predictionRoute(predictionY)} tone='blue' />
@@ -327,10 +327,17 @@ function Predictive({ id }: { id: string }) {
     </g>)}
     <Text x={849} y={513} size={23} tone='blue' center>⋮</Text>
     <g className='arch-detail' data-detail='2'>
-      <Wire id={id} d='M755 406V548H778V558' kind='training' />
-      <Wire id={id} d='M850 536V558' kind='training' />
-      <Box x={733} y={558} w={179} h={39} tone='red'>
-        <Eq x={733} y={556} w={179} tex={String.raw`\mathcal L_{\mathrm{pred}}+\lambda_m\mathcal L_{\mathrm{mis}}`} size={22} tone='red' />
+      <Wire id={id} d='M716 535V562' kind='training' />
+      <Box x={562} y={562} w={172} h={43} tone='red'>
+        <Text x={648} y={580} size={17} tone='red' center bold>训练条件预测</Text>
+        <Text x={648} y={598} size={15} tone='red' center>正确 / 同品牌困难错配</Text>
+      </Box>
+      <Wire id={id} d='M734 584H752' kind='training' />
+      {/* Leave a gap where the target's supervision wire crosses the inference fan-out. */}
+      <Wire id={id} d='M744 406V414H761V475' kind='training' arrow={false} />
+      <Wire id={id} d='M761 487V545H832V562' kind='training' />
+      <Box x={752} y={562} w={160} h={43} tone='red'>
+        <Eq x={752} y={562} w={160} h={43} tex={String.raw`\mathcal L_{\mathrm{pred}}+\lambda_m\mathcal L_{\mathrm{mis}}`} size={22} tone='red' />
       </Box>
     </g>
   </g>;
@@ -427,13 +434,15 @@ function Residuals({ id }: { id: string }) {
 function ConceptSpace() {
   return <g>
     <rect x='1432' y='132' width='304' height='80' rx='5' fill='#f5eee5' />
-    <Text x={1441} y={151} size={18} tone='gold'>概念投影 · 原理示意</Text>
     <g className='arch-detail' data-detail='4'>
-      <path d='M1613 139l6 11h-12z' fill={colors.gold} />
-      <Text x={1625} y={151} size={17} tone='muted'>互反点</Text>
-      <circle cx='1685' cy='145' r='5.5' stroke={colors.red} strokeWidth='1.5' fill='none' />
-      <Text x={1696} y={151} size={17} tone='muted'>未知</Text>
+      <path d='M1437 132H1731Q1736 132 1736 137V156H1432V137Q1432 132 1437 132Z' fill='#eee2d4' />
+      <path d='M1432 156H1736' stroke='#d4bfa9' />
+      <path d='M1616 138l6 11h-12z' fill={colors.gold} />
+      <Text x={1627} y={150} size={16} tone='muted'>互反点</Text>
+      <circle cx='1687' cy='144' r='5.5' stroke={colors.red} strokeWidth='1.5' fill='none' />
+      <Text x={1698} y={150} size={16} tone='muted'>未知</Text>
     </g>
+    <Text x={1441} y={150} size={17} tone='gold'>概念投影 · 原理示意</Text>
     {[[1471, 174, 'teal'], [1706, 173, 'blue']] .map(([x, y, tone]) => <g key={tone} fill={colors[tone as Tone]}>
       {[[0, 0], [11, -8], [15, 8], [26, 1]].map(([dx, dy], i) => <circle key={i} cx={Number(x) + dx} cy={Number(y) + dy} r='3.4' />)}
     </g>)}
@@ -748,7 +757,7 @@ export default function Architecture({ step, replayKey }: ChapterProps) {
     }}>跳过本步动效</button>
     <svg ref={map} className='arch-map' viewBox={viewBox(initial.current)} role='img' aria-labelledby={`${id}-title ${id}-desc`}>
       <title id={`${id}-title`}>{steps[focus]}，HPRL 最终架构原理示意</title>
-      <desc id={`${id}-desc`}>完整 STFT 进入 Open-RFNet 和 Target，块遮盖视图进入 Context。训练时 Context 通过 EMA 更新 stop-grad Target。Target 筛选遮盖位置。RF Predictor 接收上下文、候选类别及位置嵌入，遍历全部已知候选。各预测减相同目标，对有符号残差逐元素做递减 Sigmoid，各自展平后使用同一个 Gη 投影，与分类头前的细特征按序拼接并送入 Fω。联合特征与互反点逐类评分，先选最高分，再与同一类别的阈值比较，达到阈值接受，否则拒识。图形为原理示意。</desc>
+      <desc id={`${id}-desc`}>完整 STFT 进入 Open-RFNet 和 Target，块遮盖视图进入 Context。训练时 Context 通过 EMA 更新 stop-grad Target。Target 筛选遮盖位置。RF Predictor 接收上下文、候选类别及位置嵌入。共同目标与正确及同品牌困难错配条件下的预测接入预测损失。推理遍历全部已知候选。各预测减相同目标，对有符号残差逐元素做递减 Sigmoid，各自展平后使用同一个 Gη 投影，与分类头前的细特征按序拼接并送入 Fω。联合特征与互反点逐类评分，先选最高分，再与同一类别的阈值比较，达到阈值接受，否则拒识。图形为原理示意。</desc>
       <defs>
         {Object.entries(colors).map(([key, fill]) => <marker key={key} id={`${id}-${key}`} viewBox='0 0 10 8' refX='9' refY='4' markerWidth='6.3' markerHeight='6' orient='auto'>
           <path d='M0 0 10 4 0 8z' fill={fill} />

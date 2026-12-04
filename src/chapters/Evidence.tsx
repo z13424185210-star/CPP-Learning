@@ -2,10 +2,10 @@ import type { ChapterProps } from '../types';
 import './Evidence.css';
 
 const protocol = [
-  { title: '训练', detail: '只用已知型号。同一录制的切窗随录制会话分组。' },
-  { title: '独立校准', detail: '用单独留出的已知录制，按赢家类别拟合各类阈值。' },
-  { title: '锁定协议', detail: '预定已知接受目标、小样本规则和指标，再锁定阈值。' },
-  { title: '盲测', detail: '用独立已知录制及整类留出的未见型号评估。' },
+  { title: '预定规则', detail: '预先约定已知接受目标、小样本规则及指标。' },
+  { title: '独立拟合', detail: '用单独留出的已知录制，按赢家类别拟合各类阈值。' },
+  { title: '锁定阈值', detail: '拟合完成后锁定各类阈值，盲测沿用。' },
+  { title: '盲测拒识', detail: '用独立已知录制及整类留出的未见型号评估拒识。' },
 ] as const;
 
 const questions = [
@@ -15,7 +15,7 @@ const questions = [
     against: '已知分类能力相近时，拒识收益达不到预设目标，或干预后仍无可重复的变化。',
   },
   {
-    id: 'granularity', name: 'Granularity', hypothesis: '层级有助识别新型号',
+    id: 'granularity', name: 'Granularity', hypothesis: '层级与困难条件有助拒识同品牌未见型号',
     compare: '分别去掉层级监督和同品牌困难负条件。对同品牌、跨品牌未见型号分层报告。',
     against: '同品牌未见组缺少稳定收益，或去掉相应训练机制后收益仍然保留。',
   },
@@ -43,11 +43,11 @@ export default function Evidence({ step, replayKey }: ChapterProps) {
       <h2>拟报告的证据</h2>
       <dl>{metrics.map(metric => <div key={metric.name}><dt>{metric.name}</dt><dd>{metric.detail}</dd></div>)}</dl>
     </div> : <>
-      <div className="evidence-protocol" aria-label="拟议的训练、校准和测试协议">
+      <div className="evidence-protocol" aria-label="拟议的校准与盲测协议">
         <ol key={replayKey}>
           {protocol.map(node => <li key={node.title}><h2>{node.title}</h2><p>{node.detail}</p></li>)}
         </ol>
-        <p className="evidence-controls">各方法共用输入、测试样本和校准目标。训练、校准与测试的录制会话互斥。</p>
+        <p className="evidence-controls">仅用已知型号训练。切窗按录制会话分组，训练、校准与盲测会话互斥。各方法共用输入、测试样本和校准目标。划分与校准细则待冻结。</p>
       </div>
       {step >= 2 && <table className="evidence-tests" aria-label="三条研究假设的受控对照与反证条件">
         <colgroup><col className="evidence-topic-column" /><col className="evidence-compare-column" /><col /></colgroup>
@@ -58,7 +58,7 @@ export default function Evidence({ step, replayKey }: ChapterProps) {
           <td>{question.against}</td>
         </tr>)}</tbody>
       </table>}
-      {step === 1 && <p className="evidence-split">对未知测试样本按品牌归属分层，分别统计同品牌和跨品牌未见型号。具体划分与校准目标待冻结。</p>}
+      {step === 1 && <p className="evidence-split">对未见型号按品牌归属分层，分别统计同品牌和跨品牌的拒识结果。</p>}
     </>}
 
     <footer className="evidence-foot">
