@@ -21,6 +21,19 @@ PHASE2_BOOTSTRAP_FILES = [
 def stamp():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
+if os.name=='nt':
+    import ctypes
+    from ctypes import wintypes
+    _query_active_time=ctypes.WinDLL('kernel32').QueryUnbiasedInterruptTime
+    _query_active_time.argtypes=[ctypes.POINTER(ctypes.c_ulonglong)]
+    _query_active_time.restype=wintypes.BOOL
+
+def activity_time():
+    if os.name!='nt': return time.monotonic()
+    ticks=ctypes.c_ulonglong()
+    if not _query_active_time(ctypes.byref(ticks)): raise OSError('Windows active runtime clock unavailable')
+    return ticks.value/10_000_000
+
 def atomic(path, obj):
     path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix+'.tmp')
@@ -227,11 +240,11 @@ class Scheduler:
         if 'active_seconds' not in self.budget:
             self.budget['active_seconds']=sum(json.loads(p.read_text(encoding='utf-8')).get('elapsed_seconds',0) for p in (ROOT/'workflow').glob('state*.json'))
             self.budget['accounting']='cumulative scheduler active runtime; quota/offline downtime excluded'
-        self.budget_base=self.budget['active_seconds']; self.budget_clock=time.monotonic()
-        self.deadline=time.time()+max(0,self.config['max_hours']*3600-self.budget_base)
+        self.budget_base=self.budget['active_seconds']; self.budget_clock=activity_time()
+        self.deadline=self.budget_clock+max(0,self.config['max_hours']*3600-self.budget_base)
         atomic(bp,self.budget)
         self.max_completions=max_completions; self.completed=0
-        self.started=time.monotonic(); self.previous_elapsed=self.state['elapsed_seconds']
+        self.started=activity_time(); self.previous_elapsed=self.state['elapsed_seconds']
         self.active={}; self.stop=threading.Event(); self.run_pids={}
         self.resource_stop=False
         if recover_resources:
@@ -253,10 +266,10 @@ class Scheduler:
         self.save()
 
     def save(self):
-        self.state['elapsed_seconds']=self.previous_elapsed+time.monotonic()-self.started
+        self.state['elapsed_seconds']=self.previous_elapsed+activity_time()-self.started
         for tid,pid in list(self.run_pids.items()): self.state['tasks'][tid]['pid']=pid
         atomic(self.path,self.state)
-        self.budget['active_seconds']=self.budget_base+time.monotonic()-self.budget_clock
+        self.budget['active_seconds']=self.budget_base+activity_time()-self.budget_clock
         atomic(self.budget_path,self.budget)
 
     def event(self, kind, **data):
@@ -265,8 +278,64 @@ class Scheduler:
 
     def budget_ok(self):
         if hasattr(self,'budget'):
-            return self.budget['sessions'] < self.config['max_sessions'] and time.time()<self.deadline
+            return self.budget['sessions'] < self.config['max_sessions'] and activity_time()<self.deadline
         return self.state['sessions'] < self.config['max_sessions'] and self.state['elapsed_seconds'] < self.config['max_hours']*3600
+
+    def reconcile_standby(self):
+        if os.name!='nt' or self.state['status']!='BUDGET_LIMIT':
+            raise ValueError('Standby reconciliation requires a Windows budget stop')
+        events=self.state['events']
+        stop=next(event for event in reversed(events) if event['kind']=='scheduler_stopped')
+        start=next(event for event in reversed(events) if event['kind']=='bootstrap_snapshot_integrated')
+        begin,end=(dt.datetime.fromisoformat(event['time']) for event in (start,stop))
+        ps=("$ErrorActionPreference='Stop'; "
+            f"$start=[DateTimeOffset]::Parse('{begin.isoformat()}').LocalDateTime; "
+            f"$end=[DateTimeOffset]::Parse('{end.isoformat()}').LocalDateTime; "
+            "Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Microsoft-Windows-Kernel-Power';"
+            "Id=506,507;StartTime=$start;EndTime=$end} | Sort-Object RecordId | "
+            "ForEach-Object { [pscustomobject]@{id=$_.Id;record=$_.RecordId;"
+            "utc=$_.TimeCreated.ToUniversalTime().ToString('o')} } | ConvertTo-Json -AsArray -Compress")
+        observed=json.loads(command(['pwsh','-NoProfile','-NonInteractive','-Command',ps]))
+        intervals=[]
+        entry=None
+        for event in observed:
+            if event['id']==506:
+                if entry is not None: raise ValueError('Unpaired Windows standby start')
+                entry=event
+            elif entry is not None:
+                started,ended=(dt.datetime.fromisoformat(record['utc']) for record in (entry,event))
+                if not begin<=started<ended<=end: raise ValueError('Standby record outside stopped scheduler run')
+                seconds=(ended-started).total_seconds()
+                if seconds<=0: raise ValueError('Nonpositive Windows standby interval')
+                intervals.append(dict(start=entry,end=event,seconds=seconds)); entry=None
+        excluded=sum(interval['seconds'] for interval in intervals)
+        if not 0<excluded<min(self.budget_base,self.previous_elapsed) or self.budget_base-excluded>=self.config['max_hours']*3600:
+            raise ValueError('Windows records do not establish a recoverable activity budget')
+        wakes=[dt.datetime.fromisoformat(interval['end']['utc']) for interval in intervals]
+        recovered=[]
+        for task in self.state['tasks'].values():
+            wake_timeouts=[event for event in events if event.get('task')==task['id'] and
+                           event['kind'] in {'task_failed','prepare_failed'} and
+                           any(marker in event.get('error','').lower() for marker in ('timeout','timed out')) and
+                           any(0<=(dt.datetime.fromisoformat(event['time'])-wake).total_seconds()<=15 for wake in wakes)]
+            if task['status']!='BLOCKED' or not wake_timeouts: continue
+            task['status']='PENDING'; task['failure_count']=0; task['prepare_failure_count']=0
+            task['standby_recovery']={'preserved_failures':wake_timeouts,'recorded_at':stamp()}
+            if task.get('repair_report') and task.get('runs'):
+                last=task['runs'][-1]
+                tree=ROOT/'.worktrees'/Path(last['log']).stem
+                if last.get('timeout') and last.get('session_ids') and within(tree) and tree.is_dir():
+                    task['resume_session']=last['session_ids'][-1]; task['resume_worktree']=str(tree)
+            recovered.append(task['id'])
+        if not recovered: raise ValueError('No blocked task correlates with a verified resume from standby')
+        before=self.budget_base
+        self.budget_base-=excluded; self.previous_elapsed-=excluded
+        self.deadline=self.budget_clock+self.config['max_hours']*3600-self.budget_base
+        self.state['status']='PAUSED'
+        self.event('host_standby_excluded',seconds=excluded,previous_active_seconds=before,
+                   corrected_active_seconds=self.budget_base,retained_launches=self.budget['sessions'],
+                   unchanged_limits={key:self.config[key] for key in ('max_hours','max_sessions')},
+                   intervals=intervals,recovered=recovered)
 
     def snapshot_phase2_bootstrap(self):
         if self.plan_path.name!='phase2-plan.json' or command(['git','branch','--show-current'])!='candidate':
@@ -296,7 +365,7 @@ class Scheduler:
         dest=task['engineering_report']
         if not within(tree/dest,tree): raise ValueError('Invalid engineering report location')
         log=ROOT/'logs'/f"{task['id']}-a{task['attempts']}.preflight.log"
-        cap_timeout=int(max(1,min(1200,self.deadline-time.time())))
+        cap_timeout=int(max(1,min(1200,self.deadline-activity_time())))
         with log.open('w',encoding='utf-8') as output:
             commands=[]
             independent=audit_only and task['id'].startswith('final-engineering')
@@ -359,7 +428,10 @@ class Scheduler:
             prompt += f"Repair ONLY evidence-backed defects in {t['repair_report']}; then run relevant checks.\n"
         prompt += 'NEVER WRITE TO AUTHORITATIVE_PROJECT; only your worktree. Shared root contains source evidence only. Your own worktree is the sole write destination.\n'
         if t.get('resume_session'):
-            prompt='恢复同一任务：上次因使用额度耗尽中断，现已获用户恢复授权。调度器已校验可复用的取证和现有产物。本轮只完成尚未写出的指定报告，禁止重复生成已完成的截图和浏览器取证。\n'+prompt
+            if t.get('standby_recovery') and t.get('repair_report'):
+                prompt='恢复同一独立修复任务。Windows 待机导致连接中断。复用原工作树和前文已核对内容，完成已指定的源码与文稿修复。\n'+prompt
+            else:
+                prompt='恢复同一任务：上次因使用额度耗尽中断，现已获用户恢复授权。调度器已校验可复用的取证和现有产物。本轮只完成尚未写出的指定报告，禁止重复生成已完成的截图和浏览器取证。\n'+prompt
         if t.get('error') and t.get('attempts',0)>1:
             prompt += '\nPrevious validation result: '+str(t['error'])[-3600:]+'\n'
         if t.get('structured_delivery'):
@@ -452,10 +524,10 @@ class Scheduler:
             p=subprocess.Popen(args,cwd=tree,env=env,stdin=subprocess.PIPE,stdout=out,stderr=er,text=True,encoding='utf-8',creationflags=flags)
             self.run_pids[t['id']]=p.pid
             p.stdin.write(prompt); p.stdin.close()
-            deadline=time.monotonic()+t.get('timeout',self.config['default_timeout'])
+            deadline=activity_time()+t.get('timeout',self.config['default_timeout'])
             timed_out=False
             while p.poll() is None:
-                if self.stop.is_set() or time.monotonic()>deadline or time.time()>self.deadline or (ROOT/'workflow/STOP').exists():
+                if self.stop.is_set() or activity_time()>deadline or activity_time()>self.deadline or (ROOT/'workflow/STOP').exists():
                     timed_out=True
                     if os.name=='nt': subprocess.run(['taskkill','/PID',str(p.pid),'/T','/F'],capture_output=True,creationflags=flags)
                     else: p.terminate()
@@ -661,7 +733,8 @@ class Scheduler:
                                 t['status']='PENDING'; t['error']='Injected preflight exit 9'; self.event('preflight_failed',task=t['id'],exit_code=9); continue
                             try: tree,prompt=self.prepare(t)
                             except Exception as e:
-                                t['status']='PENDING' if t['attempts']<=self.config['retries'] else 'BLOCKED'
+                                t['prepare_failure_count']=t.get('prepare_failure_count',0)+1
+                                t['status']='PENDING' if t['prepare_failure_count']<=self.config['retries'] else 'BLOCKED'
                                 t['error']=str(e); self.event('prepare_failed',task=t['id'],error=str(e)); continue
                             t['status']='RUNNING'; t['started_at']=stamp(); self.state['sessions']+=1
                             self.budget['sessions']+=1; atomic(self.budget_path,self.budget)
@@ -739,6 +812,7 @@ def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--plan',default='workflow/plan.json'); ap.add_argument('--state',default='workflow/state.json'); ap.add_argument('--max-completions',type=int)
     ap.add_argument('--pause',action='store_true'); ap.add_argument('--resume',action='store_true'); ap.add_argument('--stop',action='store_true'); ap.add_argument('--recover-resources',action='store_true'); ap.add_argument('--adopt-task')
     ap.add_argument('--snapshot-phase2-bootstrap',action='store_true')
+    ap.add_argument('--recover-standby',action='store_true')
     a=ap.parse_args()
     if a.pause or a.stop:
         (ROOT/'workflow'/('STOP' if a.stop else 'PAUSE')).write_text(stamp()); return 0
@@ -753,6 +827,7 @@ def main():
     fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY); os.write(fd,str(os.getpid()).encode()); os.close(fd)
     try:
         scheduler=Scheduler(ROOT/a.plan,ROOT/a.state,a.max_completions,a.recover_resources)
+        if a.recover_standby: scheduler.reconcile_standby()
         if a.snapshot_phase2_bootstrap:
             scheduler.snapshot_phase2_bootstrap()
             if not a.resume: return 0
