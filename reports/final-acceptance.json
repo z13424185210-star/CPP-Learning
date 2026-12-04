@@ -1,0 +1,156 @@
+{
+  "task_id": "delivery",
+  "reviewer_role": "交付集成汇总",
+  "git_version": "33ba761d7fb2a91c4002f662a3f237b09889b750",
+  "passed": true,
+  "scores": {
+    "academic": 24.0,
+    "narrative": 23.5,
+    "visual": 23.0,
+    "interaction": 13.5,
+    "engineering": 9,
+    "total": 93.0
+  },
+  "evidence": [
+    {
+      "path": "reports/final-academic-review1.json",
+      "observation": "任务指定的有效学术复审给出 academic 24.0/25、narrative 23.5/25，均达到 22.5 门槛。复审版本为 fa237ad2ba19147603df393fed5a5358021969b0。原报告记录实际查看权威 PDF 原页渲染、章节实拍与动效接触表，复核了训练和推理归属、第 09 章预定规则后拟合以及最终模型结果待填等内容。原报告明确在其审查范围内未发现一票否决项。"
+    },
+    {
+      "path": "reports/final-visual-review1.json",
+      "observation": "任务指定的有效视觉复审给出 visual 23.0/25、interaction 13.5/15，达到 22.5 和 13.5 的门槛。复审版本为 fa237ad2ba19147603df393fed5a5358021969b0。独立审查者实际查看三档稳定与动效接触表、旗舰关键步原图和旧候选对照。复审确认 K 组符号色阶、判决标题裁切及图例压住散点的初审问题已在所查看原图上消除。交互计分依据为实采画面与工程记录。"
+    },
+    {
+      "path": "reports/final-engineering-review1.json",
+      "observation": "任务指定的有效工程复审给出 engineering 9/10，达到 9 分门槛。复审版本为 fa237ad2ba19147603df393fed5a5358021969b0。三份最新独立复审均通过，五项相加为 93.0/100，达到 90 分总门槛。依据所附复审及机器结果摘录，未发现一票否决或阻塞项。通过结论适用于本阶段的交付证据汇总。"
+    },
+    {
+      "path": "reports/phase2-engineering-actual.json",
+      "observation": "工程复审所载集成机器结果于 2026-12-04 01:07:12.361 UTC 完成，17 项通过、0 项失败。生产构建含 73 个文件，汇总 SHA-256 为 e2acf8f4608d916d7e7225b5a6345d006ae2fb2e390dade31919c487f6baf1c5，与独立复跑相同。版本晋升前由调度器用实际交付目录的指纹确认复用条件。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "工程复审所载 independentRun 绑定到 final-engineering-review1-a1 和 fa237ad2ba19147603df393fed5a5358021969b0。类型检查、生产构建、第二阶段 final --no-capture 复验均以 0 退出，17 项通过、0 项失败。机器实际检查了已存 150 张截图及其像素尺寸、补充帧、3 张总览、60 个分时片段和 9 段代表性连续记录。实测包括全局键盘、Fullscreen API、快速推进、重播及三档 16:9 舞台。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "独立机器记录两种实际离线路径。禁缓存并拦截非回环请求时，保留本地静态服务，50 个冷启动直达状态通过。逐个请求 73 个生产文件均得到非空 HTTP 200，预热各状态的字体与图像后，Playwright 将同一浏览器上下文切至完全离线，已加载文档仍走完十章五十步。两种路径稳定内容和几何签名一致，三组细小像素差异均位于共享边缘邻域。"
+    },
+    {
+      "path": "workflow/materials/architecture-1.png",
+      "observation": "独立复审记录实际查看了 references/UAV_RF_OSR_architecture_final_edit.pdf 第 1 页完整渲染。学术与视觉复审沿权威图对照完整 Target 前向、遮盖 Context、EMA、有符号 Δ_k、逐元素 q_k、共享 G_η、全类拼接、F_ω、逐类评分与赢家自身阈值。原图把特征、层级及投影标为示意，互反评分和损失形式留待确定。"
+    },
+    {
+      "path": "screenshots/final/motion/manifest.json",
+      "observation": "视觉复审记录清单区分真实键盘触发的分时关键帧和 Chromium Page.startScreencast 连续合成录制。所附清单节选记录 captureCommit 708e50ebd90c1f20c9341fecbc5db18fab33215a、36 段复用片段和 6 段复用录制。单段与构建的关系采用清单标注，连续性另由视觉复审实看的帧带支撑。"
+    },
+    {
+      "path": "screenshots/final/motion/contact-1920.png",
+      "observation": "独立视觉审查者实际查看 20 组五时点及九条连续合成帧带，后者标签记录的源录制合计 327 帧。可辨识 STFT 窗扫与谱列同步、01→02 跨章、类别外区域进入固定点集，以及第 08 章残差格、全类投影和赢家拒识按序推进。另两档所附动效图覆盖五时点。视觉复审所载状态记录中，第 08 章进入 STEP 3、4 的三档实测稳定耗时落在 757–782 ms。"
+    },
+    {
+      "path": "screenshots/final/chapter-04-1920-step4-condition-a2.png",
+      "observation": "学术复审实看 A2 实际运行截图。A2 被选中，紫框移至中间有符号残差矩阵，预测点变动，共同目标和位置编号保持固定。对应 STEP 3 画面标明 A2 为同品牌困难负条件。"
+    },
+    {
+      "path": "screenshots/final/chapter-04-1920-step4-condition-b1.png",
+      "observation": "学术复审实看 B1 实际运行截图。B1 被选中，第三块矩阵获强调，三份矩阵维持候选顺序并共享目标。对应 STEP 3 的 B1 截图显示跨品牌概念对照，损失栏隐藏。两类截图的输入和 token 属教学示意。"
+    },
+    {
+      "path": "screenshots/prototypes/contact-1920.png",
+      "observation": "独立视觉复审实际查看第一阶段样板的 01、04、08 三章五步稳定图。任务指定的原样板 94 分保留为历史，第二阶段采用最新五项复审分。"
+    },
+    {
+      "path": "screenshots/final/phase1-comparison-1920.png",
+      "observation": "独立视觉复审实际查看旧候选 ff97a94f20be 十章的匹配章步，并与新版稳定接触表对照。01 的信号链变为窗与谱列对应的近景，05 聚焦品牌 A 与新 A3，08 在同一架构地图内依次取景。旧候选对照提供稳定构图历史。"
+    },
+    {
+      "path": "Start-HPRL.cmd",
+      "observation": "工程复审引用 Bootstrap 的 Windows 实际启动记录，从该入口调用 PowerShell 并在回环端取得 HTTP 200。Start-HPRL.ps1 检查 dist/index.html，使用 Python 3.9+ 或 py -3 启动 scripts/serve.py --open，后者服务 dist/。实际记录覆盖仅 py 可用和 python 过旧时的回退，无受支持解释器时返回 1。根目录同版启动记录待调度器终验。"
+    },
+    {
+      "path": "workflow/source-hashes.json",
+      "observation": "独立工程复审逐条对照 7 份原始资料的哈希索引，独立机器复跑的 originalResearch 记录确认原始资料均未变化。权威 PDF 的 SHA-256 为 60a3ed9ec5fd1e0c9ad17244a7efba5f36c3fc63544283767663503bfaf19e09。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "minor",
+      "page": "04 · STEP 3 A1/A2 条件监督",
+      "defect": "学术复审在 A1 和 A2 实拍中看到同一组合式 L_pred+λ_m L_mis 放在当前条件栏，容易把组合监督理解为单个条件的作用。",
+      "recommendation": "在 src/chapters/Predictive.tsx 将组合式标为两种训练条件的联合配置，在详情中标出各条件角色，保留 B1 的跨品牌概念对照。",
+      "recheck": "对照 A1、A2、B1 的 STEP 3 稳定帧与口播，确认组合监督和单条件角色清楚，共同目标与位置顺序固定。"
+    },
+    {
+      "severity": "minor",
+      "page": "06 · STEP 3 无障碍描述",
+      "defect": "学术复审记录 SVG 描述说两个未知分别在域内与域外，图中实际有四个未知点，描述与正文所指的两个标注示例存在指代歧义。",
+      "recommendation": "在 src/chapters/Geometry.tsx 明确描述被标注的重叠未知和远处未知，并提及其余未知示意点。",
+      "recheck": "比较可见标注与 SVG 可访问名称，确认域内难例和域外例子的指代一致。"
+    },
+    {
+      "severity": "minor",
+      "page": "08 · STEP 2 块遮盖动线",
+      "defect": "学术复审定位到遮盖节点后的数据包路线偏离 X_C 的静态出口连线。",
+      "recommendation": "在 src/chapters/Architecture.tsx 让遮盖节点后的动线沿 X_C 出口分段承接。",
+      "recheck": "从进入到终态查看连帧，确认完整 X 经遮盖节点、X_C 到 Context 可沿同一可见路径追踪，EMA 继续单独表达参数更新。"
+    },
+    {
+      "severity": "minor",
+      "page": "08 · STEP 2 类别与位置嵌入",
+      "defect": "学术复审在 chapter-08-1920-step2.png 中看到类别与位置嵌入标签下缘被绿色折线穿过。",
+      "recommendation": "在 src/chapters/Architecture.tsx 调整嵌入标签与两条条件连线的间距。",
+      "recheck": "查看镜头落定和稳定帧，确认 c_k、p_T、F_C 各自的标签和通向 Predictor 的端口均可辨。"
+    },
+    {
+      "severity": "minor",
+      "page": "08 · STEP 0 双流总览",
+      "defect": "视觉复审在 1366 原图看到第 03、04 模块的次级符号与下标，以及训练监督注记偏小。",
+      "recommendation": "在 src/chapters/Architecture.tsx 调整总览的 SVG 样式及标签空间，优先放大 z_f、共享 G_η 和赢家阈值。",
+      "recheck": "核对 1366 原尺寸及实体投影，确认关键下标完整，连线与文字分开，训练监督和 EMA 可区分。"
+    },
+    {
+      "severity": "minor",
+      "page": "01/4→02/0 与 08/4→09/0 章间转场",
+      "defect": "视觉复审在 opening-to-open-world 连续帧带约 127–161 ms 看到近空白阶段，在 08→09 的早样本看到新标题偏淡。",
+      "recommendation": "沿 src/App.tsx 的章间切换入口定位现有过渡样式，调整标题与背景透明度时序，让上一焦点延续到下一标题可读。",
+      "recheck": "实按方向键采三档起中终态与 1920 连续帧，确认交接期间有可读焦点且目标章落在 STEP 0。"
+    },
+    {
+      "severity": "minor",
+      "page": "10 · STEP 3→4 结尾收束",
+      "defect": "视觉复审在三档 closing-thesis 的早样本看到旧汇聚线与小标签同新英文结论短暂共用画区。",
+      "recommendation": "在 src/chapters/Conclusion.tsx 的结尾转场中先淡出主句区域的旧标注，再呈现完整结论。",
+      "recheck": "查看三档早样本及 1920 连续采样，确认英文主句可读时已无旧线字穿过，稳定态继续显示完整双语结论。"
+    },
+    {
+      "severity": "minor",
+      "page": "09 · STEP 0 实验证据",
+      "defect": "视觉复审在三档接触表中看到待填状态与三类拟报告内容层级偏轻，切入首屏时证据状态弱于标题。",
+      "recommendation": "在 src/chapters/Evidence.tsx 调整首步的状态提示和纵向布局，让真实结果待填及三类拟报告内容易于扫读。",
+      "recheck": "从 08/4 进入 09/0，在 1366 原尺寸及投影核对状态提示和三类内容，再确认 09/4 的对照与证伪条件完整。"
+    },
+    {
+      "severity": "minor",
+      "page": "01–10 · 普通动效跨章返场及重播",
+      "defect": "工程复审记录跨章与返章有减弱动效测试，普通动效缺少活动过渡期间快速返章、用 R 打断及返场完整播放的直接断言。",
+      "recommendation": "由有权限的维护者在 orchestrator/phase2_qa/verify.mjs 补充普通动效下的活动过渡回返与重播断言。",
+      "recheck": "记录开始、打断和收敛，核对最新请求的终态、返场与重播序列，并确认随后 Space 可继续推进。"
+    },
+    {
+      "severity": "minor",
+      "page": "普通动效及 04、08 科学控件运行监测",
+      "defect": "工程复审记录外网请求监测限于预热与冷启动。普通动效上下文的成功外部请求和科学控件专用上下文的请求、页面异常与资源错误有覆盖缺口。",
+      "recommendation": "由有权限的维护者在 orchestrator/phase2_qa/verify.mjs 为这些上下文接入一致的回环限制和错误监听，在最后一个交互检查后汇总。",
+      "recheck": "完成普通动效推进、重播、第 04 章条件切换及第 08 章动效跳过后，确认非回环请求和各类运行错误均为 0。"
+    }
+  ],
+  "unverified": [
+    "本汇总使用任务指定的候选 HEAD 与三份随附最新复审文本。两份自动报告的运行数据来自所附复审中的引用和摘录，完整机器 JSON、二进制文件及图像未在本会话重新打开。图像实看结论归各独立复审者。本会话未执行 Git、构建、浏览器 QA 或 Windows 启动。",
+    "实际交付根目录的工程校验、证据文件完整性、生产指纹同比和同版 Windows 快捷启动记录由调度器终验，随后执行版本晋升。现有报告中的集成基线与独立复跑指纹相同，实交目录能否复用以调度器的同版核验为准。",
+    "现场排演未经验证。9 分 30 秒是排练预算，真人汇报实际用时、实体投影的可读性和现场浏览器全屏尚待实测。",
+    "复用录制的逐段构建映射、未随附单帧和全量连续录制、1366 与 2560 高采样率序列，以及架构前两段与末两段同口径的稳定耗时未经独立核验。",
+    "普通动效跨章过程中的快速返场、活动动效中按 R 的打断与完整返场序列，以及普通动效和科学控件上下文的全部请求与错误监测仍有覆盖缺口。完全离线后的文档刷新及停止本地服务后的启动未经实测。",
+    "最终模型真实得分分布、性能、消融收益和计算成本待实验。人工波形、谱图、潜在差异、散点和判决柱为原理示意。S、L_rec、训练实现、模型维度、温度数值、并列赢家处理及数据划分和阈值校准细则仍待确定。"
+  ]
+}
