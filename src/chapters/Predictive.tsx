@@ -49,9 +49,9 @@ const positions = [
 ];
 const target = [[4, 7, 6, 5], [7, 4, 5, 6], [5, 7, 4, 6], [6, 5, 7, 4]];
 const candidates = [
-  { name: 'A1', label: '正确条件', relation: '训练样本的真实型号', residual: [[2, -1, 0, 1], [-2, 2, -1, 0], [1, 0, -1, 2], [0, -2, 1, -1]] },
-  { name: 'A2', label: '同品牌困难负条件', relation: '与 A1 同品牌，型号不同', residual: [[-1, 0, 1, -1], [0, 1, -1, 1], [-1, 1, 0, 1], [1, -1, 1, 0]] },
-  { name: 'B1', label: '跨品牌普通错配', relation: '品牌和型号均不同，仅作概念对照', residual: [[0, -2, 1, -1], [-1, 2, 0, -2], [2, -1, 1, 0], [-2, 0, -1, 2]] },
+  { name: 'A1', label: '正确条件', relation: '训练样本的真实型号', supervision: '潜在目标对齐监督', residual: [[2, -1, 0, 1], [-2, 2, -1, 0], [1, 0, -1, 2], [0, -2, 1, -1]] },
+  { name: 'A2', label: '同品牌困难负条件', relation: '与 A1 同品牌，型号不同', supervision: '同品牌困难错配监督', residual: [[-1, 0, 1, -1], [0, 1, -1, 1], [-1, 1, 0, 1], [1, -1, 1, 0]] },
+  { name: 'B1', label: '跨品牌概念对照', relation: '品牌和型号均不同', supervision: null, residual: [[0, -2, 1, -1], [-1, 2, 0, -2], [2, -1, 1, 0], [-2, 0, -1, 2]] },
 ];
 
 function MaskPositions({ pattern, masked }: { pattern: string; masked?: boolean }) {
@@ -116,6 +116,7 @@ export default function Predictive({ step, replayKey }: ChapterProps) {
   const dual = active >= 2;
   const conditioned = active >= 3;
   const differences = active === 4;
+  const showSupervision = active === 3 && candidate.supervision !== null;
   const id = `pr-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const arrow = `url(#${id}-arrow)`;
   const blueArrow = `url(#${id}-blue-arrow)`;
@@ -135,7 +136,7 @@ export default function Predictive({ step, replayKey }: ChapterProps) {
       <svg className="pr-map" viewBox="0 0 1760 553" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
         <title id={`${id}-title`}>{dual ? '类别条件潜在预测的双轨示意' : goals[active].name + '的输出示意'}</title>
         <desc id={`${id}-desc`}>{dual
-          ? '同一谱图分成完整和遮盖两视图。完整视图经 Target Encoder 后选出掩码对应位置。遮盖视图经 Context Encoder 产生上下文特征。' + (conditioned ? '预测器接收上下文特征、类别和掩码位置条件，产生与同一目标对齐的潜在预测。' : '下轨的虚线槽表示待预测位置。') + (differences ? '每个候选在同位格保留预测减目标的有符号差异。' : '')
+          ? '同一谱图分成完整和遮盖两视图。完整视图经 Target Encoder 后选出掩码对应位置。遮盖视图经 Context Encoder 产生上下文特征。' + (conditioned ? '预测器接收上下文特征、类别和掩码位置条件，产生与同一目标对齐的潜在预测。A1 和 A2 分别示意正确训练条件与同品牌困难负条件，B1 仅作跨品牌概念对照。' : '下轨的虚线槽表示待预测位置。') + (differences ? '每个候选在同位格保留预测减目标的有符号差异。' : '')
           : '人造谱图示例。' + (active === 0 ? '谱图的判别表征指向已知型号标签。' : '重建输出与同一输入在像素空间比较。')}</desc>
         <defs>
           <g id={`${id}-observation`}>{observation.map((d, i) => <path key={i} d={d} fill={colors[i]} />)}</g>
@@ -251,11 +252,13 @@ export default function Predictive({ step, replayKey }: ChapterProps) {
 
         {active === 3 && <g>
           <path d="M1424 86V443" className="pr-divider" />
-          <text x="1450" y="124" className="pr-caption">示例训练样本 A1</text>
+          <text x="1450" y="124" className="pr-caption">示例样本 A1</text>
           <text x="1450" y="173" className="pr-label">{candidate.label}</text>
           <text x="1450" y="215" className="pr-caption">{candidate.relation}</text>
-          <text x="1450" y="332" className="pr-caption pr-training-text">潜在对齐与错配监督</text>
-          <text x="1450" y="409" className="pr-caption">损失形式待定</text>
+          {showSupervision && <>
+            <text x="1450" y="332" className="pr-caption pr-training-text">{candidate.supervision}</text>
+            <text x="1450" y="409" className="pr-caption">损失形式待定</text>
+          </>}
         </g>}
 
         {differences && <g>
@@ -272,7 +275,7 @@ export default function Predictive({ step, replayKey }: ChapterProps) {
       {dual && <Formula tex="Z_T" className="pr-formula pr-target-formula" />}
       {conditioned && <>
         <Formula tex="\hat Z_T^{(k)}" className="pr-formula pr-prediction-formula" />
-        <div className="pr-controls" role="group" aria-label="示例训练样本 A1 的候选类别条件">
+        <div className="pr-controls" role="group" aria-label="示例样本 A1 的候选类别条件">
           <span className="pr-control-label">类别条件 <Formula tex="c_k" /></span>
           {candidates.map(({ name, label }, item) => <button key={name} type="button" aria-pressed={index === item}
             onKeyDown={event => { if (event.key === ' ' || event.key === 'Enter') event.stopPropagation(); }}
@@ -281,7 +284,7 @@ export default function Predictive({ step, replayKey }: ChapterProps) {
           </button>)}
         </div>
       </>}
-      {active === 3 && <Formula tex="\mathcal L_{\mathrm{pred}}+\lambda_m\mathcal L_{\mathrm{mis}}" className="pr-formula pr-loss-formula" />}
+      {showSupervision && <Formula tex="\mathcal L_{\mathrm{pred}}+\lambda_m\mathcal L_{\mathrm{mis}}" className="pr-formula pr-loss-formula" />}
       {differences && <Formula tex="\Delta_k=\hat Z_T^{(k)}-Z_T" className="pr-formula pr-residual-formula" />}
     </div>
 
