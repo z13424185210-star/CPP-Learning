@@ -215,17 +215,23 @@ by_id['final-academic']['structured_inputs'] += check_sources + [input_file('ref
 by_id['final-academic']['structured_inputs'] += [input_file(primary_dir+paper+'-methods.txt',32000,True)
     for paper in ('2110.06207','1511.06233','2103.00953','2508.12689','2301.08243')]
 by_id['final-academic']['images'] += ['screenshots/final/contact-1920.png','screenshots/final/motion/contact-1920.png',
-    'screenshots/final/chapter-08-1920-step2.png'] + [file.relative_to(root).as_posix() for file in sorted((root/'references').glob('*.png'))]
+    'screenshots/final/chapter-08-1920-step2.png','screenshots/final/chapter-04-1920-step3.png',
+    'screenshots/final/chapter-04-1920-step3-condition-a2.png','screenshots/final/chapter-04-1920-step3-condition-b1.png'] + [file.relative_to(root).as_posix() for file in sorted((root/'references').glob('*.png'))]
 by_id['final-visual']['images'] += [arch_image,'screenshots/final/chapter-08-1366-step3.png',
                                   'screenshots/final/chapter-08-2560-step4.png']
+if (root/(primary_dir+'final-architecture-timing.jsonl')).is_file():
+    by_id['final-visual']['structured_inputs'].append(input_file(primary_dir+'final-architecture-timing.jsonl',4000,True))
 by_id['final-engineering']['images'] += [arch_image]
 by_id['final-engineering']['structured_inputs'] += check_sources + [
     input_file('orchestrator/phase2_qa/verify.mjs',40000,True),input_file('orchestrator/phase2_qa/capture.mjs',14000,True)]
 
 with (root/'prompts/phase2-final-academic.txt').open('a',encoding='utf-8') as prompt:
     prompt.write('已提供 hash 对应的原 PDF 第 1 页原始文本提取、原页完整渲染（从原 PDF 重新转换后逐像素相同）、四份原始图、原 TXT、原 DOCX 全段落提取、完整的五篇论文原文方法页（各有页码和原文件 SHA），以及同版全部章步实际图和动态机制图。用原始输入独立交叉审查，区分审查了什么；不要求此前已由独立工程工作树机器核验的操作再次由学术会话执行。\n')
+with (root/'prompts/phase2-final-visual.txt').open('a',encoding='utf-8') as prompt:
+    prompt.write('可用的 final-architecture-timing.jsonl 是当前取证构建在三档 Chrome 中实键触发到架构 moving→settled 的实测。连帧清单 end 时刻还包含等待字体、两次浏览器绘制及截图启动开销。请基于附图时间序列与真实状态测试，独立复核约750ms时间范围、标题与图例位置和公式顺序。初审提到的 K 组实际逐像素复核：Δ行[+,-,0],[-,+,0]，其q为浅、深、中、深、浅、中，Flatten同序；本轮新增可见 q 色阶，请自行核对。\n')
 with (root/'prompts/phase2-final-engineering.txt').open('a',encoding='utf-8') as prompt:
     prompt.write('正式的第二阶段 QA 实际入口在 orchestrator/phase2_qa/，以本审查专属隔离工作树的机器重跑记录 independentRun 为执行证据。记录包含明确的三个实际退出码、gitVersion、原始科研资料哈希验证及取证文件前后哈希。直接审查已附两份脚本与机器结果，勿把无文件工具误判为命令未实际执行。不得假称你自己执行了这些命令。历史 scripts/ 命令属于第一阶段。\n')
+    prompt.write('Bootstrap 已在 Windows 实际通过 Start-HPRL.cmd 调用当前 Python 并获回环 HTTP 200。对同一启动脚本用进程私有 PATH 构造 py-only、旧 python + py、无支持解释器三种输入，前两种的真回环网页均返回 200，最后一种 exit 1 且明确提示 Python 3.9。替身只控制解释器发现，成功的服务由真实 Python 执行。浏览器的离线行为以你工作树内的机器报告为准。\n')
 with (root/'prompts/phase2-repair-final.txt').open('a',encoding='utf-8') as prompt:
     prompt.write('若是视觉修复：候选 K 色阶误判已独立逐像素排除。Δ_K 行顺序 [+,-,0],[-,+,0]，q_K 第二行实测深、浅、中，Flatten 六格浅、深、中、深、浅、中，18格均正确。保留单一数据源与顺序，加可见的小色阶图例帮助核对。修复08 step4标题裁切、符号图例重叠，并使08的2→3和3→4关键完整路径约750ms可读，保留科学过程、交互和120秒讲稿预算。配合后续取证，优先聚焦第08章，避免为轻微所见改变全局。\n')
     prompt.write('若是学术修复：需要源码修复的是08的训练监督从候选K误读、09校准规则预承诺和真实结果状态、04的B1仅为概念对照。共同Z_T和训练条件预测（正确/同品牌困难错配）连损失，全类扇出仍服务于推理。先预定校准规则再独立拟合并锁定，盲测拒识。同步章内原句，沿用原讲稿和分镜的时间与其余内容。原件与纸本视图的取证补全由协调者完成。\n')

@@ -450,10 +450,12 @@ try {
       await press('Space',4,3);
       assert.equal(await sameBrand.getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('.chapter-predictive').getAttribute('data-candidate'),'1');
+      assert.equal(await page.locator('.pr-loss-formula').count(),1);
       await otherBrand.focus();
       await press('Enter',4,3);
       assert.equal(await otherBrand.getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('.chapter-predictive').getAttribute('data-candidate'),'2');
+      assert.equal(await page.locator('.pr-loss-formula').count(),0);
       await press('r',4,0);
       assert.equal(await page.locator('.chapter-predictive').getAttribute('data-candidate'),'0');
       await page.goto(`${server.url}/?chapter=8&step=2`, { waitUntil: 'load' });
@@ -467,7 +469,7 @@ try {
       await state(8,3);
       await settleMotion(page);
       assert.deepEqual(skipped,await scienceSignature(page));
-      return { conditionKeyboard: ['Space','Enter'], replayDefault: 'A1', skipMatchesDirect: true };
+      return { conditionKeyboard: ['Space','Enter'], supervision: { A2: 'present', B1: 'concept only' }, replayDefault: 'A1', skipMatchesDirect: true };
     } finally {
       await controls.close();
     }
@@ -494,8 +496,9 @@ try {
     assert.equal(manifest.screenshots.length, 150);
     if (scope === 'final') {
       assert.deepEqual(manifest.conditionFrames.map(item => item.name),['A2','B1']);
+      assert.deepEqual(manifest.supervisionFrames.map(item => item.name),['A1','A2','B1']);
       await access(path.join(root,manifest.baselineComparison));
-      for (const frame of manifest.conditionFrames) await access(path.join(root,frame.path));
+      for (const frame of [...manifest.conditionFrames,...manifest.supervisionFrames]) await access(path.join(root,frame.path));
     }
     const motion = JSON.parse(await readFile(path.join(root,captureDirectory,'motion/manifest.json'),'utf8'));
     assert.equal(motion.build.sha256, report.build.sha256);

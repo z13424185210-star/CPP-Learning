@@ -883,6 +883,9 @@
         "screenshots/final/contact-1920.png",
         "screenshots/final/motion/contact-1920.png",
         "screenshots/final/chapter-08-1920-step2.png",
+        "screenshots/final/chapter-04-1920-step3.png",
+        "screenshots/final/chapter-04-1920-step3-condition-a2.png",
+        "screenshots/final/chapter-04-1920-step3-condition-b1.png",
         "references/0f0b5984db05a472d695195944f2507.png",
         "references/37810e634606d86cfbea7daad6135fe.png",
         "references/3d636c7a141603e0f2c226210fead06.png",
@@ -1277,6 +1280,11 @@
           "path": "screenshots/final/motion/manifest.json",
           "characters": 6500,
           "bootstrap": false
+        },
+        {
+          "path": "tmp/phase2-source-audit/final-architecture-timing.jsonl",
+          "characters": 4000,
+          "bootstrap": true
         }
       ],
       "repair_source_inputs": [

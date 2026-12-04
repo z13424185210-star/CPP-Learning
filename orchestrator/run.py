@@ -160,6 +160,7 @@ def preserved_final_capture(tree, task):
     if report['status']!='passed' or (len(still['screenshots']),len(motion['clips']),len(motion['recordings']))!=(150,60,9):
         raise ValueError('Preserved final capture did not complete the browser preflight')
     paths=[item['path'] for item in still['screenshots']+still['conditionFrames']]
+    paths.extend(item['path'] for item in still.get('supervisionFrames',[]) if item['path'] not in paths)
     paths.extend(still['contactSheets']+[still['baselineComparison']])
     paths.extend('screenshots/final/motion/'+frame['filename'] for item in motion['clips']+motion['recordings'] for frame in item['frames'])
     paths.extend(f'screenshots/final/motion/contact-{width}.png' for width in [1366,1920,2560])
