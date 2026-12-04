@@ -1,0 +1,35 @@
+{
+  "build": {
+    "sha256": "e2acf8f4608d916d7e7225b5a6345d006ae2fb2e390dade31919c487f6baf1c5",
+    "fileCount": 73
+  },
+  "release_input": "8ee5d6c871ef42005724c1661cdfb96dbd62e411",
+  "source_hash": "a6f5b920fb512d4e77a0b9197888f674f45df7c18efb3108c882bb60267fdd21",
+  "captured_commit": "708e50ebd90c1f20c9341fecbc5db18fab33215a",
+  "report_paths": {
+    "capture": "reports/final-capture.json",
+    "automated": "reports/phase2-engineering-actual.json",
+    "root": "reports/root-engineering.json",
+    "acceptance": "reports/final-acceptance.json",
+    "final-academic": "reports/final-academic-review1.json",
+    "final-visual": "reports/final-visual-review1.json",
+    "final-engineering": "reports/final-engineering-review1.json"
+  },
+  "reviewed_commits": {
+    "final-academic": "fa237ad2ba19147603df393fed5a5358021969b0",
+    "final-visual": "fa237ad2ba19147603df393fed5a5358021969b0",
+    "final-engineering": "fa237ad2ba19147603df393fed5a5358021969b0"
+  },
+  "capture_integrity": {
+    "files": 788,
+    "manifest_sha256": "c6d309c85c5173815be34dba094deefdb1e11d2cd637298613eea09709e53899",
+    "screenshots": 150,
+    "keyframe_sequences": 60,
+    "continuous_recordings": 9,
+    "continuous_frames": 327
+  },
+  "captures": "screenshots/final/manifest.json",
+  "motion": "screenshots/final/motion/manifest.json",
+  "script": "TALK_SCRIPT.md",
+  "windows_launcher": "Start-HPRL.cmd"
+}
