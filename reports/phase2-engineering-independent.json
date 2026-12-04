@@ -1,6 +1,6 @@
 {
   "task": "production-engineering-verification",
-  "startedAt": "2026-12-03T14:45:29.863Z",
+  "startedAt": "2026-12-04T01:09:43.722Z",
   "reportPath": "reports/phase2-engineering-independent.json",
   "scope": "Actual production-build engineering checks across ten chapters; scientific and visual acceptance is evaluated separately.",
   "offlineScope": {
@@ -12,108 +12,108 @@
     {
       "name": "production warm-up: every built file loads over HTTP",
       "status": "passed",
-      "durationMs": 964,
+      "durationMs": 1037,
       "detail": {
         "resources": [
-          {"url": "/assets/index-BNfA4zYN.js", "status": 200, "bytes": 617968},
-          {"url": "/assets/index-DKLEdRqc.css", "status": 200, "bytes": 88177},
-          {"url": "/assets/inter-latin-400-normal-C38fXH4l.woff2", "status": 200, "bytes": 23664},
-          {"url": "/assets/inter-latin-400-normal-CyCys3Eg.woff", "status": 200, "bytes": 30696},
-          {"url": "/assets/inter-latin-500-normal-BL9OpVg8.woff", "status": 200, "bytes": 31284},
-          {"url": "/assets/inter-latin-500-normal-Cerq10X2.woff2", "status": 200, "bytes": 24272},
-          {"url": "/assets/inter-latin-600-normal-CiBQ2DWP.woff", "status": 200, "bytes": 31260},
-          {"url": "/assets/inter-latin-600-normal-LgqL8muc.woff2", "status": 200, "bytes": 24452},
-          {"url": "/assets/inter-latin-700-normal-BLAVimhd.woff", "status": 200, "bytes": 31320},
-          {"url": "/assets/inter-latin-700-normal-Yt3aPRUw.woff2", "status": 200, "bytes": 24356},
-          {"url": "/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2", "status": 200, "bytes": 28076},
-          {"url": "/assets/KaTeX_AMS-Regular-DMm9YOAa.woff", "status": 200, "bytes": 33516},
-          {"url": "/assets/KaTeX_AMS-Regular-DRggAlZN.ttf", "status": 200, "bytes": 63632},
-          {"url": "/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf", "status": 200, "bytes": 12368},
-          {"url": "/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff", "status": 200, "bytes": 7716},
-          {"url": "/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2", "status": 200, "bytes": 6912},
-          {"url": "/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff", "status": 200, "bytes": 7656},
-          {"url": "/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2", "status": 200, "bytes": 6908},
-          {"url": "/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf", "status": 200, "bytes": 12344},
-          {"url": "/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf", "status": 200, "bytes": 19584},
-          {"url": "/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff", "status": 200, "bytes": 13296},
-          {"url": "/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2", "status": 200, "bytes": 11348},
-          {"url": "/assets/KaTeX_Fraktur-Regular-CB_wures.ttf", "status": 200, "bytes": 19572},
-          {"url": "/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2", "status": 200, "bytes": 11316},
-          {"url": "/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff", "status": 200, "bytes": 13208},
-          {"url": "/assets/KaTeX_Main-Bold-Cx986IdX.woff2", "status": 200, "bytes": 25324},
-          {"url": "/assets/KaTeX_Main-Bold-Jm3AIy58.woff", "status": 200, "bytes": 29912},
-          {"url": "/assets/KaTeX_Main-Bold-waoOVXN0.ttf", "status": 200, "bytes": 51336},
-          {"url": "/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2", "status": 200, "bytes": 16780},
-          {"url": "/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf", "status": 200, "bytes": 32968},
-          {"url": "/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff", "status": 200, "bytes": 19412},
-          {"url": "/assets/KaTeX_Main-Italic-3WenGoN9.ttf", "status": 200, "bytes": 33580},
-          {"url": "/assets/KaTeX_Main-Italic-BMLOBm91.woff", "status": 200, "bytes": 19676},
-          {"url": "/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2", "status": 200, "bytes": 16988},
-          {"url": "/assets/KaTeX_Main-Regular-B22Nviop.woff2", "status": 200, "bytes": 26272},
-          {"url": "/assets/KaTeX_Main-Regular-Dr94JaBh.woff", "status": 200, "bytes": 30772},
-          {"url": "/assets/KaTeX_Main-Regular-ypZvNtVU.ttf", "status": 200, "bytes": 53580},
-          {"url": "/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf", "status": 200, "bytes": 31196},
-          {"url": "/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2", "status": 200, "bytes": 16400},
-          {"url": "/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff", "status": 200, "bytes": 18668},
-          {"url": "/assets/KaTeX_Math-Italic-DA0__PXp.woff", "status": 200, "bytes": 18748},
-          {"url": "/assets/KaTeX_Math-Italic-flOr_0UB.ttf", "status": 200, "bytes": 31308},
-          {"url": "/assets/KaTeX_Math-Italic-t53AETM-.woff2", "status": 200, "bytes": 16440},
-          {"url": "/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf", "status": 200, "bytes": 24504},
-          {"url": "/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2", "status": 200, "bytes": 12216},
-          {"url": "/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff", "status": 200, "bytes": 14408},
-          {"url": "/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2", "status": 200, "bytes": 12028},
-          {"url": "/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff", "status": 200, "bytes": 14112},
-          {"url": "/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf", "status": 200, "bytes": 22364},
-          {"url": "/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf", "status": 200, "bytes": 19436},
-          {"url": "/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff", "status": 200, "bytes": 12316},
-          {"url": "/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2", "status": 200, "bytes": 10344},
-          {"url": "/assets/KaTeX_Script-Regular-C5JkGWo-.ttf", "status": 200, "bytes": 16648},
-          {"url": "/assets/KaTeX_Script-Regular-D3wIWfF6.woff2", "status": 200, "bytes": 9644},
-          {"url": "/assets/KaTeX_Script-Regular-D5yQViql.woff", "status": 200, "bytes": 10588},
-          {"url": "/assets/KaTeX_Size1-Regular-C195tn64.woff", "status": 200, "bytes": 6496},
-          {"url": "/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf", "status": 200, "bytes": 12228},
-          {"url": "/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2", "status": 200, "bytes": 5468},
-          {"url": "/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf", "status": 200, "bytes": 11508},
-          {"url": "/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2", "status": 200, "bytes": 5208},
-          {"url": "/assets/KaTeX_Size2-Regular-oD1tc_U0.woff", "status": 200, "bytes": 6188},
-          {"url": "/assets/KaTeX_Size3-Regular-CTq5MqoE.woff", "status": 200, "bytes": 4420},
-          {"url": "/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf", "status": 200, "bytes": 7588},
-          {"url": "/assets/KaTeX_Size3-Regular-gV2CO0n9.woff2", "status": 200, "bytes": 3624},
-          {"url": "/assets/KaTeX_Size4-Regular-BF-4gkZK.woff", "status": 200, "bytes": 5980},
-          {"url": "/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2", "status": 200, "bytes": 4928},
-          {"url": "/assets/KaTeX_Size4-Regular-DWFBv043.ttf", "status": 200, "bytes": 10364},
-          {"url": "/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff", "status": 200, "bytes": 16028},
-          {"url": "/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2", "status": 200, "bytes": 13568},
-          {"url": "/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf", "status": 200, "bytes": 27556},
-          {"url": "/index.html", "status": 200, "bytes": 630},
-          {"url": "/Inter-LICENSE.txt", "status": 200, "bytes": 4570},
-          {"url": "/KaTeX-LICENSE.txt", "status": 200, "bytes": 1128}
+          {"url":"/assets/index-DKLEdRqc.css","status":200,"bytes":88177},
+          {"url":"/assets/index-WjOvgaDp.js","status":200,"bytes":619731},
+          {"url":"/assets/inter-latin-400-normal-C38fXH4l.woff2","status":200,"bytes":23664},
+          {"url":"/assets/inter-latin-400-normal-CyCys3Eg.woff","status":200,"bytes":30696},
+          {"url":"/assets/inter-latin-500-normal-BL9OpVg8.woff","status":200,"bytes":31284},
+          {"url":"/assets/inter-latin-500-normal-Cerq10X2.woff2","status":200,"bytes":24272},
+          {"url":"/assets/inter-latin-600-normal-CiBQ2DWP.woff","status":200,"bytes":31260},
+          {"url":"/assets/inter-latin-600-normal-LgqL8muc.woff2","status":200,"bytes":24452},
+          {"url":"/assets/inter-latin-700-normal-BLAVimhd.woff","status":200,"bytes":31320},
+          {"url":"/assets/inter-latin-700-normal-Yt3aPRUw.woff2","status":200,"bytes":24356},
+          {"url":"/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2","status":200,"bytes":28076},
+          {"url":"/assets/KaTeX_AMS-Regular-DMm9YOAa.woff","status":200,"bytes":33516},
+          {"url":"/assets/KaTeX_AMS-Regular-DRggAlZN.ttf","status":200,"bytes":63632},
+          {"url":"/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf","status":200,"bytes":12368},
+          {"url":"/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff","status":200,"bytes":7716},
+          {"url":"/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2","status":200,"bytes":6912},
+          {"url":"/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff","status":200,"bytes":7656},
+          {"url":"/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2","status":200,"bytes":6908},
+          {"url":"/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf","status":200,"bytes":12344},
+          {"url":"/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf","status":200,"bytes":19584},
+          {"url":"/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff","status":200,"bytes":13296},
+          {"url":"/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2","status":200,"bytes":11348},
+          {"url":"/assets/KaTeX_Fraktur-Regular-CB_wures.ttf","status":200,"bytes":19572},
+          {"url":"/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2","status":200,"bytes":11316},
+          {"url":"/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff","status":200,"bytes":13208},
+          {"url":"/assets/KaTeX_Main-Bold-Cx986IdX.woff2","status":200,"bytes":25324},
+          {"url":"/assets/KaTeX_Main-Bold-Jm3AIy58.woff","status":200,"bytes":29912},
+          {"url":"/assets/KaTeX_Main-Bold-waoOVXN0.ttf","status":200,"bytes":51336},
+          {"url":"/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2","status":200,"bytes":16780},
+          {"url":"/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf","status":200,"bytes":32968},
+          {"url":"/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff","status":200,"bytes":19412},
+          {"url":"/assets/KaTeX_Main-Italic-3WenGoN9.ttf","status":200,"bytes":33580},
+          {"url":"/assets/KaTeX_Main-Italic-BMLOBm91.woff","status":200,"bytes":19676},
+          {"url":"/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2","status":200,"bytes":16988},
+          {"url":"/assets/KaTeX_Main-Regular-B22Nviop.woff2","status":200,"bytes":26272},
+          {"url":"/assets/KaTeX_Main-Regular-Dr94JaBh.woff","status":200,"bytes":30772},
+          {"url":"/assets/KaTeX_Main-Regular-ypZvNtVU.ttf","status":200,"bytes":53580},
+          {"url":"/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf","status":200,"bytes":31196},
+          {"url":"/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2","status":200,"bytes":16400},
+          {"url":"/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff","status":200,"bytes":18668},
+          {"url":"/assets/KaTeX_Math-Italic-DA0__PXp.woff","status":200,"bytes":18748},
+          {"url":"/assets/KaTeX_Math-Italic-flOr_0UB.ttf","status":200,"bytes":31308},
+          {"url":"/assets/KaTeX_Math-Italic-t53AETM-.woff2","status":200,"bytes":16440},
+          {"url":"/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf","status":200,"bytes":24504},
+          {"url":"/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2","status":200,"bytes":12216},
+          {"url":"/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff","status":200,"bytes":14408},
+          {"url":"/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2","status":200,"bytes":12028},
+          {"url":"/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff","status":200,"bytes":14112},
+          {"url":"/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf","status":200,"bytes":22364},
+          {"url":"/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf","status":200,"bytes":19436},
+          {"url":"/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff","status":200,"bytes":12316},
+          {"url":"/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2","status":200,"bytes":10344},
+          {"url":"/assets/KaTeX_Script-Regular-C5JkGWo-.ttf","status":200,"bytes":16648},
+          {"url":"/assets/KaTeX_Script-Regular-D3wIWfF6.woff2","status":200,"bytes":9644},
+          {"url":"/assets/KaTeX_Script-Regular-D5yQViql.woff","status":200,"bytes":10588},
+          {"url":"/assets/KaTeX_Size1-Regular-C195tn64.woff","status":200,"bytes":6496},
+          {"url":"/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf","status":200,"bytes":12228},
+          {"url":"/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2","status":200,"bytes":5468},
+          {"url":"/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf","status":200,"bytes":11508},
+          {"url":"/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2","status":200,"bytes":5208},
+          {"url":"/assets/KaTeX_Size2-Regular-oD1tc_U0.woff","status":200,"bytes":6188},
+          {"url":"/assets/KaTeX_Size3-Regular-CTq5MqoE.woff","status":200,"bytes":4420},
+          {"url":"/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf","status":200,"bytes":7588},
+          {"url":"/assets/KaTeX_Size3-Regular-gV2CO0n9.woff2","status":200,"bytes":3624},
+          {"url":"/assets/KaTeX_Size4-Regular-BF-4gkZK.woff","status":200,"bytes":5980},
+          {"url":"/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2","status":200,"bytes":4928},
+          {"url":"/assets/KaTeX_Size4-Regular-DWFBv043.ttf","status":200,"bytes":10364},
+          {"url":"/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff","status":200,"bytes":16028},
+          {"url":"/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2","status":200,"bytes":13568},
+          {"url":"/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf","status":200,"bytes":27556},
+          {"url":"/index.html","status":200,"bytes":630},
+          {"url":"/Inter-LICENSE.txt","status":200,"bytes":4570},
+          {"url":"/KaTeX-LICENSE.txt","status":200,"bytes":1128}
         ],
         "interWeights": [
-          {"weight": 400, "loaded": true},
-          {"weight": 500, "loaded": true},
-          {"weight": 600, "loaded": true},
-          {"weight": 700, "loaded": true}
+          {"weight":400,"loaded":true},
+          {"weight":500,"loaded":true},
+          {"weight":600,"loaded":true},
+          {"weight":700,"loaded":true}
         ]
       }
     },
     {
       "name": "network offline: all 50 sequential chapter states",
       "status": "passed",
-      "durationMs": 12262,
+      "durationMs": 12313,
       "detail": {
         "count": 50,
         "states": [
-          {"chapter": 1, "step": 0}, {"chapter": 1, "step": 1}, {"chapter": 1, "step": 2}, {"chapter": 1, "step": 3}, {"chapter": 1, "step": 4},
-          {"chapter": 2, "step": 0}, {"chapter": 2, "step": 1}, {"chapter": 2, "step": 2}, {"chapter": 2, "step": 3}, {"chapter": 2, "step": 4},
-          {"chapter": 3, "step": 0}, {"chapter": 3, "step": 1}, {"chapter": 3, "step": 2}, {"chapter": 3, "step": 3}, {"chapter": 3, "step": 4},
-          {"chapter": 4, "step": 0}, {"chapter": 4, "step": 1}, {"chapter": 4, "step": 2}, {"chapter": 4, "step": 3}, {"chapter": 4, "step": 4},
-          {"chapter": 5, "step": 0}, {"chapter": 5, "step": 1}, {"chapter": 5, "step": 2}, {"chapter": 5, "step": 3}, {"chapter": 5, "step": 4},
-          {"chapter": 6, "step": 0}, {"chapter": 6, "step": 1}, {"chapter": 6, "step": 2}, {"chapter": 6, "step": 3}, {"chapter": 6, "step": 4},
-          {"chapter": 7, "step": 0}, {"chapter": 7, "step": 1}, {"chapter": 7, "step": 2}, {"chapter": 7, "step": 3}, {"chapter": 7, "step": 4},
-          {"chapter": 8, "step": 0}, {"chapter": 8, "step": 1}, {"chapter": 8, "step": 2}, {"chapter": 8, "step": 3}, {"chapter": 8, "step": 4},
-          {"chapter": 9, "step": 0}, {"chapter": 9, "step": 1}, {"chapter": 9, "step": 2}, {"chapter": 9, "step": 3}, {"chapter": 9, "step": 4},
-          {"chapter": 10, "step": 0}, {"chapter": 10, "step": 1}, {"chapter": 10, "step": 2}, {"chapter": 10, "step": 3}, {"chapter": 10, "step": 4}
+          {"chapter":1,"step":0}, {"chapter":1,"step":1}, {"chapter":1,"step":2}, {"chapter":1,"step":3}, {"chapter":1,"step":4},
+          {"chapter":2,"step":0}, {"chapter":2,"step":1}, {"chapter":2,"step":2}, {"chapter":2,"step":3}, {"chapter":2,"step":4},
+          {"chapter":3,"step":0}, {"chapter":3,"step":1}, {"chapter":3,"step":2}, {"chapter":3,"step":3}, {"chapter":3,"step":4},
+          {"chapter":4,"step":0}, {"chapter":4,"step":1}, {"chapter":4,"step":2}, {"chapter":4,"step":3}, {"chapter":4,"step":4},
+          {"chapter":5,"step":0}, {"chapter":5,"step":1}, {"chapter":5,"step":2}, {"chapter":5,"step":3}, {"chapter":5,"step":4},
+          {"chapter":6,"step":0}, {"chapter":6,"step":1}, {"chapter":6,"step":2}, {"chapter":6,"step":3}, {"chapter":6,"step":4},
+          {"chapter":7,"step":0}, {"chapter":7,"step":1}, {"chapter":7,"step":2}, {"chapter":7,"step":3}, {"chapter":7,"step":4},
+          {"chapter":8,"step":0}, {"chapter":8,"step":1}, {"chapter":8,"step":2}, {"chapter":8,"step":3}, {"chapter":8,"step":4},
+          {"chapter":9,"step":0}, {"chapter":9,"step":1}, {"chapter":9,"step":2}, {"chapter":9,"step":3}, {"chapter":9,"step":4},
+          {"chapter":10,"step":0}, {"chapter":10,"step":1}, {"chapter":10,"step":2}, {"chapter":10,"step":3}, {"chapter":10,"step":4}
         ],
         "terminalBoundary": "Chapter 10 step4 remains stable"
       }
@@ -122,72 +122,64 @@
       "name": "keyboard: chapter changes, reentry, Space boundary, Home/End, replay",
       "status": "passed",
       "durationMs": 683,
-      "detail": {
-        "replayIncremented": true,
-        "rapidSpaceResult": "chapter1 step4",
-        "checkedKeys": ["←", "→", "↑", "↓", "Space", "Home", "End", "R"]
-      }
+      "detail": {"replayIncremented":true,"rapidSpaceResult":"chapter1 step4","checkedKeys":["←","→","↑","↓","Space","Home","End","R"]}
     },
     {
       "name": "keyboard: editable controls, modifiers and key repeat are ignored",
       "status": "passed",
-      "durationMs": 384,
-      "detail": {"editableKinds": 4, "repeatKeys": 6, "modifierKeys": 2}
+      "durationMs": 385,
+      "detail": {"editableKinds":4,"repeatKeys":6,"modifierKeys":2}
     },
     {
       "name": "navigation buttons: all ten chapters and reentry reset",
       "status": "passed",
-      "durationMs": 1251,
-      "detail": {"chapterButtons": 10, "arrowButtons": 2}
+      "durationMs": 1284,
+      "detail": {"chapterButtons":10,"arrowButtons":2}
     },
     {
       "name": "fullscreen: F enters/exits, button enters/exits, resize recovers",
       "status": "passed",
-      "durationMs": 180,
-      "detail": {
-        "realFullscreenAPI": true,
-        "keyboardAndButton": "passed",
-        "environment": "headless system browser; physical projector/fullscreen UI still requires rehearsal"
-      }
+      "durationMs": 181,
+      "detail": {"realFullscreenAPI":true,"keyboardAndButton":"passed","environment":"headless system browser; physical projector/fullscreen UI still requires rehearsal"}
     },
     {
       "name": "uniform stage scaling: three resolutions and letterboxing",
       "status": "passed",
-      "durationMs": 724,
+      "durationMs": 656,
       "detail": [
         {
-          "viewport": {"width": 1366, "height": 768},
+          "viewport": {"width":1366,"height":768},
           "scale": 0.7111111111111111,
-          "rect": {"x": 0.33331298828125, "y": 0, "width": 1365.3334350585938, "height": 768},
-          "layout": {"stage": {"width": 1920, "height": 1080}, "chapter": {"width": 1920, "height": 1080}, "headerTop": 38, "footerTop": 1000, "scroll": [1366, 768]},
+          "rect": {"x":0.33331298828125,"y":0,"width":1365.3334350585938,"height":768},
+          "layout": {"stage":{"width":1920,"height":1080},"chapter":{"width":1920,"height":1080},"headerTop":38,"footerTop":1000,"scroll":[1366,768]},
           "screenshot": "tmp/verification/stage-1366x768.png"
         },
         {
-          "viewport": {"width": 1920, "height": 1080},
+          "viewport": {"width":1920,"height":1080},
           "scale": 1,
-          "rect": {"x": 0, "y": 0, "width": 1920, "height": 1080},
-          "layout": {"stage": {"width": 1920, "height": 1080}, "chapter": {"width": 1920, "height": 1080}, "headerTop": 38, "footerTop": 1000, "scroll": [1920, 1080]},
+          "rect": {"x":0,"y":0,"width":1920,"height":1080},
+          "layout": {"stage":{"width":1920,"height":1080},"chapter":{"width":1920,"height":1080},"headerTop":38,"footerTop":1000,"scroll":[1920,1080]},
           "screenshot": "tmp/verification/stage-1920x1080.png"
         },
         {
-          "viewport": {"width": 2560, "height": 1440},
+          "viewport": {"width":2560,"height":1440},
           "scale": 1.3333333333333333,
-          "rect": {"x": 0, "y": 0, "width": 2560, "height": 1440},
-          "layout": {"stage": {"width": 1920, "height": 1080}, "chapter": {"width": 1920, "height": 1080}, "headerTop": 38, "footerTop": 1000, "scroll": [2560, 1440]},
+          "rect": {"x":0,"y":0,"width":2560,"height":1440},
+          "layout": {"stage":{"width":1920,"height":1080},"chapter":{"width":1920,"height":1080},"headerTop":38,"footerTop":1000,"scroll":[2560,1440]},
           "screenshot": "tmp/verification/stage-2560x1440.png"
         },
         {
-          "viewport": {"width": 1280, "height": 1024},
+          "viewport": {"width":1280,"height":1024},
           "scale": 0.6666666666666666,
-          "rect": {"x": 0, "y": 152, "width": 1280, "height": 720},
-          "layout": {"stage": {"width": 1920, "height": 1080}, "chapter": {"width": 1920, "height": 1080}, "headerTop": 38, "footerTop": 1000, "scroll": [1280, 1024]},
+          "rect": {"x":0,"y":152,"width":1280,"height":720},
+          "layout": {"stage":{"width":1920,"height":1080},"chapter":{"width":1920,"height":1080},"headerTop":38,"footerTop":1000,"scroll":[1280,1024]},
           "screenshot": "tmp/verification/stage-1280x1024.png"
         },
         {
-          "viewport": {"width": 2560, "height": 1080},
+          "viewport": {"width":2560,"height":1080},
           "scale": 1,
-          "rect": {"x": 320, "y": 0, "width": 1920, "height": 1080},
-          "layout": {"stage": {"width": 1920, "height": 1080}, "chapter": {"width": 1920, "height": 1080}, "headerTop": 38, "footerTop": 1000, "scroll": [2560, 1080]},
+          "rect": {"x":320,"y":0,"width":1920,"height":1080},
+          "layout": {"stage":{"width":1920,"height":1080},"chapter":{"width":1920,"height":1080},"headerTop":38,"footerTop":1000,"scroll":[2560,1080]},
           "screenshot": "tmp/verification/stage-2560x1080.png"
         }
       ]
@@ -195,89 +187,77 @@
     {
       "name": "cold direct URLs: all 50 states, no remote dependencies",
       "status": "passed",
-      "durationMs": 12648,
-      "detail": {"count": 50, "cacheDisabledByRouting": true}
+      "durationMs": 12970,
+      "detail": {"count":50,"cacheDisabledByRouting":true}
     },
     {
       "name": "direct and sequential: same visible scientific content, focus and geometry",
       "status": "passed",
-      "durationMs": 12,
-      "detail": {"checked": 50, "semanticMismatches": []}
+      "durationMs": 13,
+      "detail": {"checked":50,"semanticMismatches":[]}
     },
     {
       "name": "direct and sequential: exact raster match or narrowly localized edge difference",
       "status": "passed",
-      "durationMs": 1135,
+      "durationMs": 1106,
       "detail": {
         "count": 50,
         "edgeDifferences": 3,
         "comparisons": [
-          {"chapter": 6, "step": 1, "stem": "tmp/verification/chapter-6-step-1", "classification": "strict-edge-only", "changedPixels": 559, "pixelsOutsideSharedEdgeNeighborhood": 0, "materialPixelsOutsideSharedEdgeNeighborhood": 0, "fraction": 0.000269579475308642},
-          {"chapter": 8, "step": 2, "stem": "tmp/verification/chapter-8-step-2", "classification": "strict-edge-only", "changedPixels": 13, "pixelsOutsideSharedEdgeNeighborhood": 0, "materialPixelsOutsideSharedEdgeNeighborhood": 0, "fraction": 0.00000626929012345679},
-          {"chapter": 8, "step": 4, "stem": "tmp/verification/chapter-8-step-4", "classification": "edge-plus-unit-rounding", "changedPixels": 677, "pixelsOutsideSharedEdgeNeighborhood": 11, "materialPixelsOutsideSharedEdgeNeighborhood": 0, "fraction": 0.00032648533950617285}
+          {"chapter":6,"step":1,"stem":"tmp/verification/chapter-6-step-1","classification":"strict-edge-only","changedPixels":559,"pixelsOutsideSharedEdgeNeighborhood":0,"materialPixelsOutsideSharedEdgeNeighborhood":0,"fraction":0.000269579475308642},
+          {"chapter":8,"step":2,"stem":"tmp/verification/chapter-8-step-2","classification":"strict-edge-only","changedPixels":13,"pixelsOutsideSharedEdgeNeighborhood":0,"materialPixelsOutsideSharedEdgeNeighborhood":0,"fraction":6.26929012345679e-06},
+          {"chapter":8,"step":4,"stem":"tmp/verification/chapter-8-step-4","classification":"strict-edge-only","changedPixels":50,"pixelsOutsideSharedEdgeNeighborhood":0,"materialPixelsOutsideSharedEdgeNeighborhood":0,"fraction":2.4112654320987653e-05}
         ]
       }
     },
     {
       "name": "URL normalization and browser back/forward",
       "status": "passed",
-      "durationMs": 5782,
+      "durationMs": 5817,
       "detail": {
-        "cases": [
-          ["", 1, 0],
-          ["?chapter=8&step=2", 8, 2],
-          ["?chapter=0&step=-8", 1, 0],
-          ["?chapter=99&step=88", 10, 4],
-          ["?chapter=foo&step=2.5", 1, 0],
-          ["?chapter=3.5&step=NaN", 1, 0]
-        ],
+        "cases": [["",1,0],["?chapter=8&step=2",8,2],["?chapter=0&step=-8",1,0],["?chapter=99&step=88",10,4],["?chapter=foo&step=2.5",1,0],["?chapter=3.5&step=NaN",1,0]],
         "history": "Back/forward restores URL state"
       }
     },
     {
       "name": "offline launcher: Python serves dist and rejects traversal/listing/foreign Host",
       "status": "passed",
-      "durationMs": 1082,
-      "detail": {
-        "bind": "127.0.0.1",
-        "productionPage": "chapter8 step3",
-        "negativeHttpChecks": 4,
-        "screenshot": "tmp/verification/python-launcher-chapter-08-step3.png"
-      }
+      "durationMs": 1090,
+      "detail": {"bind":"127.0.0.1","productionPage":"chapter8 step3","negativeHttpChecks":4,"screenshot":"tmp/verification/python-launcher-chapter-08-step3.png"}
     },
     {
       "name": "normal motion: interrupted progression and replay settle to the direct-entry state",
       "status": "passed",
-      "durationMs": 24644,
+      "durationMs": 23532,
       "detail": [
-        {"chapter": 1, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-        {"chapter": 2, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-        {"chapter": 3, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-        {"chapter": 4, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-        {"chapter": 5, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-        {"chapter": 6, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-        {"chapter": 7, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-        {"chapter": 8, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "edge-plus-unit-rounding", "changedPixels": 683, "pixelsOutsideSharedEdgeNeighborhood": 11, "materialPixelsOutsideSharedEdgeNeighborhood": 0, "fraction": 0.00032937885802469135}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-        {"chapter": 9, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-        {"chapter": 10, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}}
+        {"chapter":1,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+        {"chapter":2,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+        {"chapter":3,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+        {"chapter":4,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+        {"chapter":5,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+        {"chapter":6,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+        {"chapter":7,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+        {"chapter":8,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"strict-edge-only","changedPixels":50,"pixelsOutsideSharedEdgeNeighborhood":0,"materialPixelsOutsideSharedEdgeNeighborhood":0,"fraction":2.4112654320987653e-05},"replayRaster":{"classification":"exact","changedPixels":0}},
+        {"chapter":9,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+        {"chapter":10,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}}
       ]
     },
     {
       "name": "console and resource health",
       "status": "passed",
       "durationMs": 0,
-      "detail": {"consoleErrors": [], "resourceErrors": [], "remoteRequests": []}
+      "detail": {"consoleErrors":[],"resourceErrors":[],"remoteRequests":[]}
     },
     {
       "name": "scientific controls: condition selection, replay reset, and architecture skip",
       "status": "passed",
-      "durationMs": 1243,
-      "detail": {"conditionKeyboard": ["Space", "Enter"], "replayDefault": "A1", "skipMatchesDirect": true}
+      "durationMs": 1318,
+      "detail": {"conditionKeyboard":["Space","Enter"],"supervision":{"A2":"present","B1":"concept only"},"replayDefault":"A1","skipMatchesDirect":true}
     },
     {
       "name": "final screenshot coverage: 10 chapters × 5 steps × 3 resolutions",
       "status": "passed",
-      "durationMs": 95,
+      "durationMs": 103,
       "detail": {
         "count": 150,
         "screenshots": [
@@ -432,58 +412,63 @@
           "screenshots/final/chapter-10-2560-step3.png",
           "screenshots/final/chapter-10-2560-step4.png"
         ],
-        "contactSheets": [
-          "screenshots/final/contact-1366.png",
-          "screenshots/final/contact-1920.png",
-          "screenshots/final/contact-2560.png"
-        ],
+        "contactSheets": ["screenshots/final/contact-1366.png","screenshots/final/contact-1920.png","screenshots/final/contact-2560.png"],
         "requiredFlagship": "screenshots/final/chapter-08-1920-step3.png"
       }
     },
     {
       "name": "continuous compositor recordings cover representative scientific motions",
       "status": "passed",
-      "durationMs": 123,
+      "durationMs": 91,
       "detail": [
-        {"id": "stft-window", "frames": 47, "durationMs": 783},
-        {"id": "opening-to-open-world", "frames": 34, "durationMs": 594},
-        {"id": "representation-axes", "frames": 28, "durationMs": 517},
-        {"id": "prediction-target", "frames": 37, "durationMs": 662},
-        {"id": "semantic-zoom", "frames": 40, "durationMs": 662},
-        {"id": "reciprocal-geometry", "frames": 29, "durationMs": 500},
-        {"id": "residual-transform", "frames": 36, "durationMs": 748},
-        {"id": "all-class-shared-projection", "frames": 142, "durationMs": 2575},
-        {"id": "matching-and-rejection", "frames": 100, "durationMs": 1975}
+        {"id":"stft-window","frames":47,"durationMs":783},
+        {"id":"opening-to-open-world","frames":34,"durationMs":594},
+        {"id":"representation-axes","frames":28,"durationMs":517},
+        {"id":"prediction-target","frames":37,"durationMs":671},
+        {"id":"semantic-zoom","frames":40,"durationMs":662},
+        {"id":"reciprocal-geometry","frames":29,"durationMs":500},
+        {"id":"residual-transform","frames":36,"durationMs":748},
+        {"id":"all-class-shared-projection","frames":40,"durationMs":862},
+        {"id":"matching-and-rejection","frames":36,"durationMs":855}
       ]
     }
   ],
-  "build": {
-    "sha256": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
-    "fileCount": 73
-  },
-  "browser": {
-    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
-    "version": "158.0.8127.90"
-  },
-  "originConsistency": {"checked": 50, "semanticMismatches": []},
+  "build": {"sha256":"e2acf8f4608d916d7e7225b5a6345d006ae2fb2e390dade31919c487f6baf1c5","fileCount":73},
+  "browser": {"executable":"C:/Program Files/Google/Chrome/Application/chrome.exe","version":"158.0.8127.90"},
+  "originConsistency": {"checked":50,"semanticMismatches":[]},
   "rasterComparisons": [
-    {"chapter": 6, "step": 1, "stem": "tmp/verification/chapter-6-step-1", "classification": "strict-edge-only", "changedPixels": 559, "pixelsOutsideSharedEdgeNeighborhood": 0, "materialPixelsOutsideSharedEdgeNeighborhood": 0, "fraction": 0.000269579475308642},
-    {"chapter": 8, "step": 2, "stem": "tmp/verification/chapter-8-step-2", "classification": "strict-edge-only", "changedPixels": 13, "pixelsOutsideSharedEdgeNeighborhood": 0, "materialPixelsOutsideSharedEdgeNeighborhood": 0, "fraction": 0.00000626929012345679},
-    {"chapter": 8, "step": 4, "stem": "tmp/verification/chapter-8-step-4", "classification": "edge-plus-unit-rounding", "changedPixels": 677, "pixelsOutsideSharedEdgeNeighborhood": 11, "materialPixelsOutsideSharedEdgeNeighborhood": 0, "fraction": 0.00032648533950617285}
+    {"chapter":6,"step":1,"stem":"tmp/verification/chapter-6-step-1","classification":"strict-edge-only","changedPixels":559,"pixelsOutsideSharedEdgeNeighborhood":0,"materialPixelsOutsideSharedEdgeNeighborhood":0,"fraction":0.000269579475308642},
+    {"chapter":8,"step":2,"stem":"tmp/verification/chapter-8-step-2","classification":"strict-edge-only","changedPixels":13,"pixelsOutsideSharedEdgeNeighborhood":0,"materialPixelsOutsideSharedEdgeNeighborhood":0,"fraction":6.26929012345679e-06},
+    {"chapter":8,"step":4,"stem":"tmp/verification/chapter-8-step-4","classification":"strict-edge-only","changedPixels":50,"pixelsOutsideSharedEdgeNeighborhood":0,"materialPixelsOutsideSharedEdgeNeighborhood":0,"fraction":2.4112654320987653e-05}
   ],
   "normalMotionConsistency": [
-    {"chapter": 1, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-    {"chapter": 2, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-    {"chapter": 3, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-    {"chapter": 4, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-    {"chapter": 5, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-    {"chapter": 6, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-    {"chapter": 7, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-    {"chapter": 8, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "edge-plus-unit-rounding", "changedPixels": 683, "pixelsOutsideSharedEdgeNeighborhood": 11, "materialPixelsOutsideSharedEdgeNeighborhood": 0, "fraction": 0.00032937885802469135}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-    {"chapter": 9, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}},
-    {"chapter": 10, "step4Matches": true, "replayMatches": true, "step4Raster": {"classification": "exact", "changedPixels": 0}, "replayRaster": {"classification": "exact", "changedPixels": 0}}
+    {"chapter":1,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+    {"chapter":2,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+    {"chapter":3,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+    {"chapter":4,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+    {"chapter":5,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+    {"chapter":6,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+    {"chapter":7,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+    {"chapter":8,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"strict-edge-only","changedPixels":50,"pixelsOutsideSharedEdgeNeighborhood":0,"materialPixelsOutsideSharedEdgeNeighborhood":0,"fraction":2.4112654320987653e-05},"replayRaster":{"classification":"exact","changedPixels":0}},
+    {"chapter":9,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}},
+    {"chapter":10,"step4Matches":true,"replayMatches":true,"step4Raster":{"classification":"exact","changedPixels":0},"replayRaster":{"classification":"exact","changedPixels":0}}
   ],
-  "finishedAt": "2026-12-03T14:46:35.216Z",
+  "finishedAt": "2026-12-04T01:10:48.258Z",
   "status": "passed",
-  "summary": {"passed": 17, "failed": 0}
+  "summary": {"passed":17,"failed":0},
+  "independentRun": {
+    "worktree": "final-engineering-review1-a1",
+    "gitVersion": "fa237ad2ba19147603df393fed5a5358021969b0",
+    "commands": [
+      {"command":"npm run typecheck","exit_code":0},
+      {"command":"npm run build","exit_code":0},
+      {"command":"node orchestrator/phase2_qa/verify.mjs --scope final --no-capture --report reports/phase2-engineering-independent.json","exit_code":0}
+    ],
+    "unchangedInputs": [
+      {"path":"screenshots/final/manifest.json","before":"8177af5b3622f8c07d9c1f9185332a7a21190cdc262da5d355ad4ddcfeeadef3","after":"8177af5b3622f8c07d9c1f9185332a7a21190cdc262da5d355ad4ddcfeeadef3"},
+      {"path":"screenshots/final/motion/manifest.json","before":"88040d2ee80fdc252e2bbec64fa91751d8f5d96d4e593b3120b6daa2d5e5ad0c","after":"88040d2ee80fdc252e2bbec64fa91751d8f5d96d4e593b3120b6daa2d5e5ad0c"},
+      {"path":"reports/phase2-engineering-actual.json","before":"71f98658f71f1a534cfef0055aafebd2d9fb0bf7611372fa723bed17aa485ed2","after":"71f98658f71f1a534cfef0055aafebd2d9fb0bf7611372fa723bed17aa485ed2"}
+    ],
+    "originalResearch": "7 original research files unchanged"
+  }
 }

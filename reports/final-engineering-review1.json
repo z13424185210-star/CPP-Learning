@@ -1,0 +1,106 @@
+{
+  "task_id": "final-engineering-review1",
+  "reviewer_role": "独立工程审查",
+  "git_version": "fa237ad2ba19147603df393fed5a5358021969b0",
+  "passed": true,
+  "scores": {
+    "engineering": 9
+  },
+  "decision": "工程得分 9/10，达到 9 分通过门槛。独立工作树的机器复跑记录显示三个命令均以 0 退出，17 项检查通过。普通动效的跨章打断与返场过程、动效相关浏览器上下文的外网监测仍有覆盖缺口，合计扣 1 分。",
+  "review_scope": "审阅了所附第二阶段验证和截图脚本、两份机器报告、演示入口、Windows 启动和本地服务源码、原始资料的双份哈希清单，并实际查看了附带的权威架构 PDF 第 1 页等像素渲染图。命令执行与工作树版本采用独立机器报告的 independentRun 记录。审查者没有执行本地命令。Windows 一键入口的实际运行依据 Bootstrap 提供的同版验证记录。随附独立机器报告保留原始运行数据。",
+  "evidence": [
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "independentRun 将复跑绑定到 final-engineering-review1-a1 和 fa237ad2ba19147603df393fed5a5358021969b0。npm run typecheck、npm run build、node orchestrator/phase2_qa/verify.mjs --scope final --no-capture --report reports/phase2-engineering-independent.json 的退出码均为 0。复跑于 2026-12-04 01:10:48.258 UTC 完成，共 17 项通过、0 项失败，浏览器为 Windows 上的 Chrome 158.0.8127.90。"
+    },
+    {
+      "path": "reports/phase2-engineering-actual.json",
+      "observation": "集成基线于 2026-12-04 01:07:12.361 UTC 完成，共 17 项通过、0 项失败。基线与独立复跑的生产构建均为 73 个文件，汇总 SHA-256 均为 e2acf8f4608d916d7e7225b5a6345d006ae2fb2e390dade31919c487f6baf1c5。"
+    },
+    {
+      "path": "orchestrator/phase2_qa/verify.mjs",
+      "observation": "正式 final 验证入口的 --no-capture 在截图清单缺失或构建哈希不符时令检查失败，并阻止调用截图生成器。构建匹配时读取集成截图与动效证据，自身运行截图与像素比较文件写入默认的 tmp/verification。独立记录显示截图清单、动效清单和 reports/phase2-engineering-actual.json 的运行前后 SHA-256 各自相同。"
+    },
+    {
+      "path": "orchestrator/phase2_qa/capture.mjs",
+      "observation": "final 分支以 10 章各 5 步和 3 个视口为截图矩阵，使用回环地址，拦截外部请求并记录页面与资源故障。脚本负责写集成截图和清单。此次机器复跑用 --no-capture 复核已有证据，检查 150 张截图的存在和像素尺寸、条件与监督补充帧、3 张总览图，以及 60 个分时抽帧片段和 9 段代表性连续记录的结构及覆盖。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "完整预热对 dist 中每个文件执行回环 HTTP 读取，均返回 200 且内容非空。记录含本地 JS、CSS、Inter 和 KaTeX 字体，Inter 四个字重均加载。逐状态预热字体与图像解码后，用 Playwright context.setOffline(true) 关闭该浏览器上下文的网络。同一个文档随后完整遍历 10 章各 5 步，共 50 个状态，第 10 章第 4 步保持稳定。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "冷启动另建浏览器上下文，路由禁用 HTTP 缓存并拦截、记录所有非回环请求，保留本地静态服务器。50 个直达章节步骤全部加载成功。启用网络与错误监测的测试路径记录了空的 consoleErrors、resourceErrors 和 remoteRequests。该结果支持已测冷启动与顺序演示路径的本地资源和无 CDN 依赖。"
+    },
+    {
+      "path": "src/App.tsx",
+      "observation": "源码列出 10 章，步号为 0 至 4。非末章第 4 步再按 Space 进入下一章第 0 步，末章末步保持原状态。R 与切章均通过递增 replayKey 重新挂载章节。新导航会跳过活动的 View Transition，过期回调由最新请求身份检查拦截。F 与按钮共用浏览器全屏切换逻辑。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "实测覆盖四个方向键、Home/End、大小写 R、Space、10 个章节按钮和两个页脚方向按钮。第 1 章第 4 步按 Space 实际进入第 2 章第 0 步，回返已推进的章节实测复位。F 与按钮均通过真实 Fullscreen API 进入和退出全屏，退出后可继续调整视口。URL 正规化以及独立 URL 浏览记录的前进后退均通过。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "1366×768、1920×1080、2560×1440 三个视口的缩放系数分别为 0.7111111111111111、1、1.3333333333333333。内部舞台与章节尺寸均为 1920×1080，页眉和页脚坐标一致，无额外滚动。1280×1024 与 2560×1080 也通过居中留边断言。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "50 个冷启动直达与断网顺序到达状态的可见内容、图内聚焦标记和几何签名无差异。47 组截图完全匹配，剩余 3 组分别为第 6 章第 1 步 559 像素、第 8 章第 2 步 13 像素和第 8 章第 4 步 50 像素，均局限于共享边缘邻域，邻域外变化均为 0。"
+    },
+    {
+      "path": "reports/phase2-engineering-independent.json",
+      "observation": "普通动效模式下，10 章快速连按 Space 均到达第 4 步并收敛到对应直达状态，按 R 后均回到并收敛到第 0 步，10 个重播终帧逐像素一致。快速推进终帧仅第 8 章第 4 步有 50 个共享边缘邻域内的像素变化。第 4 章条件选择经重播恢复 A1，第 8 章在动效进行中跳过后与直达状态一致。已测交互均完成。"
+    },
+    {
+      "path": "scripts/serve.py",
+      "observation": "静态服务绑定 127.0.0.1，服务根为已构建的 dist，GET 与 HEAD 均检查 Host 和解析后的路径，并拒绝目录列表。独立浏览器报告记录 Python 服务返回生产页面并呈现第 8 章第 3 步，目录列表、上级路径与外部 Host 检查均按预期拒绝，缺失文件返回 404。所见服务源码使用 Python 标准库，并将打开地址设为回环 URL。"
+    },
+    {
+      "path": "Start-HPRL.cmd",
+      "observation": "批处理使用带引号的自身目录定位 PowerShell 脚本，带 -NoProfile 和进程级 -ExecutionPolicy Bypass 参数。Bootstrap 记录从本入口在 Windows 调用当前 Python，并从回环页面取得 HTTP 200。"
+    },
+    {
+      "path": "Start-HPRL.ps1",
+      "observation": "先检查 dist/index.html，探测 Python 3.9 及以上，首选 python 不可用或过旧时尝试 py -3，最终运行 scripts/serve.py --open。所见一键启动链路没有安装、下载或提权步骤。Bootstrap 用进程私有 PATH 测得仅 py 可用、旧 python 与可用 py 并存两种场景均由真实 Python 提供回环 HTTP 200，无受支持解释器时返回退出码 1 并显示 Python 3.9 要求。替身用于解释器发现。"
+    },
+    {
+      "path": "workflow/source-hashes.json",
+      "observation": "逐条对照 REFERENCE_INDEX.md 的 R01 至 R07，7 个相对路径及 SHA-256 全部一致。实际文件完整性采用独立机器复跑的 originalResearch 结果，记录 7 份原始材料均未变化。权威 PDF 的哈希 60a3ed9ec5fd1e0c9ad17244a7efba5f36c3fc63544283767663503bfaf19e09 也与所附权威架构取证记录相同。"
+    },
+    {
+      "path": "tmp/phase2-source-audit/architecture-authoritative.txt",
+      "observation": "取证记录标明来源为 references/UAV_RF_OSR_architecture_final_edit.pdf 第 1 页，页面尺寸 1600×780，新做的 1.6 倍渲染与任务附带的 workflow 架构图逐像素相同。审查者直接查看了附图的公式、连线及图注。"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "minor",
+      "page": "第 1–10 章普通动效与返场",
+      "defect": "orchestrator/phase2_qa/verify.mjs 的返章复位和跨章 Space 边界检查运行在减弱动效上下文。普通动效检查覆盖章内快进后的终态及从稳定第 4 步按 R 后的终态，尚无普通动效跨章过渡期间快速返章、按 R 打断活动动效或返场动效完整播放的直接断言。",
+      "recommendation": "在 orchestrator/phase2_qa/verify.mjs 的普通动效上下文补测活动过渡中的章节回返与重播，显式记录动效的开始、打断和有限时间内的收敛。",
+      "recheck": "普通动效下确认快速跨章再返章、动效中按 R 均在有限时间内到达最新请求的状态，校验重新进入和重播的动效序列及终帧，确认后续 Space 仍能推进。"
+    },
+    {
+      "severity": "minor",
+      "page": "普通动效及第 4、8 章交互的运行时监测",
+      "defect": "orchestrator/phase2_qa/verify.mjs 仅在预热及冷启动上下文记录外网请求。普通动效上下文只监测页面、控制台错误和资源失败，科学控件上下文创建在健康检查之后，且没有注册该监测。现有空数组不能覆盖这些操作触发的全部请求和错误。",
+      "recommendation": "在 orchestrator/phase2_qa/verify.mjs 为普通动效和科学控件上下文接入相同的回环限制与错误监测，将汇总断言放到最后一个交互检查之后。",
+      "recheck": "完成十章普通动效推进和重播、第 4 章条件选择及第 8 章跳过动效后，断言监测到的非回环请求、页面异常、控制台错误和资源错误均为 0。"
+    }
+  ],
+  "unverified": [
+    "普通动效下跨章过渡期间的返场动画全程、活动动效中按 R 的中断过程，以及未覆盖的输入时序下各动画的等待上限。",
+    "普通动效上下文内的成功外网请求，以及科学控件专用上下文内的外网请求、页面异常与资源错误。",
+    "实体投影设备和现场浏览器窗口的全屏呈现，以及完全断网后重新加载文档或停止本地服务器后的启动能力。冷启动实测保留回环服务，完全断网实测继续使用已加载文档。",
+    "150 张网页截图和连续动效画面的人工视觉验收。本轮实际查看的图像为附带的权威架构渲染图。"
+  ],
+  "visual_review": true,
+  "images_viewed": [
+    {
+      "path": "workflow/materials/architecture-1.png",
+      "observation": "实际查看所附 2560×1248 架构图全页。左侧 I/Q 经 STFT 得完整谱图 X，经块遮盖得 X_C，训练标签示意为品牌下挂型号。上方判别分支的 ResNet-18、时间和频率 Transformer 汇入 Fusion，分别产出品牌和型号特征。下方完整谱图与遮盖谱图分别进入 Target 和 Context Encoder，蓝色虚线 EMA 由 Context 指向 Target。右侧第 03 区画出有符号残差 Δ_k=Ẑ_T^(k)−Z_T、逐元素 q_k=σ(−Δ_k/T) 和共享 G_η，细特征 z_f 与全部 q′_k 拼接后再经 F_ω。第 04 区先生成逐类兼容分数、选最大分数的类别，再经该类别阈值分到 Known 或 Unknown。页脚标明特征、层与投影为示意，并注明互反评分及损失待定。"
+    }
+  ]
+}
