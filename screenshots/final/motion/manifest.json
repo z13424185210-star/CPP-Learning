@@ -3,8 +3,13 @@
   "scope": "final",
   "browser": "158.0.8127.90",
   "build": {
-    "sha256": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
+    "sha256": "e2acf8f4608d916d7e7225b5a6345d006ae2fb2e390dade31919c487f6baf1c5",
     "fileCount": 73
+  },
+  "captureCommit": "708e50ebd90c1f20c9341fecbc5db18fab33215a",
+  "reuse": {
+    "clips": 36,
+    "recordings": 6
   },
   "input": "Real keyboard input with normal motion, keyframe timestamps relative to input",
   "recordingMethod": "Chromium Page.startScreencast: each emitted compositor frame, with actual recording timestamps",
@@ -76,7 +81,8 @@
           "animations": 0,
           "scanState": "settled"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -145,7 +151,8 @@
           "animations": 0,
           "scanState": "settled"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -214,7 +221,8 @@
           "animations": 0,
           "scanState": "settled"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -279,7 +287,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 2,
@@ -343,7 +352,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 2,
@@ -407,7 +417,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 3,
@@ -471,7 +482,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 4,
@@ -498,7 +510,7 @@
         {
           "filename": "1366-prediction-target-early.jpg",
           "label": "early",
-          "elapsedMs": 94,
+          "elapsedMs": 80,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -508,7 +520,7 @@
         {
           "filename": "1366-prediction-target-middle.jpg",
           "label": "middle",
-          "elapsedMs": 225,
+          "elapsedMs": 221,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -518,7 +530,7 @@
         {
           "filename": "1366-prediction-target-late.jpg",
           "label": "late",
-          "elapsedMs": 366,
+          "elapsedMs": 360,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -528,7 +540,7 @@
         {
           "filename": "1366-prediction-target-end.jpg",
           "label": "end",
-          "elapsedMs": 654,
+          "elapsedMs": 639,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -562,7 +574,7 @@
         {
           "filename": "1366-signed-difference-early.jpg",
           "label": "early",
-          "elapsedMs": 65,
+          "elapsedMs": 79,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -582,7 +594,7 @@
         {
           "filename": "1366-signed-difference-late.jpg",
           "label": "late",
-          "elapsedMs": 361,
+          "elapsedMs": 362,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -592,7 +604,7 @@
         {
           "filename": "1366-signed-difference-end.jpg",
           "label": "end",
-          "elapsedMs": 641,
+          "elapsedMs": 647,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -663,7 +675,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 5,
@@ -727,7 +740,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 6,
@@ -796,7 +810,8 @@
           "animations": 0,
           "chapterMotion": "true"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 7,
@@ -865,7 +880,8 @@
           "animations": 0,
           "chapterMotion": "true"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 8,
@@ -894,11 +910,11 @@
         {
           "filename": "1366-overview-to-hierarchy-early.jpg",
           "label": "early",
-          "elapsedMs": 140,
+          "elapsedMs": 133,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "5.450782639163663 1.295508645446489 1695.3031821701318 616.4738844255024"
+            "4.986622515059935 1.191693884960955 1701.3220168256407 618.6625515729603"
           ],
           "animations": 4,
           "chapterMotion": "moving"
@@ -906,11 +922,11 @@
         {
           "filename": "1366-overview-to-hierarchy-middle.jpg",
           "label": "middle",
-          "elapsedMs": 482,
+          "elapsedMs": 492,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "-3.2588627254879157 -9.3121561245149 1129.7511256984985 410.8185911630904"
+            "0.4329863115473245 -7.506455037048767 1158.6603788608927 421.3310468585064"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -918,7 +934,7 @@
         {
           "filename": "1366-overview-to-hierarchy-late.jpg",
           "label": "late",
-          "elapsedMs": 812,
+          "elapsedMs": 805,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
@@ -930,7 +946,7 @@
         {
           "filename": "1366-overview-to-hierarchy-end.jpg",
           "label": "end",
-          "elapsedMs": 1107,
+          "elapsedMs": 1111,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
@@ -968,11 +984,11 @@
         {
           "filename": "1366-target-and-context-paths-early.jpg",
           "label": "early",
-          "elapsedMs": 130,
+          "elapsedMs": 154,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-32.69334371108084 -2.02902114486389 1014.335319158839 368.84920696685055"
+            "-31.435859219787744 -5.3476484690465895 1011.643229329638 367.87026521077746"
           ],
           "animations": 3,
           "chapterMotion": "moving"
@@ -980,11 +996,11 @@
         {
           "filename": "1366-target-and-context-paths-middle.jpg",
           "label": "middle",
-          "elapsedMs": 670,
+          "elapsedMs": 657,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-118.63919171032893 202.31235750464458 1197.278352288003 435.37394628654647"
+            "-110.5599248281872 184.7893963510783 1180.1600332775881 429.1491030100321"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -992,7 +1008,7 @@
         {
           "filename": "1366-target-and-context-paths-late.jpg",
           "label": "late",
-          "elapsedMs": 1086,
+          "elapsedMs": 1088,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
@@ -1004,7 +1020,7 @@
         {
           "filename": "1366-target-and-context-paths-end.jpg",
           "label": "end",
-          "elapsedMs": 1397,
+          "elapsedMs": 1422,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
@@ -1042,11 +1058,14 @@
         {
           "filename": "1366-all-class-shared-projection-early.jpg",
           "label": "early",
-          "elapsedMs": 173,
+          "elapsedMs": 135,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "-53.64003987115177 189.0417138472944 1221.0057371686144 444.0020862431325"
+            "-35.486175439806175 185.31135837915434 1227.7316091410908 446.4478578694875",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 4,
           "chapterMotion": "moving"
@@ -1054,11 +1073,14 @@
         {
           "filename": "1366-all-class-shared-projection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 1140,
+          "elapsedMs": 507,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -1066,11 +1088,14 @@
         {
           "filename": "1366-all-class-shared-projection-late.jpg",
           "label": "late",
-          "elapsedMs": 2015,
+          "elapsedMs": 617,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -1078,11 +1103,14 @@
         {
           "filename": "1366-all-class-shared-projection-end.jpg",
           "label": "end",
-          "elapsedMs": 2547,
+          "elapsedMs": 812,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -1108,7 +1136,10 @@
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -1116,11 +1147,11 @@
         {
           "filename": "1366-matching-and-rejection-early.jpg",
           "label": "early",
-          "elapsedMs": 161,
+          "elapsedMs": 117,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "429.3378942863742 91.21235416877013 1403.1423971197878 510.2335989526501"
+            "418.41004456520625 89.2053345452851 1411.6693369429756 513.3343043429003"
           ],
           "animations": 3,
           "chapterMotion": "moving"
@@ -1128,11 +1159,11 @@
         {
           "filename": "1366-matching-and-rejection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 837,
+          "elapsedMs": 352,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "514.9076594933096 78.64718276688842 1460.5640364716285 531.1141950805921"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -1140,11 +1171,11 @@
         {
           "filename": "1366-matching-and-rejection-late.jpg",
           "label": "late",
-          "elapsedMs": 1436,
+          "elapsedMs": 614,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -1152,11 +1183,11 @@
         {
           "filename": "1366-matching-and-rejection-end.jpg",
           "label": "end",
-          "elapsedMs": 1947,
+          "elapsedMs": 824,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -1182,7 +1213,7 @@
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -1190,7 +1221,7 @@
         {
           "filename": "1366-architecture-to-evidence-early.jpg",
           "label": "early",
-          "elapsedMs": 67,
+          "elapsedMs": 75,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 8
@@ -1198,15 +1229,15 @@
         {
           "filename": "1366-architecture-to-evidence-middle.jpg",
           "label": "middle",
-          "elapsedMs": 224,
+          "elapsedMs": 213,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
-          "animations": 3
+          "animations": 8
         },
         {
           "filename": "1366-architecture-to-evidence-late.jpg",
           "label": "late",
-          "elapsedMs": 363,
+          "elapsedMs": 370,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -1214,7 +1245,7 @@
         {
           "filename": "1366-architecture-to-evidence-end.jpg",
           "label": "end",
-          "elapsedMs": 464,
+          "elapsedMs": 475,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -1240,7 +1271,7 @@
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -1248,7 +1279,7 @@
         {
           "filename": "1366-replay-full-architecture-early.jpg",
           "label": "early",
-          "elapsedMs": 79,
+          "elapsedMs": 134,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -1260,7 +1291,7 @@
         {
           "filename": "1366-replay-full-architecture-middle.jpg",
           "label": "middle",
-          "elapsedMs": 221,
+          "elapsedMs": 248,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -1272,7 +1303,7 @@
         {
           "filename": "1366-replay-full-architecture-late.jpg",
           "label": "late",
-          "elapsedMs": 363,
+          "elapsedMs": 369,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -1284,7 +1315,7 @@
         {
           "filename": "1366-replay-full-architecture-end.jpg",
           "label": "end",
-          "elapsedMs": 478,
+          "elapsedMs": 445,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -1362,7 +1393,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -1431,7 +1463,8 @@
           "animations": 0,
           "scanState": "settled"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -1500,7 +1533,8 @@
           "animations": 0,
           "scanState": "settled"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -1569,7 +1603,8 @@
           "animations": 0,
           "scanState": "settled"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -1634,7 +1669,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 2,
@@ -1698,7 +1734,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 2,
@@ -1762,7 +1799,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 3,
@@ -1826,7 +1864,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 4,
@@ -1853,7 +1892,7 @@
         {
           "filename": "1920-prediction-target-early.jpg",
           "label": "early",
-          "elapsedMs": 71,
+          "elapsedMs": 65,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1863,7 +1902,7 @@
         {
           "filename": "1920-prediction-target-middle.jpg",
           "label": "middle",
-          "elapsedMs": 214,
+          "elapsedMs": 216,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1873,7 +1912,7 @@
         {
           "filename": "1920-prediction-target-late.jpg",
           "label": "late",
-          "elapsedMs": 370,
+          "elapsedMs": 361,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1883,7 +1922,7 @@
         {
           "filename": "1920-prediction-target-end.jpg",
           "label": "end",
-          "elapsedMs": 631,
+          "elapsedMs": 638,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1917,7 +1956,7 @@
         {
           "filename": "1920-signed-difference-early.jpg",
           "label": "early",
-          "elapsedMs": 74,
+          "elapsedMs": 72,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1927,7 +1966,7 @@
         {
           "filename": "1920-signed-difference-middle.jpg",
           "label": "middle",
-          "elapsedMs": 226,
+          "elapsedMs": 212,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -1947,7 +1986,7 @@
         {
           "filename": "1920-signed-difference-end.jpg",
           "label": "end",
-          "elapsedMs": 653,
+          "elapsedMs": 654,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -2018,7 +2057,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 5,
@@ -2082,7 +2122,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 6,
@@ -2151,7 +2192,8 @@
           "animations": 0,
           "chapterMotion": "true"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 7,
@@ -2220,7 +2262,8 @@
           "animations": 0,
           "chapterMotion": "true"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 8,
@@ -2249,11 +2292,11 @@
         {
           "filename": "1920-overview-to-hierarchy-early.jpg",
           "label": "early",
-          "elapsedMs": 138,
+          "elapsedMs": 137,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "5.405755173707689 1.2855036995800901 1695.892228603874 616.6880831286815"
+            "4.293225642888615 1.0339415251541482 1710.104503228036 621.8561829920131"
           ],
           "animations": 4,
           "chapterMotion": "moving"
@@ -2261,11 +2304,11 @@
         {
           "filename": "1920-overview-to-hierarchy-middle.jpg",
           "label": "middle",
-          "elapsedMs": 503,
+          "elapsedMs": 495,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "-8.830179737709386 -11.965223177820747 1091.7572924910805 397.0026518149384"
+            "6.676281368914829 -4.313330660762148 1218.4787412256567 443.08317862751153"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -2273,7 +2316,7 @@
         {
           "filename": "1920-overview-to-hierarchy-late.jpg",
           "label": "late",
-          "elapsedMs": 860,
+          "elapsedMs": 840,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
@@ -2285,7 +2328,7 @@
         {
           "filename": "1920-overview-to-hierarchy-end.jpg",
           "label": "end",
-          "elapsedMs": 1103,
+          "elapsedMs": 1124,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
@@ -2323,11 +2366,11 @@
         {
           "filename": "1920-target-and-context-paths-early.jpg",
           "label": "early",
-          "elapsedMs": 139,
+          "elapsedMs": 135,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-33.16492457168192 -0.7872368089650479 1015.3447749147417 369.21628178717884"
+            "-28.56832902483643 -12.95574296366101 1005.5023729473235 365.63722652629946"
           ],
           "animations": 3,
           "chapterMotion": "moving"
@@ -2335,11 +2378,11 @@
         {
           "filename": "1920-target-and-context-paths-middle.jpg",
           "label": "middle",
-          "elapsedMs": 652,
+          "elapsedMs": 664,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-118.51895490493956 202.05385494143428 1197.0237018097748 435.28134611264534"
+            "-118.09655900465464 201.1451868317081 1196.1290808714305 434.9560294077929"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -2347,7 +2390,7 @@
         {
           "filename": "1920-target-and-context-paths-late.jpg",
           "label": "late",
-          "elapsedMs": 1089,
+          "elapsedMs": 1096,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
@@ -2359,7 +2402,7 @@
         {
           "filename": "1920-target-and-context-paths-end.jpg",
           "label": "end",
-          "elapsedMs": 1401,
+          "elapsedMs": 1434,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
@@ -2397,11 +2440,14 @@
         {
           "filename": "1920-all-class-shared-projection-early.jpg",
           "label": "early",
-          "elapsedMs": 165,
+          "elapsedMs": 117,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "-56.2473299508473 189.57661222679465 1220.0433453642393 443.6521255869961"
+            "-84.89291633060145 195.43925062887024 1209.528722868486 439.82862649763126",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 4,
           "chapterMotion": "moving"
@@ -2409,11 +2455,14 @@
         {
           "filename": "1920-all-class-shared-projection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 1135,
+          "elapsedMs": 496,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -2421,11 +2470,14 @@
         {
           "filename": "1920-all-class-shared-projection-late.jpg",
           "label": "late",
-          "elapsedMs": 2000,
+          "elapsedMs": 613,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -2433,11 +2485,14 @@
         {
           "filename": "1920-all-class-shared-projection-end.jpg",
           "label": "end",
-          "elapsedMs": 2560,
+          "elapsedMs": 829,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -2463,7 +2518,10 @@
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -2471,11 +2529,11 @@
         {
           "filename": "1920-matching-and-rejection-early.jpg",
           "label": "early",
-          "elapsedMs": 173,
+          "elapsedMs": 129,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "432.1098963977762 91.39539947749054 1402.4093762871269 509.9670459225916"
+            "423.3648565628696 88.67271569465828 1414.1295402745413 514.2289237361969"
           ],
           "animations": 3,
           "chapterMotion": "moving"
@@ -2483,11 +2541,11 @@
         {
           "filename": "1920-matching-and-rejection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 832,
+          "elapsedMs": 458,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -2495,11 +2553,11 @@
         {
           "filename": "1920-matching-and-rejection-late.jpg",
           "label": "late",
-          "elapsedMs": 1435,
+          "elapsedMs": 611,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -2507,11 +2565,11 @@
         {
           "filename": "1920-matching-and-rejection-end.jpg",
           "label": "end",
-          "elapsedMs": 1943,
+          "elapsedMs": 823,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -2537,7 +2595,7 @@
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -2545,7 +2603,7 @@
         {
           "filename": "1920-architecture-to-evidence-early.jpg",
           "label": "early",
-          "elapsedMs": 68,
+          "elapsedMs": 73,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 8
@@ -2553,15 +2611,15 @@
         {
           "filename": "1920-architecture-to-evidence-middle.jpg",
           "label": "middle",
-          "elapsedMs": 224,
+          "elapsedMs": 214,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
-          "animations": 3
+          "animations": 8
         },
         {
           "filename": "1920-architecture-to-evidence-late.jpg",
           "label": "late",
-          "elapsedMs": 365,
+          "elapsedMs": 369,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -2569,7 +2627,7 @@
         {
           "filename": "1920-architecture-to-evidence-end.jpg",
           "label": "end",
-          "elapsedMs": 457,
+          "elapsedMs": 501,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -2595,7 +2653,7 @@
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -2603,7 +2661,7 @@
         {
           "filename": "1920-replay-full-architecture-early.jpg",
           "label": "early",
-          "elapsedMs": 106,
+          "elapsedMs": 161,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -2615,7 +2673,7 @@
         {
           "filename": "1920-replay-full-architecture-middle.jpg",
           "label": "middle",
-          "elapsedMs": 224,
+          "elapsedMs": 258,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -2627,7 +2685,7 @@
         {
           "filename": "1920-replay-full-architecture-late.jpg",
           "label": "late",
-          "elapsedMs": 365,
+          "elapsedMs": 373,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -2639,7 +2697,7 @@
         {
           "filename": "1920-replay-full-architecture-end.jpg",
           "label": "end",
-          "elapsedMs": 491,
+          "elapsedMs": 513,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -2717,7 +2775,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -2786,7 +2845,8 @@
           "animations": 0,
           "scanState": "settled"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -2855,7 +2915,8 @@
           "animations": 0,
           "scanState": "settled"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -2924,7 +2985,8 @@
           "animations": 0,
           "scanState": "settled"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 1,
@@ -2989,7 +3051,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 2,
@@ -3053,7 +3116,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 2,
@@ -3117,7 +3181,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 3,
@@ -3181,7 +3246,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 4,
@@ -3208,7 +3274,7 @@
         {
           "filename": "2560-prediction-target-early.jpg",
           "label": "early",
-          "elapsedMs": 72,
+          "elapsedMs": 71,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3228,7 +3294,7 @@
         {
           "filename": "2560-prediction-target-late.jpg",
           "label": "late",
-          "elapsedMs": 368,
+          "elapsedMs": 369,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3238,7 +3304,7 @@
         {
           "filename": "2560-prediction-target-end.jpg",
           "label": "end",
-          "elapsedMs": 660,
+          "elapsedMs": 651,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3272,7 +3338,7 @@
         {
           "filename": "2560-signed-difference-early.jpg",
           "label": "early",
-          "elapsedMs": 75,
+          "elapsedMs": 72,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3282,7 +3348,7 @@
         {
           "filename": "2560-signed-difference-middle.jpg",
           "label": "middle",
-          "elapsedMs": 215,
+          "elapsedMs": 211,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3292,7 +3358,7 @@
         {
           "filename": "2560-signed-difference-late.jpg",
           "label": "late",
-          "elapsedMs": 372,
+          "elapsedMs": 366,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3302,7 +3368,7 @@
         {
           "filename": "2560-signed-difference-end.jpg",
           "label": "end",
-          "elapsedMs": 658,
+          "elapsedMs": 652,
           "heading": "同一个谱图，三种学习目标",
           "viewBoxes": [
             "0 0 1760 553"
@@ -3373,7 +3439,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 5,
@@ -3437,7 +3504,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 6,
@@ -3506,7 +3574,8 @@
           "animations": 0,
           "chapterMotion": "true"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 7,
@@ -3575,7 +3644,8 @@
           "animations": 0,
           "chapterMotion": "true"
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "chapter": 8,
@@ -3604,11 +3674,11 @@
         {
           "filename": "2560-overview-to-hierarchy-early.jpg",
           "label": "early",
-          "elapsedMs": 139,
+          "elapsedMs": 131,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "6.49547161093642 1.5233500794828387 1681.3009086870668 611.3821486134789"
+            "4.09092754960318 0.9873511963713213 1712.6224273997204 622.7717917817165"
           ],
           "animations": 4,
           "chapterMotion": "moving"
@@ -3616,11 +3686,11 @@
         {
           "filename": "2560-overview-to-hierarchy-middle.jpg",
           "label": "middle",
-          "elapsedMs": 485,
+          "elapsedMs": 488,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
-            "-2.331102298504902 -8.86258063547507 1136.6872048556133 413.3408017656776"
+            "-3.462101076750969 -9.410304880892511 1128.2580714618775 410.2756623497736"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -3628,7 +3698,7 @@
         {
           "filename": "2560-overview-to-hierarchy-late.jpg",
           "label": "late",
-          "elapsedMs": 810,
+          "elapsedMs": 814,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
@@ -3640,7 +3710,7 @@
         {
           "filename": "2560-overview-to-hierarchy-end.jpg",
           "label": "end",
-          "elapsedMs": 1096,
+          "elapsedMs": 1114,
           "heading": "HPRL 模型架构层级判别",
           "viewBoxes": [
             "0 0 1760 640",
@@ -3678,11 +3748,11 @@
         {
           "filename": "2560-target-and-context-paths-early.jpg",
           "label": "early",
-          "elapsedMs": 138,
+          "elapsedMs": 134,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-32.513106757243406 -2.504025494845024 1013.9494891928906 368.7089051610511"
+            "-31.93150157211352 -4.038315962928948 1012.704387070437 368.25614075288615"
           ],
           "animations": 3,
           "chapterMotion": "moving"
@@ -3690,11 +3760,11 @@
         {
           "filename": "2560-target-and-context-paths-middle.jpg",
           "label": "middle",
-          "elapsedMs": 653,
+          "elapsedMs": 665,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
-            "-118.39046492082377 201.7775332294487 1196.751568328672 435.18238848315343"
+            "-118.23070763721398 201.43386170942347 1196.4132076384046 435.05934823214716"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -3702,7 +3772,7 @@
         {
           "filename": "2560-target-and-context-paths-late.jpg",
           "label": "late",
-          "elapsedMs": 1087,
+          "elapsedMs": 1084,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
@@ -3714,7 +3784,7 @@
         {
           "filename": "2560-target-and-context-paths-end.jpg",
           "label": "end",
-          "elapsedMs": 1393,
+          "elapsedMs": 1419,
           "heading": "HPRL 模型架构类别条件预测",
           "viewBoxes": [
             "0 0 1760 640",
@@ -3752,11 +3822,14 @@
         {
           "filename": "2560-all-class-shared-projection-early.jpg",
           "label": "early",
-          "elapsedMs": 164,
+          "elapsedMs": 124,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "-60.363050024014456 190.42053358961329 1218.525996181335 443.1003622477582"
+            "-79.70767265118081 194.379946880145 1211.4240408946025 440.5178330525827",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 4,
           "chapterMotion": "moving"
@@ -3764,11 +3837,14 @@
         {
           "filename": "2560-all-class-shared-projection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 1144,
+          "elapsedMs": 431,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -3776,11 +3852,14 @@
         {
           "filename": "2560-all-class-shared-projection-late.jpg",
           "label": "late",
-          "elapsedMs": 2014,
+          "elapsedMs": 608,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -3788,11 +3867,14 @@
         {
           "filename": "2560-all-class-shared-projection-end.jpg",
           "label": "end",
-          "elapsedMs": 2552,
+          "elapsedMs": 802,
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -3818,7 +3900,10 @@
           "heading": "HPRL 模型架构全类别有符号残差",
           "viewBoxes": [
             "0 0 1760 640",
-            "411 90 1408 512"
+            "411 90 1408 512",
+            "-11 -9 22 18",
+            "-11 -9 22 18",
+            "-11 -9 22 18"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -3826,11 +3911,11 @@
         {
           "filename": "2560-matching-and-rejection-early.jpg",
           "label": "early",
-          "elapsedMs": 166,
+          "elapsedMs": 118,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "429.84900722851694 91.24610908782259 1403.0072147841465 510.1844417396896"
+            "431.9069898204531 87.75210190785748 1418.3835338236456 515.7758304813257"
           ],
           "animations": 3,
           "chapterMotion": "moving"
@@ -3838,11 +3923,11 @@
         {
           "filename": "2560-matching-and-rejection-middle.jpg",
           "label": "middle",
-          "elapsedMs": 836,
+          "elapsedMs": 348,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "521.4452165518567 77.91747948989143 1463.9529084700407 532.3465121709239"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -3850,11 +3935,11 @@
         {
           "filename": "2560-matching-and-rejection-late.jpg",
           "label": "late",
-          "elapsedMs": 1443,
+          "elapsedMs": 616,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "moving"
@@ -3862,11 +3947,11 @@
         {
           "filename": "2560-matching-and-rejection-end.jpg",
           "label": "end",
-          "elapsedMs": 1951,
+          "elapsedMs": 800,
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -3892,7 +3977,7 @@
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -3900,7 +3985,7 @@
         {
           "filename": "2560-architecture-to-evidence-early.jpg",
           "label": "early",
-          "elapsedMs": 76,
+          "elapsedMs": 78,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 8
@@ -3908,15 +3993,15 @@
         {
           "filename": "2560-architecture-to-evidence-middle.jpg",
           "label": "middle",
-          "elapsedMs": 217,
+          "elapsedMs": 248,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
-          "animations": 3
+          "animations": 0
         },
         {
           "filename": "2560-architecture-to-evidence-late.jpg",
           "label": "late",
-          "elapsedMs": 372,
+          "elapsedMs": 390,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -3924,7 +4009,7 @@
         {
           "filename": "2560-architecture-to-evidence-end.jpg",
           "label": "end",
-          "elapsedMs": 474,
+          "elapsedMs": 517,
           "heading": "这些设计，是否真的帮助拒识？",
           "viewBoxes": [],
           "animations": 0
@@ -3950,7 +4035,7 @@
           "heading": "HPRL 模型架构互反评分与拒识",
           "viewBoxes": [
             "0 0 1760 640",
-            "577.8294573643411 100.93798449612405 1364.3410852713178 496.1240310077519"
+            "526.6666666666666 77.33333333333331 1466.6666666666667 533.3333333333334"
           ],
           "animations": 0,
           "chapterMotion": "settled"
@@ -3958,7 +4043,7 @@
         {
           "filename": "2560-replay-full-architecture-early.jpg",
           "label": "early",
-          "elapsedMs": 84,
+          "elapsedMs": 163,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -3970,7 +4055,7 @@
         {
           "filename": "2560-replay-full-architecture-middle.jpg",
           "label": "middle",
-          "elapsedMs": 211,
+          "elapsedMs": 284,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -3982,7 +4067,7 @@
         {
           "filename": "2560-replay-full-architecture-late.jpg",
           "label": "late",
-          "elapsedMs": 367,
+          "elapsedMs": 371,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -3994,7 +4079,7 @@
         {
           "filename": "2560-replay-full-architecture-end.jpg",
           "label": "end",
-          "elapsedMs": 458,
+          "elapsedMs": 500,
           "heading": "HPRL 模型架构双流总览",
           "viewBoxes": [
             "0 0 1760 640",
@@ -4072,7 +4157,8 @@
           ],
           "animations": 0
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     }
   ],
   "recordings": [
@@ -4272,7 +4358,8 @@
           "filename": "recordings/stft-window/046.jpg",
           "elapsedMs": 783
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "id": "opening-to-open-world",
@@ -4418,7 +4505,8 @@
           "filename": "recordings/opening-to-open-world/033.jpg",
           "elapsedMs": 594
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "id": "representation-axes",
@@ -4540,7 +4628,8 @@
           "filename": "recordings/representation-axes/027.jpg",
           "elapsedMs": 517
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "id": "prediction-target",
@@ -4556,147 +4645,147 @@
         },
         {
           "filename": "recordings/prediction-target/001.jpg",
-          "elapsedMs": 45
+          "elapsedMs": 37
         },
         {
           "filename": "recordings/prediction-target/002.jpg",
-          "elapsedMs": 62
+          "elapsedMs": 54
         },
         {
           "filename": "recordings/prediction-target/003.jpg",
-          "elapsedMs": 78
+          "elapsedMs": 71
         },
         {
           "filename": "recordings/prediction-target/004.jpg",
-          "elapsedMs": 95
+          "elapsedMs": 88
         },
         {
           "filename": "recordings/prediction-target/005.jpg",
-          "elapsedMs": 112
+          "elapsedMs": 104
         },
         {
           "filename": "recordings/prediction-target/006.jpg",
-          "elapsedMs": 128
+          "elapsedMs": 121
         },
         {
           "filename": "recordings/prediction-target/007.jpg",
-          "elapsedMs": 145
+          "elapsedMs": 138
         },
         {
           "filename": "recordings/prediction-target/008.jpg",
-          "elapsedMs": 162
+          "elapsedMs": 154
         },
         {
           "filename": "recordings/prediction-target/009.jpg",
-          "elapsedMs": 178
+          "elapsedMs": 171
         },
         {
           "filename": "recordings/prediction-target/010.jpg",
-          "elapsedMs": 195
+          "elapsedMs": 187
         },
         {
           "filename": "recordings/prediction-target/011.jpg",
-          "elapsedMs": 212
+          "elapsedMs": 204
         },
         {
           "filename": "recordings/prediction-target/012.jpg",
-          "elapsedMs": 228
+          "elapsedMs": 221
         },
         {
           "filename": "recordings/prediction-target/013.jpg",
-          "elapsedMs": 245
+          "elapsedMs": 237
         },
         {
           "filename": "recordings/prediction-target/014.jpg",
-          "elapsedMs": 262
+          "elapsedMs": 254
         },
         {
           "filename": "recordings/prediction-target/015.jpg",
-          "elapsedMs": 278
+          "elapsedMs": 271
         },
         {
           "filename": "recordings/prediction-target/016.jpg",
-          "elapsedMs": 295
+          "elapsedMs": 287
         },
         {
           "filename": "recordings/prediction-target/017.jpg",
-          "elapsedMs": 312
+          "elapsedMs": 304
         },
         {
           "filename": "recordings/prediction-target/018.jpg",
-          "elapsedMs": 329
+          "elapsedMs": 321
         },
         {
           "filename": "recordings/prediction-target/019.jpg",
-          "elapsedMs": 345
+          "elapsedMs": 337
         },
         {
           "filename": "recordings/prediction-target/020.jpg",
-          "elapsedMs": 362
+          "elapsedMs": 354
         },
         {
           "filename": "recordings/prediction-target/021.jpg",
-          "elapsedMs": 378
+          "elapsedMs": 371
         },
         {
           "filename": "recordings/prediction-target/022.jpg",
-          "elapsedMs": 395
+          "elapsedMs": 388
         },
         {
           "filename": "recordings/prediction-target/023.jpg",
-          "elapsedMs": 412
+          "elapsedMs": 404
         },
         {
           "filename": "recordings/prediction-target/024.jpg",
-          "elapsedMs": 428
+          "elapsedMs": 421
         },
         {
           "filename": "recordings/prediction-target/025.jpg",
-          "elapsedMs": 445
+          "elapsedMs": 437
         },
         {
           "filename": "recordings/prediction-target/026.jpg",
-          "elapsedMs": 462
+          "elapsedMs": 471
         },
         {
           "filename": "recordings/prediction-target/027.jpg",
-          "elapsedMs": 478
+          "elapsedMs": 487
         },
         {
           "filename": "recordings/prediction-target/028.jpg",
-          "elapsedMs": 496
+          "elapsedMs": 504
         },
         {
           "filename": "recordings/prediction-target/029.jpg",
-          "elapsedMs": 512
+          "elapsedMs": 521
         },
         {
           "filename": "recordings/prediction-target/030.jpg",
-          "elapsedMs": 528
+          "elapsedMs": 537
         },
         {
           "filename": "recordings/prediction-target/031.jpg",
-          "elapsedMs": 545
+          "elapsedMs": 554
         },
         {
           "filename": "recordings/prediction-target/032.jpg",
-          "elapsedMs": 562
+          "elapsedMs": 571
         },
         {
           "filename": "recordings/prediction-target/033.jpg",
-          "elapsedMs": 578
+          "elapsedMs": 587
         },
         {
           "filename": "recordings/prediction-target/034.jpg",
-          "elapsedMs": 595
+          "elapsedMs": 604
         },
         {
           "filename": "recordings/prediction-target/035.jpg",
-          "elapsedMs": 612
+          "elapsedMs": 621
         },
         {
           "filename": "recordings/prediction-target/036.jpg",
-          "elapsedMs": 662
+          "elapsedMs": 671
         }
       ]
     },
@@ -4868,7 +4957,8 @@
           "filename": "recordings/semantic-zoom/039.jpg",
           "elapsedMs": 662
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "id": "reciprocal-geometry",
@@ -4994,7 +5084,8 @@
           "filename": "recordings/reciprocal-geometry/028.jpg",
           "elapsedMs": 500
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "id": "residual-transform",
@@ -5148,7 +5239,8 @@
           "filename": "recordings/residual-transform/035.jpg",
           "elapsedMs": 748
         }
-      ]
+      ],
+      "sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8"
     },
     {
       "id": "all-class-shared-projection",
@@ -5164,567 +5256,159 @@
         },
         {
           "filename": "recordings/all-class-shared-projection/001.jpg",
-          "elapsedMs": 42
+          "elapsedMs": 78
         },
         {
           "filename": "recordings/all-class-shared-projection/002.jpg",
-          "elapsedMs": 59
+          "elapsedMs": 95
         },
         {
           "filename": "recordings/all-class-shared-projection/003.jpg",
-          "elapsedMs": 75
+          "elapsedMs": 112
         },
         {
           "filename": "recordings/all-class-shared-projection/004.jpg",
-          "elapsedMs": 92
+          "elapsedMs": 128
         },
         {
           "filename": "recordings/all-class-shared-projection/005.jpg",
-          "elapsedMs": 109
+          "elapsedMs": 145
         },
         {
           "filename": "recordings/all-class-shared-projection/006.jpg",
-          "elapsedMs": 125
+          "elapsedMs": 162
         },
         {
           "filename": "recordings/all-class-shared-projection/007.jpg",
-          "elapsedMs": 142
+          "elapsedMs": 178
         },
         {
           "filename": "recordings/all-class-shared-projection/008.jpg",
-          "elapsedMs": 159
+          "elapsedMs": 195
         },
         {
           "filename": "recordings/all-class-shared-projection/009.jpg",
-          "elapsedMs": 175
+          "elapsedMs": 212
         },
         {
           "filename": "recordings/all-class-shared-projection/010.jpg",
-          "elapsedMs": 192
+          "elapsedMs": 228
         },
         {
           "filename": "recordings/all-class-shared-projection/011.jpg",
-          "elapsedMs": 209
+          "elapsedMs": 245
         },
         {
           "filename": "recordings/all-class-shared-projection/012.jpg",
-          "elapsedMs": 225
+          "elapsedMs": 262
         },
         {
           "filename": "recordings/all-class-shared-projection/013.jpg",
-          "elapsedMs": 242
+          "elapsedMs": 312
         },
         {
           "filename": "recordings/all-class-shared-projection/014.jpg",
-          "elapsedMs": 259
+          "elapsedMs": 362
         },
         {
           "filename": "recordings/all-class-shared-projection/015.jpg",
-          "elapsedMs": 275
+          "elapsedMs": 378
         },
         {
           "filename": "recordings/all-class-shared-projection/016.jpg",
-          "elapsedMs": 292
+          "elapsedMs": 428
         },
         {
           "filename": "recordings/all-class-shared-projection/017.jpg",
-          "elapsedMs": 309
+          "elapsedMs": 445
         },
         {
           "filename": "recordings/all-class-shared-projection/018.jpg",
-          "elapsedMs": 342
+          "elapsedMs": 478
         },
         {
           "filename": "recordings/all-class-shared-projection/019.jpg",
-          "elapsedMs": 359
+          "elapsedMs": 495
         },
         {
           "filename": "recordings/all-class-shared-projection/020.jpg",
-          "elapsedMs": 375
+          "elapsedMs": 512
         },
         {
           "filename": "recordings/all-class-shared-projection/021.jpg",
-          "elapsedMs": 392
+          "elapsedMs": 528
         },
         {
           "filename": "recordings/all-class-shared-projection/022.jpg",
-          "elapsedMs": 409
+          "elapsedMs": 545
         },
         {
           "filename": "recordings/all-class-shared-projection/023.jpg",
-          "elapsedMs": 427
+          "elapsedMs": 562
         },
         {
           "filename": "recordings/all-class-shared-projection/024.jpg",
-          "elapsedMs": 459
+          "elapsedMs": 578
         },
         {
           "filename": "recordings/all-class-shared-projection/025.jpg",
-          "elapsedMs": 475
+          "elapsedMs": 595
         },
         {
           "filename": "recordings/all-class-shared-projection/026.jpg",
-          "elapsedMs": 492
+          "elapsedMs": 612
         },
         {
           "filename": "recordings/all-class-shared-projection/027.jpg",
-          "elapsedMs": 509
+          "elapsedMs": 628
         },
         {
           "filename": "recordings/all-class-shared-projection/028.jpg",
-          "elapsedMs": 525
+          "elapsedMs": 645
         },
         {
           "filename": "recordings/all-class-shared-projection/029.jpg",
-          "elapsedMs": 542
+          "elapsedMs": 662
         },
         {
           "filename": "recordings/all-class-shared-projection/030.jpg",
-          "elapsedMs": 559
+          "elapsedMs": 678
         },
         {
           "filename": "recordings/all-class-shared-projection/031.jpg",
-          "elapsedMs": 575
+          "elapsedMs": 695
         },
         {
           "filename": "recordings/all-class-shared-projection/032.jpg",
-          "elapsedMs": 592
+          "elapsedMs": 712
         },
         {
           "filename": "recordings/all-class-shared-projection/033.jpg",
-          "elapsedMs": 609
+          "elapsedMs": 728
         },
         {
           "filename": "recordings/all-class-shared-projection/034.jpg",
-          "elapsedMs": 625
+          "elapsedMs": 745
         },
         {
           "filename": "recordings/all-class-shared-projection/035.jpg",
-          "elapsedMs": 642
+          "elapsedMs": 762
         },
         {
           "filename": "recordings/all-class-shared-projection/036.jpg",
-          "elapsedMs": 659
+          "elapsedMs": 778
         },
         {
           "filename": "recordings/all-class-shared-projection/037.jpg",
-          "elapsedMs": 675
+          "elapsedMs": 795
         },
         {
           "filename": "recordings/all-class-shared-projection/038.jpg",
-          "elapsedMs": 692
+          "elapsedMs": 812
         },
         {
           "filename": "recordings/all-class-shared-projection/039.jpg",
-          "elapsedMs": 709
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/040.jpg",
-          "elapsedMs": 725
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/041.jpg",
-          "elapsedMs": 742
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/042.jpg",
-          "elapsedMs": 759
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/043.jpg",
-          "elapsedMs": 775
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/044.jpg",
-          "elapsedMs": 792
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/045.jpg",
-          "elapsedMs": 809
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/046.jpg",
-          "elapsedMs": 825
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/047.jpg",
-          "elapsedMs": 842
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/048.jpg",
-          "elapsedMs": 859
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/049.jpg",
-          "elapsedMs": 875
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/050.jpg",
-          "elapsedMs": 892
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/051.jpg",
-          "elapsedMs": 909
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/052.jpg",
-          "elapsedMs": 925
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/053.jpg",
-          "elapsedMs": 942
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/054.jpg",
-          "elapsedMs": 959
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/055.jpg",
-          "elapsedMs": 975
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/056.jpg",
-          "elapsedMs": 992
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/057.jpg",
-          "elapsedMs": 1009
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/058.jpg",
-          "elapsedMs": 1025
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/059.jpg",
-          "elapsedMs": 1042
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/060.jpg",
-          "elapsedMs": 1059
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/061.jpg",
-          "elapsedMs": 1075
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/062.jpg",
-          "elapsedMs": 1092
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/063.jpg",
-          "elapsedMs": 1109
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/064.jpg",
-          "elapsedMs": 1125
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/065.jpg",
-          "elapsedMs": 1142
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/066.jpg",
-          "elapsedMs": 1159
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/067.jpg",
-          "elapsedMs": 1175
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/068.jpg",
-          "elapsedMs": 1192
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/069.jpg",
-          "elapsedMs": 1209
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/070.jpg",
-          "elapsedMs": 1225
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/071.jpg",
-          "elapsedMs": 1242
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/072.jpg",
-          "elapsedMs": 1259
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/073.jpg",
-          "elapsedMs": 1275
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/074.jpg",
-          "elapsedMs": 1292
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/075.jpg",
-          "elapsedMs": 1309
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/076.jpg",
-          "elapsedMs": 1325
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/077.jpg",
-          "elapsedMs": 1342
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/078.jpg",
-          "elapsedMs": 1359
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/079.jpg",
-          "elapsedMs": 1375
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/080.jpg",
-          "elapsedMs": 1392
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/081.jpg",
-          "elapsedMs": 1409
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/082.jpg",
-          "elapsedMs": 1425
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/083.jpg",
-          "elapsedMs": 1442
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/084.jpg",
-          "elapsedMs": 1459
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/085.jpg",
-          "elapsedMs": 1475
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/086.jpg",
-          "elapsedMs": 1492
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/087.jpg",
-          "elapsedMs": 1509
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/088.jpg",
-          "elapsedMs": 1525
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/089.jpg",
-          "elapsedMs": 1542
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/090.jpg",
-          "elapsedMs": 1559
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/091.jpg",
-          "elapsedMs": 1575
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/092.jpg",
-          "elapsedMs": 1592
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/093.jpg",
-          "elapsedMs": 1609
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/094.jpg",
-          "elapsedMs": 1625
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/095.jpg",
-          "elapsedMs": 1642
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/096.jpg",
-          "elapsedMs": 1659
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/097.jpg",
-          "elapsedMs": 1675
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/098.jpg",
-          "elapsedMs": 1692
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/099.jpg",
-          "elapsedMs": 1709
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/100.jpg",
-          "elapsedMs": 1725
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/101.jpg",
-          "elapsedMs": 1742
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/102.jpg",
-          "elapsedMs": 1759
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/103.jpg",
-          "elapsedMs": 1775
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/104.jpg",
-          "elapsedMs": 1792
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/105.jpg",
-          "elapsedMs": 1809
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/106.jpg",
-          "elapsedMs": 1825
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/107.jpg",
-          "elapsedMs": 1875
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/108.jpg",
-          "elapsedMs": 1892
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/109.jpg",
-          "elapsedMs": 1909
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/110.jpg",
-          "elapsedMs": 1925
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/111.jpg",
-          "elapsedMs": 1942
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/112.jpg",
-          "elapsedMs": 1958
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/113.jpg",
-          "elapsedMs": 1975
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/114.jpg",
-          "elapsedMs": 1992
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/115.jpg",
-          "elapsedMs": 2009
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/116.jpg",
-          "elapsedMs": 2025
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/117.jpg",
-          "elapsedMs": 2042
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/118.jpg",
-          "elapsedMs": 2059
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/119.jpg",
-          "elapsedMs": 2076
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/120.jpg",
-          "elapsedMs": 2092
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/121.jpg",
-          "elapsedMs": 2109
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/122.jpg",
-          "elapsedMs": 2125
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/123.jpg",
-          "elapsedMs": 2142
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/124.jpg",
-          "elapsedMs": 2159
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/125.jpg",
-          "elapsedMs": 2175
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/126.jpg",
-          "elapsedMs": 2192
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/127.jpg",
-          "elapsedMs": 2209
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/128.jpg",
-          "elapsedMs": 2225
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/129.jpg",
-          "elapsedMs": 2242
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/130.jpg",
-          "elapsedMs": 2259
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/131.jpg",
-          "elapsedMs": 2275
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/132.jpg",
-          "elapsedMs": 2359
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/133.jpg",
-          "elapsedMs": 2375
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/134.jpg",
-          "elapsedMs": 2392
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/135.jpg",
-          "elapsedMs": 2409
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/136.jpg",
-          "elapsedMs": 2442
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/137.jpg",
-          "elapsedMs": 2459
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/138.jpg",
-          "elapsedMs": 2475
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/139.jpg",
-          "elapsedMs": 2492
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/140.jpg",
-          "elapsedMs": 2542
-        },
-        {
-          "filename": "recordings/all-class-shared-projection/141.jpg",
-          "elapsedMs": 2575
+          "elapsedMs": 862
         }
       ]
     },
@@ -5742,399 +5426,143 @@
         },
         {
           "filename": "recordings/matching-and-rejection/001.jpg",
-          "elapsedMs": 42
+          "elapsedMs": 71
         },
         {
           "filename": "recordings/matching-and-rejection/002.jpg",
-          "elapsedMs": 58
+          "elapsedMs": 105
         },
         {
           "filename": "recordings/matching-and-rejection/003.jpg",
-          "elapsedMs": 75
+          "elapsedMs": 122
         },
         {
           "filename": "recordings/matching-and-rejection/004.jpg",
-          "elapsedMs": 92
+          "elapsedMs": 138
         },
         {
           "filename": "recordings/matching-and-rejection/005.jpg",
-          "elapsedMs": 108
+          "elapsedMs": 155
         },
         {
           "filename": "recordings/matching-and-rejection/006.jpg",
-          "elapsedMs": 125
+          "elapsedMs": 171
         },
         {
           "filename": "recordings/matching-and-rejection/007.jpg",
-          "elapsedMs": 142
+          "elapsedMs": 188
         },
         {
           "filename": "recordings/matching-and-rejection/008.jpg",
-          "elapsedMs": 158
+          "elapsedMs": 205
         },
         {
           "filename": "recordings/matching-and-rejection/009.jpg",
-          "elapsedMs": 175
+          "elapsedMs": 222
         },
         {
           "filename": "recordings/matching-and-rejection/010.jpg",
-          "elapsedMs": 192
+          "elapsedMs": 238
         },
         {
           "filename": "recordings/matching-and-rejection/011.jpg",
-          "elapsedMs": 208
+          "elapsedMs": 255
         },
         {
           "filename": "recordings/matching-and-rejection/012.jpg",
-          "elapsedMs": 225
+          "elapsedMs": 271
         },
         {
           "filename": "recordings/matching-and-rejection/013.jpg",
-          "elapsedMs": 258
+          "elapsedMs": 338
         },
         {
           "filename": "recordings/matching-and-rejection/014.jpg",
-          "elapsedMs": 292
+          "elapsedMs": 388
         },
         {
           "filename": "recordings/matching-and-rejection/015.jpg",
-          "elapsedMs": 358
+          "elapsedMs": 421
         },
         {
           "filename": "recordings/matching-and-rejection/016.jpg",
-          "elapsedMs": 408
+          "elapsedMs": 455
         },
         {
           "filename": "recordings/matching-and-rejection/017.jpg",
-          "elapsedMs": 442
+          "elapsedMs": 471
         },
         {
           "filename": "recordings/matching-and-rejection/018.jpg",
-          "elapsedMs": 475
+          "elapsedMs": 505
         },
         {
           "filename": "recordings/matching-and-rejection/019.jpg",
-          "elapsedMs": 508
+          "elapsedMs": 522
         },
         {
           "filename": "recordings/matching-and-rejection/020.jpg",
-          "elapsedMs": 525
+          "elapsedMs": 572
         },
         {
           "filename": "recordings/matching-and-rejection/021.jpg",
-          "elapsedMs": 542
+          "elapsedMs": 588
         },
         {
           "filename": "recordings/matching-and-rejection/022.jpg",
-          "elapsedMs": 609
+          "elapsedMs": 605
         },
         {
           "filename": "recordings/matching-and-rejection/023.jpg",
-          "elapsedMs": 642
+          "elapsedMs": 621
         },
         {
           "filename": "recordings/matching-and-rejection/024.jpg",
-          "elapsedMs": 675
+          "elapsedMs": 638
         },
         {
           "filename": "recordings/matching-and-rejection/025.jpg",
-          "elapsedMs": 708
+          "elapsedMs": 655
         },
         {
           "filename": "recordings/matching-and-rejection/026.jpg",
-          "elapsedMs": 742
+          "elapsedMs": 672
         },
         {
           "filename": "recordings/matching-and-rejection/027.jpg",
-          "elapsedMs": 758
+          "elapsedMs": 688
         },
         {
           "filename": "recordings/matching-and-rejection/028.jpg",
-          "elapsedMs": 775
+          "elapsedMs": 705
         },
         {
           "filename": "recordings/matching-and-rejection/029.jpg",
-          "elapsedMs": 792
+          "elapsedMs": 722
         },
         {
           "filename": "recordings/matching-and-rejection/030.jpg",
-          "elapsedMs": 809
+          "elapsedMs": 738
         },
         {
           "filename": "recordings/matching-and-rejection/031.jpg",
-          "elapsedMs": 825
+          "elapsedMs": 755
         },
         {
           "filename": "recordings/matching-and-rejection/032.jpg",
-          "elapsedMs": 842
+          "elapsedMs": 771
         },
         {
           "filename": "recordings/matching-and-rejection/033.jpg",
-          "elapsedMs": 858
+          "elapsedMs": 788
         },
         {
           "filename": "recordings/matching-and-rejection/034.jpg",
-          "elapsedMs": 875
+          "elapsedMs": 805
         },
         {
           "filename": "recordings/matching-and-rejection/035.jpg",
-          "elapsedMs": 892
-        },
-        {
-          "filename": "recordings/matching-and-rejection/036.jpg",
-          "elapsedMs": 908
-        },
-        {
-          "filename": "recordings/matching-and-rejection/037.jpg",
-          "elapsedMs": 925
-        },
-        {
-          "filename": "recordings/matching-and-rejection/038.jpg",
-          "elapsedMs": 942
-        },
-        {
-          "filename": "recordings/matching-and-rejection/039.jpg",
-          "elapsedMs": 958
-        },
-        {
-          "filename": "recordings/matching-and-rejection/040.jpg",
-          "elapsedMs": 975
-        },
-        {
-          "filename": "recordings/matching-and-rejection/041.jpg",
-          "elapsedMs": 992
-        },
-        {
-          "filename": "recordings/matching-and-rejection/042.jpg",
-          "elapsedMs": 1008
-        },
-        {
-          "filename": "recordings/matching-and-rejection/043.jpg",
-          "elapsedMs": 1025
-        },
-        {
-          "filename": "recordings/matching-and-rejection/044.jpg",
-          "elapsedMs": 1042
-        },
-        {
-          "filename": "recordings/matching-and-rejection/045.jpg",
-          "elapsedMs": 1058
-        },
-        {
-          "filename": "recordings/matching-and-rejection/046.jpg",
-          "elapsedMs": 1075
-        },
-        {
-          "filename": "recordings/matching-and-rejection/047.jpg",
-          "elapsedMs": 1092
-        },
-        {
-          "filename": "recordings/matching-and-rejection/048.jpg",
-          "elapsedMs": 1108
-        },
-        {
-          "filename": "recordings/matching-and-rejection/049.jpg",
-          "elapsedMs": 1125
-        },
-        {
-          "filename": "recordings/matching-and-rejection/050.jpg",
-          "elapsedMs": 1142
-        },
-        {
-          "filename": "recordings/matching-and-rejection/051.jpg",
-          "elapsedMs": 1158
-        },
-        {
-          "filename": "recordings/matching-and-rejection/052.jpg",
-          "elapsedMs": 1175
-        },
-        {
-          "filename": "recordings/matching-and-rejection/053.jpg",
-          "elapsedMs": 1192
-        },
-        {
-          "filename": "recordings/matching-and-rejection/054.jpg",
-          "elapsedMs": 1208
-        },
-        {
-          "filename": "recordings/matching-and-rejection/055.jpg",
-          "elapsedMs": 1225
-        },
-        {
-          "filename": "recordings/matching-and-rejection/056.jpg",
-          "elapsedMs": 1242
-        },
-        {
-          "filename": "recordings/matching-and-rejection/057.jpg",
-          "elapsedMs": 1258
-        },
-        {
-          "filename": "recordings/matching-and-rejection/058.jpg",
-          "elapsedMs": 1275
-        },
-        {
-          "filename": "recordings/matching-and-rejection/059.jpg",
-          "elapsedMs": 1292
-        },
-        {
-          "filename": "recordings/matching-and-rejection/060.jpg",
-          "elapsedMs": 1308
-        },
-        {
-          "filename": "recordings/matching-and-rejection/061.jpg",
-          "elapsedMs": 1325
-        },
-        {
-          "filename": "recordings/matching-and-rejection/062.jpg",
-          "elapsedMs": 1342
-        },
-        {
-          "filename": "recordings/matching-and-rejection/063.jpg",
-          "elapsedMs": 1358
-        },
-        {
-          "filename": "recordings/matching-and-rejection/064.jpg",
-          "elapsedMs": 1375
-        },
-        {
-          "filename": "recordings/matching-and-rejection/065.jpg",
-          "elapsedMs": 1392
-        },
-        {
-          "filename": "recordings/matching-and-rejection/066.jpg",
-          "elapsedMs": 1408
-        },
-        {
-          "filename": "recordings/matching-and-rejection/067.jpg",
-          "elapsedMs": 1425
-        },
-        {
-          "filename": "recordings/matching-and-rejection/068.jpg",
-          "elapsedMs": 1442
-        },
-        {
-          "filename": "recordings/matching-and-rejection/069.jpg",
-          "elapsedMs": 1458
-        },
-        {
-          "filename": "recordings/matching-and-rejection/070.jpg",
-          "elapsedMs": 1475
-        },
-        {
-          "filename": "recordings/matching-and-rejection/071.jpg",
-          "elapsedMs": 1492
-        },
-        {
-          "filename": "recordings/matching-and-rejection/072.jpg",
-          "elapsedMs": 1508
-        },
-        {
-          "filename": "recordings/matching-and-rejection/073.jpg",
-          "elapsedMs": 1525
-        },
-        {
-          "filename": "recordings/matching-and-rejection/074.jpg",
-          "elapsedMs": 1542
-        },
-        {
-          "filename": "recordings/matching-and-rejection/075.jpg",
-          "elapsedMs": 1558
-        },
-        {
-          "filename": "recordings/matching-and-rejection/076.jpg",
-          "elapsedMs": 1575
-        },
-        {
-          "filename": "recordings/matching-and-rejection/077.jpg",
-          "elapsedMs": 1592
-        },
-        {
-          "filename": "recordings/matching-and-rejection/078.jpg",
-          "elapsedMs": 1608
-        },
-        {
-          "filename": "recordings/matching-and-rejection/079.jpg",
-          "elapsedMs": 1625
-        },
-        {
-          "filename": "recordings/matching-and-rejection/080.jpg",
-          "elapsedMs": 1642
-        },
-        {
-          "filename": "recordings/matching-and-rejection/081.jpg",
-          "elapsedMs": 1658
-        },
-        {
-          "filename": "recordings/matching-and-rejection/082.jpg",
-          "elapsedMs": 1675
-        },
-        {
-          "filename": "recordings/matching-and-rejection/083.jpg",
-          "elapsedMs": 1692
-        },
-        {
-          "filename": "recordings/matching-and-rejection/084.jpg",
-          "elapsedMs": 1708
-        },
-        {
-          "filename": "recordings/matching-and-rejection/085.jpg",
-          "elapsedMs": 1725
-        },
-        {
-          "filename": "recordings/matching-and-rejection/086.jpg",
-          "elapsedMs": 1742
-        },
-        {
-          "filename": "recordings/matching-and-rejection/087.jpg",
-          "elapsedMs": 1758
-        },
-        {
-          "filename": "recordings/matching-and-rejection/088.jpg",
-          "elapsedMs": 1775
-        },
-        {
-          "filename": "recordings/matching-and-rejection/089.jpg",
-          "elapsedMs": 1792
-        },
-        {
-          "filename": "recordings/matching-and-rejection/090.jpg",
-          "elapsedMs": 1808
-        },
-        {
-          "filename": "recordings/matching-and-rejection/091.jpg",
-          "elapsedMs": 1825
-        },
-        {
-          "filename": "recordings/matching-and-rejection/092.jpg",
-          "elapsedMs": 1842
-        },
-        {
-          "filename": "recordings/matching-and-rejection/093.jpg",
-          "elapsedMs": 1858
-        },
-        {
-          "filename": "recordings/matching-and-rejection/094.jpg",
-          "elapsedMs": 1875
-        },
-        {
-          "filename": "recordings/matching-and-rejection/095.jpg",
-          "elapsedMs": 1892
-        },
-        {
-          "filename": "recordings/matching-and-rejection/096.jpg",
-          "elapsedMs": 1908
-        },
-        {
-          "filename": "recordings/matching-and-rejection/097.jpg",
-          "elapsedMs": 1925
-        },
-        {
-          "filename": "recordings/matching-and-rejection/098.jpg",
-          "elapsedMs": 1942
-        },
-        {
-          "filename": "recordings/matching-and-rejection/099.jpg",
-          "elapsedMs": 1975
+          "elapsedMs": 855
         }
       ]
     }

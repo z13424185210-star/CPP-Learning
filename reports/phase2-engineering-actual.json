@@ -1,6 +1,6 @@
 {
   "task": "production-engineering-verification",
-  "startedAt": "2026-12-03T13:01:22.427Z",
+  "startedAt": "2026-12-04T01:05:54.272Z",
   "reportPath": "reports/phase2-engineering-actual.json",
   "scope": "Actual production-build engineering checks across ten chapters; scientific and visual acceptance is evaluated separately.",
   "offlineScope": {
@@ -12,18 +12,18 @@
     {
       "name": "production warm-up: every built file loads over HTTP",
       "status": "passed",
-      "durationMs": 1077,
+      "durationMs": 878,
       "detail": {
         "resources": [
-          {
-            "url": "/assets/index-BNfA4zYN.js",
-            "status": 200,
-            "bytes": 617968
-          },
           {
             "url": "/assets/index-DKLEdRqc.css",
             "status": 200,
             "bytes": 88177
+          },
+          {
+            "url": "/assets/index-WjOvgaDp.js",
+            "status": 200,
+            "bytes": 619731
           },
           {
             "url": "/assets/inter-latin-400-normal-C38fXH4l.woff2",
@@ -404,7 +404,7 @@
     {
       "name": "network offline: all 50 sequential chapter states",
       "status": "passed",
-      "durationMs": 14395,
+      "durationMs": 15336,
       "detail": {
         "count": 50,
         "states": [
@@ -615,7 +615,7 @@
     {
       "name": "keyboard: chapter changes, reentry, Space boundary, Home/End, replay",
       "status": "passed",
-      "durationMs": 915,
+      "durationMs": 800,
       "detail": {
         "replayIncremented": true,
         "rapidSpaceResult": "chapter1 step4",
@@ -634,7 +634,7 @@
     {
       "name": "keyboard: editable controls, modifiers and key repeat are ignored",
       "status": "passed",
-      "durationMs": 468,
+      "durationMs": 484,
       "detail": {
         "editableKinds": 4,
         "repeatKeys": 6,
@@ -644,7 +644,7 @@
     {
       "name": "navigation buttons: all ten chapters and reentry reset",
       "status": "passed",
-      "durationMs": 1556,
+      "durationMs": 1637,
       "detail": {
         "chapterButtons": 10,
         "arrowButtons": 2
@@ -653,7 +653,7 @@
     {
       "name": "fullscreen: F enters/exits, button enters/exits, resize recovers",
       "status": "passed",
-      "durationMs": 226,
+      "durationMs": 196,
       "detail": {
         "realFullscreenAPI": true,
         "keyboardAndButton": "passed",
@@ -663,7 +663,7 @@
     {
       "name": "uniform stage scaling: three resolutions and letterboxing",
       "status": "passed",
-      "durationMs": 753,
+      "durationMs": 946,
       "detail": [
         {
           "viewport": {
@@ -820,7 +820,7 @@
     {
       "name": "cold direct URLs: all 50 states, no remote dependencies",
       "status": "passed",
-      "durationMs": 15899,
+      "durationMs": 18066,
       "detail": {
         "count": 50,
         "cacheDisabledByRouting": true
@@ -829,7 +829,7 @@
     {
       "name": "direct and sequential: same visible scientific content, focus and geometry",
       "status": "passed",
-      "durationMs": 14,
+      "durationMs": 20,
       "detail": {
         "checked": 50,
         "semanticMismatches": []
@@ -838,10 +838,10 @@
     {
       "name": "direct and sequential: exact raster match or narrowly localized edge difference",
       "status": "passed",
-      "durationMs": 1099,
+      "durationMs": 1086,
       "detail": {
         "count": 50,
-        "edgeDifferences": 2,
+        "edgeDifferences": 3,
         "comparisons": [
           {
             "chapter": 6,
@@ -855,13 +855,23 @@
           },
           {
             "chapter": 8,
+            "step": 2,
+            "stem": "tmp/verification/chapter-8-step-2",
+            "classification": "strict-edge-only",
+            "changedPixels": 13,
+            "pixelsOutsideSharedEdgeNeighborhood": 0,
+            "materialPixelsOutsideSharedEdgeNeighborhood": 0,
+            "fraction": 0.00000626929012345679
+          },
+          {
+            "chapter": 8,
             "step": 4,
             "stem": "tmp/verification/chapter-8-step-4",
-            "classification": "edge-plus-unit-rounding",
-            "changedPixels": 677,
-            "pixelsOutsideSharedEdgeNeighborhood": 11,
+            "classification": "strict-edge-only",
+            "changedPixels": 50,
+            "pixelsOutsideSharedEdgeNeighborhood": 0,
             "materialPixelsOutsideSharedEdgeNeighborhood": 0,
-            "fraction": 0.00032648533950617285
+            "fraction": 0.000024112654320987653
           }
         ]
       }
@@ -869,7 +879,7 @@
     {
       "name": "URL normalization and browser back/forward",
       "status": "passed",
-      "durationMs": 6270,
+      "durationMs": 6667,
       "detail": {
         "cases": [
           [
@@ -909,7 +919,7 @@
     {
       "name": "offline launcher: Python serves dist and rejects traversal/listing/foreign Host",
       "status": "passed",
-      "durationMs": 1234,
+      "durationMs": 1381,
       "detail": {
         "bind": "127.0.0.1",
         "productionPage": "chapter8 step3",
@@ -920,7 +930,7 @@
     {
       "name": "normal motion: interrupted progression and replay settle to the direct-entry state",
       "status": "passed",
-      "durationMs": 26707,
+      "durationMs": 26953,
       "detail": [
         {
           "chapter": 1,
@@ -1018,11 +1028,11 @@
           "step4Matches": true,
           "replayMatches": true,
           "step4Raster": {
-            "classification": "edge-plus-unit-rounding",
-            "changedPixels": 683,
-            "pixelsOutsideSharedEdgeNeighborhood": 11,
+            "classification": "strict-edge-only",
+            "changedPixels": 50,
+            "pixelsOutsideSharedEdgeNeighborhood": 0,
             "materialPixelsOutsideSharedEdgeNeighborhood": 0,
-            "fraction": 0.00032937885802469135
+            "fraction": 0.000024112654320987653
           },
           "replayRaster": {
             "classification": "exact",
@@ -1060,7 +1070,7 @@
     {
       "name": "console and resource health",
       "status": "passed",
-      "durationMs": 1,
+      "durationMs": 0,
       "detail": {
         "consoleErrors": [],
         "resourceErrors": [],
@@ -1070,7 +1080,7 @@
     {
       "name": "scientific controls: condition selection, replay reset, and architecture skip",
       "status": "passed",
-      "durationMs": 1390,
+      "durationMs": 1506,
       "detail": {
         "conditionKeyboard": [
           "Space",
@@ -1083,7 +1093,7 @@
     {
       "name": "final screenshot coverage: 10 chapters × 5 steps × 3 resolutions",
       "status": "passed",
-      "durationMs": 132,
+      "durationMs": 184,
       "detail": {
         "count": 150,
         "screenshots": [
@@ -1249,7 +1259,7 @@
     {
       "name": "continuous compositor recordings cover representative scientific motions",
       "status": "passed",
-      "durationMs": 172,
+      "durationMs": 156,
       "detail": [
         {
           "id": "stft-window",
@@ -1269,7 +1279,7 @@
         {
           "id": "prediction-target",
           "frames": 37,
-          "durationMs": 662
+          "durationMs": 671
         },
         {
           "id": "semantic-zoom",
@@ -1288,19 +1298,19 @@
         },
         {
           "id": "all-class-shared-projection",
-          "frames": 142,
-          "durationMs": 2575
+          "frames": 40,
+          "durationMs": 862
         },
         {
           "id": "matching-and-rejection",
-          "frames": 100,
-          "durationMs": 1975
+          "frames": 36,
+          "durationMs": 855
         }
       ]
     }
   ],
   "build": {
-    "sha256": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
+    "sha256": "e2acf8f4608d916d7e7225b5a6345d006ae2fb2e390dade31919c487f6baf1c5",
     "fileCount": 73
   },
   "browser": {
@@ -1324,13 +1334,23 @@
     },
     {
       "chapter": 8,
+      "step": 2,
+      "stem": "tmp/verification/chapter-8-step-2",
+      "classification": "strict-edge-only",
+      "changedPixels": 13,
+      "pixelsOutsideSharedEdgeNeighborhood": 0,
+      "materialPixelsOutsideSharedEdgeNeighborhood": 0,
+      "fraction": 0.00000626929012345679
+    },
+    {
+      "chapter": 8,
       "step": 4,
       "stem": "tmp/verification/chapter-8-step-4",
-      "classification": "edge-plus-unit-rounding",
-      "changedPixels": 677,
-      "pixelsOutsideSharedEdgeNeighborhood": 11,
+      "classification": "strict-edge-only",
+      "changedPixels": 50,
+      "pixelsOutsideSharedEdgeNeighborhood": 0,
       "materialPixelsOutsideSharedEdgeNeighborhood": 0,
-      "fraction": 0.00032648533950617285
+      "fraction": 0.000024112654320987653
     }
   ],
   "normalMotionConsistency": [
@@ -1430,11 +1450,11 @@
       "step4Matches": true,
       "replayMatches": true,
       "step4Raster": {
-        "classification": "edge-plus-unit-rounding",
-        "changedPixels": 683,
-        "pixelsOutsideSharedEdgeNeighborhood": 11,
+        "classification": "strict-edge-only",
+        "changedPixels": 50,
+        "pixelsOutsideSharedEdgeNeighborhood": 0,
         "materialPixelsOutsideSharedEdgeNeighborhood": 0,
-        "fraction": 0.00032937885802469135
+        "fraction": 0.000024112654320987653
       },
       "replayRaster": {
         "classification": "exact",
@@ -1468,7 +1488,7 @@
       }
     }
   ],
-  "finishedAt": "2026-12-03T13:02:37.820Z",
+  "finishedAt": "2026-12-04T01:07:12.361Z",
   "status": "passed",
   "summary": {
     "passed": 17,

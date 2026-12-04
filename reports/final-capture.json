@@ -1,109 +1,105 @@
 {
-  "task_id": "final-capture",
-  "git_version": "38c107c8547ad4d725743d6dfb94355ddb3707a8",
+  "task": "final-capture",
+  "git_version": "708e50ebd90c1f20c9341fecbc5db18fab33215a",
   "status": "passed",
-  "status_scope": "最终取证覆盖与随附证据核对。Bootstrap 生产构建检查实测通过 17 项、失败 0 项。本轮独立查看了随附的两张 1920 宽总图，并核对了机器报告摘要及动画清单摘录。",
-  "engineering": {
-    "source": "reports/phase2-engineering-actual.json",
-    "executed_by": "Bootstrap 调度器",
-    "started_at": "2026-12-03T13:01:22.427Z",
-    "status": "passed",
-    "passed": 17,
-    "failed": 0,
-    "passed_checks": [
-      "生产构建全部产物通过本机 HTTP 加载。",
-      "预热后将浏览器上下文切至离线，同一文档顺序遍历 10 章的 50 个状态。",
-      "方向键换章、重入、Space 边界、Home/End 与 R 重播。",
-      "编辑控件、组合键及按键重复的忽略规则。",
-      "十章导航按钮及重入复位。",
-      "无头系统浏览器中，F 和按钮均可进入及退出全屏，缩放后恢复。",
-      "三种分辨率下 16:9 舞台等比缩放与留边。",
-      "禁用缓存的新上下文中，经本机回环服务冷加载全部 50 个直达状态，无远程依赖。",
-      "直达与顺序进入的可见科研内容、焦点及布局几何一致。",
-      "直达与顺序进入的栅格完全匹配或仅有局限于边缘的差异。",
-      "URL 规范化及浏览器后退和前进。",
-      "Python 启动器可通过回环地址提供已构建产物，并拒绝路径穿越、目录列表和非本机 Host。",
-      "普通动效中断及重播后能收敛到直达状态。",
-      "控制台与资源健康检查。",
-      "科研控件的条件切换、重播复位和架构跳过。",
-      "10 章 × 5 步 × 3 种视口宽度的静态截图覆盖。",
-      "代表性科研动效的连续合成器帧取证。"
-    ]
-  },
-  "static_capture": {
-    "coverage_status": "passed",
-    "coverage_source": "reports/phase2-engineering-actual.json",
-    "chapter_count": 10,
-    "steps_per_chapter": 5,
-    "source_viewport_widths_px": [1366, 1920, 2560],
-    "reported_state_capture_count": 150,
-    "contact_sheets": [
-      {"path": "screenshots/final/contact-1366.png", "independent_visual_review": "not_verified"},
-      {"path": "screenshots/final/contact-1920.png", "independent_visual_review": "passed", "scope": "附图总览的 10 行 × 5 列，逐章核对步骤、主要图形和版面。"},
-      {"path": "screenshots/final/contact-2560.png", "independent_visual_review": "not_verified"}
-    ],
-    "observations": [
-      "01–03 章从 RF 波形、STFT 谱图与潜在表征过渡到已知簇、未知点、接受域和相关方法。各步可辨认主图区与当前章节。",
-      "04–06 章可见目标与上下文两路、细粒度新型号 A3 与同品牌负条件，以及正向原型、互反参照和类外区域。",
-      "07 章把标量压缩、历史调制与最终全类残差方案分步呈现。07/3–07/4 与 08/3 可见 Δ_k=Ẑ_T^(k)−Z_T、q_k=σ(−Δ_k/T)、展平后经共享 G_η 投影、全类拼接及经 F_ω 得到联合表征的链路。",
-      "08 章总览后的四步分别聚焦层级判别、类别条件潜在预测、全类残差和互反匹配与拒识。各聚焦步仍可辨认相邻模块的上下文。",
-      "09 章标明最终模型真实结果待测，展示拟报告指标和实验安排。10 章收束到预测、层级和互反三条路线。"
-    ]
-  },
-  "motion_capture": {
-    "coverage_status": "passed",
-    "coverage_source": "reports/phase2-engineering-actual.json",
-    "contact_sheet": "screenshots/final/motion/contact-1920.png",
-    "manifest": "screenshots/final/motion/manifest.json",
-    "manifest_version": 2,
-    "browser_version": "158.0.8127.90",
-    "build_sha256": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
-    "build_file_count": 73,
-    "method": "普通动效模式下以真实键盘输入触发。关键帧时间相对输入记录。代表性片段另以 Chromium Page.startScreencast 记录合成器输出帧及其实际时间戳。",
-    "independent_visual_review": {
-      "status": "passed",
-      "scope": "附图中 20 组五阶段关键帧和 9 条连续合成器帧摘样。",
-      "observations": [
-        "01/1→01/2 可见 STFT 扫描框向右移动，谱图随扫描逐渐展开。02 章可见闭集分界与接受域依次出现。",
-        "04 章可见目标 token 和有符号差异逐步展开。05 章可见品牌 A 聚焦、未知型号 A3 显露及同品牌负条件出现。06 章可见类外区域逐步显露。",
-        "07/2→07/3 从历史调制转入最终残差路径，并可见残差变换、展平和共享投影分段出现。08/2→08/3 从条件预测平移聚焦到全类残差，附图标记的末帧为 2560 ms。",
-        "08/3→08/4 转向互反匹配与拒识，高亮流转至接受及 Unknown 拒识分支，附图标记的末帧为 1943 ms。08/4→08/0 的重播末帧恢复架构总览，10/3→10/4 显示结论文字及缩略流程。"
-      ]
+  "scope": "本结论覆盖 Bootstrap 调度器报告的最终生产构建浏览器检查，以及随任务提供的两张 1920px 来源总表的独立目视核对。审查使用机器报告摘要及节选、动画清单节选和附图。",
+  "passed": {
+    "engineering": {
+      "report": "reports/phase2-engineering-actual.json",
+      "source": "Bootstrap 调度器实际执行的浏览器机器检查",
+      "startedAt": "2026-12-04T01:05:54.272Z",
+      "summary": {"passed": 17, "failed": 0},
+      "checks": [
+        "生产构建的全部文件可通过 HTTP 加载",
+        "已加载页面在浏览器断网后顺序遍历全部 50 个状态",
+        "键盘换章、重新进入、Space 边界、Home/End 和重播",
+        "可编辑控件、修饰键和按键重复的忽略规则",
+        "十章导航按钮和重新进入时的状态重置",
+        "F 键及按钮触发真实 Fullscreen API 进出全屏，调整大小后恢复",
+        "三种分辨率下的统一舞台缩放及留边",
+        "冷启动直达全部 50 个 URL，资源无外部网络依赖",
+        "直达与顺序进入的可见科研内容、焦点和几何布局一致",
+        "直达与顺序进入的栅格完全相同或仅有局部边缘差异",
+        "URL 规范化与浏览器前进、后退",
+        "Python 启动器可提供 dist，拒绝路径穿越、目录列表和外部 Host",
+        "正常动画中断及重播后收敛到直接进入的状态",
+        "控制台与资源加载健康",
+        "科研条件选择、重播重置及架构跳转",
+        "最终截图覆盖 10 章 × 5 步 × 3 种分辨率",
+        "连续合成器录制覆盖代表性科研动画"
+      ],
+      "conditions": "热测先通过回环 HTTP 加载生产构建和字体，再将原浏览器上下文切换为离线。冷测使用新上下文和回环服务，关闭 HTTP 缓存并拦截所有非回环请求。全屏检查使用无头系统浏览器的真实 Fullscreen API。"
     },
-    "compositor_strips_1920": [
-      {"id": "stft-window", "recorded_frames": 47, "shown_ms": [167, 334]},
-      {"id": "opening-to-open-world", "recorded_frames": 34, "shown_ms": [111, 277]},
-      {"id": "representation-axes", "recorded_frames": 28, "shown_ms": [67, 233], "visible_transition": "03/1 OpenMax → 03/2 ARPL"},
-      {"id": "prediction-target", "recorded_frames": 37, "shown_ms": [145, 312]},
-      {"id": "semantic-zoom", "recorded_frames": 40, "shown_ms": [147, 312]},
-      {"id": "reciprocal-geometry", "recorded_frames": 29, "shown_ms": [83, 250]},
-      {"id": "residual-transform", "recorded_frames": 36, "shown_ms": [148, 315]},
-      {"id": "all-class-shared-projection", "recorded_frames": 142, "shown_ms": [759, 925]},
-      {"id": "matching-and-rejection", "recorded_frames": 100, "shown_ms": [775, 942]}
-    ],
-    "manifest_keyframe_example": {
-      "clip_id": "stft-window",
-      "viewport_px": [1366, 768],
-      "file_directory": "screenshots/final/motion/",
-      "source": "随附清单摘录",
-      "frames": [
-        {"filename": "1366-stft-window-start.jpg", "elapsed_ms": null, "scan_state": "settled"},
-        {"filename": "1366-stft-window-early.jpg", "elapsed_ms": 116, "scan_state": "scanning"},
-        {"filename": "1366-stft-window-middle.jpg", "elapsed_ms": 349, "scan_state": "scanning"},
-        {"filename": "1366-stft-window-late.jpg", "elapsed_ms": 579, "scan_state": "scanning"},
-        {"filename": "1366-stft-window-end.jpg", "elapsed_ms": 778, "scan_state": "settled"}
-      ]
+    "static_visual": {
+      "reviewed_attachment": "screenshots/final/contact-1920.png",
+      "machine_reported_other_sheets": ["screenshots/final/contact-1366.png", "screenshots/final/contact-2560.png"],
+      "source_viewport_widths_px": [1366, 1920, 2560],
+      "visible_states_in_reviewed_sheet": 50,
+      "finding": "附图十行依次对应 01–10 章，五列均可见 STEP 0–4。各格的章节主体与页脚在总表中可见。第 08 章由双流总览推进至层级判别、类别条件预测、全类别残差和匹配拒识四个聚焦视图。第 07 章将标量摘要和历史调制置于演进叙事中，最终步骤可见带符号残差 Δ_k=Ẑ_T^(k)−Z_T、q_k=σ(−Δ_k/T)、共享 G_η、全类拼接及 F_ω。第 09 章展示拟验证的指标和实验设计。"
     },
-    "visual_observations_requiring_acceptance_judgment": [
-      {"clip_id": "opening-to-open-world", "acceptance_status": "not_verified", "observation": "1920 宽连续帧中，约 127–161 ms 出现明显浅色低对比过渡，其中 127–144 ms 画面接近空白，随后第 02 章内容逐渐显现。随附证据未给出该过渡的亮度或可读性验收阈值。"}
+    "motion_visual": {
+      "reviewed_attachment": "screenshots/final/motion/contact-1920.png",
+      "manifest": "screenshots/final/motion/manifest.json",
+      "source_viewport_width_px": 1920,
+      "keyframe_labels": ["start", "early", "middle", "late", "end"],
+      "recording_method": "清单记载正常动效下的实际键盘输入，关键帧时间相对输入计时。Chromium Page.startScreencast 使用合成器发出的帧及相应录制时间戳。",
+      "manifest_provenance": {
+        "version": 2,
+        "browser": "158.0.8127.90",
+        "captureCommit": "708e50ebd90c1f20c9341fecbc5db18fab33215a",
+        "build": {"sha256": "e2acf8f4608d916d7e7225b5a6345d006ae2fb2e390dade31919c487f6baf1c5", "fileCount": 73},
+        "reuse": {"clips": 36, "recordings": 6},
+        "example_clip_sourceBuild": "d98eab36b4fe98f69fafeda85fdec6088cfd76ad98412b210752fe42f53151e8",
+        "example_keyframe_files": ["screenshots/final/motion/1366-stft-window-start.jpg", "screenshots/final/motion/1366-stft-window-early.jpg", "screenshots/final/motion/1366-stft-window-middle.jpg", "screenshots/final/motion/1366-stft-window-late.jpg", "screenshots/final/motion/1366-stft-window-end.jpg"],
+        "note": "示例文件名及 sourceBuild 来自清单中 1366px 的 STFT 段。其 sourceBuild 与顶层 build.sha256 不同，清单也明确记录了复用。"
+      },
+      "visual_summary": "目视核对了附图中的 20 段五帧序列和 9 条连续录制抽帧带。STFT 窗沿波形推进，谱图随扫描逐段显现。开集示意先划分闭集决策区，再出现接受域。预测目标按步骤显现，随后显示带符号差分。层级示意聚焦已见品牌并显现未见型号。互反几何逐步展开类别外区域，残差变换逐步显现重编码和共享投影。第 08 章四段依次切换聚焦模块，重播序列回到全架构总览。开篇跨章及架构进入实验页时可见短暂近白过渡帧，后续采样帧显示目标页。",
+      "keyframe_sequences_seen": [
+        "01/0 → 01/1 rf-observation",
+        "01/1 → 01/2 stft-window",
+        "01/2 → 01/3 latent-representation",
+        "01/4 → 02/0 opening-to-open-world",
+        "02/1 → 02/2 forced-closed-choice",
+        "02/2 → 02/3 acceptance-and-rejection",
+        "03/1 → 03/2 representation-axes",
+        "04/1 → 04/2 prediction-target",
+        "04/3 → 04/4 signed-difference",
+        "05/1 → 05/2 semantic-zoom",
+        "05/2 → 05/3 same-brand-negative",
+        "06/1 → 06/2 reciprocal-geometry",
+        "07/2 → 07/3 residual-transform",
+        "08/0 → 08/1 overview-to-hierarchy",
+        "08/1 → 08/2 target-and-context-paths",
+        "08/2 → 08/3 all-class-shared-projection",
+        "08/3 → 08/4 matching-and-rejection",
+        "08/4 → 09/0 architecture-to-evidence",
+        "08/4 → 08/0 replay-full-architecture",
+        "10/3 → 10/4 closing-thesis"
+      ],
+      "compositor_recorded_frame_counts_from_sheet_labels": {
+        "stft-window": 47,
+        "opening-to-open-world": 34,
+        "representation-axes": 28,
+        "prediction-target": 37,
+        "semantic-zoom": 40,
+        "reciprocal-geometry": 29,
+        "residual-transform": 36,
+        "all-class-shared-projection": 40,
+        "matching-and-rejection": 36
+      }
+    }
+  },
+  "measured_failures": {
+    "latest_engineering": [],
+    "historical_execution": [
+      {"status": "failed", "command_scope": "capture.mjs --scope final", "timeout_s": 1, "finding": "前一次捕获命令在 1 秒后超时，应用验收断言在该次运行中未得到结果。最新机器报告独立记录 17 项通过、0 项失败。"}
     ]
   },
-  "measured_failures": [],
-  "not_verified": [
-    "1366 与 2560 宽静态总图及各分辨率原始单帧的逐张视觉验收。动画清单和机器报告均为截断摘录，未独立核对全部文件、帧、时间戳或构建哈希。",
-    "未展示片段的连续动效，以及真实演示设备上的流畅度、字号可读性、全屏与投影效果。",
-    "浏览器彻底断网后的刷新、关闭本机服务后的冷启动，以及 Service Worker 离线能力。",
-    "与唯一权威 references/UAV_RF_OSR_architecture_final_edit.pdf 的渲染图逐项核对。随附材料为网页截图和取证报告，缺少该 PDF 的渲染图。",
-    "最终模型的实验性能、训练与评分细节、阈值校准和损失实现。09 章的实验安排与原理示意仅支持展示内容核对。"
+  "unverified": [
+    "1366px 和 2560px 总表及各分辨率原始截图的独立目视检查、细字可读性和逐状态裁切检查。",
+    "完整动画清单、连续录制原始文件及未抽样帧的逐一检查。节选不足以核实每段复用证据与当前构建的逐项对应关系，也不足以评估播放顺滑度。",
+    "现场投影、实体显示设备与有界面浏览器的全屏表现，以及断网重新加载或 Service Worker 能力。",
+    "与 references/UAV_RF_OSR_architecture_final_edit.pdf 渲染图的逐项科学一致性。当前材料支持核对网页中可见的残差处理链路。",
+    "真实实验性能。第 09 章所见为待验证的实验方案与指标。"
   ]
 }
