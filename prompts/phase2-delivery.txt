@@ -2,3 +2,4 @@
 
 使用第二阶段实际报告和当前候选源码快照。保留原样板94分为历史，核验连续动效确有代表性连帧，最终报告明示现场排演未经验证。根目录构建与快捷启动由调度器最终验证。
 README 中旧的 node scripts/verify.mjs 是第一阶段入口。第二阶段只读复测用 node orchestrator/phase2_qa/verify.mjs --scope final --no-capture --report tmp/phase2-verify.json。正式截图目录为 screenshots/final，真实连续帧索引为 screenshots/final/motion/manifest.json，第 04 章 A2 与 B1 实拍、旧候选十章对照也在该证据目录。记录 Windows 启动脚本和实际构建产物。根目录工程校验和版本晋升由调度器在本报告通过后执行。
+用户已追加授权累计活动时间 24 小时，90 次会话和最大并发 3 保持不变，历史活动时间和真实启动次数继续累计。现有独立结果的构建指纹相同时由调度器复用，最终只验证实际交付目录、证据文件完整性和同版 Windows 启动记录。原始设计文档的 12 小时是此前版本的记录。

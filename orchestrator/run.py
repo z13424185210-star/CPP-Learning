@@ -137,6 +137,39 @@ def source_hash(tree):
         digest.update(str(p.relative_to(tree)).encode()); digest.update(payload)
     return digest.hexdigest()
 
+def build_identity_of(tree):
+    node=shutil.which('node') or 'node'
+    module=(ROOT/'orchestrator/phase2_qa/lib.mjs').as_uri()
+    return json.loads(command([node,'--input-type=module','-e',
+        f'import {{buildIdentity}} from {json.dumps(module)}; process.stdout.write(JSON.stringify(await buildIdentity()));'],
+        tree,env=dict(os.environ,HPRL_QA_ROOT=str(tree))))
+
+def release_media_files(tree,still,motion):
+    base=tree/'screenshots/final'
+    paths=[(item['path'],item['viewport']) for item in still['screenshots']]
+    paths.extend((item['path'],{'width':1920,'height':1080})
+                 for item in still['conditionFrames']+still.get('supervisionFrames',[]))
+    paths.extend((name,None) for name in still['contactSheets']+[still['baselineComparison']])
+    for clip in motion['clips']:
+        paths.extend(('screenshots/final/motion/'+frame['filename'],clip['viewport']) for frame in clip['frames'])
+    for clip in motion['recordings']:
+        paths.extend(('screenshots/final/motion/'+frame['filename'],{'width':clip['captureWidth'],'height':540}) for frame in clip['frames'])
+    paths.extend((f'screenshots/final/motion/contact-{width}.png',None) for width in [1366,1920,2560])
+    from PIL import Image
+    files={}
+    for name,viewport in paths:
+        file=tree/name
+        if not within(file,base) or not file.is_file(): raise ValueError(f'Missing release evidence: {name}')
+        if name in files: continue
+        with Image.open(file) as image:
+            if viewport and image.size!=(viewport['width'],viewport['height']):
+                raise ValueError(f'Wrong evidence dimensions: {name}')
+            image.load()
+        files[name]=hashlib.sha256(file.read_bytes()).hexdigest()
+    digest=hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()
+    return dict(files=len(files),manifest_sha256=digest,screenshots=len(still['screenshots']),keyframe_sequences=len(motion['clips']),
+                continuous_recordings=len(motion['recordings']),continuous_frames=sum(len(clip['frames']) for clip in motion['recordings']))
+
 def preserved_final_capture(tree, task):
     """Revalidate completed machine evidence without launching Chromium or recapturing it."""
     if command(['git','rev-parse','HEAD'],tree)!=task.get('git_head'):
@@ -146,11 +179,7 @@ def preserved_final_capture(tree, task):
     related=changed_paths(tree)
     if any(not owns(path,['screenshots/final',task['engineering_report']]) for path in related):
         raise ValueError('Preserved evidence worktree contains unrelated changes')
-    node=shutil.which('node') or 'node'
-    module=(ROOT/'orchestrator/phase2_qa/lib.mjs').as_uri()
-    environment=dict(os.environ,HPRL_QA_ROOT=str(tree))
-    build=json.loads(command([node,'--input-type=module','-e',
-        f'import {{buildIdentity}} from {json.dumps(module)}; process.stdout.write(JSON.stringify(await buildIdentity()));'],tree,env=environment))
+    build=build_identity_of(tree)
     base=tree/'screenshots/final'
     report=json.loads((tree/task['engineering_report']).read_text(encoding='utf-8-sig'))
     still=json.loads((base/'manifest.json').read_text(encoding='utf-8-sig'))
@@ -703,6 +732,41 @@ class Scheduler:
                     t.pop(previous,None)
                 self.event('source_changed_recheck_required',task=tid)
 
+    def validate_phase2_release_directory(self,delivery):
+        still=json.loads((ROOT/'screenshots/final/manifest.json').read_text(encoding='utf-8'))
+        motion=json.loads((ROOT/'screenshots/final/motion/manifest.json').read_text(encoding='utf-8'))
+        try: build=build_identity_of(ROOT)
+        except (RuntimeError,FileNotFoundError): build=None
+        if build!=still['build']:
+            self.event('building_delivery_directory')
+            if not (ROOT/'node_modules').exists(): command(npm_args('ci'),timeout=600)
+            command(npm_args('run','build'),timeout=300)
+            build=build_identity_of(ROOT)
+        if build!=still['build'] or build!=motion['build']:
+            raise RuntimeError('Delivery build identity does not match the accepted capture evidence')
+        engineering=self.state['tasks']['final-engineering']
+        latest=self.state['tasks'][engineering.get('accepted_after','final-engineering')]
+        existing=latest.get('engineering_report')
+        cached=json.loads((ROOT/existing).read_text(encoding='utf-8')) if existing else {}
+        if cached.get('status')=='passed' and cached.get('build')==build and latest.get('source_hash')==source_hash(ROOT):
+            rootreport=dict(cached,validatedBySameBuildEvidence=existing)
+        else:
+            self.phase2_evidence(ROOT,dict(delivery,evidence_scope='final',engineering_report='reports/root-engineering.json'),audit_only=True)
+            rootreport=json.loads((ROOT/'reports/root-engineering.json').read_text(encoding='utf-8'))
+        if rootreport.get('status')!='passed': raise RuntimeError('Delivery directory verification failed')
+        rootreport['gitVersion']=command(['git','rev-parse','HEAD'])
+        rootreport['captureIntegrity']=release_media_files(ROOT,still,motion)
+        fingerprints={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in (
+            'Start-HPRL.cmd','Start-HPRL.ps1','scripts/serve.py')}
+        receipt_path=ROOT/'tmp/phase2-windows-launch-receipt.json'
+        receipt=json.loads(receipt_path.read_text(encoding='utf-8')) if receipt_path.is_file() else {}
+        if receipt.get('build')==build and receipt.get('launcher_sha256')==fingerprints and receipt.get('result',{}).get('httpStatus')==200:
+            rootreport['windowsLauncher']=dict(receipt['result'],evidence_reused=True,provenance=receipt['provenance'])
+        else:
+            rootreport['windowsLauncher']=json.loads(command([
+                sys.executable,'-X','utf8','orchestrator/phase2_qa/windows_launcher.py'],timeout=40))
+        return rootreport
+
     def run(self):
         self.state['status']='RUNNING'; self.save()
         for t in list(self.state['tasks'].values()):
@@ -749,23 +813,18 @@ class Scheduler:
                                 final=json.loads((ROOT/'reports/final-acceptance.json').read_text(encoding='utf-8-sig'))
                                 if not final['passed']: self.state['status']='BLOCKED'; break
                                 try:
-                                    # Ignored build outputs do not merge from worktrees. Materialize and test the actual user's launch directory.
-                                    self.event('building_delivery_directory')
-                                    if not (ROOT/'node_modules').exists(): command(npm_args('ci'),timeout=600)
-                                    command(npm_args('run','typecheck'),timeout=180)
-                                    command(npm_args('run','build'),timeout=300)
                                     if self.plan_path.name=='phase2-plan.json':
-                                        deliver=self.state['tasks']['delivery']
-                                        self.phase2_evidence(ROOT,dict(deliver,evidence_scope='final',engineering_report='reports/root-engineering.json'),audit_only=True)
+                                        rootreport=self.validate_phase2_release_directory(self.state['tasks']['delivery'])
                                     else:
+                                        self.event('building_delivery_directory')
+                                        if not (ROOT/'node_modules').exists(): command(npm_args('ci'),timeout=600)
+                                        command(npm_args('run','typecheck'),timeout=180)
+                                        command(npm_args('run','build'),timeout=300)
                                         command([shutil.which('node') or 'node','scripts/verify.mjs','--report','reports/root-engineering.json'],timeout=900)
-                                    rootreport=json.loads((ROOT/'reports/root-engineering.json').read_text(encoding='utf-8-sig'))
+                                        rootreport=json.loads((ROOT/'reports/root-engineering.json').read_text(encoding='utf-8-sig'))
                                     if rootreport.get('status') != 'passed': raise RuntimeError('Delivery directory verification failed')
                                     command([sys.executable,'-X','utf8','orchestrator/check_originals.py'])
                                     if self.plan_path.name=='phase2-plan.json':
-                                        rootreport['gitVersion']=command(['git','rev-parse','HEAD'])
-                                        rootreport['windowsLauncher']=json.loads(command([
-                                            sys.executable,'-X','utf8','orchestrator/phase2_qa/windows_launcher.py'],timeout=40))
                                         atomic(ROOT/'reports/root-engineering.json',rootreport)
                                         refs={'capture':'reports/final-capture.json',
                                               'automated':'reports/phase2-engineering-actual.json',
@@ -780,6 +839,7 @@ class Scheduler:
                                         release=dict(build=rootreport['build'],release_input=rootreport['gitVersion'],
                                                      source_hash=source_hash(ROOT),captured_commit=self.state['tasks']['final-capture']['git_head'],
                                                      report_paths=refs,reviewed_commits=review_versions,
+                                                     capture_integrity=rootreport['captureIntegrity'],
                                                      captures='screenshots/final/manifest.json',motion='screenshots/final/motion/manifest.json',
                                                      script='TALK_SCRIPT.md',windows_launcher='Start-HPRL.cmd')
                                         atomic(ROOT/'reports/phase2-release.json',release)
