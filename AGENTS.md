@@ -1,6 +1,6 @@
 # HPRL LAB 项目规范
 
-原始 references/ 文件不可修改。最终模型唯一权威为 references/UAV_RF_OSR_architecture_final_edit.pdf；必须查看渲染图，不能只读文字。叙事文档与历史报告中的门控、SRE 等不代表最终方案。
+原始 references/ 文件不可修改。当前正式架构原图唯一权威为 HiPR_RF_architecture_clean.pdf，Gaussian Ours 是当前正式模型方案；必须查看架构图渲染结果，不能只读文字。旧 Sigmoid、SRE 及其他历史架构只作为历史研究版本记录，后续开发禁止恢复。
 
 所有科研数值与图形须标记真实结果或原理示意；不得编造性能、参数、维度或未确定评分/损失。最终全类别残差使用 Δ_k=Ẑ_T^(k)−Z_T、q_k=σ(−Δ_k/T)、共享 G_η、全类拼接和 F_ω，不能解释为绝对误差评分。
 

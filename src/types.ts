@@ -2,4 +2,5 @@
 export interface ChapterProps {
   step: number;
   replayKey: number;
+  onStepChange?: (step: number) => void;
 }

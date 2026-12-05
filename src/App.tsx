@@ -1,30 +1,32 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import Opening from './chapters/Opening';
-import OpenWorld from './chapters/OpenWorld';
-import Beyond from './chapters/Beyond';
-import Predictive from './chapters/Predictive';
-import Hierarchy from './chapters/Hierarchy';
-import Geometry from './chapters/Geometry';
-import Evolution from './chapters/Evolution';
-import Architecture from './chapters/Architecture';
-import Evidence from './chapters/Evidence';
-import Conclusion from './chapters/Conclusion';
+import { Overview, Background, ScientificConclusion } from './chapters/Phase3Bookends';
+import Phase3Related from './chapters/Phase3Related';
+import Phase3Motivation from './chapters/Phase3Motivation';
+import Phase3Predictive from './chapters/Phase3Predictive';
+import Phase3Hierarchy from './chapters/Phase3Hierarchy';
+import Phase3Reciprocal from './chapters/Phase3Reciprocal';
+import GaussianEvolution from './chapters/GaussianEvolution';
+import FinalArchitecture from './chapters/FinalArchitecture';
+import { ExperimentalSetup, TrainingProcess, ExperimentalResults } from './chapters/Phase3Experiments';
 
 const chapters = [
-  { component: Opening, title: 'Opening', zh: '从信号到表征' },
-  { component: OpenWorld, title: 'Open World', zh: '分类与拒识' },
-  { component: Beyond, title: 'Beyond Discriminability', zh: '表征塑造' },
-  { component: Predictive, title: 'What to Represent?', zh: '表征内容' },
-  { component: Hierarchy, title: 'At What Granularity?', zh: '语义粒度' },
-  { component: Geometry, title: 'How to Organize?', zh: '空间几何' },
-  { component: Evolution, title: 'Evolution of Ideas', zh: '信息利用' },
-  { component: Architecture, title: 'Architecture Explorer', zh: '最终架构' },
-  { component: Evidence, title: 'Experimental Evidence', zh: '验证计划' },
-  { component: Conclusion, title: 'Conclusion', zh: '研究收束' },
+  { component: Overview, title: 'Overview', zh: '研究总览', steps: 1 },
+  { component: Background, title: 'Background', zh: '开放集背景', steps: 5 },
+  { component: Phase3Related, title: 'Related Work', zh: '相关工作', steps: 8 },
+  { component: Phase3Motivation, title: 'Motivation', zh: '研究动机', steps: 5 },
+  { component: Phase3Predictive, title: 'Contribution 1', zh: '预测学习', steps: 4 },
+  { component: Phase3Hierarchy, title: 'Contribution 2', zh: '层级学习', steps: 4 },
+  { component: Phase3Reciprocal, title: 'Contribution 3', zh: '互反学习', steps: 4 },
+  { component: GaussianEvolution, title: 'Evolution', zh: '方法演进', steps: 4 },
+  { component: FinalArchitecture, title: 'Final Architecture', zh: '最终模型架构', steps: 5 },
+  { component: ExperimentalSetup, title: 'Experimental Setup', zh: '实验设置', steps: 2 },
+  { component: TrainingProcess, title: 'Training Process', zh: '训练过程', steps: 2 },
+  { component: ExperimentalResults, title: 'Experimental Results', zh: '实验结果', steps: 3 },
+  { component: ScientificConclusion, title: 'Conclusion', zh: '结论', steps: 2 },
 ] as const;
 const lastChapter = chapters.length - 1;
-const lastStep = 4;
+const total = chapters.reduce((sum, item) => sum + item.steps, 0);
 
 interface PresentationState {
   chapter: number;
@@ -50,9 +52,10 @@ function integerParam(value: string | null, fallback: number, min: number, max: 
 
 function fromUrl(): PresentationState {
   const params = new URLSearchParams(window.location.search);
+  const chapter = integerParam(params.get('chapter'), 1, 1, chapters.length) - 1;
   return {
-    chapter: integerParam(params.get('chapter'), 1, 1, chapters.length) - 1,
-    step: integerParam(params.get('step'), 0, 0, lastStep),
+    chapter,
+    step: integerParam(params.get('step'), 0, 0, chapters[chapter].steps - 1),
     replayKey: 0,
   };
 }
@@ -154,6 +157,7 @@ export default function App() {
 
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
+      if (document.querySelector('dialog[open]')) return;
       const target = event.target instanceof Element ? event.target : null;
       if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
       if (target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
@@ -173,7 +177,7 @@ export default function App() {
           const index = key === 'home' ? 0 : lastChapter;
           return index === current.chapter && current.step === 0 ? current : firstStep(index, current);
         }
-        if (current.step < lastStep) return { ...current, step: current.step + 1 };
+        if (current.step < chapters[current.chapter].steps - 1) return { ...current, step: current.step + 1 };
         return current.chapter === lastChapter ? current : firstStep(current.chapter + 1, current);
       });
     };
@@ -181,8 +185,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', keydown);
   }, [moveBy, navigate, toggleFullscreen]);
 
-  const progress = chapter * (lastStep + 1) + step + 1;
-  const total = chapters.length * (lastStep + 1);
+  const progress = chapters.slice(0, chapter).reduce((sum, item) => sum + item.steps, 0) + step + 1;
   return (
     <main className={`viewport${dark ? ' viewport-dark' : ''}`} data-hprl-presentation>
       <div ref={stage} tabIndex={-1} className={`stage${dark ? ' stage-dark' : ''}`} data-testid="stage"
@@ -196,12 +199,14 @@ export default function App() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" /></svg>
           </button>
         </header>
-        <Chapter key={`${chapter}-${replayKey}`} step={step} replayKey={replayKey} />
+        <Chapter key={`${chapter}-${replayKey}`} step={step} replayKey={replayKey}
+          onStepChange={index => navigate(current => index < 0 || index >= chapters[current.chapter].steps || current.step === index
+            ? current : { ...current, step: index })}/>
         <div className="presentation-progress" role="progressbar" aria-label="汇报进度" aria-valuemin={1} aria-valuemax={total} aria-valuenow={progress}>
           <span style={{ width: `${progress / total * 100}%` }} />
         </div>
         <footer className="presentation-footer">
-          <span className="step-status">STEP <b>{step}</b> / {lastStep}</span>
+          <span className="step-status">STEP <b>{step + 1}</b> / {chapters[chapter].steps}</span>
           <nav className="chapter-nav" aria-label="章节导航" onClickCapture={event => {
             // Pointer clicks hand focus to the stage before the chapter transition starts.
             if (event.detail > 0 && event.target instanceof Element && event.target.closest('button')) {

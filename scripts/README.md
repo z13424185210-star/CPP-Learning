@@ -1,4 +1,10 @@
-# HPRL foundation
+# 第三阶段工程入口
+
+当前十三章演示使用 `npm test` 和 `npm run capture -- --scope all`。已构建时可附加 `--reuse-build`。交付目录的 Windows 启动和 Pages 子路径由 `node scripts/phase3_release_check.mjs` 实测。完整操作与实际报告见 [DELIVERY.md](../DELIVERY.md)。
+
+## 历史记录 · HPRL foundation
+
+以下对应早期十章项目，保留当时的复验口径。
 
 Work only in this worktree. The ten chapter components are intentional stubs. Their five labels come from the reviewed STORYBOARD.md; they do not constitute the chapter visuals or scientific results.
 
