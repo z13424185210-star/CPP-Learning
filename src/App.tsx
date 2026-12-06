@@ -6,9 +6,8 @@ import Phase3Motivation from './chapters/Phase3Motivation';
 import Phase3Predictive from './chapters/Phase3Predictive';
 import Phase3Hierarchy from './chapters/Phase3Hierarchy';
 import Phase3Reciprocal from './chapters/Phase3Reciprocal';
-import GaussianEvolution from './chapters/GaussianEvolution';
-import FinalArchitecture from './chapters/FinalArchitecture';
-import { ExperimentalSetup, TrainingProcess, ExperimentalResults } from './chapters/Phase3Experiments';
+import FinalArchitecture, { architectureStepCount } from './chapters/FinalArchitecture';
+import { ExperimentalSetup, TrainingAndExperimentalResults } from './chapters/Phase3Experiments';
 
 const chapters = [
   { component: Overview, title: 'Overview', zh: '研究总览', steps: 1 },
@@ -18,11 +17,9 @@ const chapters = [
   { component: Phase3Predictive, title: 'Contribution 1', zh: '预测学习', steps: 4 },
   { component: Phase3Hierarchy, title: 'Contribution 2', zh: '层级学习', steps: 4 },
   { component: Phase3Reciprocal, title: 'Contribution 3', zh: '互反学习', steps: 4 },
-  { component: GaussianEvolution, title: 'Evolution', zh: '方法演进', steps: 4 },
-  { component: FinalArchitecture, title: 'Final Architecture', zh: '最终模型架构', steps: 5 },
+  { component: FinalArchitecture, title: 'Final Architecture', zh: '最终模型架构', steps: architectureStepCount },
   { component: ExperimentalSetup, title: 'Experimental Setup', zh: '实验设置', steps: 2 },
-  { component: TrainingProcess, title: 'Training Process', zh: '训练过程', steps: 2 },
-  { component: ExperimentalResults, title: 'Experimental Results', zh: '实验结果', steps: 3 },
+  { component: TrainingAndExperimentalResults, title: 'Training & Experimental Results', zh: '训练过程与实验结果', steps: 5 },
   { component: ScientificConclusion, title: 'Conclusion', zh: '结论', steps: 2 },
 ] as const;
 const lastChapter = chapters.length - 1;
@@ -171,6 +168,8 @@ export default function App() {
         moveBy(key === 'arrowleft' || key === 'arrowup' ? -1 : 1);
         return;
       }
+      // The camera stays mounted on replay. Return focus so Space advances the slide.
+      if (key === 'r' && target?.closest('.final-arch')) stage.current?.focus({ preventScroll: true });
       navigate(current => {
         if (key === 'r') return firstStep(current.chapter, current);
         if (key === 'home' || key === 'end') {
@@ -199,7 +198,7 @@ export default function App() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" /></svg>
           </button>
         </header>
-        <Chapter key={`${chapter}-${replayKey}`} step={step} replayKey={replayKey}
+        <Chapter key={Chapter === FinalArchitecture ? chapter : `${chapter}-${replayKey}`} step={step} replayKey={replayKey}
           onStepChange={index => navigate(current => index < 0 || index >= chapters[current.chapter].steps || current.step === index
             ? current : { ...current, step: index })}/>
         <div className="presentation-progress" role="progressbar" aria-label="汇报进度" aria-valuemin={1} aria-valuemax={total} aria-valuenow={progress}>

@@ -202,7 +202,6 @@ export default function Phase3Related({ step }: ChapterProps) {
     {active ? <WorkFocus work={active} /> : <>
       <p className="p3-rw-lead">拒识需要空间与分数，潜在预测提供另一种学习信号。</p>
       <div className="p3-rw-overview"><Timeline works={osr} /><Timeline works={prediction} predictive /></div>
-      <p className="p3-nv-footer">按各脉络首次公开或发表时间排列 · 论文与作者原图，S3R 为机制示意</p>
     </>}
   </section>;
 }

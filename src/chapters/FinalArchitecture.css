@@ -2,21 +2,8 @@
 .fa-bar { position: absolute; top: 100px; left: 65px; right: 65px; height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .fa-bar h1 { margin: 0; display: flex; align-items: baseline; gap: 17px; font-size: 43px; line-height: 1.12; letter-spacing: -.035em; }
 .fa-bar h1 small { color: #5c7388; font-size: 23px; letter-spacing: 0; font-weight: 550; }
-.fa-bar nav { display: flex; gap: 7px; }
-.fa-bar nav button { border: 1px solid #c7d6e0; border-radius: 4px; background: transparent; padding: 8px 14px; font-size: 20px; color: #425e74; }
-.fa-bar nav button[aria-current] { color: #fff; border-color: #284e6d; background: #284e6d; }
+.fa-locator { width: 200px; height: 69px; }
+.fa-locator text { font: 500 14px Inter, sans-serif; }
+.fa-locator [data-current="true"] text { font-weight: 700; }
 .fa-overview { position: absolute; inset: 166px 65px 121px; }
-.fa-overview .rp-surface { border: 0; }
-.fa-detail { position: absolute; inset: 206px 80px 149px; display: grid; grid-template-columns: minmax(0,1.23fr) minmax(0,1fr); gap: 58px; animation: fa-read .3s ease-out; }
-.final-arch[data-module="3"] .fa-detail,.final-arch[data-module="4"] .fa-detail { grid-template-columns: 570px minmax(0,1fr); gap: 76px; }
-.fa-detail article { align-self: center; }
-.fa-detail .rp-surface { background: #fff; }
-.fa-detail .fa-index { margin: 0 0 14px; color: #356a7a; font-size: 20px; font-weight: 700; letter-spacing: .075em; }
-.fa-detail h2 { margin: 0 0 30px; font-size: 43px; line-height: 1.23; letter-spacing: -.025em; }
-.fa-detail dl { margin: 0; }
-.fa-detail dl > div { display: grid; grid-template-columns: 115px 1fr; gap: 11px; border-top: 1px solid #cdd9e2; padding: 16px 0; }
-.fa-detail dt { color: #2b6379; font-size: 23px; font-weight: 680; }
-.fa-detail dd { margin: 0; color: #364e62; font-size: 24px; line-height: 1.46; }
-.fa-equation { font-size: 28px; background: #e9f1f5; padding: 16px 20px; }
-.fa-note { font-size: 20px; line-height: 1.45; color: #50687b; margin: 14px 0 0; }
-@keyframes fa-read { from { opacity: .3; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.fa-overview .rp-surface { border: 0; overflow: hidden; }

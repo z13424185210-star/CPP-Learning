@@ -1,58 +1,142 @@
+import { useId, useLayoutEffect, useRef } from 'react';
 import { ResearchPlate } from '../components/ResearchPlate';
-import { Formula } from '../components/Science';
-import { architecture } from '../data/researchPlates';
+import { architecture, researchUrl } from '../data/researchPlates';
 import type { Region } from '../data/researchPlates';
 import type { ChapterProps } from '../types';
 import './FinalArchitecture.css';
 
-interface Module { name: string; english: string; statement: string; region: Region; observations: [string, string][]; equation: string; note: string }
-const modules: Module[] = [
-  { name: '层级判别', english: 'Hierarchical Representation Learning', statement: '同一段射频信号，学到系列和型号两种粒度。',
-    region: { x: 239, y: 8, width: 776, height: 371 },
-    observations: [
-      ['输入', '同通道、同偏移的 3 ms 连续 I/Q 窗生成 775 × 775 对数幅度谱。'],
-      ['三域骨干', '窄型 ResNet-18 提取纹理，Time 与 Frequency Transformer 编码时间和频率，1152 维融合到 512 维。'],
-      ['监督与去向', '独立 MLP 各输出 128 维，接 13 路粗类和 20 路细类线性头。粗类 CE 用于辅助监督，细类特征进入最终融合。'],
-    ], equation: '1152\\to512,\\qquad z_f\\in\\mathbb R^{128}', note: 'Stage 1B 冻结主干，Stage 5 解冻主干并保留粗分类辅助监督。' },
-  { name: '条件预测', english: 'Class-Conditional JEPA Learning', statement: '换候选类别，保持观测和目标位置一致。',
-    region: { x: 239, y: 386, width: 776, height: 411 },
-    observations: [
-      ['两种视图', '完整 I/Q 进入 Target，遮盖 I/Q 进入 Context。两端均为 1D ShuffleNetV2-x0.5，在相同 150 个目标位置比较。'],
-      ['训练条件', '共享预测器接收类别、mask 与位置 token，经三层深度可分离 Conv1D。Stage 2 用真类，Stage 3 配同系列与跨系列负条件。'],
-      ['推理', '在训练阶段通过 EMA 将 Context 参数更新到 Target。Stage 4/5 冻结两端及预测器，推理时两端各编码一次，共享预测器遍历 20 类。'],
-    ], equation: '\\hat Z_T^{(k)}, Z_T\\in\\mathbb R^{150\\times256}', note: '校准、融合训练和测试共享固定时块掩码。部署仍需完整输入的 Target 输出。' },
-  { name: '兼容度融合', english: 'Gaussian Compatibility Integration', statement: '保留差异出现的位置，按全体候选组织结构证据。',
-    region: { x: 1024, y: 8, width: 376, height: 792 },
-    observations: [
-      ['全类残差', '每个候选都用预测减去同一目标，得到 150 × 256 的逐元素残差。Gaussian 对零点对称，同幅反号有相同兼容度。'],
-      ['共享投影', '用已知训练窗真类残差校准 T = 0.08901398。共享 MLP 将每类的 38,400 维映射为 128 再到 32 维。'],
-      ['联合表征', '20 份结果各除以 √20，按固定类序拼为 640 维，与 128 维 Fine 特征合成 768 维，再经 1024 维映射为 512 维。'],
-    ], equation: 'D_k=\\hat Z_T^{(k)}-Z_T,\\quad G_k=\\exp[-\\tfrac12(D_k/T)^2]', note: 'T 来自已知训练集固定掩码下真类绝对残差的中位数。' },
-  { name: '互反决策', english: 'Reciprocal Geometry Learning', statement: '先比较所有候选，再判断是否接受赢家。',
-    region: { x: 1405, y: 8, width: 343, height: 792 },
-    observations: [
-      ['类外参照', '联合表征与 20 个可学习的 512 维互反点比较。逐类评分同时使用均方距离与内积。'],
-      ['几何训练', '训练联合优化分类交叉熵和边距项。真类距离受共享可学习半径 R 约束，边距项权重为 0.1。'],
-      ['开集判决', '已知验证集按录制等权，用第 5 百分位校准共享阈值 τ。主检查点 τ ≈ 7.89456。最高分达到阈值即接受赢家，低于阈值输出 Unknown。'],
-    ], equation: 'a_k=\\operatorname{mean}((f-p_k)^2),\\quad s_k=a_k-f^{\\mathsf T}p_k', note: 'R 是训练参数。τ 在选定检查点后校准，所有候选共用。' },
+const { width, height } = architecture;
+const full: Region = { x: 0, y: 0, width, height };
+const overview = {
+  region: full, module: 0, title: '全图',
+  caption: '正式架构原图全幅　·　实线为特征流，红色虚线为训练监督，蓝色虚线为 EMA 更新',
+};
+
+// Every view samples the same original PNG in its 1760 × 834 coordinate system.
+const details = [
+  { region: { x: 232, y: 3, width: 791, height: 383 }, module: 1, title: '层级判别',
+    caption: '层级判别　·　多域特征提取 → 粗、细粒度表征' },
+  { region: { x: 232, y: 382, width: 791, height: 423 }, module: 2, title: '条件预测',
+    caption: '条件预测　·　完整与遮盖 I/Q → 条件预测 → 同位目标' },
+  { region: { x: 1023, y: 130, width: 370, height: 425 }, module: 3, title: 'Gaussian 兼容度',
+    caption: 'Gaussian 兼容度　·　全类潜在残差 → 逐元素 Gaussian 变换 → 共享投影' },
+  { region: { x: 1019, y: 422, width: 730, height: 378 }, module: 4, title: '融合与互反决策',
+    caption: '融合与互反决策　·　全类融合 → 各类兼容度得分 → 已知 / 未知' },
+];
+const views = [overview, ...details, overview];
+export const architectureStepCount = views.length;
+
+const mapRegions = [
+  { x: 26, y: 6, width: 83, height: 27, color: '#18767a' },
+  { x: 26, y: 39, width: 83, height: 27, color: '#356bbb' },
+  { x: 117, y: 6, width: 39, height: 60, color: '#7854a5' },
+  { x: 164, y: 6, width: 39, height: 60, color: '#975c21' },
 ];
 
-export default function FinalArchitecture({step, onStepChange}: ChapterProps) {
-  const selected = modules[step - 1];
-  return <section className="chapter final-arch" data-module={step} aria-label="最终模型架构原图与四模块讲解">
+function Locator({ active, title }: { active: number; title: string }) {
+  return <svg className="fa-locator" viewBox="0 0 208 72" role="img" aria-label={'全图定位 · ' + title}>
+    <path d="M3 36H15V19H26 M15 36V53H26 M109 19H117 M109 53H117 M156 36H164"
+      fill="none" stroke="#b0c0ca" strokeWidth="1.5" />
+    {mapRegions.map((region, index) => {
+      const selected = active === index + 1;
+      return <g key={region.x + '-' + region.y} data-current={selected}>
+        <rect x={region.x} y={region.y} width={region.width} height={region.height}
+          fill={region.color} fillOpacity={selected ? 0.16 : 0.035}
+          stroke={selected ? region.color : '#bbc9d2'} strokeWidth={selected ? 2.5 : 1} />
+        <text x={region.x + region.width / 2} y={region.y + region.height / 2}
+          fill={selected ? region.color : '#637789'} textAnchor="middle" dominantBaseline="central">0{index + 1}</text>
+      </g>;
+    })}
+  </svg>;
+}
+
+function viewBox(region: Region) {
+  return [region.x, region.y, region.width, region.height].join(' ');
+}
+
+function outside(region: Region) {
+  return `M0 0H${width}V${height}H0Z M${region.x} ${region.y}h${region.width}v${region.height}h-${region.width}Z`;
+}
+
+// The first and last details zoom on the original image. At both ends the
+// camera lands on exactly the same unshaded overview.
+function frameDetail(panel: SVGSVGElement, region: Region, fraction: number) {
+  const box = {
+    x: region.x * fraction, y: region.y * fraction,
+    width: width + (region.width - width) * fraction,
+    height: height + (region.height - height) * fraction,
+  };
+  panel.setAttribute('viewBox', viewBox(box));
+  panel.lastElementChild?.setAttribute('opacity', String(0.86 * fraction));
+}
+
+export default function FinalArchitecture({ step }: ChapterProps) {
+  const view = views[step];
+  const pictureId = useId();
+  const strip = useRef<SVGGElement>(null);
+  const position = useRef(step);
+  useLayoutEffect(() => {
+    const track = strip.current;
+    if (!track) return;
+    const firstPanel = track.firstElementChild as SVGSVGElement;
+    const lastPanel = track.lastElementChild as SVGSVGElement;
+    const from = position.current;
+    const last = views.length - 1;
+    const destination = view.module === 0 ? (from > last / 2 ? last : 0) : step;
+    function place(at: number) {
+      position.current = at;
+      const offset = Math.max(0, Math.min(details.length - 1, at - 1));
+      track?.setAttribute('transform', 'translate(' + (-offset * width) + ' 0)');
+      frameDetail(firstPanel, details[0].region, Math.min(1, at));
+      frameDetail(lastPanel, details[details.length - 1].region, Math.min(1, last - at));
+    }
+    let frame = 0;
+    function finish() {
+      cancelAnimationFrame(frame);
+      place(step);
+    }
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (from === destination || motion.matches) {
+      finish();
+      return;
+    }
+    // Phase I's 400 ms cubic ease-out. Interrupting a move keeps the visible offset.
+    const start = performance.now();
+    function advance(now: number) {
+      const t = Math.max(0, Math.min(1, (now - start) / 400));
+      if (t === 1) { finish(); return; }
+      place(from + (destination - from) * (1 - (1 - t) ** 3));
+      frame = requestAnimationFrame(advance);
+    }
+    const onPreferenceChange = () => { if (motion.matches) finish(); };
+    motion.addEventListener('change', onPreferenceChange);
+    frame = requestAnimationFrame(advance);
+    return () => {
+      cancelAnimationFrame(frame);
+      motion.removeEventListener('change', onPreferenceChange);
+    };
+  }, [step, view]);
+
+  return <section className="chapter final-arch" aria-label="最终模型架构原图">
     <header className="fa-bar">
-      <h1>{selected ? selected.english : '最终模型架构'}<small>{selected ? selected.name : 'Gaussian Ours'}</small></h1>
-      <nav aria-label="架构模块">{['全图', ...modules.map(m => m.name)].map((name, i) =>
-        <button key={name} aria-current={step === i ? 'step' : undefined} onClick={() => onStepChange?.(i)}>{name}</button>)}</nav>
+      <h1>最终模型架构<small>Gaussian Ours</small></h1>
+      <Locator active={view.module} title={view.title}/>
     </header>
-    {!selected ? <div className="fa-overview">
-      <ResearchPlate plate={architecture} caption="正式架构原图全幅　·　实线为特征流，红色虚线为训练监督，蓝色虚线为 EMA 更新"/>
-    </div> : <div className="fa-detail" key={step}>
-      <ResearchPlate plate={architecture} region={selected.region} caption={'正式原图局部　·　' + selected.name}/>
-      <article><p className="fa-index">模块 0{step} / 04</p><h2>{selected.statement}</h2>
-        <dl>{selected.observations.map(([term,detail]) => <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>)}</dl>
-        <div className="fa-equation"><Formula tex={selected.equation}/></div><p className="fa-note">{selected.note}</p>
-      </article>
-    </div>}
+    <div className="fa-overview">
+      <ResearchPlate plate={architecture} caption={view.caption} region={view.module ? view.region : undefined}>
+        <svg viewBox={viewBox(full)} role="img" aria-label={architecture.title + ' · ' + view.title}>
+          <defs><image id={pictureId} href={researchUrl(architecture.file)} width={width} height={height}/></defs>
+          <svg width={width} height={height} overflow="hidden">
+            <g ref={strip} className="fa-strip">
+              {details.map(({region, title}, index) => <svg key={title} x={index * width} width={width} height={height}
+                viewBox={viewBox(region)} preserveAspectRatio="xMidYMid meet" overflow="hidden">
+                <use href={'#' + pictureId}/>
+                <path d={outside(region)} fill="white" fillRule="evenodd" opacity="0.86"/>
+              </svg>)}
+            </g>
+          </svg>
+        </svg>
+      </ResearchPlate>
+    </div>
   </section>;
 }

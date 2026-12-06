@@ -51,8 +51,8 @@ export function ExperimentalSetup({step}: ChapterProps) {
   </ExperimentFrame>;
 }
 
-export function TrainingProcess({step}: ChapterProps) {
-  if (step === 0) return <ExperimentFrame label="Training Process" title="先学判别与预测，再训练联合空间"
+export function TrainingAndExperimentalResults({step}: ChapterProps) {
+  if (step === 0) return <ExperimentFrame label="训练过程与实验结果 · 训练策略" title="先学判别与预测，再训练联合空间"
     subtitle="原图逐列列出七个阶段。颜色表示更新、复用、EMA 或温度拟合。"
     note="1B 运行 6,750 步，温度校准使用 86,427 个已知训练窗。Stage 4/5 冻结 Student、Teacher 与共享预测器。">
     <Illustrated plate={figures.training} caption="Fig05　·　训练预算与参数更新范围">
@@ -61,7 +61,7 @@ export function TrainingProcess({step}: ChapterProps) {
       <Finding label="校准 / 4 / 5　融合与互反">拟合 T，训练融合与几何 27,000 步。最后 30 轮、81,000 步解冻判别骨干，BN 保持 eval。</Finding>
     </Illustrated>
   </ExperimentFrame>;
-  return <ExperimentFrame label="Training Process" title="第 32,400 步由已知验证集选出"
+  if (step === 1) return <ExperimentFrame label="训练过程与实验结果 · 模型选择" title="第 32,400 步由已知验证集选出"
     subtitle="验证分类交叉熵与准确率选择了不同检查点。模型选择发生在查看未知测试结果之前。"
     note="四次离散验证。上下文替换与同系列错配是机制诊断，各组件独立收益仍需受控消融。">
     <Illustrated plate={figures.diagnostics} caption="Fig08　·　主检查点、敏感性对照及预测诊断">
@@ -70,6 +70,27 @@ export function TrainingProcess({step}: ChapterProps) {
       <Finding label="同系列错配仍很接近">Gaussian 阶段真类 MSE 约 0.09030，同系列错配平均只增加约 2.10 × 10⁻⁵。</Finding>
     </Illustrated>
   </ExperimentFrame>;
+  if (step === 2) return <ExperimentFrame label="训练过程与实验结果 · 总体性能比较" title="已知型号识别和开集排序，优势各有不同"
+    subtitle="五种方法共用录制级划分。Gaussian Ours 取 Stage 5 第 32,400 步，Open-RFNet-Native 保留原生预处理与窗口构造。"
+    note="ARPL 使用训练集重估 BN。原始权重验证准确率 3.98%，重校准后 78.01%。FPR95 取自测试 ROC。">
+    <Illustrated plate={figures.results} caption="Fig06　·　原表六项指标；箭头标明指标方向">
+      <Finding value={pct(ours.closed)} label="已知设备闭集准确率">Macro-F1 为 {pct(ours.closedF1)}。Native 的闭集准确率为 {pct(native.closed)}。</Finding>
+      <Finding value={pct(ours.auroc)} label="AUROC">ARPL 的 AUROC 为 {pct(resultData.rows[2].values.auroc)}。S3R 的 OSCR 为 {pct(resultData.rows[1].values.oscr)}，高于 Ours 的 {pct(ours.oscr)}。</Finding>
+      <Finding label="FPR95 越低越好">Ours 为 {pct(ours.fpr95)}，在这五个汇总结果中最低。</Finding>
+    </Illustrated>
+  </ExperimentFrame>;
+  if (step === 3) return <ExperimentFrame label="训练过程与实验结果 · 开集拒识" title="远未知误接收下降，近未知仍然难拒"
+    subtitle="各方法的共享阈值由各自已知验证集校准，近 / 远由产品系列关系预先定义。"
+    note="Fig07(c,d) 含待核指标。UAR、GAP、H-mean 与总体开集准确率仍需逐窗预测核验。">
+    <Illustrated plate={figures.tradeoffs} caption="Fig07(a,b)　·　直接取自论文原图上半部">
+      <Finding value={pct(ours.far)} label="远未知 FAR ↓">Native 为 {pct(native.far)}，Ours 低 {((native.far-ours.far)*100).toFixed(2)} 个百分点。</Finding>
+      <Finding value={pct(ours.near)} label="近未知 FAR ↓">Phantom 3 和 Skydroid T10 仍常被接受。Native 为 {pct(native.near)}。</Finding>
+      <Finding label="正确且接收的已知样本">Ours 的 KAR 为 {pct(ours.kar)}。此处 FAR / KAR 使用验证阈值，与测试 ROC 上的 FPR95 口径不同。</Finding>
+    </Illustrated>
+  </ExperimentFrame>;
+  return <ExperimentFrame label="训练过程与实验结果 · 数据表" title="五种方法在统一录制级划分下的汇总比较"
+    subtitle="已知与未知按录制等权。Native 保留原生输入，ARPL 采用训练集 BN 重校准。"
+    note="指标由 Excel 与 benchmark_source.csv 交叉核对。当前只有一次划分，未报告统计显著性。"><BenchmarkTable/></ExperimentFrame>;
 }
 
 function BenchmarkTable() {
@@ -81,28 +102,4 @@ function BenchmarkTable() {
       return <tr key={key}><th scope="row">{label} {higher ? '↑' : '↓'}</th>
         {values.map((value,i)=><td key={i} className={value === best ? 'ed-best' : ''}>{pct(value)}</td>)}</tr>;
     })}</tbody></table>;
-}
-
-export function ExperimentalResults({step}: ChapterProps) {
-  if (step === 0) return <ExperimentFrame label="Experimental Results" title="已知型号识别和开集排序，优势各有不同"
-    subtitle="Gaussian Ours · Stage 5 第 32,400 步 · 与 Native、S3R、ARPL、MLS 同表比较"
-    note="ARPL 使用训练集重估 BN。原始权重验证准确率 3.98%，重校准后 78.01%。FPR95 取自测试 ROC。">
-    <Illustrated plate={figures.results} caption="Fig06　·　原表六项指标；箭头标明指标方向">
-      <Finding value={pct(ours.closed)} label="已知设备闭集准确率">Macro-F1 为 {pct(ours.closedF1)}。Native 的闭集准确率为 {pct(native.closed)}。</Finding>
-      <Finding value={pct(ours.auroc)} label="AUROC">ARPL 的 AUROC 为 {pct(resultData.rows[2].values.auroc)}。S3R 的 OSCR 为 {pct(resultData.rows[1].values.oscr)}，高于 Ours 的 {pct(ours.oscr)}。</Finding>
-      <Finding label="FPR95 越低越好">Ours 为 {pct(ours.fpr95)}，在这五个汇总结果中最低。</Finding>
-    </Illustrated>
-  </ExperimentFrame>;
-  if (step === 1) return <ExperimentFrame label="Experimental Results" title="远未知误接收下降，近未知仍然难拒"
-    subtitle="各方法的共享阈值由各自已知验证集校准，近 / 远由产品系列关系预先定义。"
-    note="Fig07(c,d) 含待核指标。UAR、GAP、H-mean 与总体开集准确率仍需逐窗预测核验。">
-    <Illustrated plate={figures.tradeoffs} caption="Fig07(a,b)　·　直接取自论文原图上半部">
-      <Finding value={pct(ours.far)} label="远未知 FAR ↓">Native 为 {pct(native.far)}，Ours 低 {((native.far-ours.far)*100).toFixed(2)} 个百分点。</Finding>
-      <Finding value={pct(ours.near)} label="近未知 FAR ↓">Phantom 3 和 Skydroid T10 仍常被接受。Native 为 {pct(native.near)}。</Finding>
-      <Finding label="正确且接收的已知样本">Ours 的 KAR 为 {pct(ours.kar)}。此处 FAR / KAR 使用验证阈值，与测试 ROC 上的 FPR95 口径不同。</Finding>
-    </Illustrated>
-  </ExperimentFrame>;
-  return <ExperimentFrame label="Experimental Results · 数据表" title="五种方法在统一录制级划分下的汇总比较"
-    subtitle="已知与未知按录制等权。Native 保留原生输入，ARPL 采用训练集 BN 重校准。"
-    note="指标由 Excel 与 benchmark_source.csv 交叉核对。当前只有一次划分，未报告统计显著性。"><BenchmarkTable/></ExperimentFrame>;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent, WheelEvent } from 'react';
+import type { KeyboardEvent, PointerEvent, ReactNode, WheelEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { researchUrl } from '../data/researchPlates';
 import type { Plate, Region } from '../data/researchPlates';
@@ -160,19 +160,19 @@ function ImageViewer({ plate, region, close }: { plate: Plate; region?: Region; 
   </dialog>, document.body);
 }
 
-export function ResearchPlate({ plate, region, caption, className = '' }: {
-  plate: Plate; region?: Region; caption?: string; className?: string;
+export function ResearchPlate({ plate, region, caption, className = '', children }: {
+  plate: Plate; region?: Region; caption?: string; className?: string; children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const clipId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   return <figure className={'research-plate ' + className}>
     <button type="button" ref={trigger} className="rp-surface" onClick={() => setOpen(true)} aria-label={'放大查看' + plate.title}>
-      {region ? <svg role="img" aria-label={plate.title + ' · 原图局部'}
+      {children ?? (region ? <svg role="img" aria-label={plate.title + ' · 原图局部'}
         viewBox={[region.x,region.y,region.width,region.height].join(' ')}>
         <defs><clipPath id={clipId}><rect x={region.x} y={region.y} width={region.width} height={region.height}/></clipPath></defs>
         <image href={researchUrl(plate.file)} x="0" y="0" width={plate.width} height={plate.height} clipPath={`url(#${clipId})`}/>
-      </svg> : <img src={researchUrl(plate.file)} alt={plate.title} draggable={false}/>}
+      </svg> : <img src={researchUrl(plate.file)} alt={plate.title} draggable={false}/>)}
     </button>
     <figcaption><span>{caption || plate.title}</span><button className="rp-enlarge" onClick={() => setOpen(true)}><Magnifier/> 放大查看</button>
       {plate.pdf && <a href={researchUrl(plate.pdf)} target="_blank" rel="noopener noreferrer">原始 PDF ↗</a>}
