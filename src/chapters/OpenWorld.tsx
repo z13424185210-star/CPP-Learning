@@ -103,13 +103,11 @@ export default function OpenWorld({ step, replayKey }: ChapterProps) {
               <rect x="18" y="60" width="1084" height="414" className={step === 2 ? 'ow-region-wipe' : undefined} />
             </clipPath>
           </defs>
-          <text x="18" y="31" className="ow-meta">概念投影 · 原理示意 / 非实测</text>
           <g transform="translate(482 23)" className="ow-legend">
             <circle r="6" fill={domains.A.color} /><text x="15" y="7">已知 A</text>
             <rect x="108" y="-6" width="12" height="12" fill={domains.B.color} /><text x="130" y="7">已知 B</text>
             {step >= 1 && <><path d="M232-8l8 8-8 8-8-8Z" className="ow-unknown-mark" /><text x="249" y="7">未知</text></>}
           </g>
-          <text x="1102" y="31" textAnchor="end" className="ow-meta">点选带标注的样本</text>
           <rect x="18" y="60" width="1084" height="414" fill={`url(#${id}-grid)`} stroke="#bdcbd5" />
 
           {showRegions && <g clipPath={`url(#${id}-reveal)`}>
@@ -161,9 +159,9 @@ export default function OpenWorld({ step, replayKey }: ChapterProps) {
             </g>;
           })}
           <path d="M18 496H1102" className="ow-plot-rule" />
-          <text x="18" y="532" className="ow-plot-caption">
-            {showAcceptance ? '示意规则：赢家区内再用该类接受域区分接受与拒识。' : showRegions ? '分界两侧始终有赢家，连线追踪所选样本得到的标签。' : '样本进入后保持固定坐标。'}
-          </text>
+          {showRegions && <text x="18" y="532" className="ow-plot-caption">
+            {showAcceptance ? '示意规则：赢家区内再用该类接受域区分接受与拒识。' : '分界两侧始终有赢家，连线追踪所选样本得到的标签。'}
+          </text>}
         </svg>
         {visibleSamples.map(sampleId => {
           const item = samples[sampleId];

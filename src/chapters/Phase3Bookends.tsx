@@ -62,7 +62,6 @@ export function Background({ step, replayKey }: ChapterProps) {
       <div><b>已知识别</b><p>样本来自已知集合时，识别其型号或背景。</p></div>
       <div><b>未知拒识</b><p>对训练中未见的设备类输出 Unknown。</p></div>
     </div>
-    <p className="p3-note">在实际无线环境中，设备型号会变化。两类信号可能很像，而未知类缺少直接监督。</p>
   </section>;
 }
 

@@ -157,7 +157,6 @@ export default function Phase3Motivation({ step }: ChapterProps) {
       </div>
       <figure className="p3-mo-diagram">
         {step === 1 ? <ContentDiagram /> : step === 2 ? <FamilyDiagram /> : <GeometryDiagram />}
-        {step === 2 && <figcaption>类别关系 · DroneRFa Seed 0 录制级划分</figcaption>}
       </figure>
     </div> : step === 0 ? <>
       <blockquote className="p3-mo-proposition">Closed-set discriminability does not<br />necessarily imply open-set reliability.</blockquote>

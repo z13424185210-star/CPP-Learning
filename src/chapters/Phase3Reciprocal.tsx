@@ -69,6 +69,6 @@ export default function Phase3Reciprocal({step}: ChapterProps) {
     <header className="c3-heading"><p className="c3-kicker">Contribution III</p><h1>全类别预测兼容度与互反表征学习</h1><p className="c3-en">All-Class Predictive Compatibility and Reciprocal Representation Learning</p></header>
     <div className="c3-deck"><h2>{heading}</h2><p>{lead}</p></div>
     <div className="c3-body" key={step}>{step === 0 ? <GaussianRelation/> : step === 1 ? <JointPipeline/> : step === 2 ? <ReciprocalMap/> : <WinnerGate/>}</div>
-    <p className="c3-foot">{step === 3 ? 'DroneRFa Seed 0 · Stage 5 · Step 32,400 · 验证阈值校准。' : '设计目标是让互反决策同时读到已知识别特征与全类别预测证据。'}</p>
+    {step !== 3 && <p className="c3-foot">设计目标是让互反决策同时读到已知识别特征与全类别预测证据。</p>}
   </section>;
 }

@@ -23,7 +23,6 @@ function FamilyLines() {
       <div className="c3-family-known">{known.map(name => <div key={name}><i/>{name}</div>)}</div>
       <div className="c3-family-novel c3-appear"><i/>{novel}</div>
     </div>)}
-    <figcaption>DroneRFa · Seed 0 · 系列邻近性按设备标签定义。</figcaption>
   </figure>;
 }
 
@@ -88,6 +87,5 @@ export default function Phase3Hierarchy({step}: ChapterProps) {
     <header className="c3-heading"><p className="c3-kicker">Contribution II</p><h1>层级语义监督与困难负条件学习</h1><p className="c3-en">Hierarchical Semantic Learning with Hard Negative Conditioning</p></header>
     <div className="c3-deck"><h2>{heading}</h2><p>{lead}</p></div>
     <div className="c3-body" key={step}>{step === 0 ? <FamilyLines/> : step === 1 ? <HierarchyHeads/> : step === 2 ? <CandidateConditions/> : <NearResult/>}</div>
-    <p className="c3-foot">{step === 3 ? 'DroneRFa Seed 0 · 单次录制级划分。' : 'Stage 1B 冻结共享骨干，训练两套独立 MLP。Stage 5 的粗分类监督经共享骨干影响细特征。'}</p>
   </section>;
 }

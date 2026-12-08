@@ -41,6 +41,7 @@
 .p3-finale-metrics b { display: block; color: #e6f2ff; font-size: 46px; line-height: 1.3; }
 .p3-finale-quote { position: absolute; left: 84px; right: 140px; top: 369px; margin: 0; padding-left: 36px; border-left: 4px solid #8ab5ff; font-size: 58px; font-weight: 570; letter-spacing: -.026em; line-height: 1.25; }
 .p3-finale-caption { position: absolute; top: 704px; left: 124px; right: 84px; color: #bbd2e8; font-size: 28px; }
+.p3-background::after { content: ''; position: absolute; left: 84px; right: 84px; bottom: 190px; border-top: 1px solid #c7d5e5; }
 .p3-background-diagram { position: absolute; top: 370px; left: 84px; right: 84px; display: grid; grid-template-columns: 1fr 94px 1.12fr; align-items: center; column-gap: 40px; }
 .p3-era { border-top: 4px solid #5477ab; background: #ebf1f8; min-height: 206px; padding: 25px 30px; }
 .p3-era:last-child { border-color: #2c877e; }
